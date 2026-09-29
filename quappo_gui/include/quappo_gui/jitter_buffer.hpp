@@ -19,6 +19,8 @@ class JitterBuffer: public QObject{
         void pushFrame(const QImage& frame, double playTime);
         QImage popFrame();
         void startStopPlaying(bool state);
+        void clearBuffer();
+        size_t getFreeBufferSpace();
 
     signals:
         void showNextFrame(const QImage& frame);
@@ -35,7 +37,7 @@ class JitterBuffer: public QObject{
 
         bool sendDirect_;
         bool playbackState_;
-
+        bool clearBuffer_;
 
         void startPlayback();
 

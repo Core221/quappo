@@ -63,7 +63,9 @@ void RosInterface::requestReset(){
         return;
     }
     auto request = std::make_shared<quappo_msgs::srv::Reset::Request>();
+    request->reset = true;
     resetClient_->async_send_request(request);
+    //jitterBuffer_.clearBuffer();
 }
 
 void RosInterface::requestSeekFrame(int64_t frame){
@@ -74,6 +76,7 @@ void RosInterface::requestSeekFrame(int64_t frame){
     auto request = std::make_shared<quappo_msgs::srv::SeekFrame::Request>();
     request->frame = frame;
     seekFrameClient_->async_send_request(request);
+    //jitterBuffer_.clearBuffer();
 }
 
 void RosInterface::requestSetPlaying(bool playing){
@@ -83,6 +86,7 @@ void RosInterface::requestSetPlaying(bool playing){
     }
     auto request = std::make_shared<quappo_msgs::srv::SetPlaying::Request>();
     request->playing = playing;
+    request->additional_frames = int(jitterBuffer_.getFreeBufferSpace()/2);
     setPlayingClient_->async_send_request(request);
 }
 
@@ -113,6 +117,5 @@ void RosInterface::requestVideoPath(std::string videoPath){
 //Qt Functions: JitterBuffer -> Ros Interface
 
 void RosInterface::showNextFrame(const QImage& image){
-    std::cout << "Jitter to ros: show next frame" << std::endl;
     emit imageRawChanged(image);
 }

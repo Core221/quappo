@@ -51,10 +51,20 @@ class VideoReader: public rclcpp::Node{
         bool playbackState_;
         double fps_;
         size_t currentFrame_;
+        double currentSpeed_;
+        int64_t totalFrames_;
+        double totalTime_;
+        bool frameSeeked_;
+        int64_t sendAdditionalFrames_;
 
         void loadVideo(std::string path);
         void setCurrentFrame(size_t framePosition);
+        void setSpeed(double speed);
+
+        void publishFrame();
         void publishFrames();
+        void publishCurrentFrame();
+        void publishInfo();
         void publishState();
 
         void resetCallback(const std::shared_ptr<quappo_msgs::srv::Reset::Request> request, std::shared_ptr<quappo_msgs::srv::Reset::Response> response);
