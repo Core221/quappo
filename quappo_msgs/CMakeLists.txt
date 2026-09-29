@@ -1,18 +1,26 @@
 cmake_minimum_required(VERSION 3.8)
-project(quappo_action_interfaces)
+project(quappo_msgs)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+# find dependencies
+find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
-  "action/Fibonacci.action"
+  "msg/CurrentFrame.msg"
+  "msg/State.msg"
+  "msg/Info.msg"
+  
+  "srv/Reset.srv"
+  "srv/SeekFrame.srv"
+  "srv/SetPlaying.srv"
+  "srv/SetSpeed.srv"
+  "srv/SetVideoPath.srv"
+  
 )
-
-# find dependencies
-find_package(ament_cmake REQUIRED)
 
 
 

@@ -1,0 +1,2 @@
+int64 total_frames
+float64 total_time

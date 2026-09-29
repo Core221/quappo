@@ -16,7 +16,7 @@
   <widget class="QWidget" name="centralWidget">
    <layout class="QGridLayout" name="mainLayout" columnstretch="7,3">
     <item row="0" column="0">
-     <layout class="QVBoxLayout" name="videoPanelLayout" stretch="0,3,0">
+     <layout class="QVBoxLayout" name="videoPanelLayout" stretch="1,7,1">
       <property name="spacing">
        <number>6</number>
       </property>
@@ -59,7 +59,11 @@
        </layout>
       </item>
       <item>
-       <widget class="QWidget" name="videoWidget" native="true"/>
+       <widget class="QLabel" name="videoDisplayLabel">
+        <property name="text">
+         <string>TextLabel</string>
+        </property>
+       </widget>
       </item>
       <item>
        <layout class="QGridLayout" name="videoControlsLayout" columnminimumwidth="0,0,0,0,0,0,0,0,0">
@@ -113,7 +117,48 @@
          </widget>
         </item>
         <item row="2" column="8">
-         <widget class="QComboBox" name="playbackSpeedComboBox"/>
+         <widget class="QComboBox" name="playbackSpeedComboBox">
+          <item>
+           <property name="text">
+            <string>0.25x</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>0.5x</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>0.75x</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>1x</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>2x</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>4x</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>8x</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>16x</string>
+           </property>
+          </item>
+         </widget>
         </item>
         <item row="1" column="1" colspan="8">
          <widget class="QSlider" name="positionSlider">

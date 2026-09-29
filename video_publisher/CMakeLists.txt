@@ -12,18 +12,26 @@ find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(OpenCV REQUIRED)
 find_package(cv_bridge REQUIRED)
-
-add_executable(main src/main.cpp)
-add_executable(video_reader src/video_reader.cpp)
-add_executable(publisher src/tutorial/publisher.cpp)
-add_executable(listener src/tutorial/subscriber.cpp)
+find_package(quappo_msgs REQUIRED)
 
 
-ament_target_dependencies(listener rclcpp std_msgs)
-ament_target_dependencies(publisher rclcpp std_msgs)
-ament_target_dependencies(video_reader rclcpp std_msgs sensor_msgs cv_bridge)
+add_executable(video_reader 
+  src/main.cpp
+  src/video_reader.cpp
 
-target_include_directories(main PUBLIC
+  include/video_publisher/video_reader.hpp
+)
+
+
+ament_target_dependencies(video_reader 
+  rclcpp 
+  std_msgs 
+  sensor_msgs 
+  cv_bridge
+  quappo_msgs
+)
+
+target_include_directories(video_reader PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>)
 
@@ -36,14 +44,8 @@ target_link_libraries(video_reader
 )
 
 
-target_compile_features(main PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-
-
 install(TARGETS 
-  main
   video_reader
-  listener
-  publisher
   DESTINATION lib/${PROJECT_NAME})
 
 

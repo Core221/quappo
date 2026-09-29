@@ -11,7 +11,10 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(quappo_msgs REQUIRED)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+find_package(cv_bridge REQUIRED)
 
 # Qt soll automatisch MOC/UIC/RCC ausführen
 set(CMAKE_AUTOMOC ON)
@@ -30,9 +33,13 @@ add_executable(main_window
   src/main.cpp
   src/main_window.cpp
   src/mask_settings_window.cpp
+  src/ros_interface.cpp
+  src/jitter_buffer.cpp
 
   include/quappo_gui/main_window.hpp
   include/quappo_gui/mask_settings_window.hpp
+  include/quappo_gui/ros_interface.hpp
+  include/quappo_gui/jitter_buffer.hpp
   
   ui/main_window.ui
   ui/mask_settings.ui
@@ -45,6 +52,9 @@ target_link_libraries(main_window
 ament_target_dependencies(main_window
   rclcpp
   std_msgs
+  sensor_msgs
+  quappo_msgs
+  cv_bridge
 )
 target_include_directories(main_window PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
