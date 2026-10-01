@@ -1,4 +1,3 @@
 bool playing
-int64 additional_frames
 ---
 bool success

@@ -5,6 +5,7 @@
 #include <QFileDialog>
 #include <QDir>
 #include <QFileInfoList>
+#include <QElapsedTimer>
 #include <string>
 
 #include "quappo_gui/mask_settings_window.hpp"
@@ -47,6 +48,8 @@ class MainWindow : public QMainWindow{
         double currentTime_;
         int64_t currentFrame_;
         double currentSpeed_;
+        int fpsFrameCount_ = 0;
+        QElapsedTimer fpsTimer_;
 
         QString videoDirectory_;
         QString videoPath_;
@@ -91,6 +94,7 @@ class MainWindow : public QMainWindow{
         QString formatTime(double seconds);
         void updateInfo(int64_t totalFrames, double totalTime);
         void updateState(bool playbackState);
+        void updateSpeed(double speed);
         void updateImageRaw(const QImage& image);
 
 };

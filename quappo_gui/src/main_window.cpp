@@ -6,6 +6,7 @@
 
 MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWindow), maskSettingsWindow(nullptr), playbackState_(false){
     ui->setupUi(this);
+    fpsTimer_.start();
 
     // Video selection
     connect(ui->videoFolderEdit, &QLineEdit::textChanged, this, &MainWindow::onVideoFolderEditChanged);
@@ -51,6 +52,7 @@ MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWin
     connect(&rosInterface_,&RosInterface::currentFrameChanged, this, &MainWindow::updateCurrentFrame);
     connect(&rosInterface_,&RosInterface::infoChanged, this, &MainWindow::updateInfo);
     connect(&rosInterface_,&RosInterface::stateChanged, this, &MainWindow::updateState);
+    connect(&rosInterface_,&RosInterface::speedChanged, this, &MainWindow::updateSpeed);
     connect(&rosInterface_,&RosInterface::imageRawChanged, this, &MainWindow::updateImageRaw);
 
 
@@ -123,12 +125,21 @@ void MainWindow::onResetButtonClicked(){
 
 void MainWindow::onSkipBackwardButtonClicked(){
     std::cout << "Skip backward button clicked" << std::endl;
-    emit frameSeeked(currentFrame_-10);
+    if(currentFrame_ - 10 < 0){
+        emit frameSeeked(0);
+    }else{
+        emit frameSeeked(currentFrame_-10);
+    }
 }
 
 void MainWindow::onPreviousFrameButtonClicked(){
     std::cout << "Previous frame button clicked" << std::endl;
-    emit frameSeeked(currentFrame_-1);
+    if(currentFrame_ - 1 < 0){
+        emit frameSeeked(0);
+    }else{
+        emit frameSeeked(currentFrame_-1);
+    }
+    
 }
 
 void MainWindow::onPlayPauseButtonClicked(){
@@ -147,10 +158,16 @@ void MainWindow::onSkipForwardButtonClicked(){
 }
 
 void MainWindow::onPlaybackSpeedComboBoxChanged(int index){
-    std::cout << "Playback speed changed: " << index << std::endl;
+    //std::cout << "Playback speed changed: " << ui->playbackSpeedComboBox->currentText().toStdString()<< std::endl;
+    (void) index;
+    std::string speedString = ui->playbackSpeedComboBox->currentText().toStdString();
+    speedString.pop_back();
+    double speed = stod(speedString);
+    emit speedClicked(speed);
 }
 
 void MainWindow::onPositionSliderChanged(int value){
+    (void) value;
     //std::cout << "Position slider changed" << std::endl;
     //emit frameSeeked(value);
 }
@@ -233,6 +250,17 @@ void MainWindow::updateCurrentFrame(int64_t currentFrame, double currentTime){
 
     ui->frameLabel->setText(QString("%1/%2").arg(currentFrame_).arg(totalFrames_));
     ui->timeLabel->setText(QString("%1/%2").arg(formatTime(currentTime_)).arg(formatTime(totalTime_)));
+
+
+    ++fpsFrameCount_;
+    const qint64 elapsed = fpsTimer_.elapsed();
+    if (elapsed >= 1000) {
+        const double fps =
+            fpsFrameCount_ * 1000.0 / elapsed;
+        ui->fpsLabel->setText(QString("%1 FPS").arg(fps, 0, 'f', 1));
+        fpsFrameCount_ = 0;
+        fpsTimer_.restart();
+    }
 }
 
 QString MainWindow::formatTime(double seconds){
@@ -259,6 +287,15 @@ void MainWindow::updateState(bool state){
         std::cout << "Pause" << std::endl;
     }
 }
+
+void MainWindow::updateSpeed(double speed){
+    QString speedText = QString::number(speed) + "x";
+    int index = ui->playbackSpeedComboBox->findText(speedText);
+    if (index != -1){
+        ui->playbackSpeedComboBox->setCurrentIndex(index);
+    }
+}
+
 
 void MainWindow::updateImageRaw(const QImage& image){
     QPixmap pixmap = QPixmap::fromImage(image);

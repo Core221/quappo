@@ -1,19 +1,18 @@
 #include "quappo_gui/ros_interface.hpp"
 
 
-RosInterface::RosInterface(): Node("ros_interface"){
+RosInterface::RosInterface(): Node("ros_interface"), frameGeneration_(0){
 
     //Subscriptions
-    currentFrameSubscription_ = this->create_subscription<quappo_msgs::msg::CurrentFrame>("/video/current_frame", 10,
-        std::bind(&RosInterface::onCurrentFrameReceived, this, std::placeholders::_1));
     infoSubscription_ = this->create_subscription<quappo_msgs::msg::Info>("/video/info", 10,
         std::bind(&RosInterface::onInfoReceived, this, std::placeholders::_1));
     stateSubscription_ = this->create_subscription<quappo_msgs::msg::State>("/video/state", 10,
         std::bind(&RosInterface::onStateReceived, this, std::placeholders::_1));
-    imageRawSubscription_ = this->create_subscription<sensor_msgs::msg::Image>("/video/image_raw", 10,
-        std::bind(&RosInterface::onImageRawReceived, this, std::placeholders::_1));
+    videoFrameSubscription_ = this->create_subscription<quappo_msgs::msg::VideoFrame>("/video/frame", 10,
+        std::bind(&RosInterface::onVideoFrameReceived, this, std::placeholders::_1));
     
     //Clients
+    requestFramesClient_ = this->create_client<quappo_msgs::srv::RequestFrames>("/video/request_frames");
     resetClient_ = this->create_client<quappo_msgs::srv::Reset>("/video/reset");
     seekFrameClient_ = this->create_client<quappo_msgs::srv::SeekFrame>("/video/seekFrame");
     setPlayingClient_ = this->create_client<quappo_msgs::srv::SetPlaying>("/video/setPlaying");
@@ -22,33 +21,33 @@ RosInterface::RosInterface(): Node("ros_interface"){
 
     //Qt Connects
     connect(this, &RosInterface::stateChanged, &jitterBuffer_, &JitterBuffer::startStopPlaying);
+    connect(this, &RosInterface::speedChanged, &jitterBuffer_, &JitterBuffer::setSpeed);
     connect(&jitterBuffer_,&JitterBuffer::showNextFrame, this, &RosInterface::showNextFrame);
+    connect(&jitterBuffer_,&JitterBuffer::requestAdditionalFrames, this, &RosInterface::requestAdditionalFrames);
     
 
 }
 
 // Subscriber Callbacks
 
-void RosInterface::onCurrentFrameReceived(const quappo_msgs::msg::CurrentFrame::SharedPtr message){
-    emit currentFrameChanged(message->current_frame, message->current_time);
-}
 
 void RosInterface::onInfoReceived(const quappo_msgs::msg::Info::SharedPtr message){
     emit infoChanged(message->total_frames, message->total_time);
 }
 
 void RosInterface::onStateReceived(const quappo_msgs::msg::State::SharedPtr message){
-    std::cout << "State Received from video player" << std::endl;
+    //std::cout << "State Received from video player" << std::endl;
     emit stateChanged(message->playing);
+    emit speedChanged(message->speed);
 }
 
 
-void RosInterface::onImageRawReceived(const sensor_msgs::msg::Image::SharedPtr message){
+void RosInterface::onVideoFrameReceived(const quappo_msgs::msg::VideoFrame::SharedPtr message){
+    //std::cout << "New Frame received" << std::endl;
     try {
-        cv_bridge::CvImageConstPtr cv_ptr = cv_bridge::toCvShare(message, "rgb8");
-        QImage image(cv_ptr->image.data, cv_ptr->image.cols, cv_ptr->image.rows, static_cast<int>(cv_ptr->image.step), QImage::Format_RGB888);
-        double playTime = static_cast<double>(message->header.stamp.sec) + static_cast<double>(message->header.stamp.nanosec) / 1e9;
-        jitterBuffer_.pushFrame(image.copy(), playTime);
+        const auto& img = message->image;
+        QImage image(img.data.data(), static_cast<int>(img.width), static_cast<int>(img.height), static_cast<int>(img.step), QImage::Format_BGR888);
+        jitterBuffer_.pushFrame(image.copy(), message->frame_number, message->video_time, message->frame_generation);
     } catch (const cv_bridge::Exception& e) {
         RCLCPP_ERROR(this->get_logger(), "cv_bridge exception: %s", e.what());
     }
@@ -57,26 +56,42 @@ void RosInterface::onImageRawReceived(const sensor_msgs::msg::Image::SharedPtr m
 
 // Client Functions
 
+void RosInterface::requestAdditionalFrames(int64_t additionalFrames){
+    if (!requestFramesClient_->wait_for_service(std::chrono::milliseconds(100))) {
+        RCLCPP_WARN(this->get_logger(), "Reset service not available");
+        return;
+    }
+    auto request = std::make_shared<quappo_msgs::srv::RequestFrames::Request>();
+    request->additional_frames = additionalFrames;
+    requestFramesClient_->async_send_request(request);
+}
+
 void RosInterface::requestReset(){
+    frameGeneration_++;
     if (!resetClient_->wait_for_service(std::chrono::milliseconds(100))) {
         RCLCPP_WARN(this->get_logger(), "Reset service not available");
         return;
     }
     auto request = std::make_shared<quappo_msgs::srv::Reset::Request>();
     request->reset = true;
+    request->frame_generation = frameGeneration_;
     resetClient_->async_send_request(request);
-    //jitterBuffer_.clearBuffer();
+    jitterBuffer_.setFrameGeneration(frameGeneration_);
+    jitterBuffer_.clearBuffer();
 }
 
 void RosInterface::requestSeekFrame(int64_t frame){
+    frameGeneration_++;
     if (!seekFrameClient_->wait_for_service(std::chrono::milliseconds(100))) {
         RCLCPP_WARN(this->get_logger(), "Seek service not available");
         return;
     }
     auto request = std::make_shared<quappo_msgs::srv::SeekFrame::Request>();
     request->frame = frame;
+    request->frame_generation = frameGeneration_;
     seekFrameClient_->async_send_request(request);
-    //jitterBuffer_.clearBuffer();
+    jitterBuffer_.setFrameGeneration(frameGeneration_);
+    jitterBuffer_.clearBuffer();
 }
 
 void RosInterface::requestSetPlaying(bool playing){
@@ -86,22 +101,24 @@ void RosInterface::requestSetPlaying(bool playing){
     }
     auto request = std::make_shared<quappo_msgs::srv::SetPlaying::Request>();
     request->playing = playing;
-    request->additional_frames = int(jitterBuffer_.getFreeBufferSpace()/2);
     setPlayingClient_->async_send_request(request);
 }
 
 void RosInterface::requestSetSpeed(double speed){
+    frameGeneration_++;
     if (!setSpeedClient_->wait_for_service(std::chrono::milliseconds(100))) {
         RCLCPP_WARN(this->get_logger(), "SetSpeed service not available");
         return;
     }
     auto request = std::make_shared<quappo_msgs::srv::SetSpeed::Request>();
     request->speed = speed;
+    request->frame_generation = frameGeneration_;
     setSpeedClient_->async_send_request(request);
+    jitterBuffer_.setFrameGeneration(frameGeneration_);
+    jitterBuffer_.clearBuffer();
 }
 
 void RosInterface::requestVideoPath(std::string videoPath){
-    std::cout << "Video Path is:" << videoPath << std::endl;
     if(!setVideoPathClient_->wait_for_service(std::chrono::milliseconds(100))){
         RCLCPP_WARN(this->get_logger(),"SetVideoPath service not available");
         return;
@@ -109,13 +126,15 @@ void RosInterface::requestVideoPath(std::string videoPath){
     auto request = std::make_shared<quappo_msgs::srv::SetVideoPath::Request>();
     request->video_path = videoPath;
     setVideoPathClient_->async_send_request(request);
-    
+    this->requestReset();
 }
 
 
 
 //Qt Functions: JitterBuffer -> Ros Interface
 
-void RosInterface::showNextFrame(const QImage& image){
+void RosInterface::showNextFrame(const QImage& image, int currentFrame, double currentTime){
     emit imageRawChanged(image);
+    emit currentFrameChanged(currentFrame, currentTime);
+
 }

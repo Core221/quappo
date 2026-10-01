@@ -8,17 +8,24 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
-  "msg/CurrentFrame.msg"
   "msg/State.msg"
   "msg/Info.msg"
+  "msg/VideoFrame.msg"
   
+  "srv/RequestFrames.srv"
   "srv/Reset.srv"
   "srv/SeekFrame.srv"
   "srv/SetPlaying.srv"
   "srv/SetSpeed.srv"
   "srv/SetVideoPath.srv"
+
+  DEPENDENCIES
+    std_msgs
+    sensor_msgs
   
 )
 

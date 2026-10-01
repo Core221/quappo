@@ -1,140 +1,203 @@
 #include "video_publisher/video_reader.hpp"
 
-VideoReader::VideoReader():
-    Node("video_reader"), 
-    playbackState_(false), 
-    fps_(0), 
-    currentFrame_(0), 
-    currentSpeed_(0), 
-    totalFrames_(0), 
-    totalTime_(0), 
-    frameSeeked_(false),
-    sendAdditionalFrames_(0)
-{
+VideoReader::VideoReader(): Node("video_reader"){
 
     //Publisher
-    currentFramePublisher_ = this->create_publisher<quappo_msgs::msg::CurrentFrame>("/video/current_frame",10);
     infoPublisher_ = this->create_publisher<quappo_msgs::msg::Info>("/video/info",10);
     statePublisher_ = this->create_publisher<quappo_msgs::msg::State>("/video/state",10);
-    imageRawPublisher_ = this->create_publisher<sensor_msgs::msg::Image>("video/image_raw", 10);
+    videoFramePublisher_ = this->create_publisher<quappo_msgs::msg::VideoFrame>("video/frame", 10);
 
     //Services
+    requestFramesService_ = this->create_service<quappo_msgs::srv::RequestFrames>("/video/request_frames", 
+        std::bind(&VideoReader::requestFramesCallback, this, std::placeholders::_1, std::placeholders::_2));
     resetService_ = this->create_service<quappo_msgs::srv::Reset>("/video/reset", 
         std::bind(&VideoReader::resetCallback, this, std::placeholders::_1, std::placeholders::_2));
     seekFrameService_ = this->create_service<quappo_msgs::srv::SeekFrame>("/video/seekFrame", 
         std::bind(&VideoReader::seekFrameCallback, this, std::placeholders::_1, std::placeholders::_2));
     setPlayingService_ = this->create_service<quappo_msgs::srv::SetPlaying>("/video/setPlaying", 
         std::bind(&VideoReader::setPlayingCallback, this, std::placeholders::_1, std::placeholders::_2));
-    setSpeedService_ = this->create_service<quappo_msgs::srv::SetSpeed>("/video/setSeed", 
+    setSpeedService_ = this->create_service<quappo_msgs::srv::SetSpeed>("/video/setSpeed", 
         std::bind(&VideoReader::setSpeedCallback, this, std::placeholders::_1, std::placeholders::_2));
     setVideoPathService_= this->create_service<quappo_msgs::srv::SetVideoPath>("/video/setVideoPath", 
         std::bind(&VideoReader::setVideoPathCallback, this, std::placeholders::_1, std::placeholders::_2));  
     
+    playbackTimer_ = this->create_wall_timer(std::chrono::milliseconds(1), std::bind(&VideoReader::playbackTimerCallback, this));
+    nextFrameTime_ = std::chrono::steady_clock::now();
 }
 
-void VideoReader::loadVideo(std::string path){
-    cap_.open(path);
-    if (!cap_.isOpened()) {
-        RCLCPP_ERROR(this->get_logger(), "Could not open video file!");
-    }
-    this->setCurrentFrame(0);
-    fps_ = cap_.get(cv::CAP_PROP_FPS);
-    totalFrames_ = int(cap_.get(cv::CAP_PROP_FRAME_COUNT));
-    totalTime_ = totalFrames_/fps_;
+void VideoReader::loadVideo(const std::string& path){
+    playing_ = false;
+    videoCapture_.release();
 
-    this->publishInfo();
+    videoLoaded_ = false;
+    currentFrame_ = 0;
+    totalFrames_ = 0;
+
+    videoPath_ = path;
+
+    videoCapture_.open(videoPath_);
+
+    if (!videoCapture_.isOpened()){
+        RCLCPP_ERROR(this->get_logger(), "Could not open video: %s", videoPath_.c_str());
+        return;
+    }
+
+    fps_ = videoCapture_.get(cv::CAP_PROP_FPS);
+
+    totalFrames_ = static_cast<std::size_t>(videoCapture_.get(cv::CAP_PROP_FRAME_COUNT));
+    width_ = static_cast<int>(videoCapture_.get(cv::CAP_PROP_FRAME_WIDTH));
+    height_ = static_cast<int>(videoCapture_.get(cv::CAP_PROP_FRAME_HEIGHT));
+
+    if (fps_ <= 0.0){
+        RCLCPP_ERROR(this->get_logger(),"Invalid FPS: %f",fps_);
+        videoCapture_.release();
+        return;
+    }
+
+    updateFrameTiming();
+    cv::Mat frame;
+    if (!videoCapture_.read(frame)){
+        RCLCPP_ERROR(this->get_logger(),"Could not read first frame.");
+        videoCapture_.release();
+        return;
+    }
+
+    currentFrame_ = 0;
+    videoLoaded_ = true;
+
+    quappo_msgs::msg::VideoFrame message;
+    message.header.stamp = this->get_clock()->now();
+    message.frame_number = currentFrame_;
+    message.video_time = static_cast<double>(currentFrame_) / fps_;
+    message.frame_generation = frameGeneration_;
+    message.image = *cv_bridge::CvImage(std_msgs::msg::Header{},sensor_msgs::image_encodings::BGR8,frame).toImageMsg();
+    videoFramePublisher_->publish(message);
+
+    publishInfo();
+    publishState();
 }
 
 void VideoReader::setCurrentFrame(size_t framePosition){
+    std::cout << "Publish Frame" << std::endl;
+    if (!videoLoaded_)
+        return;
+
+    if (totalFrames_ == 0)
+        return;
+
+    if (framePosition >= totalFrames_){
+        framePosition = totalFrames_ - 1;
+    }
+
+    videoCapture_.set(cv::CAP_PROP_POS_FRAMES, static_cast<double>(framePosition));
+    cv::Mat frame;
+    if (!videoCapture_.read(frame)){
+        RCLCPP_ERROR(this->get_logger(),"Could not read frame %zu.",framePosition);
+        return;
+    }
     currentFrame_ = framePosition;
-    frameSeeked_ = true;
-    this->publishCurrentFrame();
+
+    quappo_msgs::msg::VideoFrame message;
+    message.header.stamp = this->get_clock()->now();
+    message.frame_number = currentFrame_;
+    message.video_time = static_cast<double>(currentFrame_) / fps_;
+    message.frame_generation = frameGeneration_;
+    message.image = *cv_bridge::CvImage(std_msgs::msg::Header{},sensor_msgs::image_encodings::BGR8,frame).toImageMsg();
+    videoFramePublisher_->publish(message);
+
+    nextFrameTime_ = std::chrono::steady_clock::now() + std::chrono::duration_cast<std::chrono::steady_clock::duration>(frameDuration_);
+    publishState();
 }
 
 void VideoReader::setSpeed(double speed){
-    currentSpeed_ = speed;
+     if (speed <= 0.0){
+        RCLCPP_WARN(this->get_logger(), "Speed must be greater than 0.");
+        return;
+    }
+    speed_ = speed;
+    updateFrameTiming();
+    publishState();
+    nextFrameTime_ = std::chrono::steady_clock::now() + std::chrono::duration_cast<std::chrono::steady_clock::duration>(frameDuration_);
 }
 
+void VideoReader::updateFrameTiming(){
+    if (fps_ <= 0.0)
+        return;
+    const double secondsPerFrame = 1.0 / (fps_ * speed_);
+    frameDuration_ = std::chrono::duration<double>(secondsPerFrame);
+}
 
+void VideoReader::setFrameGeneration(uint frameGeneration){
+    frameGeneration_ = frameGeneration;
+}
 
 //Publisher
 
+void VideoReader::playbackTimerCallback(){
+    if (!videoLoaded_ || !playing_)
+        return;
+
+    const auto now = std::chrono::steady_clock::now();
+    if (additionalFrames_ > 0){
+        publishFrame();
+        additionalFrames_--;
+        return;
+    }
+
+    if (now < nextFrameTime_)
+        return;
+    publishFrame();
+    nextFrameTime_ += std::chrono::duration_cast<std::chrono::steady_clock::duration>(frameDuration_);
+    if (now > nextFrameTime_){
+        nextFrameTime_ = now + std::chrono::duration_cast<std::chrono::steady_clock::duration>(frameDuration_);;
+    }
+
+}
+
 void VideoReader::publishFrame(){
+    if (!videoLoaded_)
+        return;
+
     cv::Mat frame;
-    if (!cap_.read(frame)) {
-        RCLCPP_ERROR(this->get_logger(), "Could not read frame!");
+    if (!videoCapture_.read(frame)){
+        playing_ = false;
+        publishState();
+        return;
     }
-    std_msgs::msg::Header header;
-    double videoTime = currentFrame_ / fps_;
-    header.stamp.sec = static_cast<int32_t>(videoTime);
-    header.stamp.nanosec = static_cast<uint32_t>((videoTime - static_cast<double>(header.stamp.sec)) * 1e9);
-    header.frame_id = "camera";
+    currentFrame_++;
 
-    msg_ = cv_bridge::CvImage(header, "bgr8", frame).toImageMsg();    
-    imageRawPublisher_->publish(*msg_.get());
+    quappo_msgs::msg::VideoFrame message;
+    message.header.stamp = this->get_clock()->now();
+    message.frame_number = currentFrame_;
+    message.video_time = static_cast<double>(currentFrame_) / fps_;
+    message.frame_generation = frameGeneration_;
+    message.image = *cv_bridge::CvImage(std_msgs::msg::Header{},sensor_msgs::image_encodings::BGR8,frame).toImageMsg();
+    videoFramePublisher_->publish(message);
 }
 
-void VideoReader::publishFrames(){
-    startTimePlayback_ = std::chrono::steady_clock::now();
-    size_t startFrame = currentFrame_;
-    while(playbackState_){
-        cv::Mat frame;
-
-        if(frameSeeked_){
-            cap_.set(cv::CAP_PROP_POS_FRAMES, currentFrame_);
-            frameSeeked_ = false;
-        }
-
-        if (!cap_.read(frame)) {
-            RCLCPP_ERROR(this->get_logger(), "Could not read frame!");
-            playbackState_ = false;
-            publishState();
-            break;
-        }
-
-        std_msgs::msg::Header header;
-        double videoTime = currentFrame_ / fps_;
-        header.stamp.sec = static_cast<int32_t>(videoTime);
-        header.stamp.nanosec = static_cast<uint32_t>((videoTime - static_cast<double>(header.stamp.sec)) * 1e9);
-        header.frame_id = "camera";
-
-        msg_ = cv_bridge::CvImage(header, "bgr8", frame).toImageMsg();
-
-        if(sendAdditionalFrames_ <= 0){
-            sendAdditionalFrames_--;
-        }else{
-            std::this_thread::sleep_until(startTimePlayback_ + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
-                std::chrono::duration<double>(static_cast<double>(currentFrame_ - startFrame) / fps_)
-            ));
-        }
-        
-        imageRawPublisher_->publish(*msg_.get());
-        this->publishCurrentFrame();
-        currentFrame_++;
-        if (!playbackState_)
-            break;
-    }
-}
-
-
-
-void VideoReader::publishCurrentFrame(){
-    quappo_msgs::msg::CurrentFrame message;
-    message.current_frame = currentFrame_;
-    message.current_time = currentFrame_/fps_;
-    currentFramePublisher_->publish(message);
-}
 
 void VideoReader::publishInfo(){
+    if (!videoLoaded_)
+        return;
+
     quappo_msgs::msg::Info message;
+
+    message.fps = fps_;
     message.total_frames = totalFrames_;
-    message.total_time = totalTime_;
+    message.width = width_;
+    message.height = height_;
+    message.total_time = totalFrames_ / fps_;
+    message.video_path = videoPath_;
+
     infoPublisher_->publish(message);
 }
 
 void VideoReader::publishState(){
     quappo_msgs::msg::State message;
-    message.playing = playbackState_;
+
+    message.playing = playing_;
+    message.speed = speed_;
+
     statePublisher_->publish(message);
 }
 
@@ -142,59 +205,63 @@ void VideoReader::publishState(){
 
 void VideoReader::resetCallback(const std::shared_ptr<quappo_msgs::srv::Reset::Request> request, 
     std::shared_ptr<quappo_msgs::srv::Reset::Response> response){
-    std::cout << "reset recieved: " << request->reset << std::endl; 
-    if (request->reset){
-        playbackState_ = false;
-        this->publishState();
-        this->setSpeed(1.0);
-        this->setCurrentFrame(0);
-        this->publishCurrentFrame();
-        this->publishFrame();
-    }
-    response->success = true;
+    std::cout << "Reset requested" << std::endl;
+    (void)request;
+    (void)response;
+
+    if (!videoLoaded_)
+        return;
+    playing_ = false;
+    setFrameGeneration(request->frame_generation);
+    setCurrentFrame(0);
+    publishState();
 }
 
 void VideoReader::seekFrameCallback(const std::shared_ptr<quappo_msgs::srv::SeekFrame::Request> request, 
     std::shared_ptr<quappo_msgs::srv::SeekFrame::Response> response){
+    std::cout << "seekFrame requested" << std::endl;
+    (void)response;
 
-    std::cout << "seekFrame recieved: " << request->frame << std::endl; 
-    this->setCurrentFrame(request->frame);
-    response->success = true;
+    if (!videoLoaded_)
+        return;
+
+    setFrameGeneration(request->frame_generation);
+    setCurrentFrame(request->frame);
 }
 
 void VideoReader::setPlayingCallback(const std::shared_ptr<quappo_msgs::srv::SetPlaying::Request> request, 
     std::shared_ptr<quappo_msgs::srv::SetPlaying::Response> response){
     std::cout << "SetPlayingRecieved: " << request->playing << std::endl; 
-    playbackState_ = request->playing;
-    sendAdditionalFrames_ = request->additional_frames;
-    publishState();
-    if(playbackState_){
-        if (playbackThread_.joinable()){
-            playbackThread_.join();
-            std::cout << "End Playback thread" << std::endl;
-        }
-        std::cout << "Start Playback thread" << std::endl;
-        response->success = true;
-        playbackThread_ = std::thread(&VideoReader::publishFrames, this);        
-    }else{
-        if (playbackThread_.joinable()){
-            playbackThread_.join();
-            std::cout << "End Playback thread" << std::endl;
-        }
+    (void)response;
+    if (request->playing && !videoLoaded_) {
+        RCLCPP_WARN(this->get_logger(), "Cannot start playback: no video loaded.");
+        return;
     }
+    playing_ = request->playing;
+
+    if (playing_){
+        nextFrameTime_ = std::chrono::steady_clock::now() + std::chrono::duration_cast<std::chrono::steady_clock::duration>(frameDuration_);
+    }
+    publishState();
 }
 
 void VideoReader::setSpeedCallback(const std::shared_ptr<quappo_msgs::srv::SetSpeed::Request> request, 
     std::shared_ptr<quappo_msgs::srv::SetSpeed::Response> response){
-    std::cout << "setSpeed recieved: " << request->speed << std::endl; 
-    this->setSpeed(request->speed);
-    response->success = true;
+    std::cout << "Set Speed requested" << std::endl;
+    (void)response;
+    setFrameGeneration(request->frame_generation);
+    setSpeed(request->speed);
 }
 
 void VideoReader::setVideoPathCallback(const std::shared_ptr<quappo_msgs::srv::SetVideoPath::Request> request, 
     std::shared_ptr<quappo_msgs::srv::SetVideoPath::Response> response){
-    std::cout << "setVideoPath recieved: " << request->video_path << std::endl; 
-    this->loadVideo(request->video_path);
-    response->success = true;
+    std::cout << "Set Video Path requested" << std::endl;
+    (void)response;
+    loadVideo(request->video_path);
+}
 
+void VideoReader::requestFramesCallback(const std::shared_ptr<quappo_msgs::srv::RequestFrames::Request> request, 
+    std::shared_ptr<quappo_msgs::srv::RequestFrames::Response> response){
+    (void)response;
+    additionalFrames_ = request->additional_frames;
 }

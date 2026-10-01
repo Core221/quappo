@@ -1,3 +1,4 @@
 float32 speed
+uint64 frame_generation
 ---
 bool success

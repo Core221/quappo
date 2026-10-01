@@ -1,2 +1,0 @@
-int64 current_frame
-float64 current_time
