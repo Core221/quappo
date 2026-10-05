@@ -1,0 +1,56 @@
+QMainWindow {
+    background-color: #202124;
+}
+
+QWidget {
+    background-color: #202124;
+    color: #e8eaed;
+}
+
+QFrame {
+    background-color: #202124;
+}
+
+QGroupBox {
+    background-color: #292a2d;
+    border: 1px solid #3c4043;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding: 8px;
+}
+
+QGroupBox::title {
+    color: #e8eaed;
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+}
+
+
+
+QPushButton {
+    background-color: #303134;
+    border: 1px solid #5f6368;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+QPushButton:hover {
+    background-color: #3c4043;
+}
+
+QTableView {
+    background-color: #202124;
+    alternate-background-color: #292a2d;
+    gridline-color: #3c4043;
+    selection-background-color: #3949ab;
+    selection-color: white;
+}
+
+QHeaderView::section {
+    background-color: #303134;
+    color: #e8eaed;
+    padding: 6px;
+    border: none;
+    border-right: 1px solid #3c4043;
+}

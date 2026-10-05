@@ -1,4 +1,0 @@
-bool reset
-uint64 frame_generation
----
-bool success

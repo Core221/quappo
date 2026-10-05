@@ -1,0 +1,104 @@
+#pragma once
+
+#include <QMainWindow>
+#include <QDir>
+#include <QPointF>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QSettings>
+#include <QCloseEvent>
+
+#include "quappo/gui/editable_header.hpp"
+#include "ui_gui_main.h"
+
+QT_BEGIN_NAMESPACE
+
+namespace Ui {
+class GuiMain;
+}
+
+QT_END_NAMESPACE
+
+class GuiMain : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    explicit GuiMain(QWidget* parent = nullptr);
+    ~GuiMain();
+    void init_table_view(QAbstractItemModel* model);
+
+protected:
+    void closeEvent(QCloseEvent *event) override;
+
+signals:
+    void video_folder_changed(const QString& text);
+    void video_path_changed(const QString& text);
+    void all_videos_selected_changed(bool value);
+
+    void reset_button_clicked();
+    void skip_frames(int value);
+    void seek_frame(int value);
+    void play_pause_button_clicked();
+    void playback_speed_changed(double value);
+
+    void mask_settings_button_clicked();
+
+    void clear_csv_button_clicked();
+    void load_csv_button_clicked();
+    void save_csv_button_clicked();
+    void skip_to_missing_frame_button_clicked();
+
+    void start_stop_tracker_button_clicked();
+    void tracker_changed(int index);
+    void tail_changed(int value);
+    void show_all_button_clicked();
+    void video_display_label_right_clicked(const QPointF& point);
+
+    void sample_id_changed(int index, const QString& id);
+
+private:
+    Ui::GuiMain* ui;
+    void init_zoom_labels();
+    void connect_zoom_labels();
+
+    void find_videos();
+    void save_settings();
+    void load_settings();
+    void init_editable_header();
+
+private slots:  
+    void on_video_folder_edit_editingFinished();
+    void on_browse_button_clicked();
+    void on_video_combo_box_currentIndexChanged(int index);
+    void on_all_videos_checkbox_stateChanged(int state);
+    void on_reset_button_clicked();
+    void on_skip_backward_button_clicked();
+    void on_previous_frame_button_clicked();
+    void on_play_pause_button_clicked();
+    void on_next_frame_button_clicked();
+    void on_skip_forward_button_clicked();
+    void on_playback_speed_combo_box_currentIndexChanged(int index);
+    void on_position_slider_sliderReleased();
+    void on_mask_settings_button_clicked();
+    void on_clear_csv_button_clicked();
+    void on_load_csv_button_clicked();
+    void on_save_csv_button_clicked();
+    void on_skip_to_missing_frame_button_clicked();
+    void on_start_stop_tracker_button_clicked();
+    void on_tracker_combo_box_currentIndexChanged(int index);
+    void on_tail_edit_textChanged(const QString& text);
+    void on_show_all_button_clicked();
+    void on_sample_id_changed(int index, const QString& id);
+
+public slots:
+    void on_current_frame_changed(int value);
+    void on_current_time_changed(double value);
+    void on_fps_changed(double value);
+    void on_total_time_changed(double value);
+    void on_total_frames_changed(int value);
+    void on_video_frame_ready(const QImage& image);
+    void on_mask_frame_ready(const QImage& image);
+    void on_tracker_progress_changed(int value);
+
+};
