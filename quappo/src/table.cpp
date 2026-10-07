@@ -1,71 +1,12 @@
 #include "quappo/table.hpp"
 #include <iostream>
-#include <QRandomGenerator>
 
 Table::Table(QObject* parent): 
     QAbstractTableModel(parent),
     active_dataset_(nullptr),
+    dataset_io_(new DatasetIO()),
     auto_id_(true)
 {
-}
-
-bool Table::dataset_exists(const QString& video_path) const
-{
-    for (const Dataset& dataset : datasets_)
-    {
-        if (dataset.get_video_path() == video_path){
-            return true;
-        }
-    }
-    return false;
-}
-
-void Table::create_dataset(const QString& video_path)
-{
-    datasets_.emplace_back(video_path); //creates a new Dataset object with video_path as id
-
-    Dataset& dataset = datasets_.back();
-    if (auto_id_)
-    {
-        dataset.set_sample_ids(get_sample_ids_from_video_path(video_path));
-    }
-}
-
-void Table::load_dataset(const QString& video_path)
-{
-    for (Dataset& dataset : datasets_)
-    {
-        if (dataset.get_video_path() == video_path)
-        {
-            active_dataset_ = &dataset;
-            return;
-        }
-    }
-    active_dataset_ = nullptr;
-}
-
-Dataset* Table::get_dataset(const QString& video_path)
-{
-    for (Dataset& dataset : datasets_)
-    {
-        if (dataset.get_video_path() == video_path)
-            return &dataset;
-    }
-
-    return nullptr;
-}
-
-std::vector<QString> Table::get_sample_ids_from_video_path(const QString& video_path) const
-{
-    std::vector<QString> ids;
-
-    const QString filename = QFileInfo(video_path).completeBaseName();
-    const QStringList parts = filename.split('_', Qt::SkipEmptyParts);
-
-    for (const QString& part : parts)
-        ids.push_back(part);
-
-    return ids;
 }
 
 
@@ -73,86 +14,96 @@ std::vector<QString> Table::get_sample_ids_from_video_path(const QString& video_
 //Abstract table view
 int Table::rowCount(const QModelIndex& parent) const
 {
-    if (parent.isValid()){
+    Q_UNUSED(parent);
+    if (active_dataset_ == nullptr)
+    {
         return 0;
     }
-    return active_dataset_ ? active_dataset_->size() / 2 : 0;
+    return static_cast<int>(active_dataset_->get_times().size());
 }
 
 int Table::columnCount(const QModelIndex& parent) const
 {
-    if (parent.isValid() || !active_dataset_){
+    Q_UNUSED(parent);
+    if (active_dataset_ == nullptr)
+    {
         return 0;
     }
-    return 2 + active_dataset_->get_sample_ids().size();
+    return 2 + static_cast<int>(active_dataset_->get_samples().size());
 }
-
 
 QVariant Table::data(const QModelIndex& index, int role) const
 {
-    if (!index.isValid() || !active_dataset_ || role != Qt::DisplayRole){
-        return {};
-    }
-    const int frame = index.row();
-
-    if (index.column() == 0){
-        return frame;
-    }
-        
-    if (index.column() == 1)
+    if (!index.isValid() || active_dataset_ == nullptr || role != Qt::DisplayRole)
     {
-        for (const Coordinate& coordinate : active_dataset_->coordinates())
-        {
-            if (coordinate.frame == frame)
-                return coordinate.time;
-        }
-
         return {};
     }
 
-    const int sample_index = index.column() - 2;
-    const auto& sample_ids = active_dataset_->get_sample_ids();
+    const int row = index.row();
+    const int column = index.column();
 
-    if (sample_index < 0 || sample_index >= static_cast<int>(sample_ids.size())){
-        return {};
-    }
-
-    const QString& sample_id = sample_ids[sample_index];
-
-    for (const Coordinate& coordinate : active_dataset_->coordinates())
+    if (column == 0)
     {
-        if (coordinate.frame == frame && coordinate.sample_id == sample_id)
-        {
-            return QString("(%1, %2)").arg(coordinate.point.x()).arg(coordinate.point.y());
-        }
+        return row;
     }
 
-    return {};
+    if (column == 1)
+    {
+        return active_dataset_->get_time(row);
+    }
+
+    const int sample_index = column - 2;
+    const std::vector<Sample>& samples = active_dataset_->get_samples();
+    if (sample_index < 0 || sample_index >= static_cast<int>(samples.size()))
+    {
+        return {};
+    }
+
+    const Sample& sample = samples[sample_index];
+    if (row >= static_cast<int>(sample.size()))
+    {
+        return {};
+    }
+    const QPoint& coordinate = sample.get_coordinate(row).toPoint();
+    return QString("(%1, %2)").arg(coordinate.x()).arg(coordinate.y());
 }
 
 QVariant Table::headerData(int section, Qt::Orientation orientation, int role) const
 {
     if (role != Qt::DisplayRole)
+    {
         return {};
+    }
 
     if (orientation == Qt::Horizontal)
     {
-        if (section == 0){
-            return "frame";
-        }
-        if (section == 1){
-            return "time";
-        }
-        if (active_dataset_)
+        if (section == 0)
         {
-            const auto& ids = active_dataset_->get_sample_ids();
-            if (section - 2 < static_cast<int>(ids.size())){
-                return ids[section - 2];
-            }
+            return "Frame";
         }
-        return {};
+
+        if (section == 1)
+        {
+            return "Time";
+        }
+
+        if (active_dataset_ == nullptr)
+        {
+            return {};
+        }
+
+        const auto& samples = active_dataset_->get_samples();
+        const int sample_index = section - 2;
+
+        if (sample_index >= static_cast<int>(samples.size()))
+        {
+            return {};
+        }
+
+        return samples[sample_index].get_id();
     }
-    return section + 1;
+
+    return section;
 }
 
 
@@ -160,44 +111,67 @@ QVariant Table::headerData(int section, Qt::Orientation orientation, int role) c
 void Table::on_video_path_changed(const QString& text)
 {
     beginResetModel();
-    if (!dataset_exists(text))
+
+    Dataset* dataset = get_dataset(text);
+    if (dataset == nullptr)
     {
-        create_dataset(text);
-        std::cout << "New dataset created" << std::endl;
+        datasets_.emplace_back(text);
+        active_dataset_ = &datasets_.back();
+        if (auto_id_)
+        {
+            QFileInfo file_info(text);
+            const QStringList sample_ids = file_info.completeBaseName().split('_');
+
+            for (const QString& id : sample_ids)
+            {
+                active_dataset_->add_sample(id);
+            }
+        }
     }
-    load_dataset(text);
+    else
+    {
+        active_dataset_ = dataset;
+    }
+
     endResetModel();
-    std::cout << "Dataset loaded: " << text.toStdString() << std::endl;
-}
-
-void Table::on_clear_csv_button_clicked()
-{
-    std::cout << "Clear current dataset" << std::endl;
-}
-
-void Table::on_load_csv_button_clicked()
-{
-    std::cout << "Load Dataset" << std::endl;
-}
-
-void Table::on_save_csv_button_clicked()
-{
-    std::cout << "Save Dataset" << std::endl;
 }
 
 void Table::on_skip_to_missing_frame_button_clicked()
 {
-    std::cout << "Skip to missing frame" << std::endl;
+    if (active_dataset_ == nullptr)
+        return;
+
+    for (int frame = 0; frame < static_cast<int>(active_dataset_->get_times().size()); frame++)
+    {
+        const QHash<QString, QPointF> coordinates = active_dataset_->get_coordinate(frame);
+        for (auto it = coordinates.cbegin(); it != coordinates.cend(); ++it)
+        {
+            const QPointF& point = it.value();
+            if ((point.x() == 0.0 && point.y() == 0.0) || std::isnan(point.x()) || std::isnan(point.y()))
+            {
+                emit skip_to_missing_frame(it.key(), frame);
+                return;
+            }
+        }
+    }
 }
 
-void Table::on_current_frame_changed(int value)
+void Table::on_video_display_label_right_clicked(const QString& sample_id, const int current_frame, const QPointF& point)
 {
-    std::cout << "current_frame changed" << std::endl;
-}
+    if (active_dataset_ == nullptr)
+        return;
 
-void Table::on_video_display_label_right_clicked(const QPointF& point)
-{
-    std::cout << "Coordinates recieved" << std::endl;
+    std::vector<Sample>& samples = active_dataset_->get_samples();
+    for (int i = 0; i < static_cast<int>(samples.size()); ++i)
+    {
+        if (samples[i].get_id() == sample_id)
+        {
+            samples[i].add_coordinate(current_frame, point);
+            const QModelIndex index = createIndex(current_frame, i + 2);
+            emit dataChanged(index, index, {Qt::DisplayRole});
+            return;
+        }
+    }
 }
 
 void Table::on_coordinates_requested(int current_frame, int tail_length)
@@ -205,17 +179,140 @@ void Table::on_coordinates_requested(int current_frame, int tail_length)
     std::cout << "Send coordinates" << std::endl;
 }
 
-void Table::on_coordinate_ready(const Coordinate& coordinate)
+void Table::on_coordinate_ready(const QPointF& coordinate)
 {
     std::cout << "Received coordinates" << std::endl;
 }
 
 void Table::on_sample_id_changed(int index, const QString& id)
 {
-    if (!active_dataset_)
+    std::cout << "Sample id change requested" << std::endl;
+    if (active_dataset_ == nullptr)
+    {
         return;
-
-    active_dataset_->set_sample_id(id, index);
-    std::cout << "New header id: " << index << std::endl;
+    }
+    std::vector<Sample>& samples = active_dataset_->get_samples();
+    if (index < 0 || index >= static_cast<int>(samples.size()))
+    {
+        return;
+    }
+    samples[index].set_id(id);
     emit headerDataChanged(Qt::Horizontal, index + 2, index + 2);
 }
+
+void Table::on_clear_csv_button_changed()
+{
+    if (active_dataset_ == nullptr)
+        return;
+
+    beginResetModel();
+    std::vector<Sample>& samples = active_dataset_->get_samples();
+
+    for (Sample& sample : samples)
+    {
+        for (int frame = 0; frame < static_cast<int>(sample.size()); ++frame)
+            sample.add_coordinate(frame, QPointF(0.0, 0.0));
+    }
+
+    endResetModel();
+}
+
+void Table::on_load_csv_button_changed(const QString& text)
+{
+    if (active_dataset_ == nullptr)
+    {
+        return;
+    }
+    const QString dataset_id = active_dataset_->get_id();
+    Dataset loaded_dataset = dataset_io_->import_csv(text);
+    loaded_dataset.set_id(dataset_id);
+
+    beginResetModel();
+    *active_dataset_ = std::move(loaded_dataset);
+    endResetModel();
+}
+
+void Table::on_save_csv_button_changed(const QString& text)
+{
+    if (active_dataset_ == nullptr)
+    {
+        return;
+    }
+    emit save_csv_status_changed(dataset_io_->export_csv(*active_dataset_, text));
+}
+
+void Table::on_total_frames_changed(const int total_frames)
+{
+
+    if (active_dataset_ == nullptr || total_frames < 0)
+    {
+        return;
+    }
+    if (active_dataset_->size() < static_cast<std::size_t>(total_frames))
+    {
+        active_dataset_->set_size(static_cast<std::size_t>(total_frames));
+    }
+}
+
+void Table::on_fps_changed(const double fps)
+{
+    if (active_dataset_ == nullptr || fps <= 0.0)
+    {
+        return;
+    }
+    beginResetModel();
+    std::vector<double>& times = active_dataset_->get_times();
+    for (std::size_t i = 0; i < times.size(); ++i)
+    {
+        times[i] = static_cast<double>(i) / fps;
+    }
+    
+    endResetModel();
+}
+
+void Table::on_clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames)
+{
+    if (active_dataset_ == nullptr)
+        return;
+
+    for (auto it = frames.cbegin(); it != frames.cend(); ++it)
+    {
+        Sample* sample = active_dataset_->get_sample(it.key());
+        if (sample == nullptr){
+            continue;
+
+        }
+        for (const int frame : it.value())
+        {
+            if (frame >= 0 && frame < static_cast<int>(sample->size())){
+                sample->add_coordinate(frame, QPointF(0.0, 0.0));
+            }
+        }
+    }
+    emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1));
+}
+
+
+//GETTER UND SETTER
+
+Dataset* Table::get_dataset(const QString& id)
+{
+    for (Dataset& dataset : datasets_)
+    {
+        if (dataset.get_id() == id)
+        {
+            return &dataset;
+        }
+    }
+    return nullptr;
+}
+
+Dataset* Table::get_dataset(std::size_t index)
+{
+    if (index >= datasets_.size())
+    {
+        return nullptr;
+    }
+    return &datasets_[index];
+}
+

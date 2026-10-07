@@ -8,6 +8,7 @@
 #include <QResizeEvent>
 #include <QWheelEvent>
 #include <QMouseEvent>
+#include <QKeyEvent>
 #include <QPainter>
 
 class ZoomLabel : public QLabel
@@ -32,8 +33,11 @@ protected:
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
 
+    void keyPressEvent(QKeyEvent* event) override;
+    void keyReleaseEvent(QKeyEvent* event) override;
+
 signals:
-    void zoom_label_right_clicked(const QPointF& position);
+    void zoom_label_right_clicked(const int index, const QPointF& position);
 
 private:
     Qt::KeyboardModifiers keyboard_modifier_;
@@ -49,6 +53,7 @@ private:
     bool panning_;
     double zoom_;
     double zoom_step_;
+    int selected_sample_index_;
 
 
     QPointF mouse_to_viewport(const QPointF& mouse_position) const;

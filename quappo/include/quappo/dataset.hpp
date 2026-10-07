@@ -1,36 +1,54 @@
 #pragma once
 
 #include <vector>
+#include <QHash>
 #include <QString>
+#include <QPointF>
+#include <QFile>
+#include <QTextStream>
+#include <algorithm>
 
-#include "quappo/coordinate.hpp"
+#include "sample.hpp"
 
 class Dataset
 {
 public:
     Dataset();
-    explicit Dataset(const QString& video_path);
+    Dataset(const QString& id);
+    Dataset(std::size_t size);
+    Dataset(const QString& id, std::size_t size);
 
-    const std::vector<Coordinate>& coordinates() const;
+    void set_id(const QString& id);
+    const QString& get_id() const;
 
+    void set_size(std::size_t size);
     std::size_t size() const;
-    const Coordinate& get_coordinate(std::size_t index) const;
-    void add_coordinate(const Coordinate& coordinate);
-    void set_coordinate(std::size_t index, const Coordinate& coordinate);
-    void remove_coordinate(std::size_t index);
-    void clear();
 
-    void set_video_path(const QString& video_path);
-    const QString& get_video_path() const;
+    QHash<QString, QPointF> get_coordinate(int frame) const;
+    QHash<QString, std::vector<QPointF>> get_coordinates(const std::vector<int>& frames) const;
 
-    const std::vector<QString>& get_sample_ids() const;
-    const QString get_sample_id(int index) const;
-    void set_sample_ids(const std::vector<QString>& ids);
-    void set_sample_id(const QString& id, const int& index);
+    QPointF get_coordinate_from_sample(QString id,int frame) const;
+    std::vector<QPointF> get_coordinates_from_sample(QString id, const std::vector<int>& frames) const;
 
+    void add_coordinate(QString id, int frame, QPointF coordinates);
+    void add_coordinates(QString id, std::vector<int> frames, std::vector<QPointF> coordinates);
+    
+    void add_coordinate(QHash<QString, QPointF>, int frame);
+    void add_coordinate(QHash<QString, std::vector<QPointF>> coordinates, std::vector<int> frames);
 
+    Sample* get_sample(QString id);
+    const std::vector<Sample>& get_samples() const;
+    std::vector<Sample>& get_samples();
+    void add_sample(QString id);
+
+    void add_time(int frame, double time);
+    double get_time(int frame) const;
+
+    const std::vector<double>& get_times() const;
+    std::vector<double>& get_times();
+    
 private:
-    QString video_path_;
-    std::vector<QString> sample_ids_;
-    std::vector<Coordinate> coordinates_;
+    std::vector<Sample> samples_;
+    std::vector<double> times_;
+    QString id_;
 };

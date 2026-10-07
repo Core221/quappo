@@ -1,6 +1,9 @@
 #pragma once
 
 #include <QObject>
+#include <opencv2/opencv.hpp>
+#include <QImage>
+#include <algorithm>
 
 
 enum class BackgroundMode
@@ -17,13 +20,16 @@ class Mask : public QObject
 public:
     explicit Mask(QObject* parent = nullptr);
     ~Mask();
+    void init();
 
 signals:
     void mask_to_tracker(const QImage& image);
     void mask_to_video_player(const QImage& image);
+    void mask_settings_changed();
+    void mask_settings_requested();
 
 public slots:
-    void on_video_path_changed(const QString& text);
+
     void on_hue_min_changed(int value);
     void on_hue_max_changed(int value);
     void on_saturation_min_changed(int value);
@@ -79,5 +85,14 @@ private:
     BackgroundMode background_mode_;
     QString background_image_path_;
     int background_frame_;
+
+    QImage process_image(const QImage& image);
+    cv::Mat create_hsv_mask(const cv::Mat& image);
+    void apply_median_filter(cv::Mat& image);
+    void apply_gaussian_filter(cv::Mat& image);
+    void apply_opening(cv::Mat& image);
+    void apply_closing(cv::Mat& image);
+    void apply_size_filter(cv::Mat& image);
+    void subtract_background(cv::Mat& image);
 
 };

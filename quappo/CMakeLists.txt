@@ -40,6 +40,8 @@ add_executable(quappo
   src/tracker.cpp
   src/dataset.cpp
   src/table.cpp
+  src/sample.cpp
+  src/dataset_io.cpp
 
 
   include/quappo/main.hpp
@@ -55,7 +57,8 @@ add_executable(quappo
   include/quappo/tracker.hpp
   include/quappo/dataset.hpp
   include/quappo/table.hpp
-
+  include/quappo/sample.hpp
+  include/quappo/dataset_io.hpp
 
   ui/gui_main.ui
   ui/gui_mask.ui

@@ -16,6 +16,8 @@ public:
     explicit Gui(QObject* parent = nullptr);
     ~Gui();
     void init_table_view(QAbstractItemModel* model);
+    void init_video_path();
+
 
 private:
     GuiMain* guiMain_;
@@ -24,6 +26,7 @@ private:
     void connect_to_gui_mask();
     void connect_to_gui_main();
     void load_style();
+    
 
 signals:
     //OTHER
@@ -37,16 +40,16 @@ signals:
     void skip_frames(int value);
     void play_pause_button_clicked();
     void playback_speed_changed(double value);
-    void clear_csv_button_clicked();
-    void load_csv_button_clicked();
-    void save_csv_button_clicked();
     void skip_to_missing_frame_button_clicked();
     void start_stop_tracker_button_clicked();
     void tracker_changed(int index);
     void tail_changed(int value);
     void show_all_button_clicked();
-    void video_display_label_right_clicked(const QPointF& point);
+    void video_display_label_right_clicked(const QString& sample_id, const int current_frame, const QPointF& point);
     void sample_id_changed(int index, const QString& id);
+    void clear_csv_button_changed();
+    void load_csv_button_changed(const QString& text);
+    void save_csv_button_changed(const QString& text);
 
     //GUI MASK
     void hue_min_changed(int value);
@@ -76,13 +79,15 @@ signals:
     //COMPONENTS
     void current_frame_changed(int value);
     void current_time_changed(double value);
-    void fps_changed(double value);
     void total_time_changed(double value);
     void total_frames_changed(int value);
     void video_frame_ready(const QImage& image);
     void mask_frame_ready(const QImage& image);
     void tracker_progress_changed(int value);
-
+    void save_csv_status_changed(bool value);
+    void skip_to_missing_frame(const QString& sample_id, int frame);
+    void clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames);
+    void mask_settings_requested();
     
 
 private slots:

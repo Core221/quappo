@@ -8,8 +8,10 @@ alignment_(Qt::AlignCenter),
 transformation_mode_(Qt::FastTransformation),
 image_(QImage()),
 image_rect_(QRectF()),
+panning_(false),
 zoom_(1.0),
-zoom_step_(1.2)
+zoom_step_(1.2),
+selected_sample_index_(-1)
 
 {
     QLabel::setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
@@ -183,6 +185,7 @@ void ZoomLabel::resizeEvent(QResizeEvent *event)
 
 void ZoomLabel::mousePressEvent(QMouseEvent *event)
 {
+    setFocus();
     if (event->button() == Qt::MiddleButton)
     {
         panning_ = true;
@@ -191,7 +194,7 @@ void ZoomLabel::mousePressEvent(QMouseEvent *event)
     else if (event->button() == Qt::RightButton)
     {
         if (image_rect_.contains(event->position()))
-            emit zoom_label_right_clicked(mouse_to_image(event->position()));
+            emit zoom_label_right_clicked(selected_sample_index_, mouse_to_image(event->position()));    //TODO change 0 to selected index via btns
     }
     event->accept();
 }
@@ -222,6 +225,24 @@ void ZoomLabel::mouseReleaseEvent(QMouseEvent *event)
     }
     
 }
+
+void ZoomLabel::keyPressEvent(QKeyEvent* event)
+{
+    setFocus();
+    if (event->key() >= Qt::Key_1 && event->key() <= Qt::Key_9)
+        selected_sample_index_ = event->key() - Qt::Key_0;
+
+    QWidget::keyPressEvent(event);
+}
+
+void ZoomLabel::keyReleaseEvent(QKeyEvent* event)
+{
+    if (event->key() >= Qt::Key_1 && event->key() <= Qt::Key_9)
+        selected_sample_index_ = -1;
+
+    QWidget::keyReleaseEvent(event);
+}
+
 
 
 //SETTER

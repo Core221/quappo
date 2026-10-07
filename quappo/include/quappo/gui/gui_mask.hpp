@@ -24,6 +24,7 @@ public:
     ~GuiMask();
     void show_mask_settings();
 
+
 private:
     Ui::GuiMask* ui;
 
@@ -112,5 +113,7 @@ private slots:
 
 public slots:
     void on_current_frame_changed(int value);
+    void on_total_frames_changed(int value);
+    void on_mask_settings_requested();
 
 };

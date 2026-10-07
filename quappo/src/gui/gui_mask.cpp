@@ -17,6 +17,7 @@ GuiMask::~GuiMask()
     delete ui;
 }
 
+
 void GuiMask::init_hsv_sliders(){
     //Range slider limits
     ui->hue_slider->setMinimum(0);
@@ -514,6 +515,13 @@ void GuiMask::resetSettings()
     ui->value_min_edit->setText("0");
     ui->value_max_edit->setText("255");
 
+    ui->hue_slider->setLowerValue(0);
+    ui->hue_slider->setUpperValue(180);
+    ui->saturation_slider->setLowerValue(0);
+    ui->saturation_slider->setUpperValue(255);
+    ui->value_slider->setLowerValue(0);
+    ui->value_slider->setUpperValue(255);
+
     ui->median_filter_checkbox->setChecked(false);
     ui->median_filter_size_edit->setText("1");
     ui->median_filter_slider->setValue(1);
@@ -576,7 +584,20 @@ void GuiMask::emit_current_settings()
         emit background_mode_changed(2);
 }
 
-void GuiMask::on_current_frame_changed(int value) 
+void GuiMask::on_current_frame_changed(int value)
 {
-    
+    if (!ui->video_slider->isSliderDown())
+    {
+        ui->video_slider->setValue(value);
+    }
+}
+
+void GuiMask::on_total_frames_changed(int value)
+{
+    ui->video_slider->setRange(0, value - 1);
+}
+
+void GuiMask::on_mask_settings_requested()
+{
+    emit_current_settings();
 }

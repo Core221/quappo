@@ -16,6 +16,7 @@ public:
 
     bool load_video(const QString& video_path);
     QImage get_next_frame();
+    void skip_frame();
     QImage seek_frame(int value);
 
     int get_total_frames() const;
@@ -23,8 +24,6 @@ public:
     double get_fps() const;
     int get_video_width() const;
     int get_video_height() const;
-
-
 
 private:
     cv::VideoCapture cap_;

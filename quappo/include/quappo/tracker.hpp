@@ -1,7 +1,8 @@
 #pragma once
 
 #include <QObject>
-#include "quappo/coordinate.hpp"
+#include <QPointF>
+#include <QImage>
 
 class Tracker : public QObject
 {
@@ -13,8 +14,7 @@ public:
 
 signals:
     void tracker_requests_mask(const QImage& image);
-    void coordinate_ready(const Coordinate& coordinate);
-
+    void coordinate_ready(const QPointF& coordinate);
     void tracker_progress_changed(int value);
 
 public slots:

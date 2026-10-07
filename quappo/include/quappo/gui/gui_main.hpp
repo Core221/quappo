@@ -7,6 +7,8 @@
 #include <QFileInfo>
 #include <QSettings>
 #include <QCloseEvent>
+#include <QMessageBox>
+#include <QElapsedTimer>
 
 #include "quappo/gui/editable_header.hpp"
 #include "ui_gui_main.h"
@@ -27,9 +29,11 @@ public:
     explicit GuiMain(QWidget* parent = nullptr);
     ~GuiMain();
     void init_table_view(QAbstractItemModel* model);
+    void init_video_path();
 
 protected:
     void closeEvent(QCloseEvent *event) override;
+    void keyPressEvent(QKeyEvent* event) override;
 
 signals:
     void video_folder_changed(const QString& text);
@@ -43,22 +47,28 @@ signals:
     void playback_speed_changed(double value);
 
     void mask_settings_button_clicked();
-
-    void clear_csv_button_clicked();
-    void load_csv_button_clicked();
-    void save_csv_button_clicked();
     void skip_to_missing_frame_button_clicked();
 
     void start_stop_tracker_button_clicked();
     void tracker_changed(int index);
     void tail_changed(int value);
     void show_all_button_clicked();
-    void video_display_label_right_clicked(const QPointF& point);
+
+    void video_display_label_right_clicked(const QString& sample_id, const int current_frame, const QPointF& point);
 
     void sample_id_changed(int index, const QString& id);
+    void clear_csv_button_changed();
+    void load_csv_button_changed(const QString& text);
+    void save_csv_button_changed(const QString& text);
+
+    void clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames);
+
 
 private:
     Ui::GuiMain* ui;
+    QElapsedTimer fps_clock_;
+    int fps_frame_count_;
+
     void init_zoom_labels();
     void connect_zoom_labels();
 
@@ -79,6 +89,7 @@ private slots:
     void on_next_frame_button_clicked();
     void on_skip_forward_button_clicked();
     void on_playback_speed_combo_box_currentIndexChanged(int index);
+    //void on_position_slider_valueChanged(int value);
     void on_position_slider_sliderReleased();
     void on_mask_settings_button_clicked();
     void on_clear_csv_button_clicked();
@@ -90,15 +101,19 @@ private slots:
     void on_tail_edit_textChanged(const QString& text);
     void on_show_all_button_clicked();
     void on_sample_id_changed(int index, const QString& id);
+    void on_table_view_clicked(const QModelIndex& index);
+    void on_video_display_label_right_clicked(const int index_id, const QPointF& point);
 
 public slots:
     void on_current_frame_changed(int value);
     void on_current_time_changed(double value);
-    void on_fps_changed(double value);
+    //void on_fps_changed(double value);
     void on_total_time_changed(double value);
     void on_total_frames_changed(int value);
     void on_video_frame_ready(const QImage& image);
     void on_mask_frame_ready(const QImage& image);
     void on_tracker_progress_changed(int value);
+    void on_save_csv_status_changed(bool value);
+    void on_skip_to_missing_frame(const QString& sample_id, int frame);
 
 };

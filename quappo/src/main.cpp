@@ -1,22 +1,25 @@
 #include "quappo/main.hpp"
 #include <iostream>
 
-Main::Main(QObject* parent)
-    : QObject(parent)
+Main::Main(QObject* parent): QObject(parent)
 {
     gui_ = new Gui(this);
-    video_player_ = new VideoPlayer(this);
     mask_ = new Mask(this);
+    video_player_ = new VideoPlayer(this);
     tracker_ = new Tracker(this);
     table_ = new Table(this);
-
-    connect_gui_to_video_player();
+    
+    connect_gui_to_table();
     connect_gui_to_mask();
     connect_gui_to_tracker();
-    connect_gui_to_table();
     connect_components();
+    connect_gui_to_video_player();
 
     gui_->init_table_view(table_);
+    gui_->init_video_path();
+    mask_->init();
+
+
 }
 
 Main::~Main()
@@ -31,11 +34,8 @@ void Main::connect_components(){
     connect(mask_, &Mask::mask_to_video_player, video_player_, &VideoPlayer::on_mask_to_video_player);
     connect(video_player_, &VideoPlayer::coordinates_requested, table_, &Table::on_coordinates_requested);
     connect(table_, &Table::coordinates_ready, video_player_, &VideoPlayer::on_coordinates_ready);
-    connect(video_player_, &VideoPlayer::current_frame_changed, table_, &Table::on_current_frame_changed);
-
     connect(video_player_, &VideoPlayer::current_frame_changed, gui_, &Gui::current_frame_changed);
     connect(video_player_, &VideoPlayer::current_time_changed, gui_, &Gui::current_time_changed);
-    connect(video_player_, &VideoPlayer::fps_changed, gui_, &Gui::fps_changed);
     connect(video_player_, &VideoPlayer::total_time_changed, gui_, &Gui::total_time_changed);
     connect(video_player_, &VideoPlayer::total_frames_changed, gui_, &Gui::total_frames_changed);
     connect(video_player_, &VideoPlayer::video_frame_ready, gui_, &Gui::video_frame_ready, Qt::QueuedConnection);
@@ -43,7 +43,15 @@ void Main::connect_components(){
     connect(tracker_, &Tracker::tracker_progress_changed, gui_, &Gui::tracker_progress_changed);
 
     connect(table_, &Table::seek_frame, video_player_, &VideoPlayer::on_seek_frame);
+    connect(table_, &Table::save_csv_status_changed, gui_, &Gui::save_csv_status_changed);
 
+    connect(video_player_, &VideoPlayer::fps_changed, table_, &Table::on_fps_changed);
+    connect(video_player_, &VideoPlayer::total_frames_changed, table_, &Table::on_total_frames_changed);
+
+    connect(table_, &Table::skip_to_missing_frame, gui_, &Gui::skip_to_missing_frame);
+    connect(mask_, &Mask::mask_settings_changed, video_player_, &VideoPlayer::on_mask_settings_changed);
+    
+    connect(mask_, &Mask::mask_settings_requested, gui_, &Gui::mask_settings_requested);
 }
 
 
@@ -64,7 +72,6 @@ void Main::connect_gui_to_video_player()
 
 void Main::connect_gui_to_mask()
 {
-    connect(gui_, &Gui::video_path_changed, mask_, &Mask::on_video_path_changed);
     connect(gui_, &Gui::hue_min_changed, mask_, &Mask::on_hue_min_changed);
     connect(gui_, &Gui::hue_max_changed, mask_, &Mask::on_hue_max_changed);
     connect(gui_, &Gui::saturation_min_changed, mask_, &Mask::on_saturation_min_changed);
@@ -94,20 +101,19 @@ void Main::connect_gui_to_tracker()
     connect(gui_, &Gui::video_path_changed, tracker_, &Tracker::on_video_path_changed);
     connect(gui_, &Gui::all_videos_selected_changed, tracker_, &Tracker::on_all_videos_selected_changed);
     connect(gui_, &Gui::start_stop_tracker_button_clicked, tracker_, &Tracker::on_start_stop_tracker_button_clicked);
-    connect(gui_, &Gui::tracker_changed, tracker_, &Tracker::on_tracker_changed);
-
+    connect(gui_, &Gui::tracker_changed, tracker_, &Tracker::on_tracker_changed);    
 }
 
 void Main::connect_gui_to_table()
 {
     connect(gui_, &Gui::video_path_changed, table_, &Table::on_video_path_changed);
-    connect(gui_, &Gui::clear_csv_button_clicked, table_, &Table::on_clear_csv_button_clicked);
-    connect(gui_, &Gui::load_csv_button_clicked, table_, &Table::on_load_csv_button_clicked);
-    connect(gui_, &Gui::save_csv_button_clicked, table_, &Table::on_save_csv_button_clicked);
     connect(gui_, &Gui::skip_to_missing_frame_button_clicked, table_, &Table::on_skip_to_missing_frame_button_clicked);
     connect(gui_, &Gui::video_display_label_right_clicked, table_, &Table::on_video_display_label_right_clicked);
     connect(gui_, &Gui::sample_id_changed, table_, &Table::on_sample_id_changed);
-
+    connect(gui_, &Gui::clear_csv_button_changed, table_, &Table::on_clear_csv_button_changed);
+    connect(gui_, &Gui::load_csv_button_changed, table_, &Table::on_load_csv_button_changed);
+    connect(gui_, &Gui::save_csv_button_changed, table_, &Table::on_save_csv_button_changed);
+    connect(gui_, &Gui::clear_table_cells_changed, table_, &Table::on_clear_table_cells_changed);
 }
 
 

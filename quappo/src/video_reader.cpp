@@ -33,6 +33,15 @@ QImage VideoReader::get_next_frame()
     return QImage(frame.data, frame.cols,frame.rows, static_cast<int>(frame.step), QImage::Format_RGB888).copy();
 }
 
+void VideoReader::skip_frame(){
+    if (!video_loaded_)
+    {
+        return;
+    }
+
+    cap_.grab();
+}
+
 QImage VideoReader::seek_frame(int value)
 {
     if(!video_loaded_){

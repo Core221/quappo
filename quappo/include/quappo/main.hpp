@@ -2,13 +2,14 @@
 
 #include <QObject>
 #include <QApplication>
+#include <QPointF>
 
 #include "quappo/gui/gui.hpp"
 #include "quappo/video_player.hpp"
 #include "quappo/mask.hpp"
 #include "quappo/tracker.hpp"
 #include "quappo/table.hpp"
-#include "quappo/coordinate.hpp"
+
 
 class Main : public QObject
 {
@@ -30,15 +31,12 @@ signals:
     void skip_frames(int value);
     void play_pause_button_clicked();
     void playback_speed_changed(double value);
-    void clear_csv_button_clicked();
-    void load_csv_button_clicked();
-    void save_csv_button_clicked();
     void skip_to_missing_frame_button_clicked();
     void start_stop_tracker_button_clicked();
     void tracker_changed(int index);
     void tail_changed(int value);
     void show_all_button_clicked();
-    void video_display_label_right_clicked(const QPointF& point);
+    void video_display_label_right_clicked(const QString& sample_id, const int current_frame, const QPointF& point);
 
     //GUI MASK
     void hue_min_changed(int value);
@@ -67,7 +65,7 @@ signals:
 
     // Components
     void tracker_requests_mask(const QImage& image);
-    void coordinate_ready(const Coordinate& coordinate);
+    void coordinate_ready(const QPointF& coordinate);
 
     void current_frame_changed(int value);
     void current_time_changed(double value);
@@ -77,6 +75,16 @@ signals:
     void video_frame_ready(const QImage& image);
     void mask_frame_ready(const QImage& image);
     void tracker_progress_changed(int value);
+
+    void clear_csv_button_changed();
+    void load_csv_button_changed(const QString& text);
+    void save_csv_button_changed(const QString& text);
+    void save_csv_status_changed(bool value);
+    void skip_to_missing_frame(const QString& sample_id, int frame);
+
+    void clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames);
+    void mask_settings_changed();
+    void mask_settings_requested();
 
 private:
     Gui* gui_;

@@ -3,15 +3,12 @@
 #include <QObject>
 #include <QQueue>
 #include <QImage>
-#include "quappo/coordinate.hpp"
+#include <QPointF>
+#include <QTimer>
+#include <QElapsedTimer>
+
 #include "quappo/video_reader.hpp"
 
-struct Frame{
-    QImage image;
-    int number;
-    double time;
-    int generation;
-};
 
 class VideoPlayer: public QObject
 {
@@ -45,22 +42,33 @@ public slots:
     void on_tail_changed(int value);
     void on_show_all_button_clicked();
     void on_mask_to_video_player(const QImage& image);
-    void on_coordinates_ready(const QVector<Coordinate>& coordinates);
+    void on_coordinates_ready(const QVector<QPointF>& coordinates);
     void on_video_path_changed(const QString& text);
-
+    void on_mask_settings_changed();
 private:
     QTimer* playback_timer_;
+    QElapsedTimer playback_clock_;
     VideoReader* video_reader_;
 
-    QQueue<Frame> video_buffer_;
-    QQueue<Frame> mask_buffer_;
+    QQueue<QImage> video_buffer_;
+    QQueue<QImage> mask_buffer_;
 
     QImage video_frame_;
+    QImage mask_frame_;
     int current_frame_;
     double current_time_;
     int total_frames_;
     double total_time_;
+    int tail_;
     double fps_;
+    double speed_;
+    double accumulated_frames_;
     int video_width_;
     int video_height_;
+    bool is_playing_;
+    double next_frame_time_;
+    bool read_next_frame_;
+
+    void playback_step();
+    void emit_status();
 };

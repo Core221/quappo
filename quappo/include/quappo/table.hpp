@@ -4,9 +4,11 @@
 #include <QString>
 #include <QFileInfo>
 #include <vector>
+#include <QPointF>
+#include <algorithm>
 
 #include "quappo/dataset.hpp"
-#include "quappo/coordinate.hpp"
+#include "quappo/dataset_io.hpp"
 
 class Table : public QAbstractTableModel
 {
@@ -21,31 +23,32 @@ public:
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
     QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
 
+    Dataset* get_dataset(std::size_t index);
+    Dataset* get_dataset(const QString& id);
+
 public slots:
     void on_video_path_changed(const QString& text);
-    void on_clear_csv_button_clicked();
-    void on_load_csv_button_clicked();
-    void on_save_csv_button_clicked();
     void on_skip_to_missing_frame_button_clicked();
-    void on_current_frame_changed(int value);
-    void on_video_display_label_right_clicked(const QPointF& point);
+    void on_video_display_label_right_clicked(const QString& sample_id, const int current_frame, const QPointF& point);
     void on_coordinates_requested(int current_frame, int tail_length);
-    void on_coordinate_ready(const Coordinate& coordinate);
+    void on_coordinate_ready(const QPointF& coordinate);
     void on_sample_id_changed(int index, const QString& id);
+    void on_clear_csv_button_changed();
+    void on_load_csv_button_changed(const QString& text);
+    void on_save_csv_button_changed(const QString& text);
+    void on_total_frames_changed(const int value);
+    void on_fps_changed(const double value);
+    void on_clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames);
 
 signals:
-    void coordinates_ready(const QVector<Coordinate>& coordinates);
+    void coordinates_ready(const QVector<QPointF>& coordinates);
     void seek_frame(int value);
+    void save_csv_status_changed(bool value);
+    void skip_to_missing_frame(const QString& sample_id, int frame);
 
 private:
     std::vector<Dataset> datasets_;
     Dataset* active_dataset_;
+    DatasetIO* dataset_io_;
     bool auto_id_;
-
-
-    bool dataset_exists(const QString& video_path) const;
-    void create_dataset(const QString& video_path);
-    void load_dataset(const QString& video_path);
-    Dataset* get_dataset(const QString& video_path);
-    std::vector<QString> get_sample_ids_from_video_path(const QString& video_path) const;
 };
