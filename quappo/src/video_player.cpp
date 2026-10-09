@@ -8,7 +8,7 @@ VideoPlayer::VideoPlayer(QObject* parent):
     current_time_(0.0),
     total_frames_(0),
     total_time_(0.0),
-    tail_(0),
+    tail_length_(0),
     fps_(0.0),
     speed_(1.0),
     accumulated_frames_(0.0),
@@ -31,31 +31,35 @@ void VideoPlayer::playback_step()
     const qint64 elapsed_ms = playback_clock_.elapsed();
     const double frame_interval = 1000.0 / fps_;
 
-    if(!read_next_frame_)
+    if(read_next_frame_)
     {
-        read_next_frame_ = true;
+        read_next_frame_ = false;
         if(speed_ >= 1){
             accumulated_frames_+=speed_-1;
             int frames_to_skip = static_cast<int>(accumulated_frames_);
             accumulated_frames_-=frames_to_skip;
-            for(int i=0; i< frames_to_skip; i++){   //the skip frames
-                video_reader_->skip_frame();
+            for(int i=0; i< frames_to_skip; i++)    //the skip frames
+            {   
+                if(current_frame_ < total_frames_-2)
+                {
+                    video_reader_->skip_frame();
+                    current_frame_++;
+                }
             }
-            video_frame_ = video_reader_->get_next_frame();
-            emit video_player_requests_mask(video_frame_);
-            current_frame_= current_frame_ + frames_to_skip + 1;
-
-        }else{
-
-            video_frame_ = video_reader_->get_next_frame();
-            emit video_player_requests_mask(video_frame_);
-            current_frame_++;
         }
-        
+        if(current_frame_ < total_frames_ -1)
+        {
+            video_frame_ = video_reader_->get_next_frame();
+            emit video_player_requests_mask(video_frame_);
+            emit coordinates_requested(current_frame_, tail_length_);
+            current_frame_++;
+        }else{
+            is_playing_ = false;
+            playback_timer_->stop();
+        }
     }
-
-    if (elapsed_ms < next_frame_time_)
-    {
+    //Wait for time to publish frame
+    if (elapsed_ms < next_frame_time_){
         return;
     }
     emit video_frame_ready(video_frame_);
@@ -67,7 +71,7 @@ void VideoPlayer::playback_step()
         next_frame_time_ += frame_interval / speed_;
     }
     
-    read_next_frame_ = false;
+    read_next_frame_ = true;
     current_time_ = current_frame_/fps_;
     emit current_frame_changed(current_frame_);
     emit current_time_changed(current_time_);
@@ -101,9 +105,12 @@ void VideoPlayer::on_video_path_changed(const QString& text)
 
 void VideoPlayer::on_seek_frame(int value)
 {
-    video_frame_ = video_reader_->seek_frame(value);
-    current_frame_ = value;
-    current_time_ = value/fps_;
+    if(value < total_frames_)
+    {
+        video_frame_ = video_reader_->seek_frame(value);
+        current_frame_ = value;
+        current_time_ = value/fps_;
+    }
 
     if(!is_playing_){
         emit_status();
@@ -123,9 +130,9 @@ void VideoPlayer::on_reset_button_clicked()
 
 void VideoPlayer::on_skip_frames(int value)
 {
-    if(value + current_frame_ > total_frames_){
-        video_frame_ = video_reader_->seek_frame(total_frames_);
-        current_frame_ = total_frames_;
+    if(value + current_frame_ > total_frames_-1){
+        video_frame_ = video_reader_->seek_frame(total_frames_-1);
+        current_frame_ = total_frames_-1;
     }else if(value + current_frame_ < 0){
         video_frame_ = video_reader_->seek_frame(0);
         current_frame_ = 0;
@@ -173,6 +180,7 @@ void VideoPlayer::on_rectangle_button_clicked()
 
 void VideoPlayer::on_tail_changed(int value)
 {
+    tail_length_ = value;
 }
 
 void VideoPlayer::on_show_all_button_clicked()
@@ -189,6 +197,20 @@ void VideoPlayer::on_mask_to_video_player(const QImage& image)
 
 void VideoPlayer::on_coordinates_ready(const QVector<QPointF>& coordinates)
 {
+    
+    QPainter painter(&video_frame_);
+
+    QPen pen(Qt::red);
+    pen.setWidth(3);
+    painter.setPen(pen);
+    painter.setBrush(Qt::red);
+
+    for (const QPointF& point : coordinates)
+    {
+        painter.drawEllipse(point, 4.0, 4.0);
+    }
+
+    painter.end();
 }
 
 void VideoPlayer::on_mask_settings_changed()

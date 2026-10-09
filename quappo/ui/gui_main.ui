@@ -184,6 +184,12 @@
         </item>
         <item row="2" column="8">
          <widget class="QComboBox" name="playback_speed_combo_box">
+          <property name="currentText">
+           <string>1x</string>
+          </property>
+          <property name="currentIndex">
+           <number>3</number>
+          </property>
           <item>
            <property name="text">
             <string>0.25x</string>

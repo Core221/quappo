@@ -130,11 +130,6 @@ void Mask::subtract_background(cv::Mat& image)
 
 //SETTER
 
-void Mask::on_tracker_requests_mask(const QImage& image)
-{
-    emit mask_to_tracker(process_image(image));
-    
-}
 
 void Mask::on_video_player_requests_mask(const QImage& image)
 {

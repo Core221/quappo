@@ -60,6 +60,7 @@ void GuiMain::init_video_path()
     int index = ui->video_combo_box->currentIndex();
     if (index < 0)
         return;
+    emit video_folder_changed(ui->video_folder_edit->text());
     emit video_path_changed(ui->video_combo_box->itemData(index).toString());
 }
 
@@ -252,7 +253,6 @@ void GuiMain::save_settings()
     QSettings settings("Quappo", "quappo");
     settings.setValue("video/folder", ui->video_folder_edit->text());
     settings.setValue("video/all_videos", ui->all_videos_checkbox->isChecked());
-    settings.setValue("playback/speed", ui->playback_speed_combo_box->currentIndex());
     settings.setValue("tracker/index", ui->tracker_combo_box->currentIndex());
     settings.setValue("tracker/tail", ui->tail_edit->text());
     settings.sync();
@@ -263,9 +263,9 @@ void GuiMain::load_settings()
     QSettings settings("Quappo", "quappo");
     ui->video_folder_edit->setText(settings.value("video/folder", "").toString());
     ui->all_videos_checkbox->setChecked(settings.value("video/all_videos", false).toBool());
-    ui->playback_speed_combo_box->setCurrentIndex(settings.value("playback/speed", 0).toInt());
+    ui->playback_speed_combo_box->setCurrentIndex(3);
     ui->tracker_combo_box->setCurrentIndex(settings.value("tracker/index", 0).toInt());
-    ui->tail_edit->setText(settings.value("tracker/tail", "").toString());
+    ui->tail_edit->setText(settings.value("tracker/tail", "10").toString());
 }
 
 //CALLBACKS FROM OTHER COMPONENTS
@@ -340,7 +340,7 @@ void GuiMain::on_total_frames_changed(int value)
     {
         return;
     }
-    text = text.left(slash + 1) + QString::number(value);
+    text = text.left(slash + 1) + QString::number(value-1);
     ui->frame_label->setText(text);
 }
 
@@ -377,7 +377,7 @@ void GuiMain::on_mask_frame_ready(const QImage& image)
 
 void GuiMain::on_tracker_progress_changed(int value) 
 {
-    
+    ui->tracker_progress_bar->setValue(value);
 }
 
 void GuiMain::on_sample_id_changed(int index, const QString& id)
@@ -482,7 +482,7 @@ void GuiMain::keyPressEvent(QKeyEvent* event)
     if (event->key() == Qt::Key_Delete)
     {
         const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();
-        QHash<QString, std::vector<int>> selected_frames;
+        QHash<QString, QVector<int>> selected_frames;
         for (const QModelIndex& index : indexes)
         {
             if (index.column() < 2){
@@ -499,5 +499,17 @@ void GuiMain::keyPressEvent(QKeyEvent* event)
     }
 
     QMainWindow::keyPressEvent(event);
+}
+
+void GuiMain::on_tracker_state_changed(bool value)
+{
+    if (value)
+    {
+        ui->start_stop_tracker_button->setText("Pause Tracking");
+    }
+    else
+    {
+        ui->start_stop_tracker_button->setText("Start Tracking");
+    }
 }
 

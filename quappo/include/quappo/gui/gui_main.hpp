@@ -61,7 +61,7 @@ signals:
     void load_csv_button_changed(const QString& text);
     void save_csv_button_changed(const QString& text);
 
-    void clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames);
+    void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
 
 
 private:
@@ -115,5 +115,6 @@ public slots:
     void on_tracker_progress_changed(int value);
     void on_save_csv_status_changed(bool value);
     void on_skip_to_missing_frame(const QString& sample_id, int frame);
+    void on_tracker_state_changed(bool value);
 
 };

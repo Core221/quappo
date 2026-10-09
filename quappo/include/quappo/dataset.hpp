@@ -41,6 +41,9 @@ public:
     std::vector<Sample>& get_samples();
     void add_sample(QString id);
 
+    std::vector<QString> get_sample_ids();
+    void set_sample_ids(std::vector<QString> sample_ids);
+
     void add_time(int frame, double time);
     double get_time(int frame) const;
 

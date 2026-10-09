@@ -206,3 +206,24 @@ std::vector<double>& Dataset::get_times()
 {
     return times_;
 }
+
+std::vector<QString> Dataset::get_sample_ids()
+{
+    std::vector<QString> sample_ids;
+    sample_ids.reserve(samples_.size());
+    for (const Sample& sample : samples_)
+    {
+        sample_ids.push_back(sample.get_id());
+    }
+    return sample_ids;
+}
+
+void Dataset::set_sample_ids(std::vector<QString> sample_ids)
+{
+    samples_.clear();
+    samples_.reserve(sample_ids.size());
+    for (const QString& id : sample_ids)
+    {
+        samples_.emplace_back(id);
+    }
+}

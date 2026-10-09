@@ -6,6 +6,9 @@
 #include <QPointF>
 #include <QTimer>
 #include <QElapsedTimer>
+#include <QPainter>
+#include <QPen>
+#include <QBrush>
 
 #include "quappo/video_reader.hpp"
 
@@ -45,6 +48,7 @@ public slots:
     void on_coordinates_ready(const QVector<QPointF>& coordinates);
     void on_video_path_changed(const QString& text);
     void on_mask_settings_changed();
+    
 private:
     QTimer* playback_timer_;
     QElapsedTimer playback_clock_;
@@ -59,7 +63,7 @@ private:
     double current_time_;
     int total_frames_;
     double total_time_;
-    int tail_;
+    int tail_length_;
     double fps_;
     double speed_;
     double accumulated_frames_;

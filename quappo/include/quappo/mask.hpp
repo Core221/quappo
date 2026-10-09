@@ -23,7 +23,6 @@ public:
     void init();
 
 signals:
-    void mask_to_tracker(const QImage& image);
     void mask_to_video_player(const QImage& image);
     void mask_settings_changed();
     void mask_settings_requested();
@@ -52,7 +51,7 @@ public slots:
     void on_background_image_value_changed(const QString& value);
     void on_background_frame_value_changed(int value);
 
-    void on_tracker_requests_mask(const QImage& image);
+
     void on_video_player_requests_mask(const QImage& image);
     
 private:

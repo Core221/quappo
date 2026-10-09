@@ -28,37 +28,46 @@ qt_add_resources(quappo_resources
 
 add_executable(quappo
   src/main.cpp
+  src/video_player.cpp
+  src/video_reader.cpp
+  src/mask.cpp
+  src/dataset.cpp
+  src/table.cpp
+  src/sample.cpp
+  src/dataset_io.cpp
+
   src/gui/gui.cpp
   src/gui/gui_main.cpp
   src/gui/gui_mask.cpp
   src/gui/range_slider.cpp
   src/gui/zoom_label.cpp
   src/gui/editable_header.cpp
-  src/video_player.cpp
-  src/video_reader.cpp
-  src/mask.cpp
-  src/tracker.cpp
-  src/dataset.cpp
-  src/table.cpp
-  src/sample.cpp
-  src/dataset_io.cpp
 
+  src/tracker/tracker.cpp
+  src/tracker/tracker_worker.cpp
+  src/tracker/simple_tracker.cpp
+  src/tracker/base_tracker.cpp
 
   include/quappo/main.hpp
+  include/quappo/video_player.hpp
+  include/quappo/video_reader.hpp
+  include/quappo/mask.hpp
+  include/quappo/dataset.hpp
+  include/quappo/table.hpp
+  include/quappo/sample.hpp
+  include/quappo/dataset_io.hpp
+
   include/quappo/gui/gui.hpp
   include/quappo/gui/gui_main.hpp
   include/quappo/gui/gui_mask.hpp
   include/quappo/gui/range_slider.hpp
   include/quappo/gui/zoom_label.hpp
   include/quappo/gui/editable_header.hpp
-  include/quappo/video_player.hpp
-  include/quappo/video_reader.hpp
-  include/quappo/mask.hpp
-  include/quappo/tracker.hpp
-  include/quappo/dataset.hpp
-  include/quappo/table.hpp
-  include/quappo/sample.hpp
-  include/quappo/dataset_io.hpp
+
+  include/quappo/tracker/tracker.hpp
+  include/quappo/tracker/tracker_worker.hpp
+  include/quappo/tracker/simple_tracker.hpp
+  include/quappo/tracker/base_tracker.hpp
 
   ui/gui_main.ui
   ui/gui_mask.ui

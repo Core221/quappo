@@ -7,7 +7,7 @@
 #include "quappo/gui/gui.hpp"
 #include "quappo/video_player.hpp"
 #include "quappo/mask.hpp"
-#include "quappo/tracker.hpp"
+#include "quappo/tracker/tracker.hpp"
 #include "quappo/table.hpp"
 
 
@@ -64,8 +64,7 @@ signals:
     void rectangle_button_clicked();  
 
     // Components
-    void tracker_requests_mask(const QImage& image);
-    void coordinate_ready(const QPointF& coordinate);
+    void coordinate_ready(const QString& video_id, int frame, const QHash<QString, QPointF>& coordinates);
 
     void current_frame_changed(int value);
     void current_time_changed(double value);
@@ -82,9 +81,11 @@ signals:
     void save_csv_status_changed(bool value);
     void skip_to_missing_frame(const QString& sample_id, int frame);
 
-    void clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames);
+    void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
     void mask_settings_changed();
     void mask_settings_requested();
+    void sample_id_table_changed(const QString& video_id, const std::vector<QString>& sample_id);
+    void tracker_state_changed(bool value);
 
 private:
     Gui* gui_;

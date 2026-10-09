@@ -7,6 +7,7 @@ Table::Table(QObject* parent):
     dataset_io_(new DatasetIO()),
     auto_id_(true)
 {
+    
 }
 
 
@@ -108,43 +109,41 @@ QVariant Table::headerData(int section, Qt::Orientation orientation, int role) c
 
 
 //Callback slots
-void Table::on_video_path_changed(const QString& text)
+void Table::on_video_folder_changed(const QString& text)
 {
     beginResetModel();
 
-    Dataset* dataset = get_dataset(text);
-    if (dataset == nullptr)
+    QDir dir(text);
+    const QFileInfoList video_files = dir.entryInfoList(QStringList() << "*.mp4", QDir::Files | QDir::Readable, QDir::Name);
+    for (const QFileInfo& file_info : video_files)
     {
-        datasets_.emplace_back(text);
-        active_dataset_ = &datasets_.back();
-        if (auto_id_)
-        {
-            QFileInfo file_info(text);
-            const QStringList sample_ids = file_info.completeBaseName().split('_');
-
-            for (const QString& id : sample_ids)
-            {
-                active_dataset_->add_sample(id);
-            }
-        }
-    }
-    else
-    {
-        active_dataset_ = dataset;
+        create_dataset(file_info.absoluteFilePath());
     }
 
     endResetModel();
 }
 
+void Table::on_video_path_changed(const QString& text)
+{
+    beginResetModel();
+    if(create_dataset(text))
+    {
+        active_dataset_ = &datasets_.back();
+    }else{
+        active_dataset_ = get_dataset(text);
+    }
+    endResetModel();
+}
+
 void Table::on_skip_to_missing_frame_button_clicked()
 {
-    if (active_dataset_ == nullptr)
+    if (active_dataset_ == nullptr){
         return;
-
+    }
     for (int frame = 0; frame < static_cast<int>(active_dataset_->get_times().size()); frame++)
     {
         const QHash<QString, QPointF> coordinates = active_dataset_->get_coordinate(frame);
-        for (auto it = coordinates.cbegin(); it != coordinates.cend(); ++it)
+        for (auto it = coordinates.cbegin(); it != coordinates.cend(); it++)
         {
             const QPointF& point = it.value();
             if ((point.x() == 0.0 && point.y() == 0.0) || std::isnan(point.x()) || std::isnan(point.y()))
@@ -176,17 +175,46 @@ void Table::on_video_display_label_right_clicked(const QString& sample_id, const
 
 void Table::on_coordinates_requested(int current_frame, int tail_length)
 {
-    std::cout << "Send coordinates" << std::endl;
+    if (active_dataset_ == nullptr || current_frame < 0 || tail_length <= 0)
+    {
+        return;
+    }
+    std::vector<int> frames;
+    frames.reserve(tail_length);
+    for (int i = 0; i < tail_length && current_frame - i >= 0; i++)
+    {
+        frames.push_back(current_frame - i);
+    }
+    QHash<QString, std::vector<QPointF>> coordinates = active_dataset_->get_coordinates(frames);
+    std::vector<QPointF> tail;
+    for (QHash<QString, std::vector<QPointF>>::const_iterator it = coordinates.cbegin(); it != coordinates.cend(); it++)
+    {
+        tail.insert(tail.end(), it.value().begin(), it.value().end());
+    }
+    QVector<QPointF> result(tail.begin(), tail.end());
+    emit coordinates_ready(result);
 }
 
-void Table::on_coordinate_ready(const QPointF& coordinate)
+void Table::on_coordinate_ready(const QString& video_id, int frame, const QHash<QString, QPointF>& coordinates)
 {
-    std::cout << "Received coordinates" << std::endl;
+    Dataset* dataset = get_dataset(video_id);
+    if(dataset == nullptr){
+        return;
+    }
+    for(auto it = coordinates.cbegin(); it != coordinates.cend(); ++it)
+    {
+        dataset->add_coordinate(it.key(), frame, it.value());
+    }
+    if(dataset == active_dataset_ && !coordinates.isEmpty())
+    {
+        const int first_column = 2;
+        const int last_column = columnCount() - 1;
+        emit dataChanged(index(frame, first_column), index(frame, last_column), {Qt::DisplayRole});
+    }
 }
 
 void Table::on_sample_id_changed(int index, const QString& id)
 {
-    std::cout << "Sample id change requested" << std::endl;
     if (active_dataset_ == nullptr)
     {
         return;
@@ -198,6 +226,7 @@ void Table::on_sample_id_changed(int index, const QString& id)
     }
     samples[index].set_id(id);
     emit headerDataChanged(Qt::Horizontal, index + 2, index + 2);
+    emit sample_id_table_changed(active_dataset_->get_id(), active_dataset_->get_sample_ids());
 }
 
 void Table::on_clear_csv_button_changed()
@@ -270,7 +299,7 @@ void Table::on_fps_changed(const double fps)
     endResetModel();
 }
 
-void Table::on_clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames)
+void Table::on_clear_table_cells_changed(const QHash<QString, QVector<int>>& frames)
 {
     if (active_dataset_ == nullptr)
         return;
@@ -316,3 +345,32 @@ Dataset* Table::get_dataset(std::size_t index)
     return &datasets_[index];
 }
 
+std::vector<Dataset>& Table::get_datasets()
+{
+    return datasets_;
+}
+
+const std::vector<Dataset>& Table::get_datasets() const
+{
+    return datasets_;
+}
+
+bool Table::create_dataset(const QString& id)
+{
+    if (get_dataset(id) == nullptr)
+    {
+        datasets_.emplace_back(id);
+        if (auto_id_)
+        {
+            QFileInfo file_info(id);
+            const QStringList sample_ids = file_info.completeBaseName().split('_');
+            for (const QString& sample_id : sample_ids)
+            {
+                datasets_.back().add_sample(sample_id);
+            }
+            emit sample_id_table_changed(id, datasets_.back().get_sample_ids());
+        }
+        return true;
+    }
+    return false;
+}

@@ -79,6 +79,7 @@ void Gui::connect_to_gui_main()
     connect(this, &Gui::video_frame_ready, guiMain_, &GuiMain::on_video_frame_ready, Qt::QueuedConnection);
     connect(this, &Gui::mask_frame_ready, guiMain_, &GuiMain::on_mask_frame_ready);
     connect(this, &Gui::tracker_progress_changed, guiMain_, &GuiMain::on_tracker_progress_changed);
+    connect(this, &Gui::tracker_state_changed, guiMain_, &GuiMain::on_tracker_state_changed);
     connect(this, &Gui::save_csv_status_changed, guiMain_, &GuiMain::on_save_csv_status_changed);
 
     connect(this, &Gui::skip_to_missing_frame, guiMain_, &GuiMain::on_skip_to_missing_frame);   

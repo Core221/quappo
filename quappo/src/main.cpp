@@ -27,10 +27,8 @@ Main::~Main()
 }
 
 void Main::connect_components(){
-    connect(tracker_, &Tracker::tracker_requests_mask, mask_, &Mask::on_tracker_requests_mask);
     connect(tracker_, &Tracker::coordinate_ready, table_, &Table::on_coordinate_ready);
     connect(video_player_, &VideoPlayer::video_player_requests_mask, mask_, &Mask::on_video_player_requests_mask);
-    connect(mask_, &Mask::mask_to_tracker, tracker_, &Tracker::on_mask_to_tracker);
     connect(mask_, &Mask::mask_to_video_player, video_player_, &VideoPlayer::on_mask_to_video_player);
     connect(video_player_, &VideoPlayer::coordinates_requested, table_, &Table::on_coordinates_requested);
     connect(table_, &Table::coordinates_ready, video_player_, &VideoPlayer::on_coordinates_ready);
@@ -41,6 +39,7 @@ void Main::connect_components(){
     connect(video_player_, &VideoPlayer::video_frame_ready, gui_, &Gui::video_frame_ready, Qt::QueuedConnection);
     connect(video_player_, &VideoPlayer::mask_frame_ready, gui_, &Gui::mask_frame_ready);
     connect(tracker_, &Tracker::tracker_progress_changed, gui_, &Gui::tracker_progress_changed);
+    connect(tracker_, &Tracker::tracker_state_changed, gui_, &Gui::tracker_state_changed);
 
     connect(table_, &Table::seek_frame, video_player_, &VideoPlayer::on_seek_frame);
     connect(table_, &Table::save_csv_status_changed, gui_, &Gui::save_csv_status_changed);
@@ -52,6 +51,8 @@ void Main::connect_components(){
     connect(mask_, &Mask::mask_settings_changed, video_player_, &VideoPlayer::on_mask_settings_changed);
     
     connect(mask_, &Mask::mask_settings_requested, gui_, &Gui::mask_settings_requested);
+
+    connect(table_, &Table::sample_id_table_changed, tracker_, &Tracker::on_sample_id_table_changed);
 }
 
 

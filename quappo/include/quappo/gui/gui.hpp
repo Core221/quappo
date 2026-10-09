@@ -86,8 +86,9 @@ signals:
     void tracker_progress_changed(int value);
     void save_csv_status_changed(bool value);
     void skip_to_missing_frame(const QString& sample_id, int frame);
-    void clear_table_cells_changed(const QHash<QString, std::vector<int>>& frames);
+    void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
     void mask_settings_requested();
+    void tracker_state_changed(bool value);
     
 
 private slots:
