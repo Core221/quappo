@@ -46,6 +46,7 @@ public slots:
     void on_fps_changed(const double value);
     void on_clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
     void on_tracker_requests_datasets_changed(bool all_videos_selected);
+    void on_make_coordinates_manually(const QHash<QString, QVector<int>>& frames);
 
 signals:
     void coordinates_ready(const QVector<QPointF>& coordinates);

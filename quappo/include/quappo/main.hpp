@@ -92,6 +92,7 @@ signals:
     void tracker_requests_datasets_changed(bool all_videos_selected);
     void table_datasets_to_tracker_changed(const std::vector<Dataset>& datasets);
     void dataset_cleared_changed(const QString& id);
+    void make_coordinates_manually(const QHash<QString, QVector<int>>& frames);
 
 
 private:

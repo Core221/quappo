@@ -79,7 +79,8 @@ void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& d
     {
         //Create or get tracker worker
         TrackerWorker* worker = get_tracker_worker(dataset.get_id());
-        if(worker == nullptr){
+        if(worker == nullptr)
+        {
             tracker_workers_.push_back(std::make_unique<TrackerWorker>(dataset.get_id()));
             worker = tracker_workers_.back().get();
             connect(worker, &TrackerWorker::progress_changed, this, &Tracker::on_progress_changed);
@@ -90,7 +91,8 @@ void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& d
         worker->set_dataset(dataset);
         
         //Load tracker type
-        if(tracker_type_ == 0){
+        if(tracker_type_ == 0)
+        {
             worker->set_tracker(std::make_unique<SimpleTracker>(config_));
         }else{
             //TODO other trackers
@@ -123,6 +125,7 @@ void Tracker::on_start_tracking_at_frame_changed(QString video_id, int starting_
     start_tracking_at_ = starting_point;
     TrackerWorker*  worker = get_tracker_worker(video_id);
     if(worker != nullptr){
+        worker->set_resume(false);
         worker->set_starting_point(starting_point);
     }
 }
@@ -134,11 +137,15 @@ void Tracker::on_dataset_cleared_changed(const QString& video_id)
     if(worker == nullptr){
         return;
     }
+    tracker_started_ = false;
+    
     worker->stop();
     worker->set_resume(false);
     worker->set_tracker(std::make_unique<SimpleTracker>(config_)); //TODO dynamic
     worker->set_starting_point(start_tracking_at_);
     emit tracker_progress_changed(0);
+    emit tracker_progress_changed(tracker_started_);
+    
 }
 
 void Tracker::on_mask_settings_changed(const MaskConfig& config)

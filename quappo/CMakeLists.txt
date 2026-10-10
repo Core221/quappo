@@ -43,6 +43,7 @@ add_executable(quappo
   src/gui/range_slider.cpp
   src/gui/zoom_label.cpp
   src/gui/editable_header.cpp
+  src/gui/splash_screen.cpp
 
   src/tracker/tracker.cpp
   src/tracker/tracker_worker.cpp
@@ -65,6 +66,7 @@ add_executable(quappo
   include/quappo/gui/range_slider.hpp
   include/quappo/gui/zoom_label.hpp
   include/quappo/gui/editable_header.hpp
+  include/quappo/gui/splash_screen.hpp
 
   include/quappo/tracker/tracker.hpp
   include/quappo/tracker/tracker_worker.hpp

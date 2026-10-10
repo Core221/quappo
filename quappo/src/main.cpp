@@ -17,8 +17,6 @@ Main::Main(QObject* parent): QObject(parent)
 
     gui_->init(table_);
     mask_->init();
-
-
 }
 
 Main::~Main()
@@ -52,6 +50,7 @@ void Main::connect_components(){
     connect(video_player_, &VideoPlayer::tail_changed, gui_, &Gui::tail_changed);
     connect(mask_, &Mask::mask_settings_changed, tracker_, &Tracker::on_mask_settings_changed);
     connect(video_player_, &VideoPlayer::video_player_state_changed, gui_, &Gui::video_player_state_changed);
+
 }
 
 
@@ -112,6 +111,7 @@ void Main::connect_gui_to_table()
     connect(gui_, &Gui::load_csv_button_changed, table_, &Table::on_load_csv_button_changed);
     connect(gui_, &Gui::save_csv_button_changed, table_, &Table::on_save_csv_button_changed);
     connect(gui_, &Gui::clear_table_cells_changed, table_, &Table::on_clear_table_cells_changed);
+    connect(gui_, &Gui::make_coordinates_manually, table_, &Table::on_make_coordinates_manually);
 }
 
 

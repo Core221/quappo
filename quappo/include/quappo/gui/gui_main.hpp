@@ -9,6 +9,8 @@
 #include <QCloseEvent>
 #include <QMessageBox>
 #include <QElapsedTimer>
+#include <QAction>
+#include <QMenu>
 
 #include "quappo/gui/editable_header.hpp"
 #include "ui_gui_main.h"
@@ -65,6 +67,8 @@ signals:
 
     void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
     void start_tracking_at_frame_changed(QString video_id, int starting_frame);
+    void make_coordinates_manually(const QHash<QString, QVector<int>>& frames);
+
 
 
 private:
@@ -79,6 +83,7 @@ private:
     void save_settings();
     void load_settings();
     void init_editable_header();
+    void clear_cells();
 
 private slots:  
     void on_video_folder_edit_editingFinished();
@@ -107,6 +112,8 @@ private slots:
     void on_table_view_clicked(const QModelIndex& index);
     void on_video_display_label_right_clicked(const int index_id, const QPointF& point);
     void on_start_tracking_at_frame_edit_textChanged(const QString& text);
+
+    void show_table_context_menu(const QPoint& pos);
 
 public slots:
     void on_current_frame_changed(int value);

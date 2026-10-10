@@ -102,3 +102,9 @@ std::size_t Sample::size() const
 {
     return coordinates_.size();
 }
+
+void Sample::set_manually(int frame, bool state)
+{
+
+    manually_set_[frame] = state;
+}

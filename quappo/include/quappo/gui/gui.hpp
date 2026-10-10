@@ -7,6 +7,7 @@
 
 #include "quappo/gui/gui_main.hpp"
 #include "quappo/gui/gui_mask.hpp"
+#include "quappo/gui/splash_screen.hpp"
 
 class Gui : public QObject
 {
@@ -51,6 +52,7 @@ signals:
     void save_csv_button_changed(const QString& text);
     void start_tracking_at_frame_changed(QString video_id, int starting_frame);
     void video_player_state_changed(bool state);
+    void make_coordinates_manually(const QHash<QString, QVector<int>>& frames);
 
     //GUI MASK
     void hue_min_changed(int value);

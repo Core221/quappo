@@ -193,10 +193,8 @@ void Table::on_coordinates_requested(int current_frame, int tail_length)
         return;
     }
     
-    int tail_size = current_frame - tail_length;
-
-    int start = (tail_size <= 0) ? 0 : tail_size;
-    int count = (tail_size <= 0) ? current_frame : tail_length;
+    const int start = std::max(0, current_frame - tail_length + 1);
+    const int count = current_frame - start + 1;
 
     std::vector<int> frames(count);
     std::iota(frames.begin(), frames.end(), start);
@@ -334,6 +332,36 @@ void Table::on_clear_table_cells_changed(const QHash<QString, QVector<int>>& fra
     emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1));
 }
 
+void Table::on_tracker_requests_datasets_changed(bool all_videos_selected)
+{
+    if(all_videos_selected){
+        emit table_datasets_to_tracker_changed(get_datasets());
+    }else{
+        emit table_datasets_to_tracker_changed(std::vector<Dataset>{*active_dataset_});
+    }    
+}
+
+void Table::on_make_coordinates_manually(const QHash<QString, QVector<int>>& frames)
+{
+    if (active_dataset_ == nullptr)
+        return;
+
+    for (auto it = frames.cbegin(); it != frames.cend(); ++it)
+    {
+        Sample* sample = active_dataset_->get_sample(it.key());
+        if (sample == nullptr){
+            continue;
+
+        }
+        for (const int frame : it.value())
+        {
+            if (frame >= 0 && frame < static_cast<int>(sample->size())){
+                sample->set_manually(frame, true);
+            }
+        }
+    }
+    emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1));
+}
 
 //GETTER UND SETTER
 
@@ -388,11 +416,3 @@ bool Table::create_dataset(const QString& id)
     return false;
 }
 
-void Table::on_tracker_requests_datasets_changed(bool all_videos_selected)
-{
-    if(all_videos_selected){
-        emit table_datasets_to_tracker_changed(get_datasets());
-    }else{
-        emit table_datasets_to_tracker_changed(std::vector<Dataset>{*active_dataset_});
-    }    
-}

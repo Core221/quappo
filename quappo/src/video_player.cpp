@@ -214,6 +214,9 @@ void VideoPlayer::on_coordinates_ready(const QVector<QPointF>& coordinates)
     QPainter painter(&video_frame_);
     painter.setPen(QPen(Qt::red, 3));
     painter.drawPoints(coordinates);
+    if (!is_playing_){
+        emit video_frame_ready(video_frame_);
+    }
 }
 
 void VideoPlayer::on_mask_settings_changed(const MaskConfig& config)

@@ -17,7 +17,8 @@ GuiMain::GuiMain(QWidget* parent):
 
 
     ui->video_combo_box->setFocusPolicy(Qt::NoFocus);
-
+    ui->table_view->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(ui->table_view, &QTableView::customContextMenuRequested, this, &GuiMain::show_table_context_menu);
     fps_clock_.start();
 }
 
@@ -498,24 +499,29 @@ void GuiMain::keyPressEvent(QKeyEvent* event)
 {
     if (event->key() == Qt::Key_Delete)
     {
-        const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();
-        QHash<QString, QVector<int>> selected_frames;
-        for (const QModelIndex& index : indexes)
-        {
-            if (index.column() < 2){
-                continue;
-            }
-            const QString sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString();
-            selected_frames[sample_id].push_back(index.row());
-        }
-        if (!selected_frames.isEmpty()){
-            emit clear_table_cells_changed(selected_frames);
-        }
+        clear_cells();
         event->accept();
         return;
     }
 
     QMainWindow::keyPressEvent(event);
+}
+
+void GuiMain::clear_cells()
+{
+    const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();
+    QHash<QString, QVector<int>> selected_frames;
+    for (const QModelIndex& index : indexes)
+    {
+        if (index.column() < 2){
+            continue;
+        }
+        const QString sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString();
+        selected_frames[sample_id].push_back(index.row());
+    }
+    if (!selected_frames.isEmpty()){
+        emit clear_table_cells_changed(selected_frames);
+    }
 }
 
 void GuiMain::on_tracker_state_changed(bool value)
@@ -543,4 +549,52 @@ void GuiMain::on_video_player_state_changed(bool state)
         ui->play_pause_button->setText("Pause");
     }
     
+}
+
+
+void GuiMain::show_table_context_menu(const QPoint& pos)
+{
+    QMenu menu(this);
+    QModelIndex index = ui->table_view->indexAt(pos);
+    if (!index.isValid()) {
+        return;
+    }
+
+    QAction* start_tracking_action = menu.addAction("Start tracking from here");
+    QAction* write_protected_action = menu.addAction("Set to write protected");
+    QAction* delete_action = menu.addAction("Delete selected cells");
+
+    QAction* selected_action = menu.exec(
+        ui->table_view->viewport()->mapToGlobal(pos)
+    );
+
+    if (selected_action == start_tracking_action) {
+        // Koordinate bearbeiten
+        if(ui->start_stop_tracker_button->text().toStdString() == "Pause Tracking"){
+            emit start_stop_tracker_button_clicked();
+        }
+        ui->start_tracking_at_frame_edit->setText(QString::number(index.row()));
+        emit start_stop_tracker_button_clicked();
+    } 
+    else if (selected_action == write_protected_action) {
+        const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();
+        QHash<QString, QVector<int>> selected_frames;
+        for (const QModelIndex& index : indexes)
+        {
+            if (index.column() < 2){
+                continue;
+            }
+            const QString sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString();
+            selected_frames[sample_id].push_back(index.row());
+        }
+        if (!selected_frames.isEmpty()){
+            emit make_coordinates_manually(selected_frames);
+        }
+
+        
+        
+    }else if(selected_action == delete_action){
+        clear_cells();
+    }
+
 }

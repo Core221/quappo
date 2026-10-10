@@ -18,6 +18,7 @@ public:
     const QPointF& get_coordinate(int frame) const;
     std::vector<QPointF> get_coordinates(const std::vector<int>& frames) const;
 
+    void set_manually(int frame, bool state);
     bool get_manually_set(int frame) const;
     std::vector<bool> get_manually_set(const std::vector<int>& frames) const;
 
@@ -26,6 +27,9 @@ public:
 
     void set_size(std::size_t size);
     std::size_t size() const;
+
+        
+
 
 private:
     QString id_;

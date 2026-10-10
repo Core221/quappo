@@ -7,7 +7,9 @@ Gui::Gui(QObject* parent):
     QObject(parent)
 {
     //Load stylesheet
-    //load_style();
+    load_style();
+    SplashScreen splash("src/quappo/assets/");
+    splash.show_for(2000);
 
     //Init elements
     guiMain_ = new GuiMain();
@@ -71,6 +73,8 @@ void Gui::connect_to_gui_main()
     connect(guiMain_, &GuiMain::clear_table_cells_changed, this, &Gui::clear_table_cells_changed);
 
     connect(guiMain_, &GuiMain::start_tracking_at_frame_changed, this, &Gui::start_tracking_at_frame_changed);
+    connect(guiMain_, &GuiMain::make_coordinates_manually, this, &Gui::make_coordinates_manually);
+
 
     connect(this, &Gui::current_frame_changed, guiMain_, &GuiMain::on_current_frame_changed);
     connect(this, &Gui::current_time_changed, guiMain_, &GuiMain::on_current_time_changed);
