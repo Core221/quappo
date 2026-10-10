@@ -7,6 +7,8 @@
 #include <vector>
 #include <QPointF>
 #include <algorithm>
+#include <numeric>
+#include <QFont>
 
 #include "quappo/dataset.hpp"
 #include "quappo/dataset_io.hpp"
@@ -43,6 +45,7 @@ public slots:
     void on_total_frames_changed(const int value);
     void on_fps_changed(const double value);
     void on_clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
+    void on_tracker_requests_datasets_changed(bool all_videos_selected);
 
 signals:
     void coordinates_ready(const QVector<QPointF>& coordinates);
@@ -50,6 +53,8 @@ signals:
     void save_csv_status_changed(bool value);
     void skip_to_missing_frame(const QString& sample_id, int frame);
     void sample_id_table_changed(const QString& video_id, const std::vector<QString>& sample_id);
+    void table_datasets_to_tracker_changed(const std::vector<Dataset>& datasets);
+    void dataset_cleared_changed(const QString& id);
 
 private:
     std::vector<Dataset> datasets_;

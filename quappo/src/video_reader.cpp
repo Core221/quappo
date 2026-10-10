@@ -7,11 +7,6 @@ video_loaded_(false)
 {
 }
 
-VideoReader::~VideoReader()
-{
-}
-
-
 bool VideoReader::load_video(const QString& video_path)
 {
     if (!cap_.open(video_path.toStdString()))
@@ -20,18 +15,20 @@ bool VideoReader::load_video(const QString& video_path)
     return video_loaded_;
 }
 
-QImage VideoReader::get_next_frame()
+
+cv::Mat VideoReader::get_next_frame()
 {
-    if(!video_loaded_){
-        return QImage();
+    if (!video_loaded_){
+        return cv::Mat();
     }
     cv::Mat frame;
-    if (!cap_.read(frame) || frame.empty())
-        return QImage();
-
-    cv::cvtColor(frame, frame, cv::COLOR_BGR2RGB);
-    return QImage(frame.data, frame.cols,frame.rows, static_cast<int>(frame.step), QImage::Format_RGB888).copy();
+    if (!cap_.read(frame) || frame.empty()){
+        return cv::Mat();
+    }
+    return frame;
 }
+
+
 
 void VideoReader::skip_frame(){
     if (!video_loaded_)
@@ -42,18 +39,16 @@ void VideoReader::skip_frame(){
     cap_.grab();
 }
 
-QImage VideoReader::seek_frame(int value)
+cv::Mat VideoReader::seek_frame(int value)
 {
     if(!video_loaded_){
-        return QImage();
+        return cv::Mat();
     }
     cap_.set(cv::CAP_PROP_POS_FRAMES, value);
     cv::Mat frame;
     if (!cap_.read(frame) || frame.empty())
-        return {};
-
-    cv::cvtColor(frame, frame, cv::COLOR_BGR2RGB);
-    return QImage(frame.data, frame.cols,frame.rows, static_cast<int>(frame.step), QImage::Format_RGB888).copy();
+        return cv::Mat();
+    return frame;
 }
 
 int VideoReader::get_total_frames() const

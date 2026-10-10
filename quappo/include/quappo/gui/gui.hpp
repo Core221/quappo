@@ -15,8 +15,7 @@ class Gui : public QObject
 public:
     explicit Gui(QObject* parent = nullptr);
     ~Gui();
-    void init_table_view(QAbstractItemModel* model);
-    void init_video_path();
+    void init(QAbstractItemModel* model);
 
 
 private:
@@ -50,6 +49,8 @@ signals:
     void clear_csv_button_changed();
     void load_csv_button_changed(const QString& text);
     void save_csv_button_changed(const QString& text);
+    void start_tracking_at_frame_changed(QString video_id, int starting_frame);
+    void video_player_state_changed(bool state);
 
     //GUI MASK
     void hue_min_changed(int value);
@@ -89,6 +90,7 @@ signals:
     void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
     void mask_settings_requested();
     void tracker_state_changed(bool value);
+
     
 
 private slots:

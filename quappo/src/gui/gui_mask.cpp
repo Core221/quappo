@@ -31,11 +31,11 @@ void GuiMask::init_hsv_sliders(){
     ui->median_filter_slider->setMinimum(1);
     ui->median_filter_slider->setMaximum(15);
     ui->gaussian_filter_slider->setMinimum(1);
-    ui->gaussian_filter_slider->setMaximum(15);
+    ui->gaussian_filter_slider->setMaximum(30);
     ui->opening_slider->setMinimum(1);
-    ui->opening_slider->setMaximum(15);
+    ui->opening_slider->setMaximum(30);
     ui->closing_slider->setMinimum(1);
-    ui->closing_slider->setMaximum(15);
+    ui->closing_slider->setMaximum(30);
     ui->size_tolerance_slider->setMinimum(0);
     ui->size_tolerance_slider->setMaximum(100);    
 }

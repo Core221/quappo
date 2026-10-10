@@ -1,9 +1,10 @@
 #include "quappo/video_player.hpp"
 
-VideoPlayer::VideoPlayer(QObject* parent): 
+VideoPlayer::VideoPlayer(const MaskConfig& config, QObject* parent): 
     QObject(parent),
     playback_timer_(new QTimer(this)),
     video_reader_(new VideoReader(this)),
+    mask_creator_(config),
     current_frame_(0),
     current_time_(0.0),
     total_frames_(0),
@@ -22,8 +23,14 @@ VideoPlayer::VideoPlayer(QObject* parent):
     playback_timer_->setInterval(1);
 }
 
-VideoPlayer::~VideoPlayer()
+
+void VideoPlayer::load_next_frame(cv::Mat frame)
 {
+    cv::cvtColor(frame, frame, cv::COLOR_BGR2RGB);
+    video_frame_ = QImage(frame.data, frame.cols,frame.rows, static_cast<int>(frame.step), QImage::Format_RGB888).copy();
+
+    cv::Mat mask = mask_creator_.process(frame);
+    mask_frame_ = QImage(mask.data, mask.cols,mask.rows, static_cast<int>(mask.step), QImage::Format_Grayscale8).copy();
 }
 
 void VideoPlayer::playback_step()
@@ -49,8 +56,7 @@ void VideoPlayer::playback_step()
         }
         if(current_frame_ < total_frames_ -1)
         {
-            video_frame_ = video_reader_->get_next_frame();
-            emit video_player_requests_mask(video_frame_);
+            load_next_frame(video_reader_->get_next_frame());
             emit coordinates_requested(current_frame_, tail_length_);
             current_frame_++;
         }else{
@@ -90,7 +96,8 @@ void VideoPlayer::on_video_path_changed(const QString& text)
 
         is_playing_ = false;
         playback_timer_->stop();
-        video_frame_ = video_reader_->seek_frame(0);
+        load_next_frame(video_reader_->seek_frame(0));
+
         current_frame_ = 0;
         current_time_ = 0.0;
         emit_status();
@@ -107,12 +114,13 @@ void VideoPlayer::on_seek_frame(int value)
 {
     if(value < total_frames_)
     {
-        video_frame_ = video_reader_->seek_frame(value);
+        load_next_frame(video_reader_->seek_frame(value));
         current_frame_ = value;
         current_time_ = value/fps_;
     }
 
     if(!is_playing_){
+        emit coordinates_requested(current_frame_, tail_length_);
         emit_status();
     }
 }
@@ -121,9 +129,10 @@ void VideoPlayer::on_reset_button_clicked()
 {
     is_playing_ = false;
     playback_timer_->stop();
-    video_frame_ = video_reader_->seek_frame(0);
+    load_next_frame(video_reader_->seek_frame(0));
     current_frame_ = 0;
     if(!is_playing_){
+        emit coordinates_requested(current_frame_, tail_length_);
         emit_status();
     }
 }
@@ -131,23 +140,25 @@ void VideoPlayer::on_reset_button_clicked()
 void VideoPlayer::on_skip_frames(int value)
 {
     if(value + current_frame_ > total_frames_-1){
-        video_frame_ = video_reader_->seek_frame(total_frames_-1);
+        load_next_frame(video_reader_->seek_frame(total_frames_-1));
         current_frame_ = total_frames_-1;
     }else if(value + current_frame_ < 0){
-        video_frame_ = video_reader_->seek_frame(0);
+        load_next_frame(video_reader_->seek_frame(0));
         current_frame_ = 0;
     }else{
-        video_frame_ = video_reader_->seek_frame(value + current_frame_);
+        load_next_frame(video_reader_->seek_frame(value + current_frame_));
         current_frame_ = value + current_frame_;
     }
     if(!is_playing_){
+        emit coordinates_requested(current_frame_, tail_length_);
         emit_status();
     }
 }
 
 void VideoPlayer::emit_status(){
+    emit video_player_state_changed(is_playing_);
     emit video_frame_ready(video_frame_);
-    emit video_player_requests_mask(video_frame_);
+    emit mask_frame_ready(mask_frame_);
     emit current_frame_changed(current_frame_);
     emit current_time_changed(current_time_);
 }
@@ -163,6 +174,7 @@ void VideoPlayer::on_play_pause_button_clicked()
         is_playing_ = false;
         playback_timer_->stop();
     }
+    emit video_player_state_changed(is_playing_);
 }
 
 void VideoPlayer::on_playback_speed_changed(double value)
@@ -185,6 +197,8 @@ void VideoPlayer::on_tail_changed(int value)
 
 void VideoPlayer::on_show_all_button_clicked()
 {
+    tail_length_ = total_frames_;
+    emit tail_changed(total_frames_);
 }
 
 void VideoPlayer::on_mask_to_video_player(const QImage& image)
@@ -197,23 +211,19 @@ void VideoPlayer::on_mask_to_video_player(const QImage& image)
 
 void VideoPlayer::on_coordinates_ready(const QVector<QPointF>& coordinates)
 {
-    
     QPainter painter(&video_frame_);
-
-    QPen pen(Qt::red);
-    pen.setWidth(3);
-    painter.setPen(pen);
-    painter.setBrush(Qt::red);
-
-    for (const QPointF& point : coordinates)
-    {
-        painter.drawEllipse(point, 4.0, 4.0);
-    }
-
-    painter.end();
+    painter.setPen(QPen(Qt::red, 3));
+    painter.drawPoints(coordinates);
 }
 
-void VideoPlayer::on_mask_settings_changed()
+void VideoPlayer::on_mask_settings_changed(const MaskConfig& config)
 {
-    emit video_player_requests_mask(video_frame_);
+    mask_creator_.set_config(config);
+
+    if(!is_playing_){
+        cv::Mat frame(video_frame_.height(), video_frame_.width(), CV_8UC3, const_cast<uchar*>(video_frame_.bits()), video_frame_.bytesPerLine());
+        cv::Mat mask = mask_creator_.process(frame);
+        mask_frame_ = QImage(mask.data, mask.cols,mask.rows, static_cast<int>(mask.step), QImage::Format_Grayscale8).copy();
+        emit mask_frame_ready(mask_frame_);
+    }
 }

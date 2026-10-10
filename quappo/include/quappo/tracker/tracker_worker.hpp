@@ -8,6 +8,7 @@
 #include <QThread>
 #include <vector>
 
+#include "quappo/dataset.hpp"
 #include "quappo/video_reader.hpp"
 #include "quappo/mask.hpp"
 #include "quappo/tracker/base_tracker.hpp"
@@ -18,41 +19,44 @@ class TrackerWorker : public QObject
     Q_OBJECT
 
 public:
-    explicit TrackerWorker(QObject* parent = nullptr);
     explicit TrackerWorker(const QString& video_path, QObject* parent = nullptr);
-    explicit TrackerWorker(const QString& video_path, int tracker_id, QObject* parent = nullptr);
-    explicit TrackerWorker(const QString& video_path, int tracker_id, const std::vector<QString>& sample_ids, QObject* parent = nullptr);
     
     void start();
     void stop();
-    
+
+    const std::unique_ptr<BaseTracker>& get_tracker() const;
+    void set_tracker(std::unique_ptr<BaseTracker> tracker);
+
     const QString& get_video_path() const;
     void set_video_path(const QString& video_path);
 
-    const std::vector<QString>& get_sample_ids() const;
-    void set_sample_ids(const std::vector<QString>& sample_ids);
+    const Dataset& get_dataset() const;
+    Dataset& get_dataset();
+    void set_dataset(const Dataset& dataset);
 
-    int get_tracker_id() const;
-    void set_tracker_id(int id);
+    size_t get_starting_point() const;
+    void set_starting_point(size_t starting_point);
+
+    bool get_resume() const;
+    void set_resume(bool resume);
 
 private:
     QString video_path_;
-    std::vector<QString> sample_ids_;
+    Dataset dataset_;
     std::unique_ptr<BaseTracker> tracker_;
     std::unique_ptr<VideoReader> video_reader_;
-    std::unique_ptr<Mask> mask_;
-    int tracker_id_;    
     std::unique_ptr<QThread> thread_;
     bool is_running_;
     double progress_;
+    bool resume_;
+    
+    size_t starting_point_;
+    size_t current_point_;
 
     void run();
 
 signals:
     void coordinate_ready(const QString& video_id, int frame, const QHash<QString, QPointF>& coordinates);
     void progress_changed(const QString& video_id, double progress);
-
-public slots:
-
 
 };

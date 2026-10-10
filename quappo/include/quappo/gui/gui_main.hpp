@@ -30,6 +30,8 @@ public:
     ~GuiMain();
     void init_table_view(QAbstractItemModel* model);
     void init_video_path();
+    void init_tail_length();
+    void init_all_videos_checkbox();
 
 protected:
     void closeEvent(QCloseEvent *event) override;
@@ -62,6 +64,7 @@ signals:
     void save_csv_button_changed(const QString& text);
 
     void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
+    void start_tracking_at_frame_changed(QString video_id, int starting_frame);
 
 
 private:
@@ -98,11 +101,12 @@ private slots:
     void on_skip_to_missing_frame_button_clicked();
     void on_start_stop_tracker_button_clicked();
     void on_tracker_combo_box_currentIndexChanged(int index);
-    void on_tail_edit_textChanged(const QString& text);
+    void on_tail_edit_editingFinished();
     void on_show_all_button_clicked();
     void on_sample_id_changed(int index, const QString& id);
     void on_table_view_clicked(const QModelIndex& index);
     void on_video_display_label_right_clicked(const int index_id, const QPointF& point);
+    void on_start_tracking_at_frame_edit_textChanged(const QString& text);
 
 public slots:
     void on_current_frame_changed(int value);
@@ -116,5 +120,7 @@ public slots:
     void on_save_csv_status_changed(bool value);
     void on_skip_to_missing_frame(const QString& sample_id, int frame);
     void on_tracker_state_changed(bool value);
+    void on_tail_changed(int value);
+    void on_video_player_state_changed(bool state);
 
 };

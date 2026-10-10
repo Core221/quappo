@@ -11,19 +11,17 @@
 #include <QBrush>
 
 #include "quappo/video_reader.hpp"
-
+#include "quappo/mask_config.hpp"
+#include "quappo/mask_creator.hpp"
 
 class VideoPlayer: public QObject
 {
     Q_OBJECT
 
 public:
-    explicit VideoPlayer(QObject* parent = nullptr);
-    ~VideoPlayer();
-    
+    explicit VideoPlayer(const MaskConfig& config, QObject* parent = nullptr);  
 
 signals:
-    void video_player_requests_mask(const QImage& image);
     void coordinates_requested(int current_frame, int tail_length);
     void current_frame_changed(int value);
     void current_time_changed(double value);
@@ -32,6 +30,8 @@ signals:
     void total_frames_changed(int value);
     void video_frame_ready(const QImage& image);
     void mask_frame_ready(const QImage& image);
+    void tail_changed(int value);
+    void video_player_state_changed(bool state);
 
 
 public slots:
@@ -47,15 +47,17 @@ public slots:
     void on_mask_to_video_player(const QImage& image);
     void on_coordinates_ready(const QVector<QPointF>& coordinates);
     void on_video_path_changed(const QString& text);
-    void on_mask_settings_changed();
+    void on_mask_settings_changed(const MaskConfig& config);
     
 private:
     QTimer* playback_timer_;
     QElapsedTimer playback_clock_;
     VideoReader* video_reader_;
+    MaskCreator mask_creator_;
 
     QQueue<QImage> video_buffer_;
     QQueue<QImage> mask_buffer_;
+    QVector<QPointF> tail_;
 
     QImage video_frame_;
     QImage mask_frame_;
@@ -75,4 +77,5 @@ private:
 
     void playback_step();
     void emit_status();
+    void load_next_frame(cv::Mat frame);
 };

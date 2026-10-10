@@ -2,16 +2,14 @@
 
 #include <vector>
 #include <QString>
-#include <opencv2/opencv.hpp>
 #include <QPointF>
-#include <QImage>
 #include <QHash>
+#include <opencv2/core.hpp>
+#include "quappo/dataset.hpp"
 
 class BaseTracker
 {
 public:
-    BaseTracker();
-
-    QHash<QString, QPointF> track(std::vector<QString> sample_ids, cv::Mat binary_mask);
+    virtual ~BaseTracker() = default;
+    virtual QHash<QString, QPointF> track(const cv::Mat& video_frame, size_t current_position, const Dataset& dataset) = 0;
 };
-

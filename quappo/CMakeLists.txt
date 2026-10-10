@@ -31,6 +31,7 @@ add_executable(quappo
   src/video_player.cpp
   src/video_reader.cpp
   src/mask.cpp
+  src/mask_creator.cpp
   src/dataset.cpp
   src/table.cpp
   src/sample.cpp
@@ -46,12 +47,13 @@ add_executable(quappo
   src/tracker/tracker.cpp
   src/tracker/tracker_worker.cpp
   src/tracker/simple_tracker.cpp
-  src/tracker/base_tracker.cpp
 
   include/quappo/main.hpp
   include/quappo/video_player.hpp
   include/quappo/video_reader.hpp
   include/quappo/mask.hpp
+  include/quappo/mask_creator.hpp
+  include/quappo/mask_config.hpp
   include/quappo/dataset.hpp
   include/quappo/table.hpp
   include/quappo/sample.hpp

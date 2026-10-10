@@ -4,8 +4,8 @@
 Main::Main(QObject* parent): QObject(parent)
 {
     gui_ = new Gui(this);
-    mask_ = new Mask(this);
-    video_player_ = new VideoPlayer(this);
+    mask_ = new Mask(mask_config_, this);
+    video_player_ = new VideoPlayer(mask_config_, this);
     tracker_ = new Tracker(this);
     table_ = new Table(this);
     
@@ -15,8 +15,7 @@ Main::Main(QObject* parent): QObject(parent)
     connect_components();
     connect_gui_to_video_player();
 
-    gui_->init_table_view(table_);
-    gui_->init_video_path();
+    gui_->init(table_);
     mask_->init();
 
 
@@ -28,7 +27,6 @@ Main::~Main()
 
 void Main::connect_components(){
     connect(tracker_, &Tracker::coordinate_ready, table_, &Table::on_coordinate_ready);
-    connect(video_player_, &VideoPlayer::video_player_requests_mask, mask_, &Mask::on_video_player_requests_mask);
     connect(mask_, &Mask::mask_to_video_player, video_player_, &VideoPlayer::on_mask_to_video_player);
     connect(video_player_, &VideoPlayer::coordinates_requested, table_, &Table::on_coordinates_requested);
     connect(table_, &Table::coordinates_ready, video_player_, &VideoPlayer::on_coordinates_ready);
@@ -40,21 +38,21 @@ void Main::connect_components(){
     connect(video_player_, &VideoPlayer::mask_frame_ready, gui_, &Gui::mask_frame_ready);
     connect(tracker_, &Tracker::tracker_progress_changed, gui_, &Gui::tracker_progress_changed);
     connect(tracker_, &Tracker::tracker_state_changed, gui_, &Gui::tracker_state_changed);
-
     connect(table_, &Table::seek_frame, video_player_, &VideoPlayer::on_seek_frame);
     connect(table_, &Table::save_csv_status_changed, gui_, &Gui::save_csv_status_changed);
-
     connect(video_player_, &VideoPlayer::fps_changed, table_, &Table::on_fps_changed);
     connect(video_player_, &VideoPlayer::total_frames_changed, table_, &Table::on_total_frames_changed);
-
     connect(table_, &Table::skip_to_missing_frame, gui_, &Gui::skip_to_missing_frame);
     connect(mask_, &Mask::mask_settings_changed, video_player_, &VideoPlayer::on_mask_settings_changed);
-    
     connect(mask_, &Mask::mask_settings_requested, gui_, &Gui::mask_settings_requested);
-
     connect(table_, &Table::sample_id_table_changed, tracker_, &Tracker::on_sample_id_table_changed);
+    connect(table_, &Table::table_datasets_to_tracker_changed, tracker_, &Tracker::on_table_datasets_to_tracker_changed);
+    connect(tracker_, &Tracker::tracker_requests_datasets_changed, table_, &Table::on_tracker_requests_datasets_changed);
+    connect(table_, &Table::dataset_cleared_changed, tracker_, &Tracker::on_dataset_cleared_changed);
+    connect(video_player_, &VideoPlayer::tail_changed, gui_, &Gui::tail_changed);
+    connect(mask_, &Mask::mask_settings_changed, tracker_, &Tracker::on_mask_settings_changed);
+    connect(video_player_, &VideoPlayer::video_player_state_changed, gui_, &Gui::video_player_state_changed);
 }
-
 
 
 void Main::connect_gui_to_video_player()
@@ -98,15 +96,14 @@ void Main::connect_gui_to_mask()
 
 void Main::connect_gui_to_tracker()
 {
-    connect(gui_, &Gui::video_folder_changed, tracker_, &Tracker::on_video_folder_changed);
-    connect(gui_, &Gui::video_path_changed, tracker_, &Tracker::on_video_path_changed);
     connect(gui_, &Gui::all_videos_selected_changed, tracker_, &Tracker::on_all_videos_selected_changed);
     connect(gui_, &Gui::start_stop_tracker_button_clicked, tracker_, &Tracker::on_start_stop_tracker_button_clicked);
     connect(gui_, &Gui::tracker_changed, tracker_, &Tracker::on_tracker_changed);    
+    connect(gui_, &Gui::start_tracking_at_frame_changed, tracker_, &Tracker::on_start_tracking_at_frame_changed);    
 }
-
 void Main::connect_gui_to_table()
 {
+    connect(gui_, &Gui::video_folder_changed, table_, &Table::on_video_folder_changed);
     connect(gui_, &Gui::video_path_changed, table_, &Table::on_video_path_changed);
     connect(gui_, &Gui::skip_to_missing_frame_button_clicked, table_, &Table::on_skip_to_missing_frame_button_clicked);
     connect(gui_, &Gui::video_display_label_right_clicked, table_, &Table::on_video_display_label_right_clicked);

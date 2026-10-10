@@ -15,7 +15,7 @@ GuiMain::GuiMain(QWidget* parent):
     load_settings();
     find_videos();
 
-    ui->video_folder_edit->setFocusPolicy(Qt::NoFocus);
+
     ui->video_combo_box->setFocusPolicy(Qt::NoFocus);
 
     fps_clock_.start();
@@ -50,6 +50,15 @@ void GuiMain::init_editable_header(){
 void GuiMain::init_zoom_labels(){
 
 }
+
+void GuiMain::init_tail_length(){
+    emit tail_changed(ui->tail_edit->text().toInt());
+}
+
+void GuiMain::init_all_videos_checkbox(){
+    emit all_videos_selected_changed(ui->all_videos_checkbox->isChecked());
+}
+
 
 void GuiMain::connect_zoom_labels(){
     connect(ui->video_display_label, &ZoomLabel::zoom_label_right_clicked, this, &GuiMain::on_video_display_label_right_clicked);
@@ -225,7 +234,6 @@ void GuiMain::on_skip_to_missing_frame_button_clicked()
     emit skip_to_missing_frame_button_clicked();
 }
 
-
 // Tracker
 
 void GuiMain::on_start_stop_tracker_button_clicked()
@@ -238,14 +246,19 @@ void GuiMain::on_tracker_combo_box_currentIndexChanged(int index)
     emit tracker_changed(index);
 }
 
-void GuiMain::on_tail_edit_textChanged(const QString& text)
+void GuiMain::on_tail_edit_editingFinished()
 {
-    emit tail_changed(text.toInt());
+    emit tail_changed(ui->tail_edit->text().toInt());
 }
 
 void GuiMain::on_show_all_button_clicked()
 {
     emit show_all_button_clicked();
+}
+
+void GuiMain::on_start_tracking_at_frame_edit_textChanged(const QString& text)
+{
+    emit start_tracking_at_frame_changed(ui->video_combo_box->currentData().toString(), text.toInt());
 }
 
 void GuiMain::save_settings()
@@ -255,6 +268,7 @@ void GuiMain::save_settings()
     settings.setValue("video/all_videos", ui->all_videos_checkbox->isChecked());
     settings.setValue("tracker/index", ui->tracker_combo_box->currentIndex());
     settings.setValue("tracker/tail", ui->tail_edit->text());
+    settings.setValue("tracker/start_track_at", ui->start_tracking_at_frame_edit->text());
     settings.sync();
 }
 
@@ -266,6 +280,7 @@ void GuiMain::load_settings()
     ui->playback_speed_combo_box->setCurrentIndex(3);
     ui->tracker_combo_box->setCurrentIndex(settings.value("tracker/index", 0).toInt());
     ui->tail_edit->setText(settings.value("tracker/tail", "10").toString());
+    ui->start_tracking_at_frame_edit->setText(settings.value("tracker/start_track_at", "0").toString());
 }
 
 //CALLBACKS FROM OTHER COMPONENTS
@@ -281,6 +296,10 @@ void GuiMain::on_current_frame_changed(int value)
     //Update table view selection
     const QModelIndex index = ui->table_view->model()->index(value, 0);
     ui->table_view->scrollTo(index, QAbstractItemView::EnsureVisible);
+    if(!ui->table_view->hasFocus() && !ui->video_display_label->hasFocus()){
+        ui->table_view->selectRow(index.row());
+    }
+    
 
     //Update GUI View
     QString text = ui->frame_label->text();
@@ -389,12 +408,10 @@ void GuiMain::on_save_csv_status_changed(bool value)
 {
     if (value)
     {
-        std::cout << "Gespeichert!" << std::endl;
         statusBar()->showMessage("CSV erfolgreich gespeichert", 3000);
     }
     else
     {
-        std::cout << "Nicht gespeichert" << std::endl;
         statusBar()->showMessage("Fehler beim Speichern der CSV", 5000);
     }
 }
@@ -513,3 +530,17 @@ void GuiMain::on_tracker_state_changed(bool value)
     }
 }
 
+void GuiMain::on_tail_changed(int value)
+{
+    ui->tail_edit->setText(QString::number(value));
+}
+
+void GuiMain::on_video_player_state_changed(bool state)
+{
+    if(!state){
+        ui->play_pause_button->setText("Play");
+    }else{
+        ui->play_pause_button->setText("Pause");
+    }
+    
+}

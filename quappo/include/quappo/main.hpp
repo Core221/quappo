@@ -7,6 +7,7 @@
 #include "quappo/gui/gui.hpp"
 #include "quappo/video_player.hpp"
 #include "quappo/mask.hpp"
+#include "quappo/mask_config.hpp"
 #include "quappo/tracker/tracker.hpp"
 #include "quappo/table.hpp"
 
@@ -37,6 +38,7 @@ signals:
     void tail_changed(int value);
     void show_all_button_clicked();
     void video_display_label_right_clicked(const QString& sample_id, const int current_frame, const QPointF& point);
+    void start_tracking_at_frame_changed(QString video_id, int starting_frame);
 
     //GUI MASK
     void hue_min_changed(int value);
@@ -82,15 +84,21 @@ signals:
     void skip_to_missing_frame(const QString& sample_id, int frame);
 
     void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
-    void mask_settings_changed();
+    void mask_settings_changed(const MaskConfig& config);
     void mask_settings_requested();
     void sample_id_table_changed(const QString& video_id, const std::vector<QString>& sample_id);
     void tracker_state_changed(bool value);
+    
+    void tracker_requests_datasets_changed(bool all_videos_selected);
+    void table_datasets_to_tracker_changed(const std::vector<Dataset>& datasets);
+    void dataset_cleared_changed(const QString& id);
+
 
 private:
     Gui* gui_;
     VideoPlayer* video_player_;
     Mask* mask_;
+    MaskConfig mask_config_;
     Tracker* tracker_;
     Table* table_;
 

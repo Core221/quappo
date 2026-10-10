@@ -33,14 +33,12 @@ void Gui::load_style()
 
 
 
-void Gui::init_table_view(QAbstractItemModel* model)
+void Gui::init(QAbstractItemModel* model)
 {
     guiMain_->init_table_view(model);
-}
-
-void Gui::init_video_path()
-{
     guiMain_->init_video_path();
+    guiMain_->init_tail_length();
+    guiMain_->init_all_videos_checkbox();
 }
 
 void Gui::on_mask_settings_button_clicked()
@@ -72,6 +70,8 @@ void Gui::connect_to_gui_main()
     connect(guiMain_, &GuiMain::save_csv_button_changed, this, &Gui::save_csv_button_changed);
     connect(guiMain_, &GuiMain::clear_table_cells_changed, this, &Gui::clear_table_cells_changed);
 
+    connect(guiMain_, &GuiMain::start_tracking_at_frame_changed, this, &Gui::start_tracking_at_frame_changed);
+
     connect(this, &Gui::current_frame_changed, guiMain_, &GuiMain::on_current_frame_changed);
     connect(this, &Gui::current_time_changed, guiMain_, &GuiMain::on_current_time_changed);
     connect(this, &Gui::total_time_changed, guiMain_, &GuiMain::on_total_time_changed);
@@ -81,9 +81,12 @@ void Gui::connect_to_gui_main()
     connect(this, &Gui::tracker_progress_changed, guiMain_, &GuiMain::on_tracker_progress_changed);
     connect(this, &Gui::tracker_state_changed, guiMain_, &GuiMain::on_tracker_state_changed);
     connect(this, &Gui::save_csv_status_changed, guiMain_, &GuiMain::on_save_csv_status_changed);
+    connect(this, &Gui::video_player_state_changed, guiMain_, &GuiMain::on_video_player_state_changed);
 
     connect(this, &Gui::skip_to_missing_frame, guiMain_, &GuiMain::on_skip_to_missing_frame);   
     connect(this, &Gui::mask_settings_requested, guiMask_, &GuiMask::on_mask_settings_requested);   
+
+    connect(this, &Gui::tail_changed, guiMain_, &GuiMain::on_tail_changed);
     
 }
 

@@ -35,7 +35,7 @@ int Table::columnCount(const QModelIndex& parent) const
 
 QVariant Table::data(const QModelIndex& index, int role) const
 {
-    if (!index.isValid() || active_dataset_ == nullptr || role != Qt::DisplayRole)
+    if (!index.isValid() || active_dataset_ == nullptr )
     {
         return {};
     }
@@ -43,30 +43,44 @@ QVariant Table::data(const QModelIndex& index, int role) const
     const int row = index.row();
     const int column = index.column();
 
-    if (column == 0)
+    if (role == Qt::FontRole  && column >= 2) 
     {
-        return row;
+        const Sample& sample = active_dataset_->get_samples()[column - 2];
+        if (row < static_cast<int>(sample.size()) && sample.get_manually_set(row)) {
+            QFont font;
+            font.setBold(true);
+            return font;
+        }
     }
 
-    if (column == 1)
+    if(role == Qt::DisplayRole)
     {
-        return active_dataset_->get_time(row);
-    }
+        if (column == 0)
+        {
+            return row;
+        }
 
-    const int sample_index = column - 2;
-    const std::vector<Sample>& samples = active_dataset_->get_samples();
-    if (sample_index < 0 || sample_index >= static_cast<int>(samples.size()))
-    {
-        return {};
-    }
+        if (column == 1)
+        {
+            return active_dataset_->get_time(row);
+        }
 
-    const Sample& sample = samples[sample_index];
-    if (row >= static_cast<int>(sample.size()))
-    {
-        return {};
-    }
-    const QPoint& coordinate = sample.get_coordinate(row).toPoint();
-    return QString("(%1, %2)").arg(coordinate.x()).arg(coordinate.y());
+        const int sample_index = column - 2;
+        const std::vector<Sample>& samples = active_dataset_->get_samples();
+        if (sample_index < 0 || sample_index >= static_cast<int>(samples.size()))
+        {
+            return {};
+        }
+
+        const Sample& sample = samples[sample_index];
+        if (row >= static_cast<int>(sample.size()))
+        {
+            return {};
+        }
+        const QPoint& coordinate = sample.get_coordinate(row).toPoint();
+        return QString("(%1, %2)").arg(coordinate.x()).arg(coordinate.y());
+    }    
+    return {};
 }
 
 QVariant Table::headerData(int section, Qt::Orientation orientation, int role) const
@@ -112,7 +126,6 @@ QVariant Table::headerData(int section, Qt::Orientation orientation, int role) c
 void Table::on_video_folder_changed(const QString& text)
 {
     beginResetModel();
-
     QDir dir(text);
     const QFileInfoList video_files = dir.entryInfoList(QStringList() << "*.mp4", QDir::Files | QDir::Readable, QDir::Name);
     for (const QFileInfo& file_info : video_files)
@@ -165,7 +178,7 @@ void Table::on_video_display_label_right_clicked(const QString& sample_id, const
     {
         if (samples[i].get_id() == sample_id)
         {
-            samples[i].add_coordinate(current_frame, point);
+            samples[i].add_coordinate(current_frame, point, true);
             const QModelIndex index = createIndex(current_frame, i + 2);
             emit dataChanged(index, index, {Qt::DisplayRole});
             return;
@@ -179,31 +192,30 @@ void Table::on_coordinates_requested(int current_frame, int tail_length)
     {
         return;
     }
-    std::vector<int> frames;
-    frames.reserve(tail_length);
-    for (int i = 0; i < tail_length && current_frame - i >= 0; i++)
-    {
-        frames.push_back(current_frame - i);
-    }
-    QHash<QString, std::vector<QPointF>> coordinates = active_dataset_->get_coordinates(frames);
-    std::vector<QPointF> tail;
-    for (QHash<QString, std::vector<QPointF>>::const_iterator it = coordinates.cbegin(); it != coordinates.cend(); it++)
-    {
-        tail.insert(tail.end(), it.value().begin(), it.value().end());
-    }
-    QVector<QPointF> result(tail.begin(), tail.end());
+    
+    int tail_size = current_frame - tail_length;
+
+    int start = (tail_size <= 0) ? 0 : tail_size;
+    int count = (tail_size <= 0) ? current_frame : tail_length;
+
+    std::vector<int> frames(count);
+    std::iota(frames.begin(), frames.end(), start);
+
+    std::vector<QPointF> coordinates = active_dataset_->get_coordinate_points(frames);
+    QVector<QPointF> result(coordinates.begin(), coordinates.end());
     emit coordinates_ready(result);
 }
 
 void Table::on_coordinate_ready(const QString& video_id, int frame, const QHash<QString, QPointF>& coordinates)
 {
     Dataset* dataset = get_dataset(video_id);
+    
     if(dataset == nullptr){
         return;
     }
     for(auto it = coordinates.cbegin(); it != coordinates.cend(); ++it)
     {
-        dataset->add_coordinate(it.key(), frame, it.value());
+        dataset->add_coordinate(it.key(), frame, it.value(), false);
     }
     if(dataset == active_dataset_ && !coordinates.isEmpty())
     {
@@ -236,11 +248,12 @@ void Table::on_clear_csv_button_changed()
 
     beginResetModel();
     std::vector<Sample>& samples = active_dataset_->get_samples();
-
+    emit dataset_cleared_changed(active_dataset_->get_id());
     for (Sample& sample : samples)
     {
-        for (int frame = 0; frame < static_cast<int>(sample.size()); ++frame)
-            sample.add_coordinate(frame, QPointF(0.0, 0.0));
+        for (int frame = 0; frame < static_cast<int>(sample.size()); ++frame){
+            sample.add_coordinate(frame, QPointF(0.0, 0.0), false);
+        }
     }
 
     endResetModel();
@@ -314,7 +327,7 @@ void Table::on_clear_table_cells_changed(const QHash<QString, QVector<int>>& fra
         for (const int frame : it.value())
         {
             if (frame >= 0 && frame < static_cast<int>(sample->size())){
-                sample->add_coordinate(frame, QPointF(0.0, 0.0));
+                sample->add_coordinate(frame, QPointF(0.0, 0.0), false);
             }
         }
     }
@@ -373,4 +386,13 @@ bool Table::create_dataset(const QString& id)
         return true;
     }
     return false;
+}
+
+void Table::on_tracker_requests_datasets_changed(bool all_videos_selected)
+{
+    if(all_videos_selected){
+        emit table_datasets_to_tracker_changed(get_datasets());
+    }else{
+        emit table_datasets_to_tracker_changed(std::vector<Dataset>{*active_dataset_});
+    }    
 }

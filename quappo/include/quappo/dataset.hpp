@@ -26,15 +26,20 @@ public:
 
     QHash<QString, QPointF> get_coordinate(int frame) const;
     QHash<QString, std::vector<QPointF>> get_coordinates(const std::vector<int>& frames) const;
+    std::vector<QPointF> get_coordinate_points(const std::vector<int>& frames) const;
 
     QPointF get_coordinate_from_sample(QString id,int frame) const;
     std::vector<QPointF> get_coordinates_from_sample(QString id, const std::vector<int>& frames) const;
 
     void add_coordinate(QString id, int frame, QPointF coordinates);
+    void add_coordinate(QString id, int frame, QPointF coordinates, bool manually_set);
     void add_coordinates(QString id, std::vector<int> frames, std::vector<QPointF> coordinates);
+    void add_coordinates(QString id, std::vector<int> frames, std::vector<QPointF> coordinates, std::vector<bool> manually_set);
     
     void add_coordinate(QHash<QString, QPointF>, int frame);
+    void add_coordinate(QHash<QString, QPointF>, int frame, bool manually_set);
     void add_coordinate(QHash<QString, std::vector<QPointF>> coordinates, std::vector<int> frames);
+    void add_coordinate(QHash<QString, std::vector<QPointF>> coordinates, std::vector<int> frames, std::vector<bool> manually_set);
 
     Sample* get_sample(QString id);
     const std::vector<Sample>& get_samples() const;
@@ -42,6 +47,7 @@ public:
     void add_sample(QString id);
 
     std::vector<QString> get_sample_ids();
+    const std::vector<QString> get_sample_ids() const;
     void set_sample_ids(std::vector<QString> sample_ids);
 
     void add_time(int frame, double time);
