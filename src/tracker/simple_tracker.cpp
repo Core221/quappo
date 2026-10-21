@@ -17,6 +17,7 @@ QHash<QString, QPointF> SimpleTracker::track(const cv::Mat& video_frame, size_t 
 {
     //Get tracking object count
     const std::vector<Sample>& samples = dataset.get_samples();
+    
 
     //Create binary mask from frame
     cv::Mat mask = mask_creator_.process(video_frame);
@@ -53,6 +54,7 @@ QHash<QString, QPointF> SimpleTracker::track(const cv::Mat& video_frame, size_t 
 std::vector<cv::Point2f> SimpleTracker::get_initial_object_position(size_t N, const std::vector<std::vector<cv::Point>>& contours)
 {
     std::vector<std::vector<cv::Point>> sorted = contours;
+    std::cout << N << std::endl;
     
     std::sort(sorted.begin(), sorted.end(), [](const auto& a, const auto& b) { 
         return cv::contourArea(a) > cv::contourArea(b); 
@@ -74,6 +76,7 @@ std::vector<cv::Point2f> SimpleTracker::get_initial_object_position(size_t N, co
             coordinates.emplace_back(m.m10 / m.m00, m.m01 / m.m00);
         }
     }
+    std::cout << "NOW" << std::endl;
     return coordinates;
 }
 
