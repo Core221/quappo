@@ -18,7 +18,7 @@ Main::Main(QObject* parent): QObject(parent)
     gui_->init(table_);
     mask_->init();
 
-    splash_ = new SplashScreen();
+    /*splash_ = new SplashScreen();
 
     connect(splash_, &SplashScreen::finished, this, [this]() {
         gui_->show();
@@ -30,8 +30,8 @@ Main::Main(QObject* parent): QObject(parent)
     splash_->resize(800, 450);
     splash_->show();
     splash_->raise();
-    splash_->activateWindow();
-    //gui_->show();
+    splash_->activateWindow();*/
+    gui_->show();
 }
 
 Main::~Main()

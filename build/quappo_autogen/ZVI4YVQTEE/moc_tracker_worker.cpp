@@ -1,24 +1,18 @@
 /****************************************************************************
 ** Meta object code from reading C++ file 'tracker_worker.hpp'
 **
-** Created by: The Qt Meta Object Compiler version 69 (Qt 6.12.0)
+** Created by: The Qt Meta Object Compiler version 68 (Qt 6.4.2)
 **
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
+#include <memory>
 #include "../../../include/quappo/tracker/tracker_worker.hpp"
 #include <QtCore/qmetatype.h>
-
-#include <QtCore/qtmochelpers.h>
-
-#include <memory>
-
-
-#include <QtCore/qxptype_traits.h>
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'tracker_worker.hpp' doesn't include <QObject>."
-#elif Q_MOC_OUTPUT_REVISION != 69
-#error "This file was generated using the moc from 6.12.0. It"
+#elif Q_MOC_OUTPUT_REVISION != 68
+#error "This file was generated using the moc from 6.4.2. It"
 #error "cannot be used with the include files from this version of Qt."
 #error "(The moc has changed too much.)"
 #endif
@@ -27,70 +21,121 @@
 #define Q_CONSTINIT
 #endif
 
+QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
-QT_WARNING_DISABLE_GCC("-Wuseless-cast")
 namespace {
-struct qt_meta_tag_ZN13TrackerWorkerE_t {};
+struct qt_meta_stringdata_TrackerWorker_t {
+    uint offsetsAndSizes[18];
+    char stringdata0[14];
+    char stringdata1[17];
+    char stringdata2[1];
+    char stringdata3[9];
+    char stringdata4[6];
+    char stringdata5[23];
+    char stringdata6[12];
+    char stringdata7[17];
+    char stringdata8[9];
+};
+#define QT_MOC_LITERAL(ofs, len) \
+    uint(sizeof(qt_meta_stringdata_TrackerWorker_t::offsetsAndSizes) + ofs), len 
+Q_CONSTINIT static const qt_meta_stringdata_TrackerWorker_t qt_meta_stringdata_TrackerWorker = {
+    {
+        QT_MOC_LITERAL(0, 13),  // "TrackerWorker"
+        QT_MOC_LITERAL(14, 16),  // "coordinate_ready"
+        QT_MOC_LITERAL(31, 0),  // ""
+        QT_MOC_LITERAL(32, 8),  // "video_id"
+        QT_MOC_LITERAL(41, 5),  // "frame"
+        QT_MOC_LITERAL(47, 22),  // "QHash<QString,QPointF>"
+        QT_MOC_LITERAL(70, 11),  // "coordinates"
+        QT_MOC_LITERAL(82, 16),  // "progress_changed"
+        QT_MOC_LITERAL(99, 8)   // "progress"
+    },
+    "TrackerWorker",
+    "coordinate_ready",
+    "",
+    "video_id",
+    "frame",
+    "QHash<QString,QPointF>",
+    "coordinates",
+    "progress_changed",
+    "progress"
+};
+#undef QT_MOC_LITERAL
 } // unnamed namespace
 
-template <> constexpr inline auto TrackerWorker::qt_create_metaobjectdata<qt_meta_tag_ZN13TrackerWorkerE_t>()
-{
-    namespace QMC = QtMocConstants;
-    QtMocHelpers::StringRefStorage qt_stringData {
-        "TrackerWorker",
-        "coordinate_ready",
-        "",
-        "video_id",
-        "frame",
-        "QHash<QString,QPointF>",
-        "coordinates",
-        "progress_changed",
-        "progress"
-    };
+Q_CONSTINIT static const uint qt_meta_data_TrackerWorker[] = {
 
-    QtMocHelpers::UintData qt_methods {
-        // Signal 'coordinate_ready'
-        QtMocHelpers::SignalData<void(const QString &, int, const QHash<QString,QPointF> &)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 3 }, { QMetaType::Int, 4 }, { 0x80000000 | 5, 6 },
-        }}),
-        // Signal 'progress_changed'
-        QtMocHelpers::SignalData<void(const QString &, double)>(7, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 3 }, { QMetaType::Double, 8 },
-        }}),
-    };
-    QtMocHelpers::UintData qt_properties {
-    };
-    QtMocHelpers::UintData qt_enums {
-    };
-    return QtMocHelpers::metaObjectData<TrackerWorker, qt_meta_tag_ZN13TrackerWorkerE_t>(QMC::MetaObjectFlag{}, qt_stringData,
-            qt_methods, qt_properties, qt_enums);
-}
+ // content:
+      10,       // revision
+       0,       // classname
+       0,    0, // classinfo
+       2,   14, // methods
+       0,    0, // properties
+       0,    0, // enums/sets
+       0,    0, // constructors
+       0,       // flags
+       2,       // signalCount
+
+ // signals: name, argc, parameters, tag, flags, initial metatype offsets
+       1,    3,   26,    2, 0x06,    1 /* Public */,
+       7,    2,   33,    2, 0x06,    5 /* Public */,
+
+ // signals: parameters
+    QMetaType::Void, QMetaType::QString, QMetaType::Int, 0x80000000 | 5,    3,    4,    6,
+    QMetaType::Void, QMetaType::QString, QMetaType::Double,    3,    8,
+
+       0        // eod
+};
+
 Q_CONSTINIT const QMetaObject TrackerWorker::staticMetaObject = { {
     QMetaObject::SuperData::link<QObject::staticMetaObject>(),
-    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN13TrackerWorkerE_t>.stringdata,
-    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN13TrackerWorkerE_t>.data,
+    qt_meta_stringdata_TrackerWorker.offsetsAndSizes,
+    qt_meta_data_TrackerWorker,
     qt_static_metacall,
     nullptr,
-    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN13TrackerWorkerE_t>.metaTypes,
+    qt_incomplete_metaTypeArray<qt_meta_stringdata_TrackerWorker_t,
+        // Q_OBJECT / Q_GADGET
+        QtPrivate::TypeAndForceComplete<TrackerWorker, std::true_type>,
+        // method 'coordinate_ready'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QHash<QString,QPointF> &, std::false_type>,
+        // method 'progress_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<double, std::false_type>
+    >,
     nullptr
 } };
 
 void TrackerWorker::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
-    auto *_t = static_cast<TrackerWorker *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
+        auto *_t = static_cast<TrackerWorker *>(_o);
+        (void)_t;
         switch (_id) {
-        case 0: _t->coordinate_ready((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QHash<QString,QPointF>>>(_a[3]))); break;
-        case 1: _t->progress_changed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
+        case 0: _t->coordinate_ready((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QHash<QString,QPointF>>>(_a[3]))); break;
+        case 1: _t->progress_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<double>>(_a[2]))); break;
         default: ;
         }
-    }
-    if (_c == QMetaObject::IndexOfMethod) {
-        if (QtMocHelpers::indexOfMethod<void (TrackerWorker::*)(const QString & , int , const QHash<QString,QPointF> & )>(_a, &TrackerWorker::coordinate_ready, 0))
-            return;
-        if (QtMocHelpers::indexOfMethod<void (TrackerWorker::*)(const QString & , double )>(_a, &TrackerWorker::progress_changed, 1))
-            return;
+    } else if (_c == QMetaObject::IndexOfMethod) {
+        int *result = reinterpret_cast<int *>(_a[0]);
+        {
+            using _t = void (TrackerWorker::*)(const QString & , int , const QHash<QString,QPointF> & );
+            if (_t _q_method = &TrackerWorker::coordinate_ready; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 0;
+                return;
+            }
+        }
+        {
+            using _t = void (TrackerWorker::*)(const QString & , double );
+            if (_t _q_method = &TrackerWorker::progress_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 1;
+                return;
+            }
+        }
     }
 }
 
@@ -102,7 +147,7 @@ const QMetaObject *TrackerWorker::metaObject() const
 void *TrackerWorker::qt_metacast(const char *_clname)
 {
     if (!_clname) return nullptr;
-    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN13TrackerWorkerE_t>.strings))
+    if (!strcmp(_clname, qt_meta_stringdata_TrackerWorker.stringdata0))
         return static_cast<void*>(this);
     return QObject::qt_metacast(_clname);
 }
@@ -116,8 +161,7 @@ int TrackerWorker::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
         if (_id < 2)
             qt_static_metacall(this, _c, _id, _a);
         _id -= 2;
-    }
-    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+    } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
         if (_id < 2)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
         _id -= 2;
@@ -128,12 +172,15 @@ int TrackerWorker::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 // SIGNAL 0
 void TrackerWorker::coordinate_ready(const QString & _t1, int _t2, const QHash<QString,QPointF> & _t3)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1, _t2, _t3);
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t3))) };
+    QMetaObject::activate(this, &staticMetaObject, 0, _a);
 }
 
 // SIGNAL 1
 void TrackerWorker::progress_changed(const QString & _t1, double _t2)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1, _t2);
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))) };
+    QMetaObject::activate(this, &staticMetaObject, 1, _a);
 }
 QT_WARNING_POP
+QT_END_MOC_NAMESPACE

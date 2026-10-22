@@ -78,6 +78,10 @@ QVariant Table::data(const QModelIndex& index, int role) const
             return {};
         }
         const QPoint& coordinate = sample.get_coordinate(row).toPoint();
+        if(std::isnan(coordinate.x()) || std::isnan(coordinate.y())){
+            std::cout << "Nan found!" << std::endl;
+            return QString("(NaN, NaN)");
+        }
         return QString("(%1, %2)").arg(coordinate.x()).arg(coordinate.y());
     }    
     return {};

@@ -1,4 +1,5 @@
 #include "quappo/tracker/simple_tracker.hpp"
+#include <iostream>
 
 SimpleTracker::SimpleTracker():
     SimpleTracker(MaskConfig{})
@@ -17,7 +18,6 @@ QHash<QString, QPointF> SimpleTracker::track(const cv::Mat& video_frame, size_t 
 {
     //Get tracking object count
     const std::vector<Sample>& samples = dataset.get_samples();
-    
 
     //Create binary mask from frame
     cv::Mat mask = mask_creator_.process(video_frame);
@@ -34,7 +34,7 @@ QHash<QString, QPointF> SimpleTracker::track(const cv::Mat& video_frame, size_t 
         first_frame_ = false;
     }else{
         //Map new objects to closest objects from last position
-        new_positions = closest_proximity(contours);
+        new_positions = closest_proximity(samples.size(), contours);
     }
 
     //Don't overwrite points set by the user
@@ -46,6 +46,15 @@ QHash<QString, QPointF> SimpleTracker::track(const cv::Mat& video_frame, size_t 
         }
         result.insert(samples[i].get_id(), QPointF(new_positions[i].x, new_positions[i].y));
     }
+
+    if(current_position < 1){
+        for (auto it = result.constBegin(); it != result.constEnd(); ++it) {
+            std::cout << "Key: " << it.key().toStdString()
+              << ", X: " << it.value().x()
+              << ", Y: " << it.value().y()
+              << std::endl;
+        }
+    }
     last_positions_ = new_positions;
     
     return result;
@@ -53,9 +62,17 @@ QHash<QString, QPointF> SimpleTracker::track(const cv::Mat& video_frame, size_t 
 
 std::vector<cv::Point2f> SimpleTracker::get_initial_object_position(size_t N, const std::vector<std::vector<cv::Point>>& contours)
 {
+    //init coordinates with NaN as default
+    std::vector<cv::Point2f> coordinates(N, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN())); 
+
+    if (contours.empty()) {
+        std::cout << "Initial Contours not found" << std::endl;
+        return coordinates;
+    }
+
+    //Get N biggest contours
     std::vector<std::vector<cv::Point>> sorted = contours;
-    std::cout << N << std::endl;
-    
+
     std::sort(sorted.begin(), sorted.end(), [](const auto& a, const auto& b) { 
         return cv::contourArea(a) > cv::contourArea(b); 
     });
@@ -67,35 +84,83 @@ std::vector<cv::Point2f> SimpleTracker::get_initial_object_position(size_t N, co
         return cv::boundingRect(a).x < cv::boundingRect(b).x; 
     });
 
-    std::vector<cv::Point2f> coordinates;
-    coordinates.reserve(sorted.size());
-    for (const std::vector<cv::Point>& contour : sorted) {
-        const cv::Moments m = cv::moments(contour);
+    //Assign contours from left to right to sample_ids
+    for (size_t i = 0; i < sorted.size(); i++) {
+        const cv::Moments m = cv::moments(sorted[i]);
         if (m.m00 != 0)
         {
-            coordinates.emplace_back(m.m10 / m.m00, m.m01 / m.m00);
+            coordinates[i] = cv::Point2f(static_cast<float>(m.m10 / m.m00), static_cast<float>(m.m01 / m.m00));
         }
     }
-    std::cout << "NOW" << std::endl;
     return coordinates;
 }
 
-std::vector<cv::Point2f> SimpleTracker::closest_proximity(const std::vector<std::vector<cv::Point>>& contours)
+std::vector<cv::Point2f> SimpleTracker::closest_proximity(size_t N, const std::vector<std::vector<cv::Point>>& contours)
 {
-    std::vector<cv::Point2f> new_positions;
-    new_positions.reserve(last_positions_.size());
+    bool recovery_needed = false;
+    std::vector<cv::Point2f> coordinates(N, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()));
 
-    for (size_t i = 0; i < last_positions_.size(); ++i) {
+    if(contours.empty()) {  //Case no contours found -> all NaN
+        std::cout << "No contours found" << std::endl;
+        return coordinates;
+    }
 
-        float smallest_distance = std::numeric_limits<float>::infinity();
-        cv::Point2f closest_position;
-
-        for (const std::vector<cv::Point>& contour : contours) {
+    if(contours.size() < N){    //Case less contours than objects -> map contour to closest object, rest = NaN
+        for(const std::vector<cv::Point>& contour : contours) {
             const cv::Moments m = cv::moments(contour);
             if (m.m00 == 0){
                 continue;
             }
             cv::Point2f center(m.m10 / m.m00, m.m01 / m.m00);
+            float smallest_distance = std::numeric_limits<float>::infinity();
+            size_t index = last_positions_.size();
+            for(size_t i = 0; i < last_positions_.size(); i++)
+            {  
+                if(!(std::isnan(coordinates[i].x) || std::isnan(coordinates[i].y))) { //skip already assigned objects
+                    continue;
+                }
+                if((std::isnan(last_positions_[i].x) || std::isnan(last_positions_[i].y))) { //skip objects that were not found before
+                    continue;
+                }
+
+                float distance = cv::norm(center - last_positions_[i]);
+                if (distance < smallest_distance) 
+                {
+                    smallest_distance = distance;
+                    index = i;
+                }
+            }
+            if (index == last_positions_.size()) {
+                continue; 
+            }
+            coordinates[index] = center;
+        }
+        return coordinates;
+    }
+
+
+    //Case: more or same amount of contours to objects
+    //Compute center of contours once for efficiency
+    std::vector<cv::Point2f> centers;
+    centers.reserve(contours.size());
+    for (const auto& contour : contours) {
+        const cv::Moments m = cv::moments(contour);
+        if (m.m00 != 0) {
+            centers.emplace_back(static_cast<float>(m.m10 / m.m00), static_cast<float>(m.m01 / m.m00));
+        }
+    }
+
+    //Map object to its closest contour -> double mapping possible
+    for(size_t i = 0; i < N; i++) {
+        float smallest_distance = std::numeric_limits<float>::infinity();
+        cv::Point2f closest_position(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN());
+        
+        if(std::isnan(last_positions_[i].x) || std::isnan(last_positions_[i].y)) { //skip objects that were not found before
+            recovery_needed = true;
+            continue; //for the smart tracker check dict and look for last found position
+        }
+
+        for (const cv::Point2f& center : centers) {
             float distance = cv::norm(center - last_positions_[i]);
             if (distance < smallest_distance) 
             {
@@ -103,9 +168,14 @@ std::vector<cv::Point2f> SimpleTracker::closest_proximity(const std::vector<std:
                 closest_position = center;
             }
         }
-        new_positions.push_back(closest_position);
+        coordinates[i] = closest_position;
     }
-    return new_positions;
-}
 
+    //Recovery
+    if(recovery_needed){
+        std::cout << "Should recover missing point if possible" << std::endl;
+    }
+
+    return coordinates;
+}
 

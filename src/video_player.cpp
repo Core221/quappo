@@ -26,9 +26,7 @@ VideoPlayer::VideoPlayer(const MaskConfig& config, QObject* parent):
 
 void VideoPlayer::load_next_frame(cv::Mat frame)
 {
-    cv::cvtColor(frame, frame, cv::COLOR_BGR2RGB);
-    video_frame_ = QImage(frame.data, frame.cols,frame.rows, static_cast<int>(frame.step), QImage::Format_RGB888).copy();
-
+    video_frame_ = QImage(frame.data, frame.cols,frame.rows, static_cast<int>(frame.step), QImage::Format_BGR888).copy();
     cv::Mat mask = mask_creator_.process(frame);
     mask_frame_ = QImage(mask.data, mask.cols,mask.rows, static_cast<int>(mask.step), QImage::Format_Grayscale8).copy();
 }

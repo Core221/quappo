@@ -1,0 +1,128 @@
+[
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/quappo_autogen/mocs_compilation.cpp.o -c /home/pudlowski/quappo/build/quappo_autogen/mocs_compilation.cpp",
+  "file": "/home/pudlowski/quappo/build/quappo_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/quappo.dir/quappo_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/main.cpp.o -c /home/pudlowski/quappo/src/main.cpp",
+  "file": "/home/pudlowski/quappo/src/main.cpp",
+  "output": "CMakeFiles/quappo.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/video_player.cpp.o -c /home/pudlowski/quappo/src/video_player.cpp",
+  "file": "/home/pudlowski/quappo/src/video_player.cpp",
+  "output": "CMakeFiles/quappo.dir/src/video_player.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/video_reader.cpp.o -c /home/pudlowski/quappo/src/video_reader.cpp",
+  "file": "/home/pudlowski/quappo/src/video_reader.cpp",
+  "output": "CMakeFiles/quappo.dir/src/video_reader.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/mask.cpp.o -c /home/pudlowski/quappo/src/mask.cpp",
+  "file": "/home/pudlowski/quappo/src/mask.cpp",
+  "output": "CMakeFiles/quappo.dir/src/mask.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/mask_creator.cpp.o -c /home/pudlowski/quappo/src/mask_creator.cpp",
+  "file": "/home/pudlowski/quappo/src/mask_creator.cpp",
+  "output": "CMakeFiles/quappo.dir/src/mask_creator.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/dataset.cpp.o -c /home/pudlowski/quappo/src/dataset.cpp",
+  "file": "/home/pudlowski/quappo/src/dataset.cpp",
+  "output": "CMakeFiles/quappo.dir/src/dataset.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/table.cpp.o -c /home/pudlowski/quappo/src/table.cpp",
+  "file": "/home/pudlowski/quappo/src/table.cpp",
+  "output": "CMakeFiles/quappo.dir/src/table.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/sample.cpp.o -c /home/pudlowski/quappo/src/sample.cpp",
+  "file": "/home/pudlowski/quappo/src/sample.cpp",
+  "output": "CMakeFiles/quappo.dir/src/sample.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/dataset_io.cpp.o -c /home/pudlowski/quappo/src/dataset_io.cpp",
+  "file": "/home/pudlowski/quappo/src/dataset_io.cpp",
+  "output": "CMakeFiles/quappo.dir/src/dataset_io.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/gui.cpp.o -c /home/pudlowski/quappo/src/gui/gui.cpp",
+  "file": "/home/pudlowski/quappo/src/gui/gui.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/gui.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/gui_main.cpp.o -c /home/pudlowski/quappo/src/gui/gui_main.cpp",
+  "file": "/home/pudlowski/quappo/src/gui/gui_main.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/gui_main.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/gui_mask.cpp.o -c /home/pudlowski/quappo/src/gui/gui_mask.cpp",
+  "file": "/home/pudlowski/quappo/src/gui/gui_mask.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/gui_mask.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/range_slider.cpp.o -c /home/pudlowski/quappo/src/gui/range_slider.cpp",
+  "file": "/home/pudlowski/quappo/src/gui/range_slider.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/range_slider.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/zoom_label.cpp.o -c /home/pudlowski/quappo/src/gui/zoom_label.cpp",
+  "file": "/home/pudlowski/quappo/src/gui/zoom_label.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/zoom_label.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/editable_header.cpp.o -c /home/pudlowski/quappo/src/gui/editable_header.cpp",
+  "file": "/home/pudlowski/quappo/src/gui/editable_header.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/editable_header.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.o -c /home/pudlowski/quappo/src/gui/splash_screen.cpp",
+  "file": "/home/pudlowski/quappo/src/gui/splash_screen.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o -c /home/pudlowski/quappo/src/tracker/tracker.cpp",
+  "file": "/home/pudlowski/quappo/src/tracker/tracker.cpp",
+  "output": "CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o -c /home/pudlowski/quappo/src/tracker/tracker_worker.cpp",
+  "file": "/home/pudlowski/quappo/src/tracker/tracker_worker.cpp",
+  "output": "CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o -c /home/pudlowski/quappo/src/tracker/simple_tracker.cpp",
+  "file": "/home/pudlowski/quappo/src/tracker/simple_tracker.cpp",
+  "output": "CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o"
+},
+{
+  "directory": "/home/pudlowski/quappo/build",
+  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/qrc_resources.cpp.o -c /home/pudlowski/quappo/build/qrc_resources.cpp",
+  "file": "/home/pudlowski/quappo/build/qrc_resources.cpp",
+  "output": "CMakeFiles/quappo.dir/qrc_resources.cpp.o"
+}
+]

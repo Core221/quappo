@@ -7,7 +7,7 @@ Gui::Gui(QObject* parent):
     QObject(parent)
 {
     //Load stylesheet
-    load_style();
+    //load_style();
 
     //Init elements
     guiMain_ = new GuiMain();
@@ -28,7 +28,6 @@ void Gui::load_style()
         qApp->setStyleSheet(QString::fromUtf8(file.readAll()));
     }
 }
-
 
 
 void Gui::init(QAbstractItemModel* model)

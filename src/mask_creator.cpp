@@ -1,14 +1,12 @@
 #include "quappo/mask_creator.hpp"
 #include <iostream>
 
-MaskCreator::MaskCreator(const MaskConfig& config): config_(config)
+MaskCreator::MaskCreator(const MaskConfig& config): 
+config_(config)
 {
 }
 
-void MaskCreator::set_config(const MaskConfig& config)
-{
-    config_ = config;
-}
+
 
 cv::Mat MaskCreator::process(const cv::Mat& frame)
 {
@@ -91,4 +89,16 @@ void MaskCreator::apply_size_filter(cv::Mat& image)
 
 void MaskCreator::subtract_background(cv::Mat& image)
 {
+}
+
+
+void MaskCreator::set_config(const MaskConfig& config)
+{
+    config_ = config;
+}
+
+
+const MaskConfig& MaskCreator::get_config()
+{
+    return config_;
 }

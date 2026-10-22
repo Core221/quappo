@@ -11,6 +11,7 @@ public:
     explicit MaskCreator(const MaskConfig& config);
     cv::Mat process(const cv::Mat& frame);
     void set_config(const MaskConfig& config);
+    const MaskConfig& get_config();
 
 private:
     MaskConfig config_;

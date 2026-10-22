@@ -1,2 +1,0 @@
-enCV: terminate handler is called! The last OpenCV error is:
-OpenCV(5.0.0) Error: Assertion failed (!_src.empty()) in cvtColor, file D:/W/B/src/opencv-5.0.0/modules/imgproc/src/color.cpp, line 199

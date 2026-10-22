@@ -45,7 +45,6 @@ void Tracker::on_sample_id_table_changed(const QString& video_id, const std::vec
     if(worker != nullptr){
         worker->get_dataset().set_sample_ids(sample_ids);
     }
-
 }
 
 void Tracker::on_progress_changed(const QString& video_id, double progress)

@@ -1,10 +1,11 @@
 #pragma once
 
+#include <opencv2/opencv.hpp>
 #include <vector>
 #include <QString>
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp>
-#include <opencv2/geometry/2d.hpp>
+//#include <opencv2/geometry/2d.hpp>
 #include <QPointF>
 #include <QImage>
 
@@ -29,5 +30,5 @@ private:
     bool first_frame_;
 
     std::vector<cv::Point2f> get_initial_object_position(size_t N, const std::vector<std::vector<cv::Point>>& contours);
-    std::vector<cv::Point2f> closest_proximity(const std::vector<std::vector<cv::Point>>& contours);
+    std::vector<cv::Point2f> closest_proximity(size_t N, const std::vector<std::vector<cv::Point>>& contours);
 };

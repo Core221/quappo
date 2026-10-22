@@ -1,24 +1,18 @@
 /****************************************************************************
 ** Meta object code from reading C++ file 'mask.hpp'
 **
-** Created by: The Qt Meta Object Compiler version 69 (Qt 6.12.0)
+** Created by: The Qt Meta Object Compiler version 68 (Qt 6.4.2)
 **
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
+#include <memory>
 #include "../../../include/quappo/mask.hpp"
 #include <QtCore/qmetatype.h>
-
-#include <QtCore/qtmochelpers.h>
-
-#include <memory>
-
-
-#include <QtCore/qxptype_traits.h>
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'mask.hpp' doesn't include <QObject>."
-#elif Q_MOC_OUTPUT_REVISION != 69
-#error "This file was generated using the moc from 6.12.0. It"
+#elif Q_MOC_OUTPUT_REVISION != 68
+#error "This file was generated using the moc from 6.4.2. It"
 #error "cannot be used with the include files from this version of Qt."
 #error "(The moc has changed too much.)"
 #endif
@@ -27,203 +21,326 @@
 #define Q_CONSTINIT
 #endif
 
+QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
-QT_WARNING_DISABLE_GCC("-Wuseless-cast")
 namespace {
-struct qt_meta_tag_ZN4MaskE_t {};
+struct qt_meta_stringdata_Mask_t {
+    uint offsetsAndSizes[62];
+    char stringdata0[5];
+    char stringdata1[21];
+    char stringdata2[1];
+    char stringdata3[6];
+    char stringdata4[22];
+    char stringdata5[11];
+    char stringdata6[7];
+    char stringdata7[24];
+    char stringdata8[19];
+    char stringdata9[6];
+    char stringdata10[19];
+    char stringdata11[26];
+    char stringdata12[26];
+    char stringdata13[21];
+    char stringdata14[21];
+    char stringdata15[34];
+    char stringdata16[31];
+    char stringdata17[36];
+    char stringdata18[33];
+    char stringdata19[28];
+    char stringdata20[25];
+    char stringdata21[28];
+    char stringdata22[25];
+    char stringdata23[25];
+    char stringdata24[29];
+    char stringdata25[28];
+    char stringdata26[32];
+    char stringdata27[27];
+    char stringdata28[5];
+    char stringdata29[34];
+    char stringdata30[34];
+};
+#define QT_MOC_LITERAL(ofs, len) \
+    uint(sizeof(qt_meta_stringdata_Mask_t::offsetsAndSizes) + ofs), len 
+Q_CONSTINIT static const qt_meta_stringdata_Mask_t qt_meta_stringdata_Mask = {
+    {
+        QT_MOC_LITERAL(0, 4),  // "Mask"
+        QT_MOC_LITERAL(5, 20),  // "mask_to_video_player"
+        QT_MOC_LITERAL(26, 0),  // ""
+        QT_MOC_LITERAL(27, 5),  // "image"
+        QT_MOC_LITERAL(33, 21),  // "mask_settings_changed"
+        QT_MOC_LITERAL(55, 10),  // "MaskConfig"
+        QT_MOC_LITERAL(66, 6),  // "config"
+        QT_MOC_LITERAL(73, 23),  // "mask_settings_requested"
+        QT_MOC_LITERAL(97, 18),  // "on_hue_min_changed"
+        QT_MOC_LITERAL(116, 5),  // "value"
+        QT_MOC_LITERAL(122, 18),  // "on_hue_max_changed"
+        QT_MOC_LITERAL(141, 25),  // "on_saturation_min_changed"
+        QT_MOC_LITERAL(167, 25),  // "on_saturation_max_changed"
+        QT_MOC_LITERAL(193, 20),  // "on_value_min_changed"
+        QT_MOC_LITERAL(214, 20),  // "on_value_max_changed"
+        QT_MOC_LITERAL(235, 33),  // "on_median_filter_selected_cha..."
+        QT_MOC_LITERAL(269, 30),  // "on_median_filter_value_changed"
+        QT_MOC_LITERAL(300, 35),  // "on_gaussian_filter_selected_c..."
+        QT_MOC_LITERAL(336, 32),  // "on_gaussian_filter_value_changed"
+        QT_MOC_LITERAL(369, 27),  // "on_opening_selected_changed"
+        QT_MOC_LITERAL(397, 24),  // "on_opening_value_changed"
+        QT_MOC_LITERAL(422, 27),  // "on_closing_selected_changed"
+        QT_MOC_LITERAL(450, 24),  // "on_closing_value_changed"
+        QT_MOC_LITERAL(475, 24),  // "on_size_selected_changed"
+        QT_MOC_LITERAL(500, 28),  // "on_size_height_value_changed"
+        QT_MOC_LITERAL(529, 27),  // "on_size_width_value_changed"
+        QT_MOC_LITERAL(557, 31),  // "on_size_tolerance_value_changed"
+        QT_MOC_LITERAL(589, 26),  // "on_background_mode_changed"
+        QT_MOC_LITERAL(616, 4),  // "mode"
+        QT_MOC_LITERAL(621, 33),  // "on_background_image_value_cha..."
+        QT_MOC_LITERAL(655, 33)   // "on_background_frame_value_cha..."
+    },
+    "Mask",
+    "mask_to_video_player",
+    "",
+    "image",
+    "mask_settings_changed",
+    "MaskConfig",
+    "config",
+    "mask_settings_requested",
+    "on_hue_min_changed",
+    "value",
+    "on_hue_max_changed",
+    "on_saturation_min_changed",
+    "on_saturation_max_changed",
+    "on_value_min_changed",
+    "on_value_max_changed",
+    "on_median_filter_selected_changed",
+    "on_median_filter_value_changed",
+    "on_gaussian_filter_selected_changed",
+    "on_gaussian_filter_value_changed",
+    "on_opening_selected_changed",
+    "on_opening_value_changed",
+    "on_closing_selected_changed",
+    "on_closing_value_changed",
+    "on_size_selected_changed",
+    "on_size_height_value_changed",
+    "on_size_width_value_changed",
+    "on_size_tolerance_value_changed",
+    "on_background_mode_changed",
+    "mode",
+    "on_background_image_value_changed",
+    "on_background_frame_value_changed"
+};
+#undef QT_MOC_LITERAL
 } // unnamed namespace
 
-template <> constexpr inline auto Mask::qt_create_metaobjectdata<qt_meta_tag_ZN4MaskE_t>()
-{
-    namespace QMC = QtMocConstants;
-    QtMocHelpers::StringRefStorage qt_stringData {
-        "Mask",
-        "mask_to_video_player",
-        "",
-        "QImage",
-        "image",
-        "mask_settings_changed",
-        "MaskConfig",
-        "config",
-        "mask_settings_requested",
-        "on_hue_min_changed",
-        "value",
-        "on_hue_max_changed",
-        "on_saturation_min_changed",
-        "on_saturation_max_changed",
-        "on_value_min_changed",
-        "on_value_max_changed",
-        "on_median_filter_selected_changed",
-        "on_median_filter_value_changed",
-        "on_gaussian_filter_selected_changed",
-        "on_gaussian_filter_value_changed",
-        "on_opening_selected_changed",
-        "on_opening_value_changed",
-        "on_closing_selected_changed",
-        "on_closing_value_changed",
-        "on_size_selected_changed",
-        "on_size_height_value_changed",
-        "on_size_width_value_changed",
-        "on_size_tolerance_value_changed",
-        "on_background_mode_changed",
-        "mode",
-        "on_background_image_value_changed",
-        "on_background_frame_value_changed"
-    };
+Q_CONSTINIT static const uint qt_meta_data_Mask[] = {
 
-    QtMocHelpers::UintData qt_methods {
-        // Signal 'mask_to_video_player'
-        QtMocHelpers::SignalData<void(const QImage &)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { 0x80000000 | 3, 4 },
-        }}),
-        // Signal 'mask_settings_changed'
-        QtMocHelpers::SignalData<void(const MaskConfig &)>(5, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { 0x80000000 | 6, 7 },
-        }}),
-        // Signal 'mask_settings_requested'
-        QtMocHelpers::SignalData<void()>(8, 2, QMC::AccessPublic, QMetaType::Void),
-        // Slot 'on_hue_min_changed'
-        QtMocHelpers::SlotData<void(int)>(9, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_hue_max_changed'
-        QtMocHelpers::SlotData<void(int)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_saturation_min_changed'
-        QtMocHelpers::SlotData<void(int)>(12, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_saturation_max_changed'
-        QtMocHelpers::SlotData<void(int)>(13, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_value_min_changed'
-        QtMocHelpers::SlotData<void(int)>(14, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_value_max_changed'
-        QtMocHelpers::SlotData<void(int)>(15, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_median_filter_selected_changed'
-        QtMocHelpers::SlotData<void(bool)>(16, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 10 },
-        }}),
-        // Slot 'on_median_filter_value_changed'
-        QtMocHelpers::SlotData<void(int)>(17, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_gaussian_filter_selected_changed'
-        QtMocHelpers::SlotData<void(bool)>(18, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 10 },
-        }}),
-        // Slot 'on_gaussian_filter_value_changed'
-        QtMocHelpers::SlotData<void(int)>(19, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_opening_selected_changed'
-        QtMocHelpers::SlotData<void(bool)>(20, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 10 },
-        }}),
-        // Slot 'on_opening_value_changed'
-        QtMocHelpers::SlotData<void(int)>(21, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_closing_selected_changed'
-        QtMocHelpers::SlotData<void(bool)>(22, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 10 },
-        }}),
-        // Slot 'on_closing_value_changed'
-        QtMocHelpers::SlotData<void(int)>(23, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_size_selected_changed'
-        QtMocHelpers::SlotData<void(bool)>(24, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Bool, 10 },
-        }}),
-        // Slot 'on_size_height_value_changed'
-        QtMocHelpers::SlotData<void(int)>(25, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_size_width_value_changed'
-        QtMocHelpers::SlotData<void(int)>(26, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_size_tolerance_value_changed'
-        QtMocHelpers::SlotData<void(int)>(27, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-        // Slot 'on_background_mode_changed'
-        QtMocHelpers::SlotData<void(int)>(28, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 29 },
-        }}),
-        // Slot 'on_background_image_value_changed'
-        QtMocHelpers::SlotData<void(const QString &)>(30, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 10 },
-        }}),
-        // Slot 'on_background_frame_value_changed'
-        QtMocHelpers::SlotData<void(int)>(31, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::Int, 10 },
-        }}),
-    };
-    QtMocHelpers::UintData qt_properties {
-    };
-    QtMocHelpers::UintData qt_enums {
-    };
-    return QtMocHelpers::metaObjectData<Mask, qt_meta_tag_ZN4MaskE_t>(QMC::MetaObjectFlag{}, qt_stringData,
-            qt_methods, qt_properties, qt_enums);
-}
+ // content:
+      10,       // revision
+       0,       // classname
+       0,    0, // classinfo
+      24,   14, // methods
+       0,    0, // properties
+       0,    0, // enums/sets
+       0,    0, // constructors
+       0,       // flags
+       3,       // signalCount
+
+ // signals: name, argc, parameters, tag, flags, initial metatype offsets
+       1,    1,  158,    2, 0x06,    1 /* Public */,
+       4,    1,  161,    2, 0x06,    3 /* Public */,
+       7,    0,  164,    2, 0x06,    5 /* Public */,
+
+ // slots: name, argc, parameters, tag, flags, initial metatype offsets
+       8,    1,  165,    2, 0x0a,    6 /* Public */,
+      10,    1,  168,    2, 0x0a,    8 /* Public */,
+      11,    1,  171,    2, 0x0a,   10 /* Public */,
+      12,    1,  174,    2, 0x0a,   12 /* Public */,
+      13,    1,  177,    2, 0x0a,   14 /* Public */,
+      14,    1,  180,    2, 0x0a,   16 /* Public */,
+      15,    1,  183,    2, 0x0a,   18 /* Public */,
+      16,    1,  186,    2, 0x0a,   20 /* Public */,
+      17,    1,  189,    2, 0x0a,   22 /* Public */,
+      18,    1,  192,    2, 0x0a,   24 /* Public */,
+      19,    1,  195,    2, 0x0a,   26 /* Public */,
+      20,    1,  198,    2, 0x0a,   28 /* Public */,
+      21,    1,  201,    2, 0x0a,   30 /* Public */,
+      22,    1,  204,    2, 0x0a,   32 /* Public */,
+      23,    1,  207,    2, 0x0a,   34 /* Public */,
+      24,    1,  210,    2, 0x0a,   36 /* Public */,
+      25,    1,  213,    2, 0x0a,   38 /* Public */,
+      26,    1,  216,    2, 0x0a,   40 /* Public */,
+      27,    1,  219,    2, 0x0a,   42 /* Public */,
+      29,    1,  222,    2, 0x0a,   44 /* Public */,
+      30,    1,  225,    2, 0x0a,   46 /* Public */,
+
+ // signals: parameters
+    QMetaType::Void, QMetaType::QImage,    3,
+    QMetaType::Void, 0x80000000 | 5,    6,
+    QMetaType::Void,
+
+ // slots: parameters
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Bool,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Bool,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Bool,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Bool,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Bool,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Int,   28,
+    QMetaType::Void, QMetaType::QString,    9,
+    QMetaType::Void, QMetaType::Int,    9,
+
+       0        // eod
+};
+
 Q_CONSTINIT const QMetaObject Mask::staticMetaObject = { {
     QMetaObject::SuperData::link<QObject::staticMetaObject>(),
-    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN4MaskE_t>.stringdata,
-    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN4MaskE_t>.data,
+    qt_meta_stringdata_Mask.offsetsAndSizes,
+    qt_meta_data_Mask,
     qt_static_metacall,
     nullptr,
-    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN4MaskE_t>.metaTypes,
+    qt_incomplete_metaTypeArray<qt_meta_stringdata_Mask_t,
+        // Q_OBJECT / Q_GADGET
+        QtPrivate::TypeAndForceComplete<Mask, std::true_type>,
+        // method 'mask_to_video_player'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QImage &, std::false_type>,
+        // method 'mask_settings_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const MaskConfig &, std::false_type>,
+        // method 'mask_settings_requested'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        // method 'on_hue_min_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_hue_max_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_saturation_min_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_saturation_max_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_value_min_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_value_max_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_median_filter_selected_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<bool, std::false_type>,
+        // method 'on_median_filter_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_gaussian_filter_selected_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<bool, std::false_type>,
+        // method 'on_gaussian_filter_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_opening_selected_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<bool, std::false_type>,
+        // method 'on_opening_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_closing_selected_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<bool, std::false_type>,
+        // method 'on_closing_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_size_selected_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<bool, std::false_type>,
+        // method 'on_size_height_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_size_width_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_size_tolerance_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_background_mode_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_background_image_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        // method 'on_background_frame_value_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>
+    >,
     nullptr
 } };
 
 void Mask::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
-    auto *_t = static_cast<Mask *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
+        auto *_t = static_cast<Mask *>(_o);
+        (void)_t;
         switch (_id) {
-        case 0: _t->mask_to_video_player((*reinterpret_cast<std::add_pointer_t<QImage>>(_a[1]))); break;
-        case 1: _t->mask_settings_changed((*reinterpret_cast<std::add_pointer_t<MaskConfig>>(_a[1]))); break;
+        case 0: _t->mask_to_video_player((*reinterpret_cast< std::add_pointer_t<QImage>>(_a[1]))); break;
+        case 1: _t->mask_settings_changed((*reinterpret_cast< std::add_pointer_t<MaskConfig>>(_a[1]))); break;
         case 2: _t->mask_settings_requested(); break;
-        case 3: _t->on_hue_min_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 4: _t->on_hue_max_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 5: _t->on_saturation_min_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 6: _t->on_saturation_max_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 7: _t->on_value_min_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 8: _t->on_value_max_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 9: _t->on_median_filter_selected_changed((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 10: _t->on_median_filter_value_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 11: _t->on_gaussian_filter_selected_changed((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 12: _t->on_gaussian_filter_value_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 13: _t->on_opening_selected_changed((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 14: _t->on_opening_value_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 15: _t->on_closing_selected_changed((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 16: _t->on_closing_value_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 17: _t->on_size_selected_changed((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 18: _t->on_size_height_value_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 19: _t->on_size_width_value_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 20: _t->on_size_tolerance_value_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 21: _t->on_background_mode_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 22: _t->on_background_image_value_changed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 23: _t->on_background_frame_value_changed((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 3: _t->on_hue_min_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 4: _t->on_hue_max_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 5: _t->on_saturation_min_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 6: _t->on_saturation_max_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 7: _t->on_value_min_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 8: _t->on_value_max_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 9: _t->on_median_filter_selected_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 10: _t->on_median_filter_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 11: _t->on_gaussian_filter_selected_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 12: _t->on_gaussian_filter_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 13: _t->on_opening_selected_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 14: _t->on_opening_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 15: _t->on_closing_selected_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 16: _t->on_closing_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 17: _t->on_size_selected_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 18: _t->on_size_height_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 19: _t->on_size_width_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 20: _t->on_size_tolerance_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 21: _t->on_background_mode_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 22: _t->on_background_image_value_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 23: _t->on_background_frame_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         default: ;
         }
-    }
-    if (_c == QMetaObject::IndexOfMethod) {
-        if (QtMocHelpers::indexOfMethod<void (Mask::*)(const QImage & )>(_a, &Mask::mask_to_video_player, 0))
-            return;
-        if (QtMocHelpers::indexOfMethod<void (Mask::*)(const MaskConfig & )>(_a, &Mask::mask_settings_changed, 1))
-            return;
-        if (QtMocHelpers::indexOfMethod<void (Mask::*)()>(_a, &Mask::mask_settings_requested, 2))
-            return;
+    } else if (_c == QMetaObject::IndexOfMethod) {
+        int *result = reinterpret_cast<int *>(_a[0]);
+        {
+            using _t = void (Mask::*)(const QImage & );
+            if (_t _q_method = &Mask::mask_to_video_player; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 0;
+                return;
+            }
+        }
+        {
+            using _t = void (Mask::*)(const MaskConfig & );
+            if (_t _q_method = &Mask::mask_settings_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 1;
+                return;
+            }
+        }
+        {
+            using _t = void (Mask::*)();
+            if (_t _q_method = &Mask::mask_settings_requested; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
+                *result = 2;
+                return;
+            }
+        }
     }
 }
 
@@ -235,7 +352,7 @@ const QMetaObject *Mask::metaObject() const
 void *Mask::qt_metacast(const char *_clname)
 {
     if (!_clname) return nullptr;
-    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN4MaskE_t>.strings))
+    if (!strcmp(_clname, qt_meta_stringdata_Mask.stringdata0))
         return static_cast<void*>(this);
     return QObject::qt_metacast(_clname);
 }
@@ -249,8 +366,7 @@ int Mask::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
         if (_id < 24)
             qt_static_metacall(this, _c, _id, _a);
         _id -= 24;
-    }
-    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+    } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
         if (_id < 24)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
         _id -= 24;
@@ -261,13 +377,15 @@ int Mask::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 // SIGNAL 0
 void Mask::mask_to_video_player(const QImage & _t1)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1);
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
+    QMetaObject::activate(this, &staticMetaObject, 0, _a);
 }
 
 // SIGNAL 1
 void Mask::mask_settings_changed(const MaskConfig & _t1)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1);
+    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
+    QMetaObject::activate(this, &staticMetaObject, 1, _a);
 }
 
 // SIGNAL 2
@@ -276,3 +394,4 @@ void Mask::mask_settings_requested()
     QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
 }
 QT_WARNING_POP
+QT_END_MOC_NAMESPACE
