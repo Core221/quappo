@@ -1,5 +1,5 @@
 #pragma once
-#include <QString>
+#include <string>
 
 struct MaskConfig
 {
@@ -30,6 +30,6 @@ struct MaskConfig
     int size_tolerance_ = 0;
 
     int background_mode_ = 0;
-    QString background_image_path_;
+    std::string background_image_path_;
     int background_frame_ = 0;
 };

@@ -9,7 +9,6 @@
 #include <memory>
 #include "../../../include/quappo/video_player.hpp"
 #include <QtCore/qmetatype.h>
-#include <QtCore/QList>
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'video_player.hpp' doesn't include <QObject>."
 #elif Q_MOC_OUTPUT_REVISION != 68
@@ -54,11 +53,11 @@ struct qt_meta_stringdata_VideoPlayer_t {
     char stringdata23[28];
     char stringdata24[16];
     char stringdata25[27];
-    char stringdata26[24];
+    char stringdata26[21];
     char stringdata27[21];
-    char stringdata28[15];
-    char stringdata29[12];
-    char stringdata30[22];
+    char stringdata28[12];
+    char stringdata29[22];
+    char stringdata30[12];
     char stringdata31[5];
     char stringdata32[25];
     char stringdata33[11];
@@ -94,15 +93,15 @@ Q_CONSTINIT static const qt_meta_stringdata_VideoPlayer_t qt_meta_stringdata_Vid
         QT_MOC_LITERAL(383, 27),  // "on_rectangle_button_clicked"
         QT_MOC_LITERAL(411, 15),  // "on_tail_changed"
         QT_MOC_LITERAL(427, 26),  // "on_show_all_button_clicked"
-        QT_MOC_LITERAL(454, 23),  // "on_mask_to_video_player"
-        QT_MOC_LITERAL(478, 20),  // "on_coordinates_ready"
-        QT_MOC_LITERAL(499, 14),  // "QList<QPointF>"
-        QT_MOC_LITERAL(514, 11),  // "coordinates"
-        QT_MOC_LITERAL(526, 21),  // "on_video_path_changed"
-        QT_MOC_LITERAL(548, 4),  // "text"
-        QT_MOC_LITERAL(553, 24),  // "on_mask_settings_changed"
-        QT_MOC_LITERAL(578, 10),  // "MaskConfig"
-        QT_MOC_LITERAL(589, 6)   // "config"
+        QT_MOC_LITERAL(454, 20),  // "on_coordinates_ready"
+        QT_MOC_LITERAL(475, 20),  // "std::vector<QPointF>"
+        QT_MOC_LITERAL(496, 11),  // "coordinates"
+        QT_MOC_LITERAL(508, 21),  // "on_video_path_changed"
+        QT_MOC_LITERAL(530, 11),  // "std::string"
+        QT_MOC_LITERAL(542, 4),  // "text"
+        QT_MOC_LITERAL(547, 24),  // "on_mask_settings_changed"
+        QT_MOC_LITERAL(572, 10),  // "MaskConfig"
+        QT_MOC_LITERAL(583, 6)   // "config"
     },
     "VideoPlayer",
     "coordinates_requested",
@@ -130,11 +129,11 @@ Q_CONSTINIT static const qt_meta_stringdata_VideoPlayer_t qt_meta_stringdata_Vid
     "on_rectangle_button_clicked",
     "on_tail_changed",
     "on_show_all_button_clicked",
-    "on_mask_to_video_player",
     "on_coordinates_ready",
-    "QList<QPointF>",
+    "std::vector<QPointF>",
     "coordinates",
     "on_video_path_changed",
+    "std::string",
     "text",
     "on_mask_settings_changed",
     "MaskConfig",
@@ -149,7 +148,7 @@ Q_CONSTINIT static const uint qt_meta_data_VideoPlayer[] = {
       10,       // revision
        0,       // classname
        0,    0, // classinfo
-      23,   14, // methods
+      22,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -157,31 +156,30 @@ Q_CONSTINIT static const uint qt_meta_data_VideoPlayer[] = {
       10,       // signalCount
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    2,  152,    2, 0x06,    1 /* Public */,
-       5,    1,  157,    2, 0x06,    4 /* Public */,
-       7,    1,  160,    2, 0x06,    6 /* Public */,
-       8,    1,  163,    2, 0x06,    8 /* Public */,
-       9,    1,  166,    2, 0x06,   10 /* Public */,
-      10,    1,  169,    2, 0x06,   12 /* Public */,
-      11,    1,  172,    2, 0x06,   14 /* Public */,
-      13,    1,  175,    2, 0x06,   16 /* Public */,
-      14,    1,  178,    2, 0x06,   18 /* Public */,
-      15,    1,  181,    2, 0x06,   20 /* Public */,
+       1,    2,  146,    2, 0x06,    1 /* Public */,
+       5,    1,  151,    2, 0x06,    4 /* Public */,
+       7,    1,  154,    2, 0x06,    6 /* Public */,
+       8,    1,  157,    2, 0x06,    8 /* Public */,
+       9,    1,  160,    2, 0x06,   10 /* Public */,
+      10,    1,  163,    2, 0x06,   12 /* Public */,
+      11,    1,  166,    2, 0x06,   14 /* Public */,
+      13,    1,  169,    2, 0x06,   16 /* Public */,
+      14,    1,  172,    2, 0x06,   18 /* Public */,
+      15,    1,  175,    2, 0x06,   20 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-      17,    1,  184,    2, 0x0a,   22 /* Public */,
-      18,    0,  187,    2, 0x0a,   24 /* Public */,
-      19,    1,  188,    2, 0x0a,   25 /* Public */,
-      20,    0,  191,    2, 0x0a,   27 /* Public */,
-      21,    1,  192,    2, 0x0a,   28 /* Public */,
-      22,    0,  195,    2, 0x0a,   30 /* Public */,
-      23,    0,  196,    2, 0x0a,   31 /* Public */,
-      24,    1,  197,    2, 0x0a,   32 /* Public */,
-      25,    0,  200,    2, 0x0a,   34 /* Public */,
-      26,    1,  201,    2, 0x0a,   35 /* Public */,
-      27,    1,  204,    2, 0x0a,   37 /* Public */,
-      30,    1,  207,    2, 0x0a,   39 /* Public */,
-      32,    1,  210,    2, 0x0a,   41 /* Public */,
+      17,    1,  178,    2, 0x0a,   22 /* Public */,
+      18,    0,  181,    2, 0x0a,   24 /* Public */,
+      19,    1,  182,    2, 0x0a,   25 /* Public */,
+      20,    0,  185,    2, 0x0a,   27 /* Public */,
+      21,    1,  186,    2, 0x0a,   28 /* Public */,
+      22,    0,  189,    2, 0x0a,   30 /* Public */,
+      23,    0,  190,    2, 0x0a,   31 /* Public */,
+      24,    1,  191,    2, 0x0a,   32 /* Public */,
+      25,    0,  194,    2, 0x0a,   34 /* Public */,
+      26,    1,  195,    2, 0x0a,   35 /* Public */,
+      29,    1,  198,    2, 0x0a,   37 /* Public */,
+      32,    1,  201,    2, 0x0a,   39 /* Public */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::Int, QMetaType::Int,    3,    4,
@@ -205,9 +203,8 @@ Q_CONSTINIT static const uint qt_meta_data_VideoPlayer[] = {
     QMetaType::Void,
     QMetaType::Void, QMetaType::Int,    6,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::QImage,   12,
-    QMetaType::Void, 0x80000000 | 28,   29,
-    QMetaType::Void, QMetaType::QString,   31,
+    QMetaType::Void, 0x80000000 | 27,   28,
+    QMetaType::Void, 0x80000000 | 30,   31,
     QMetaType::Void, 0x80000000 | 33,   34,
 
        0        // eod
@@ -275,15 +272,12 @@ Q_CONSTINIT const QMetaObject VideoPlayer::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'on_show_all_button_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        // method 'on_mask_to_video_player'
-        QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QImage &, std::false_type>,
         // method 'on_coordinates_ready'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QVector<QPointF> &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::vector<QPointF> &, std::false_type>,
         // method 'on_video_path_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'on_mask_settings_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<const MaskConfig &, std::false_type>
@@ -316,22 +310,10 @@ void VideoPlayer::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
         case 16: _t->on_rectangle_button_clicked(); break;
         case 17: _t->on_tail_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 18: _t->on_show_all_button_clicked(); break;
-        case 19: _t->on_mask_to_video_player((*reinterpret_cast< std::add_pointer_t<QImage>>(_a[1]))); break;
-        case 20: _t->on_coordinates_ready((*reinterpret_cast< std::add_pointer_t<QList<QPointF>>>(_a[1]))); break;
-        case 21: _t->on_video_path_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
-        case 22: _t->on_mask_settings_changed((*reinterpret_cast< std::add_pointer_t<MaskConfig>>(_a[1]))); break;
+        case 19: _t->on_coordinates_ready((*reinterpret_cast< std::add_pointer_t<std::vector<QPointF>>>(_a[1]))); break;
+        case 20: _t->on_video_path_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1]))); break;
+        case 21: _t->on_mask_settings_changed((*reinterpret_cast< std::add_pointer_t<MaskConfig>>(_a[1]))); break;
         default: ;
-        }
-    } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        switch (_id) {
-        default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
-        case 20:
-            switch (*reinterpret_cast<int*>(_a[1])) {
-            default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
-            case 0:
-                *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< QList<QPointF> >(); break;
-            }
-            break;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
         int *result = reinterpret_cast<int *>(_a[0]);
@@ -427,13 +409,13 @@ int VideoPlayer::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 23)
+        if (_id < 22)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 23;
+        _id -= 22;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 23)
-            qt_static_metacall(this, _c, _id, _a);
-        _id -= 23;
+        if (_id < 22)
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+        _id -= 22;
     }
     return _id;
 }

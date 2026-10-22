@@ -1,16 +1,16 @@
 #pragma once
 
-#include <QObject>
-#include <QPointF>
-#include <QImage>
-#include <QString>
-#include <QHash>
-#include <QThread>
+#include <iostream>
+#include <map>
+#include <string>
 #include <vector>
 
-#include "quappo/dataset.hpp"
+#include <QObject>
+#include <QThread>
+
+#include "quappo/table/dataset.hpp"
 #include "quappo/video_reader.hpp"
-#include "quappo/mask.hpp"
+#include "quappo/mask/mask.hpp"
 #include "quappo/tracker/base_tracker.hpp"
 #include "quappo/tracker/simple_tracker.hpp"
 
@@ -19,7 +19,7 @@ class TrackerWorker : public QObject
     Q_OBJECT
 
 public:
-    explicit TrackerWorker(const QString& video_path, QObject* parent = nullptr);
+    explicit TrackerWorker(const std::string& video_path, QObject* parent = nullptr);
     
     void start();
     void stop();
@@ -27,8 +27,8 @@ public:
     const std::unique_ptr<BaseTracker>& get_tracker() const;
     void set_tracker(std::unique_ptr<BaseTracker> tracker);
 
-    const QString& get_video_path() const;
-    void set_video_path(const QString& video_path);
+    const std::string& get_video_path() const;
+    void set_video_path(const std::string& video_path);
 
     const Dataset& get_dataset() const;
     Dataset& get_dataset();
@@ -41,7 +41,7 @@ public:
     void set_resume(bool resume);
 
 private:
-    QString video_path_;
+    std::string video_path_;
     Dataset dataset_;
     std::unique_ptr<BaseTracker> tracker_;
     std::unique_ptr<VideoReader> video_reader_;
@@ -56,7 +56,7 @@ private:
     void run();
 
 signals:
-    void coordinate_ready(const QString& video_id, int frame, const QHash<QString, QPointF>& coordinates);
-    void progress_changed(const QString& video_id, double progress);
+    void coordinate_ready(const std::string& video_id, int frame, const std::map<std::string, cv::Point2f>& coordinates);
+    void progress_changed(const std::string& video_id, double progress);
 
 };

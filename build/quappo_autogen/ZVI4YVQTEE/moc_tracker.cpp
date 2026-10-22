@@ -26,38 +26,39 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 namespace {
 struct qt_meta_stringdata_Tracker_t {
-    uint offsetsAndSizes[62];
+    uint offsetsAndSizes[64];
     char stringdata0[8];
     char stringdata1[17];
     char stringdata2[1];
-    char stringdata3[9];
-    char stringdata4[6];
-    char stringdata5[23];
-    char stringdata6[12];
-    char stringdata7[25];
-    char stringdata8[6];
-    char stringdata9[22];
-    char stringdata10[34];
-    char stringdata11[20];
-    char stringdata12[31];
-    char stringdata13[37];
-    char stringdata14[19];
-    char stringdata15[6];
-    char stringdata16[27];
-    char stringdata17[21];
-    char stringdata18[10];
-    char stringdata19[20];
-    char stringdata20[9];
-    char stringdata21[37];
-    char stringdata22[21];
-    char stringdata23[9];
-    char stringdata24[35];
-    char stringdata25[15];
-    char stringdata26[27];
-    char stringdata27[3];
-    char stringdata28[25];
-    char stringdata29[11];
-    char stringdata30[7];
+    char stringdata3[12];
+    char stringdata4[9];
+    char stringdata5[6];
+    char stringdata6[34];
+    char stringdata7[12];
+    char stringdata8[25];
+    char stringdata9[6];
+    char stringdata10[22];
+    char stringdata11[34];
+    char stringdata12[20];
+    char stringdata13[31];
+    char stringdata14[37];
+    char stringdata15[19];
+    char stringdata16[6];
+    char stringdata17[27];
+    char stringdata18[25];
+    char stringdata19[10];
+    char stringdata20[20];
+    char stringdata21[9];
+    char stringdata22[37];
+    char stringdata23[21];
+    char stringdata24[9];
+    char stringdata25[35];
+    char stringdata26[15];
+    char stringdata27[27];
+    char stringdata28[3];
+    char stringdata29[25];
+    char stringdata30[11];
+    char stringdata31[7];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_Tracker_t::offsetsAndSizes) + ofs), len 
@@ -66,41 +67,43 @@ Q_CONSTINIT static const qt_meta_stringdata_Tracker_t qt_meta_stringdata_Tracker
         QT_MOC_LITERAL(0, 7),  // "Tracker"
         QT_MOC_LITERAL(8, 16),  // "coordinate_ready"
         QT_MOC_LITERAL(25, 0),  // ""
-        QT_MOC_LITERAL(26, 8),  // "video_id"
-        QT_MOC_LITERAL(35, 5),  // "frame"
-        QT_MOC_LITERAL(41, 22),  // "QHash<QString,QPointF>"
-        QT_MOC_LITERAL(64, 11),  // "coordinates"
-        QT_MOC_LITERAL(76, 24),  // "tracker_progress_changed"
-        QT_MOC_LITERAL(101, 5),  // "value"
-        QT_MOC_LITERAL(107, 21),  // "tracker_state_changed"
-        QT_MOC_LITERAL(129, 33),  // "tracker_requests_datasets_cha..."
-        QT_MOC_LITERAL(163, 19),  // "all_videos_selected"
-        QT_MOC_LITERAL(183, 30),  // "on_all_videos_selected_changed"
-        QT_MOC_LITERAL(214, 36),  // "on_start_stop_tracker_button_..."
-        QT_MOC_LITERAL(251, 18),  // "on_tracker_changed"
-        QT_MOC_LITERAL(270, 5),  // "index"
-        QT_MOC_LITERAL(276, 26),  // "on_sample_id_table_changed"
-        QT_MOC_LITERAL(303, 20),  // "std::vector<QString>"
-        QT_MOC_LITERAL(324, 9),  // "sample_id"
-        QT_MOC_LITERAL(334, 19),  // "on_progress_changed"
-        QT_MOC_LITERAL(354, 8),  // "progress"
-        QT_MOC_LITERAL(363, 36),  // "on_table_datasets_to_tracker_..."
-        QT_MOC_LITERAL(400, 20),  // "std::vector<Dataset>"
-        QT_MOC_LITERAL(421, 8),  // "datasets"
-        QT_MOC_LITERAL(430, 34),  // "on_start_tracking_at_frame_ch..."
-        QT_MOC_LITERAL(465, 14),  // "starting_frame"
-        QT_MOC_LITERAL(480, 26),  // "on_dataset_cleared_changed"
-        QT_MOC_LITERAL(507, 2),  // "id"
-        QT_MOC_LITERAL(510, 24),  // "on_mask_settings_changed"
-        QT_MOC_LITERAL(535, 10),  // "MaskConfig"
-        QT_MOC_LITERAL(546, 6)   // "config"
+        QT_MOC_LITERAL(26, 11),  // "std::string"
+        QT_MOC_LITERAL(38, 8),  // "video_id"
+        QT_MOC_LITERAL(47, 5),  // "frame"
+        QT_MOC_LITERAL(53, 33),  // "std::map<std::string,cv::Poin..."
+        QT_MOC_LITERAL(87, 11),  // "coordinates"
+        QT_MOC_LITERAL(99, 24),  // "tracker_progress_changed"
+        QT_MOC_LITERAL(124, 5),  // "value"
+        QT_MOC_LITERAL(130, 21),  // "tracker_state_changed"
+        QT_MOC_LITERAL(152, 33),  // "tracker_requests_datasets_cha..."
+        QT_MOC_LITERAL(186, 19),  // "all_videos_selected"
+        QT_MOC_LITERAL(206, 30),  // "on_all_videos_selected_changed"
+        QT_MOC_LITERAL(237, 36),  // "on_start_stop_tracker_button_..."
+        QT_MOC_LITERAL(274, 18),  // "on_tracker_changed"
+        QT_MOC_LITERAL(293, 5),  // "index"
+        QT_MOC_LITERAL(299, 26),  // "on_sample_id_table_changed"
+        QT_MOC_LITERAL(326, 24),  // "std::vector<std::string>"
+        QT_MOC_LITERAL(351, 9),  // "sample_id"
+        QT_MOC_LITERAL(361, 19),  // "on_progress_changed"
+        QT_MOC_LITERAL(381, 8),  // "progress"
+        QT_MOC_LITERAL(390, 36),  // "on_table_datasets_to_tracker_..."
+        QT_MOC_LITERAL(427, 20),  // "std::vector<Dataset>"
+        QT_MOC_LITERAL(448, 8),  // "datasets"
+        QT_MOC_LITERAL(457, 34),  // "on_start_tracking_at_frame_ch..."
+        QT_MOC_LITERAL(492, 14),  // "starting_frame"
+        QT_MOC_LITERAL(507, 26),  // "on_dataset_cleared_changed"
+        QT_MOC_LITERAL(534, 2),  // "id"
+        QT_MOC_LITERAL(537, 24),  // "on_mask_settings_changed"
+        QT_MOC_LITERAL(562, 10),  // "MaskConfig"
+        QT_MOC_LITERAL(573, 6)   // "config"
     },
     "Tracker",
     "coordinate_ready",
     "",
+    "std::string",
     "video_id",
     "frame",
-    "QHash<QString,QPointF>",
+    "std::map<std::string,cv::Point2f>",
     "coordinates",
     "tracker_progress_changed",
     "value",
@@ -112,7 +115,7 @@ Q_CONSTINIT static const qt_meta_stringdata_Tracker_t qt_meta_stringdata_Tracker
     "on_tracker_changed",
     "index",
     "on_sample_id_table_changed",
-    "std::vector<QString>",
+    "std::vector<std::string>",
     "sample_id",
     "on_progress_changed",
     "progress",
@@ -145,37 +148,37 @@ Q_CONSTINIT static const uint qt_meta_data_Tracker[] = {
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
        1,    3,   92,    2, 0x06,    1 /* Public */,
-       7,    1,   99,    2, 0x06,    5 /* Public */,
-       9,    1,  102,    2, 0x06,    7 /* Public */,
-      10,    1,  105,    2, 0x06,    9 /* Public */,
+       8,    1,   99,    2, 0x06,    5 /* Public */,
+      10,    1,  102,    2, 0x06,    7 /* Public */,
+      11,    1,  105,    2, 0x06,    9 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-      12,    1,  108,    2, 0x0a,   11 /* Public */,
-      13,    0,  111,    2, 0x0a,   13 /* Public */,
-      14,    1,  112,    2, 0x0a,   14 /* Public */,
-      16,    2,  115,    2, 0x0a,   16 /* Public */,
-      19,    2,  120,    2, 0x0a,   19 /* Public */,
-      21,    1,  125,    2, 0x0a,   22 /* Public */,
-      24,    2,  128,    2, 0x0a,   24 /* Public */,
-      26,    1,  133,    2, 0x0a,   27 /* Public */,
-      28,    1,  136,    2, 0x0a,   29 /* Public */,
+      13,    1,  108,    2, 0x0a,   11 /* Public */,
+      14,    0,  111,    2, 0x0a,   13 /* Public */,
+      15,    1,  112,    2, 0x0a,   14 /* Public */,
+      17,    2,  115,    2, 0x0a,   16 /* Public */,
+      20,    2,  120,    2, 0x0a,   19 /* Public */,
+      22,    1,  125,    2, 0x0a,   22 /* Public */,
+      25,    2,  128,    2, 0x0a,   24 /* Public */,
+      27,    1,  133,    2, 0x0a,   27 /* Public */,
+      29,    1,  136,    2, 0x0a,   29 /* Public */,
 
  // signals: parameters
-    QMetaType::Void, QMetaType::QString, QMetaType::Int, 0x80000000 | 5,    3,    4,    6,
-    QMetaType::Void, QMetaType::Int,    8,
-    QMetaType::Void, QMetaType::Bool,    8,
-    QMetaType::Void, QMetaType::Bool,   11,
+    QMetaType::Void, 0x80000000 | 3, QMetaType::Int, 0x80000000 | 6,    4,    5,    7,
+    QMetaType::Void, QMetaType::Int,    9,
+    QMetaType::Void, QMetaType::Bool,    9,
+    QMetaType::Void, QMetaType::Bool,   12,
 
  // slots: parameters
-    QMetaType::Void, QMetaType::Bool,    8,
+    QMetaType::Void, QMetaType::Bool,    9,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   15,
-    QMetaType::Void, QMetaType::QString, 0x80000000 | 17,    3,   18,
-    QMetaType::Void, QMetaType::QString, QMetaType::Double,    3,   20,
-    QMetaType::Void, 0x80000000 | 22,   23,
-    QMetaType::Void, QMetaType::QString, QMetaType::Int,    3,   25,
-    QMetaType::Void, QMetaType::QString,   27,
-    QMetaType::Void, 0x80000000 | 29,   30,
+    QMetaType::Void, QMetaType::Int,   16,
+    QMetaType::Void, 0x80000000 | 3, 0x80000000 | 18,    4,   19,
+    QMetaType::Void, 0x80000000 | 3, QMetaType::Double,    4,   21,
+    QMetaType::Void, 0x80000000 | 23,   24,
+    QMetaType::Void, 0x80000000 | 3, QMetaType::Int,    4,   26,
+    QMetaType::Void, 0x80000000 | 3,   28,
+    QMetaType::Void, 0x80000000 | 30,   31,
 
        0        // eod
 };
@@ -191,9 +194,9 @@ Q_CONSTINIT const QMetaObject Tracker::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<Tracker, std::true_type>,
         // method 'coordinate_ready'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QHash<QString,QPointF> &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::map<std::string,cv::Point2f> &, std::false_type>,
         // method 'tracker_progress_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
@@ -213,22 +216,22 @@ Q_CONSTINIT const QMetaObject Tracker::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'on_sample_id_table_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const std::vector<QString> &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::vector<std::string> &, std::false_type>,
         // method 'on_progress_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         QtPrivate::TypeAndForceComplete<double, std::false_type>,
         // method 'on_table_datasets_to_tracker_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<const std::vector<Dataset> &, std::false_type>,
         // method 'on_start_tracking_at_frame_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<QString, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'on_dataset_cleared_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'on_mask_settings_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<const MaskConfig &, std::false_type>
@@ -242,25 +245,25 @@ void Tracker::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         auto *_t = static_cast<Tracker *>(_o);
         (void)_t;
         switch (_id) {
-        case 0: _t->coordinate_ready((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QHash<QString,QPointF>>>(_a[3]))); break;
+        case 0: _t->coordinate_ready((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<std::map<std::string,cv::Point2f>>>(_a[3]))); break;
         case 1: _t->tracker_progress_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 2: _t->tracker_state_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
         case 3: _t->tracker_requests_datasets_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
         case 4: _t->on_all_videos_selected_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
         case 5: _t->on_start_stop_tracker_button_clicked(); break;
         case 6: _t->on_tracker_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 7: _t->on_sample_id_table_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<std::vector<QString>>>(_a[2]))); break;
-        case 8: _t->on_progress_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<double>>(_a[2]))); break;
+        case 7: _t->on_sample_id_table_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<std::vector<std::string>>>(_a[2]))); break;
+        case 8: _t->on_progress_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<double>>(_a[2]))); break;
         case 9: _t->on_table_datasets_to_tracker_changed((*reinterpret_cast< std::add_pointer_t<std::vector<Dataset>>>(_a[1]))); break;
-        case 10: _t->on_start_tracking_at_frame_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
-        case 11: _t->on_dataset_cleared_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 10: _t->on_start_tracking_at_frame_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
+        case 11: _t->on_dataset_cleared_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1]))); break;
         case 12: _t->on_mask_settings_changed((*reinterpret_cast< std::add_pointer_t<MaskConfig>>(_a[1]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
         int *result = reinterpret_cast<int *>(_a[0]);
         {
-            using _t = void (Tracker::*)(const QString & , int , const QHash<QString,QPointF> & );
+            using _t = void (Tracker::*)(const std::string & , int , const std::map<std::string,cv::Point2f> & );
             if (_t _q_method = &Tracker::coordinate_ready; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 0;
                 return;
@@ -321,7 +324,7 @@ int Tracker::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 }
 
 // SIGNAL 0
-void Tracker::coordinate_ready(const QString & _t1, int _t2, const QHash<QString,QPointF> & _t3)
+void Tracker::coordinate_ready(const std::string & _t1, int _t2, const std::map<std::string,cv::Point2f> & _t3)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t3))) };
     QMetaObject::activate(this, &staticMetaObject, 0, _a);

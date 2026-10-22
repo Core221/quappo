@@ -1,4 +1,4 @@
-#include "quappo/mask.hpp"
+#include "quappo/mask/mask.hpp"
 
 Mask::Mask(const MaskConfig& config, QObject* parent): 
     QObject(parent),
@@ -132,7 +132,7 @@ void Mask::on_background_mode_changed(int mode)
     emit mask_settings_changed(config_);
 }
 
-void Mask::on_background_image_value_changed(const QString& value)
+void Mask::on_background_image_value_changed(const std::string& value)
 {
     config_.background_image_path_ = value;
     emit mask_settings_changed(config_);

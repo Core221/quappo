@@ -1,5 +1,5 @@
 #include "quappo/tracker/simple_tracker.hpp"
-#include <iostream>
+
 
 SimpleTracker::SimpleTracker():
     SimpleTracker(MaskConfig{})
@@ -14,7 +14,7 @@ SimpleTracker::SimpleTracker(const MaskConfig& config):
 }
 
 
-QHash<QString, QPointF> SimpleTracker::track(const cv::Mat& video_frame, size_t current_position, const Dataset& dataset)
+std::map<std::string, cv::Point2f> SimpleTracker::track(const cv::Mat& video_frame, size_t current_position, const Dataset& dataset)
 {
     //Get tracking object count
     const std::vector<Sample>& samples = dataset.get_samples();
@@ -38,23 +38,15 @@ QHash<QString, QPointF> SimpleTracker::track(const cv::Mat& video_frame, size_t 
     }
 
     //Don't overwrite points set by the user
-    QHash<QString, QPointF> result;
+    std::map<std::string, cv::Point2f> result;
     for (size_t i = 0; i < samples.size(); i++) {
         if (samples[i].get_manually_set(current_position)){
-            new_positions[i] = cv::Point2f(samples[i].get_coordinate(current_position).x(), samples[i].get_coordinate(current_position).y());
+            result[samples[i].get_id()] = samples[i].get_coordinate(current_position);
             continue;
         }
-        result.insert(samples[i].get_id(), QPointF(new_positions[i].x, new_positions[i].y));
+        result[samples[i].get_id()] = new_positions[i];
     }
 
-    if(current_position < 1){
-        for (auto it = result.constBegin(); it != result.constEnd(); ++it) {
-            std::cout << "Key: " << it.key().toStdString()
-              << ", X: " << it.value().x()
-              << ", Y: " << it.value().y()
-              << std::endl;
-        }
-    }
     last_positions_ = new_positions;
     
     return result;
@@ -66,7 +58,6 @@ std::vector<cv::Point2f> SimpleTracker::get_initial_object_position(size_t N, co
     std::vector<cv::Point2f> coordinates(N, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN())); 
 
     if (contours.empty()) {
-        std::cout << "Initial Contours not found" << std::endl;
         return coordinates;
     }
 
@@ -101,7 +92,6 @@ std::vector<cv::Point2f> SimpleTracker::closest_proximity(size_t N, const std::v
     std::vector<cv::Point2f> coordinates(N, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()));
 
     if(contours.empty()) {  //Case no contours found -> all NaN
-        std::cout << "No contours found" << std::endl;
         return coordinates;
     }
 

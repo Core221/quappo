@@ -1,5 +1,4 @@
 #include "quappo/video_reader.hpp"
-#include <iostream>
 
 VideoReader::VideoReader(QObject* parent): 
 QObject(parent),
@@ -7,10 +6,12 @@ video_loaded_(false)
 {
 }
 
-bool VideoReader::load_video(const QString& video_path)
+bool VideoReader::load_video(const std::string& video_path)
 {
-    if (!cap_.open(video_path.toStdString()))
+    if (!cap_.open(video_path))
+    {
         return false;
+    }
     video_loaded_ = cap_.isOpened();
     return video_loaded_;
 }

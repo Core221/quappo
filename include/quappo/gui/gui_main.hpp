@@ -12,6 +12,7 @@
 #include <QAction>
 #include <QMenu>
 
+#include <opencv2/core.hpp>
 #include "quappo/gui/editable_header.hpp"
 #include "ui_gui_main.h"
 
@@ -40,8 +41,8 @@ protected:
     void keyPressEvent(QKeyEvent* event) override;
 
 signals:
-    void video_folder_changed(const QString& text);
-    void video_path_changed(const QString& text);
+    void video_folder_changed(const std::string& text);
+    void video_path_changed(const std::string& text);
     void all_videos_selected_changed(bool value);
 
     void reset_button_clicked();
@@ -58,16 +59,16 @@ signals:
     void tail_changed(int value);
     void show_all_button_clicked();
 
-    void video_display_label_right_clicked(const QString& sample_id, const int current_frame, const QPointF& point);
+    void video_display_label_right_clicked(const std::string& sample_id, const int current_frame, const cv::Point2f& point);
 
-    void sample_id_changed(int index, const QString& id);
+    void sample_id_changed(int index, const std::string& id);
     void clear_csv_button_changed();
-    void load_csv_button_changed(const QString& text);
-    void save_csv_button_changed(const QString& text);
+    void load_csv_button_changed(const std::string& text);
+    void save_csv_button_changed(const std::string& text);
 
-    void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
-    void start_tracking_at_frame_changed(QString video_id, int starting_frame);
-    void make_coordinates_manually(const QHash<QString, QVector<int>>& frames);
+    void clear_table_cells_changed(const std::map<std::string, std::vector<int>>& frames);
+    void start_tracking_at_frame_changed(const std::string& video_id, int starting_frame);
+    void make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);
 
 
 
@@ -125,7 +126,7 @@ public slots:
     void on_mask_frame_ready(const QImage& image);
     void on_tracker_progress_changed(int value);
     void on_save_csv_status_changed(bool value);
-    void on_skip_to_missing_frame(const QString& sample_id, int frame);
+    void on_skip_to_missing_frame(const std::string& sample_id, int frame);
     void on_tracker_state_changed(bool value);
     void on_tail_changed(int value);
     void on_video_player_state_changed(bool state);

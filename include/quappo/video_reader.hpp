@@ -1,10 +1,12 @@
 #pragma once
 
+#include <iostream>
+#include <string>
+#include <opencv2/opencv.hpp>
+
 #include <QObject>
 #include <QTimer>
-#include <QString>
-#include <QImage>
-#include <opencv2/opencv.hpp>
+
 
 class VideoReader : public QObject
 {
@@ -13,7 +15,7 @@ class VideoReader : public QObject
 public:
     explicit VideoReader(QObject* parent = nullptr);
 
-    bool load_video(const QString& video_path);
+    bool load_video(const std::string& video_path);
     cv::Mat get_next_frame();
     void skip_frame();
     cv::Mat seek_frame(int value);

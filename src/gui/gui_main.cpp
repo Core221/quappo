@@ -70,8 +70,8 @@ void GuiMain::init_video_path()
     int index = ui->video_combo_box->currentIndex();
     if (index < 0)
         return;
-    emit video_folder_changed(ui->video_folder_edit->text());
-    emit video_path_changed(ui->video_combo_box->itemData(index).toString());
+    emit video_folder_changed(ui->video_folder_edit->text().toStdString());
+    emit video_path_changed(ui->video_combo_box->itemData(index).toString().toStdString());
 }
 
 
@@ -82,7 +82,7 @@ void GuiMain::find_videos(){
     QString folder = ui->video_folder_edit->text();
     QDir dir(folder);
 
-    emit video_folder_changed(folder);
+    emit video_folder_changed(folder.toStdString());
     ui->video_combo_box->clear();
     QStringList filters;
     filters << "*.mp4" << "*.avi" << "*.mkv" << "*.mov";
@@ -112,8 +112,7 @@ void GuiMain::on_video_combo_box_currentIndexChanged(int index)
 {
     if (index < 0)
         return;
-    QString video_path = ui->video_combo_box->itemData(index).toString();
-    emit video_path_changed(video_path);
+    emit video_path_changed(ui->video_combo_box->itemData(index).toString().toStdString());
 }
 
 void GuiMain::on_all_videos_checkbox_stateChanged(int state)
@@ -203,7 +202,7 @@ void GuiMain::on_load_csv_button_clicked()
     QString file_name = QFileDialog::getOpenFileName(this, "Load CSV",default_path,"CSV-Dateien (*.csv)");
     if (!file_name.isEmpty())
     {
-        emit load_csv_button_changed(file_name);
+        emit load_csv_button_changed(file_name.toStdString());
     }
 }
 
@@ -225,7 +224,7 @@ void GuiMain::on_save_csv_button_clicked()
         if (file.open(QIODevice::WriteOnly | QIODevice::Text))
         {
             file.close();
-            emit save_csv_button_changed(file_name);
+            emit save_csv_button_changed(file_name.toStdString());
         }
     }
 }
@@ -259,7 +258,7 @@ void GuiMain::on_show_all_button_clicked()
 
 void GuiMain::on_start_tracking_at_frame_edit_textChanged(const QString& text)
 {
-    emit start_tracking_at_frame_changed(ui->video_combo_box->currentData().toString(), text.toInt());
+    emit start_tracking_at_frame_changed(ui->video_combo_box->currentData().toString().toStdString(), text.toInt());
 }
 
 void GuiMain::save_settings()
@@ -402,7 +401,7 @@ void GuiMain::on_tracker_progress_changed(int value)
 
 void GuiMain::on_sample_id_changed(int index, const QString& id)
 {
-    emit sample_id_changed(index, id);
+    emit sample_id_changed(index, id.toStdString());
 }
 
 void GuiMain::on_save_csv_status_changed(bool value)
@@ -472,11 +471,11 @@ void GuiMain::on_video_display_label_right_clicked(const int index_id, const QPo
     if (current_frame + 1 < model->rowCount()){
         ui->table_view->setCurrentIndex(model->index(current_frame + 1, sample_index));
     }
-    emit video_display_label_right_clicked(sample_id, current_frame, point);
+    emit video_display_label_right_clicked(sample_id.toStdString(), current_frame, cv::Point2f(static_cast<float>(point.x()), static_cast<float>(point.y())));
     emit seek_frame(current_frame+1);
 }
 
-void GuiMain::on_skip_to_missing_frame(const QString& sample_id, int frame)
+void GuiMain::on_skip_to_missing_frame(const std::string& sample_id, int frame)
 {
     const QAbstractItemModel* model = ui->table_view->model();
     if (model == nullptr)
@@ -484,7 +483,7 @@ void GuiMain::on_skip_to_missing_frame(const QString& sample_id, int frame)
 
     for (int column = 2; column < model->columnCount(); ++column)
     {
-        if (model->headerData(column, Qt::Horizontal, Qt::DisplayRole).toString() == sample_id)
+        if (model->headerData(column, Qt::Horizontal, Qt::DisplayRole).toString().toStdString() == sample_id)
         {
             const QModelIndex index = model->index(frame, column);
             ui->table_view->setCurrentIndex(index);
@@ -510,16 +509,16 @@ void GuiMain::keyPressEvent(QKeyEvent* event)
 void GuiMain::clear_cells()
 {
     const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();
-    QHash<QString, QVector<int>> selected_frames;
+    std::map<std::string, std::vector<int>> selected_frames;
     for (const QModelIndex& index : indexes)
     {
         if (index.column() < 2){
             continue;
         }
-        const QString sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString();
-        selected_frames[sample_id].push_back(index.row());
+        const std::string sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString().toStdString();
+        selected_frames[sample_id].emplace_back(index.row());
     }
-    if (!selected_frames.isEmpty()){
+    if (!selected_frames.empty()){
         emit clear_table_cells_changed(selected_frames);
     }
 }
@@ -578,16 +577,16 @@ void GuiMain::show_table_context_menu(const QPoint& pos)
     } 
     else if (selected_action == write_protected_action) {
         const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();
-        QHash<QString, QVector<int>> selected_frames;
+        std::map<std::string, std::vector<int>> selected_frames;
         for (const QModelIndex& index : indexes)
         {
             if (index.column() < 2){
                 continue;
             }
-            const QString sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString();
+            const std::string sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString().toStdString();
             selected_frames[sample_id].push_back(index.row());
         }
-        if (!selected_frames.isEmpty()){
+        if (!selected_frames.empty()){
             emit make_coordinates_manually(selected_frames);
         }
 

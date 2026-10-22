@@ -1,10 +1,10 @@
-#include "quappo/dataset.hpp"
+#include "quappo/table/dataset.hpp"
 
 Dataset::Dataset()
 {
 }
 
-Dataset::Dataset(const QString& id): 
+Dataset::Dataset(const std::string& id): 
     id_(id)
 {
 }
@@ -15,7 +15,7 @@ Dataset::Dataset(std::size_t size):
 {
 }
 
-Dataset::Dataset(const QString& id, std::size_t size): 
+Dataset::Dataset(const std::string& id, std::size_t size): 
     samples_(size),
     times_(size),
     id_(id)
@@ -27,12 +27,12 @@ std::size_t Dataset::size() const
     return samples_.size();
 }
 
-const QString& Dataset::get_id() const
+const std::string& Dataset::get_id() const
 {
     return id_;
 }
 
-void Dataset::set_id(const QString& id)
+void Dataset::set_id(const std::string& id)
 {
     id_ = id;
 }
@@ -47,40 +47,32 @@ void Dataset::set_size(std::size_t size)
     }
 }
 
-QHash<QString, QPointF> Dataset::get_coordinate(int frame) const
+std::map<std::string, cv::Point2f> Dataset::get_coordinate(int frame) const
 {
-    QHash<QString, QPointF> result;
-    result.reserve(samples_.size());
-
+    std::map<std::string, cv::Point2f> result;
     for (const Sample& sample : samples_)
     {
-        result.insert(sample.get_id(), sample.get_coordinate(frame));
+        result[sample.get_id()] = sample.get_coordinate(frame);
     }
-
     return result;
 }
 
-QHash<QString, std::vector<QPointF>> Dataset::get_coordinates(const std::vector<int>& frames) const
+std::map<std::string, std::vector<cv::Point2f>> Dataset::get_coordinates(const std::vector<int>& frames) const
 {
-    QHash<QString, std::vector<QPointF>> result;
-    result.reserve(samples_.size());
-
+    std::map<std::string, std::vector<cv::Point2f>> result;
     for (const Sample& sample : samples_)
     {
-        result.insert(sample.get_id(), sample.get_coordinates(frames));
+        result[sample.get_id()] = sample.get_coordinates(frames);
     }
-
     return result;
 }
 
-std::vector<QPointF> Dataset::get_coordinate_points(const std::vector<int>& frames) const
+std::vector<cv::Point2f> Dataset::get_coordinate_points(const std::vector<int>& frames) const
 {
-    std::vector<QPointF> result;
-    result.reserve(samples_.size()*frames.size());
-
+    std::vector<cv::Point2f> result;
     for (const Sample& sample : samples_)
     {
-        std::vector<QPointF> coordinates = sample.get_coordinates(frames);
+        std::vector<cv::Point2f> coordinates = sample.get_coordinates(frames);
         result.insert(result.end(), std::make_move_iterator(coordinates.begin()), std::make_move_iterator(coordinates.end()));
     }
     return result;
@@ -88,7 +80,7 @@ std::vector<QPointF> Dataset::get_coordinate_points(const std::vector<int>& fram
 
 
 
-QPointF Dataset::get_coordinate_from_sample(QString id, int frame) const
+cv::Point2f Dataset::get_coordinate_from_sample(const std::string& id, int frame) const
 {
     for (const Sample& sample : samples_)
     {
@@ -97,10 +89,10 @@ QPointF Dataset::get_coordinate_from_sample(QString id, int frame) const
             return sample.get_coordinate(frame);
         }
     }
-    return QPointF();
+    return cv::Point2f();
 }
 
-std::vector<QPointF> Dataset::get_coordinates_from_sample(QString id, const std::vector<int>& frames) const
+std::vector<cv::Point2f> Dataset::get_coordinates_from_sample(const std::string& id, const std::vector<int>& frames) const
 {
     for (const Sample& sample : samples_)
     {
@@ -112,7 +104,7 @@ std::vector<QPointF> Dataset::get_coordinates_from_sample(QString id, const std:
     return {};
 }
 
-void Dataset::add_coordinate(QString id, int frame, QPointF coordinates)
+void Dataset::add_coordinate(const std::string& id, int frame, const cv::Point2f& coordinates)
 {
     for (Sample& sample : samples_)
     {
@@ -129,7 +121,7 @@ void Dataset::add_coordinate(QString id, int frame, QPointF coordinates)
     samples_.push_back(sample);
 }
 
-void Dataset::add_coordinate(QString id, int frame, QPointF coordinates, bool manually_set)
+void Dataset::add_coordinate(const std::string& id, int frame, const cv::Point2f& coordinates, bool manually_set)
 {
     for (Sample& sample : samples_)
     {
@@ -146,7 +138,7 @@ void Dataset::add_coordinate(QString id, int frame, QPointF coordinates, bool ma
     samples_.push_back(sample);
 }
 
-void Dataset::add_coordinates(QString id, std::vector<int> frames, std::vector<QPointF> coordinates)
+void Dataset::add_coordinates(const std::string& id, const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates)
 {
     for (Sample& sample : samples_)
     {
@@ -163,7 +155,7 @@ void Dataset::add_coordinates(QString id, std::vector<int> frames, std::vector<Q
     samples_.push_back(sample);
 }
 
-void Dataset::add_coordinates(QString id, std::vector<int> frames, std::vector<QPointF> coordinates, std::vector<bool> manually_set)
+void Dataset::add_coordinates(const std::string& id, const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set)
 {
     for (Sample& sample : samples_)
     {
@@ -180,39 +172,39 @@ void Dataset::add_coordinates(QString id, std::vector<int> frames, std::vector<Q
     samples_.push_back(sample);
 }
 
-void Dataset::add_coordinate(QHash<QString, QPointF> coordinates, int frame)
+void Dataset::add_coordinate(const std::map<std::string, cv::Point2f>& coordinates, int frame)
 {
-    for (auto it = coordinates.constBegin(); it != coordinates.constEnd(); ++it)
+    for(const std::pair<const std::string, cv::Point2f>& pair: coordinates)
     {
-        add_coordinate(it.key(), frame, it.value());
+        add_coordinate(pair.first, frame, pair.second);
     }
 }
 
-void Dataset::add_coordinate(QHash<QString, QPointF> coordinates, int frame, bool manually_set)
+void Dataset::add_coordinate(const std::map<std::string, cv::Point2f>& coordinates, int frame, bool manually_set)
 {
-    for (auto it = coordinates.constBegin(); it != coordinates.constEnd(); ++it)
+    for(const std::pair<const std::string, cv::Point2f>& pair: coordinates)
     {
-        add_coordinate(it.key(), frame, it.value(), manually_set);
+        add_coordinate(pair.first, frame, pair.second, manually_set);
     }
 }
 
-void Dataset::add_coordinate(QHash<QString, std::vector<QPointF>> coordinates, std::vector<int> frames)
+void Dataset::add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames)
 {
-    for (auto it = coordinates.constBegin(); it != coordinates.constEnd(); ++it)
+    for(const std::pair<const std::string, std::vector<cv::Point2f>>& pair: coordinates)
     {
-        add_coordinates(it.key(), frames, it.value());
+        add_coordinates(pair.first, frames, pair.second);
     }
 }
 
-void Dataset::add_coordinate(QHash<QString, std::vector<QPointF>> coordinates, std::vector<int> frames, std::vector<bool> manually_set)
+void Dataset::add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames, const std::vector<bool>& manually_set)
 {
-    for (auto it = coordinates.constBegin(); it != coordinates.constEnd(); ++it)
+    for(const std::pair<const std::string, std::vector<cv::Point2f>>& pair: coordinates)
     {
-        add_coordinates(it.key(), frames, it.value(), manually_set);
+        add_coordinates(pair.first, frames, pair.second, manually_set);
     }
 }
 
-Sample* Dataset::get_sample(QString id)
+Sample* Dataset::get_sample(const std::string& id)
 {
     for (Sample& sample : samples_)
     {
@@ -224,7 +216,7 @@ Sample* Dataset::get_sample(QString id)
     return nullptr;
 }
 
-void Dataset::add_sample(QString id)
+void Dataset::add_sample(const std::string& id)
 {
     samples_.emplace_back(id);
 }
@@ -271,9 +263,9 @@ std::vector<double>& Dataset::get_times()
     return times_;
 }
 
-std::vector<QString> Dataset::get_sample_ids()
+std::vector<std::string> Dataset::get_sample_ids()
 {
-    std::vector<QString> sample_ids;
+    std::vector<std::string> sample_ids;
     sample_ids.reserve(samples_.size());
     for (const Sample& sample : samples_)
     {
@@ -282,9 +274,9 @@ std::vector<QString> Dataset::get_sample_ids()
     return sample_ids;
 }
 
-const std::vector<QString> Dataset::get_sample_ids() const
+const std::vector<std::string>& Dataset::get_sample_ids() const
 {
-    std::vector<QString> sample_ids;
+    std::vector<std::string> sample_ids;
     sample_ids.reserve(samples_.size());
     for (const Sample& sample : samples_)
     {
@@ -294,11 +286,11 @@ const std::vector<QString> Dataset::get_sample_ids() const
 }
 
 
-void Dataset::set_sample_ids(std::vector<QString> sample_ids)
+void Dataset::set_sample_ids(std::vector<std::string> sample_ids)
 {
     samples_.clear();
     samples_.reserve(sample_ids.size());
-    for (const QString& id : sample_ids)
+    for (const std::string& id : sample_ids)
     {
         samples_.emplace_back(id);
     }

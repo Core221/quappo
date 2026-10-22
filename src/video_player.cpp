@@ -81,7 +81,7 @@ void VideoPlayer::playback_step()
     emit current_time_changed(current_time_);
 }
 
-void VideoPlayer::on_video_path_changed(const QString& text)
+void VideoPlayer::on_video_path_changed(const std::string& text)
 {
     bool success = video_reader_->load_video(text);
     if(success){
@@ -199,25 +199,19 @@ void VideoPlayer::on_show_all_button_clicked()
     emit tail_changed(total_frames_);
 }
 
-void VideoPlayer::on_mask_to_video_player(const QImage& image)
-{
-    mask_frame_ = image;
-    if(!is_playing_){
-        emit mask_frame_ready(mask_frame_);
-    }
-}
 
-void VideoPlayer::on_coordinates_ready(const QVector<QPointF>& coordinates)
+void VideoPlayer::on_coordinates_ready(const std::vector<QPointF>& coordinates)
 {
     if(video_frame_.isNull()){
         return;
     }
     QPainter painter(&video_frame_);
     painter.setPen(QPen(Qt::red, 3));
-    painter.drawPoints(coordinates);
+    painter.drawPoints(coordinates.data(), static_cast<int>(coordinates.size()));
     if (!is_playing_){
         emit video_frame_ready(video_frame_);
     }
+
 }
 
 void VideoPlayer::on_mask_settings_changed(const MaskConfig& config)

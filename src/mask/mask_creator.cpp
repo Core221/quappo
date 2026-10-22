@@ -1,5 +1,5 @@
-#include "quappo/mask_creator.hpp"
-#include <iostream>
+#include "quappo/mask/mask_creator.hpp"
+
 
 MaskCreator::MaskCreator(const MaskConfig& config): 
 config_(config)

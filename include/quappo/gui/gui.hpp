@@ -1,5 +1,9 @@
 #pragma once
 
+#include <string>
+#include <map>
+#include <opencv2/opencv.hpp>
+
 #include <QObject>
 #include <QDebug>
 #include <QApplication>
@@ -28,12 +32,10 @@ private:
     
 
 signals:
-    //OTHER
-    void seek_frame(int value);
 
     //GUI MAIN
-    void video_folder_changed(const QString& text);
-    void video_path_changed(const QString& text);
+    /*void video_folder_changed(const std::string& text);
+    void video_path_changed(const std::string& text);
     void all_videos_selected_changed(bool value);
     void reset_button_clicked();
     void skip_frames(int value);
@@ -44,14 +46,37 @@ signals:
     void tracker_changed(int index);
     void tail_changed(int value);
     void show_all_button_clicked();
-    void video_display_label_right_clicked(const QString& sample_id, const int current_frame, const QPointF& point);
-    void sample_id_changed(int index, const QString& id);
+    void video_display_label_right_clicked(const std::string& sample_id, const int current_frame, const cv::Point2f& point);
+    void sample_id_changed(int index, const std::string& id);
     void clear_csv_button_changed();
-    void load_csv_button_changed(const QString& text);
-    void save_csv_button_changed(const QString& text);
-    void start_tracking_at_frame_changed(QString video_id, int starting_frame);
+    void load_csv_button_changed(const std::string& text);
+    void save_csv_button_changed(const std::string& text);
+    void start_tracking_at_frame_changed(std::string video_id, int starting_frame);
     void video_player_state_changed(bool state);
-    void make_coordinates_manually(const QHash<QString, QVector<int>>& frames);
+    void make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);*/
+
+    void video_folder_changed(const std::string& text);
+    void video_path_changed(const std::string& text);
+    void all_videos_selected_changed(bool value);
+    void reset_button_clicked();
+    void skip_frames(int value);
+    void seek_frame(int value);
+    void play_pause_button_clicked();
+    void playback_speed_changed(double value);
+    void mask_settings_button_clicked();
+    void skip_to_missing_frame_button_clicked();
+    void start_stop_tracker_button_clicked();
+    void tracker_changed(int index);
+    void tail_changed(int value);
+    void show_all_button_clicked();
+    void video_display_label_right_clicked(const std::string& sample_id, const int current_frame, const cv::Point2f& point);
+    void sample_id_changed(int index, const std::string& id);
+    void clear_csv_button_changed();
+    void load_csv_button_changed(const std::string& text);
+    void save_csv_button_changed(const std::string& text);
+    void clear_table_cells_changed(const std::map<std::string, std::vector<int>>& frames);
+    void start_tracking_at_frame_changed(const std::string& video_id, int starting_frame);
+    void make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);
 
     //GUI MASK
     void hue_min_changed(int value);
@@ -73,7 +98,7 @@ signals:
     void size_width_value_changed(int value);
     void size_tolerance_value_changed(int value);
     void background_mode_changed(int mode);
-    void background_image_value_changed(const QString& value);
+    void background_image_value_changed(const std::string& value);
     void background_frame_value_changed(int value);
     void pipette_button_clicked();
     void rectangle_button_clicked();    
@@ -87,10 +112,10 @@ signals:
     void mask_frame_ready(const QImage& image);
     void tracker_progress_changed(int value);
     void save_csv_status_changed(bool value);
-    void skip_to_missing_frame(const QString& sample_id, int frame);
-    void clear_table_cells_changed(const QHash<QString, QVector<int>>& frames);
+    void skip_to_missing_frame(const std::string& sample_id, int frame);
     void mask_settings_requested();
     void tracker_state_changed(bool value);
+    void video_player_state_changed(bool state);
 
     
 

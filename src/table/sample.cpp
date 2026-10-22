@@ -1,24 +1,23 @@
-#include "quappo/sample.hpp"
+#include "quappo/table/sample.hpp"
 
-#include <iostream>
 
 Sample::Sample()
 {
 }
 
-Sample::Sample(const QString& id): 
+Sample::Sample(const std::string& id): 
     id_(id)
 {
 }
 
-Sample::Sample(const QString& id, std::size_t size): 
+Sample::Sample(const std::string& id, std::size_t size): 
     id_(id),
     coordinates_(size),
     manually_set_(size)
 {
 }
 
-void Sample::add_coordinate(int frame, const QPointF& coordinate, bool manually_set)
+void Sample::add_coordinate(int frame, const cv::Point2f& coordinate, bool manually_set)
 {
     if (frame >= static_cast<int>(coordinates_.size()))
     {
@@ -32,7 +31,7 @@ void Sample::add_coordinate(int frame, const QPointF& coordinate, bool manually_
     manually_set_[frame] = manually_set;
 }
 
-void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<QPointF>& coordinates)
+void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates)
 {
     for (size_t i = 0; i < frames.size(); i++)
     {
@@ -40,7 +39,7 @@ void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<Q
     }
 }
 
-void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<QPointF>& coordinates, const std::vector<bool>& manually_set)
+void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set)
 {
     for (size_t i = 0; i < frames.size(); i++)
     {
@@ -48,14 +47,14 @@ void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<Q
     }
 }
 
-const QPointF& Sample::get_coordinate(int frame) const
+const cv::Point2f& Sample::get_coordinate(int frame) const
 {
     return coordinates_.at(frame);
 }
 
-std::vector<QPointF> Sample::get_coordinates(const std::vector<int>& frames) const
+std::vector<cv::Point2f> Sample::get_coordinates(const std::vector<int>& frames) const
 {
-    std::vector<QPointF> result;
+    std::vector<cv::Point2f> result;
     for (int frame : frames)
     {
         result.push_back(coordinates_.at(frame));
@@ -82,12 +81,12 @@ std::vector<bool> Sample::get_manually_set(const std::vector<int>& frames) const
     return result;
 }
 
-void Sample::set_id(const QString& id)
+void Sample::set_id(const std::string& id)
 {
     id_ = id;
 }
 
-const QString& Sample::get_id() const
+const std::string& Sample::get_id() const
 {
     return id_;
 }

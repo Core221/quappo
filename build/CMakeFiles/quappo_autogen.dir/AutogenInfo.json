@@ -182,18 +182,6 @@
 	"HEADERS" : 
 	[
 		[
-			"/home/pudlowski/quappo/include/quappo/dataset.hpp",
-			"MU",
-			"S4VJALERI2/moc_dataset.cpp",
-			null
-		],
-		[
-			"/home/pudlowski/quappo/include/quappo/dataset_io.hpp",
-			"MU",
-			"S4VJALERI2/moc_dataset_io.cpp",
-			null
-		],
-		[
 			"/home/pudlowski/quappo/include/quappo/gui/editable_header.hpp",
 			"MU",
 			"B7GDYFEOWJ/moc_editable_header.cpp",
@@ -242,33 +230,45 @@
 			null
 		],
 		[
-			"/home/pudlowski/quappo/include/quappo/mask.hpp",
+			"/home/pudlowski/quappo/include/quappo/mask/mask.hpp",
 			"MU",
-			"S4VJALERI2/moc_mask.cpp",
+			"EDKDHLST3T/moc_mask.cpp",
 			null
 		],
 		[
-			"/home/pudlowski/quappo/include/quappo/mask_config.hpp",
+			"/home/pudlowski/quappo/include/quappo/mask/mask_config.hpp",
 			"MU",
-			"S4VJALERI2/moc_mask_config.cpp",
+			"EDKDHLST3T/moc_mask_config.cpp",
 			null
 		],
 		[
-			"/home/pudlowski/quappo/include/quappo/mask_creator.hpp",
+			"/home/pudlowski/quappo/include/quappo/mask/mask_creator.hpp",
 			"MU",
-			"S4VJALERI2/moc_mask_creator.cpp",
+			"EDKDHLST3T/moc_mask_creator.cpp",
 			null
 		],
 		[
-			"/home/pudlowski/quappo/include/quappo/sample.hpp",
+			"/home/pudlowski/quappo/include/quappo/table/dataset.hpp",
 			"MU",
-			"S4VJALERI2/moc_sample.cpp",
+			"7TB23D6U2E/moc_dataset.cpp",
 			null
 		],
 		[
-			"/home/pudlowski/quappo/include/quappo/table.hpp",
+			"/home/pudlowski/quappo/include/quappo/table/dataset_io.hpp",
 			"MU",
-			"S4VJALERI2/moc_table.cpp",
+			"7TB23D6U2E/moc_dataset_io.cpp",
+			null
+		],
+		[
+			"/home/pudlowski/quappo/include/quappo/table/sample.hpp",
+			"MU",
+			"7TB23D6U2E/moc_sample.cpp",
+			null
+		],
+		[
+			"/home/pudlowski/quappo/include/quappo/table/table.hpp",
+			"MU",
+			"7TB23D6U2E/moc_table.cpp",
 			null
 		],
 		[
@@ -367,8 +367,6 @@
 	"SETTINGS_FILE" : "/home/pudlowski/quappo/build/CMakeFiles/quappo_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
-		[ "/home/pudlowski/quappo/src/dataset.cpp", "MU", null ],
-		[ "/home/pudlowski/quappo/src/dataset_io.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/editable_header.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/gui.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/gui_main.cpp", "MU", null ],
@@ -377,10 +375,12 @@
 		[ "/home/pudlowski/quappo/src/gui/splash_screen.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/zoom_label.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/main.cpp", "MU", null ],
-		[ "/home/pudlowski/quappo/src/mask.cpp", "MU", null ],
-		[ "/home/pudlowski/quappo/src/mask_creator.cpp", "MU", null ],
-		[ "/home/pudlowski/quappo/src/sample.cpp", "MU", null ],
-		[ "/home/pudlowski/quappo/src/table.cpp", "MU", null ],
+		[ "/home/pudlowski/quappo/src/mask/mask.cpp", "MU", null ],
+		[ "/home/pudlowski/quappo/src/mask/mask_creator.cpp", "MU", null ],
+		[ "/home/pudlowski/quappo/src/table/dataset.cpp", "MU", null ],
+		[ "/home/pudlowski/quappo/src/table/dataset_io.cpp", "MU", null ],
+		[ "/home/pudlowski/quappo/src/table/sample.cpp", "MU", null ],
+		[ "/home/pudlowski/quappo/src/table/table.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/tracker/simple_tracker.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/tracker/tracker.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/tracker/tracker_worker.cpp", "MU", null ],

@@ -1,9 +1,10 @@
 #pragma once
 
+#include <iostream>
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp>
 
-#include "quappo/mask_config.hpp"
+#include "quappo/mask/mask_config.hpp"
 
 class MaskCreator
 {

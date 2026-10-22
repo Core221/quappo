@@ -248,54 +248,6 @@ quappo_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/quappo_autogen/mocs_compilation.cpp.s
 .PHONY : quappo_autogen/mocs_compilation.cpp.s
 
-src/dataset.o: src/dataset.cpp.o
-.PHONY : src/dataset.o
-
-# target to build an object file
-src/dataset.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/dataset.cpp.o
-.PHONY : src/dataset.cpp.o
-
-src/dataset.i: src/dataset.cpp.i
-.PHONY : src/dataset.i
-
-# target to preprocess a source file
-src/dataset.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/dataset.cpp.i
-.PHONY : src/dataset.cpp.i
-
-src/dataset.s: src/dataset.cpp.s
-.PHONY : src/dataset.s
-
-# target to generate assembly for a file
-src/dataset.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/dataset.cpp.s
-.PHONY : src/dataset.cpp.s
-
-src/dataset_io.o: src/dataset_io.cpp.o
-.PHONY : src/dataset_io.o
-
-# target to build an object file
-src/dataset_io.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/dataset_io.cpp.o
-.PHONY : src/dataset_io.cpp.o
-
-src/dataset_io.i: src/dataset_io.cpp.i
-.PHONY : src/dataset_io.i
-
-# target to preprocess a source file
-src/dataset_io.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/dataset_io.cpp.i
-.PHONY : src/dataset_io.cpp.i
-
-src/dataset_io.s: src/dataset_io.cpp.s
-.PHONY : src/dataset_io.s
-
-# target to generate assembly for a file
-src/dataset_io.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/dataset_io.cpp.s
-.PHONY : src/dataset_io.cpp.s
-
 src/gui/editable_header.o: src/gui/editable_header.cpp.o
 .PHONY : src/gui/editable_header.o
 
@@ -488,101 +440,149 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
-src/mask.o: src/mask.cpp.o
-.PHONY : src/mask.o
+src/mask/mask.o: src/mask/mask.cpp.o
+.PHONY : src/mask/mask.o
 
 # target to build an object file
-src/mask.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask.cpp.o
-.PHONY : src/mask.cpp.o
+src/mask/mask.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask/mask.cpp.o
+.PHONY : src/mask/mask.cpp.o
 
-src/mask.i: src/mask.cpp.i
-.PHONY : src/mask.i
+src/mask/mask.i: src/mask/mask.cpp.i
+.PHONY : src/mask/mask.i
 
 # target to preprocess a source file
-src/mask.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask.cpp.i
-.PHONY : src/mask.cpp.i
+src/mask/mask.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask/mask.cpp.i
+.PHONY : src/mask/mask.cpp.i
 
-src/mask.s: src/mask.cpp.s
-.PHONY : src/mask.s
+src/mask/mask.s: src/mask/mask.cpp.s
+.PHONY : src/mask/mask.s
 
 # target to generate assembly for a file
-src/mask.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask.cpp.s
-.PHONY : src/mask.cpp.s
+src/mask/mask.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask/mask.cpp.s
+.PHONY : src/mask/mask.cpp.s
 
-src/mask_creator.o: src/mask_creator.cpp.o
-.PHONY : src/mask_creator.o
+src/mask/mask_creator.o: src/mask/mask_creator.cpp.o
+.PHONY : src/mask/mask_creator.o
 
 # target to build an object file
-src/mask_creator.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask_creator.cpp.o
-.PHONY : src/mask_creator.cpp.o
+src/mask/mask_creator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o
+.PHONY : src/mask/mask_creator.cpp.o
 
-src/mask_creator.i: src/mask_creator.cpp.i
-.PHONY : src/mask_creator.i
+src/mask/mask_creator.i: src/mask/mask_creator.cpp.i
+.PHONY : src/mask/mask_creator.i
 
 # target to preprocess a source file
-src/mask_creator.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask_creator.cpp.i
-.PHONY : src/mask_creator.cpp.i
+src/mask/mask_creator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.i
+.PHONY : src/mask/mask_creator.cpp.i
 
-src/mask_creator.s: src/mask_creator.cpp.s
-.PHONY : src/mask_creator.s
+src/mask/mask_creator.s: src/mask/mask_creator.cpp.s
+.PHONY : src/mask/mask_creator.s
 
 # target to generate assembly for a file
-src/mask_creator.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask_creator.cpp.s
-.PHONY : src/mask_creator.cpp.s
+src/mask/mask_creator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.s
+.PHONY : src/mask/mask_creator.cpp.s
 
-src/sample.o: src/sample.cpp.o
-.PHONY : src/sample.o
+src/table/dataset.o: src/table/dataset.cpp.o
+.PHONY : src/table/dataset.o
 
 # target to build an object file
-src/sample.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/sample.cpp.o
-.PHONY : src/sample.cpp.o
+src/table/dataset.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/dataset.cpp.o
+.PHONY : src/table/dataset.cpp.o
 
-src/sample.i: src/sample.cpp.i
-.PHONY : src/sample.i
+src/table/dataset.i: src/table/dataset.cpp.i
+.PHONY : src/table/dataset.i
 
 # target to preprocess a source file
-src/sample.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/sample.cpp.i
-.PHONY : src/sample.cpp.i
+src/table/dataset.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/dataset.cpp.i
+.PHONY : src/table/dataset.cpp.i
 
-src/sample.s: src/sample.cpp.s
-.PHONY : src/sample.s
+src/table/dataset.s: src/table/dataset.cpp.s
+.PHONY : src/table/dataset.s
 
 # target to generate assembly for a file
-src/sample.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/sample.cpp.s
-.PHONY : src/sample.cpp.s
+src/table/dataset.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/dataset.cpp.s
+.PHONY : src/table/dataset.cpp.s
 
-src/table.o: src/table.cpp.o
-.PHONY : src/table.o
+src/table/dataset_io.o: src/table/dataset_io.cpp.o
+.PHONY : src/table/dataset_io.o
 
 # target to build an object file
-src/table.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table.cpp.o
-.PHONY : src/table.cpp.o
+src/table/dataset_io.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o
+.PHONY : src/table/dataset_io.cpp.o
 
-src/table.i: src/table.cpp.i
-.PHONY : src/table.i
+src/table/dataset_io.i: src/table/dataset_io.cpp.i
+.PHONY : src/table/dataset_io.i
 
 # target to preprocess a source file
-src/table.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table.cpp.i
-.PHONY : src/table.cpp.i
+src/table/dataset_io.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/dataset_io.cpp.i
+.PHONY : src/table/dataset_io.cpp.i
 
-src/table.s: src/table.cpp.s
-.PHONY : src/table.s
+src/table/dataset_io.s: src/table/dataset_io.cpp.s
+.PHONY : src/table/dataset_io.s
 
 # target to generate assembly for a file
-src/table.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table.cpp.s
-.PHONY : src/table.cpp.s
+src/table/dataset_io.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/dataset_io.cpp.s
+.PHONY : src/table/dataset_io.cpp.s
+
+src/table/sample.o: src/table/sample.cpp.o
+.PHONY : src/table/sample.o
+
+# target to build an object file
+src/table/sample.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/sample.cpp.o
+.PHONY : src/table/sample.cpp.o
+
+src/table/sample.i: src/table/sample.cpp.i
+.PHONY : src/table/sample.i
+
+# target to preprocess a source file
+src/table/sample.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/sample.cpp.i
+.PHONY : src/table/sample.cpp.i
+
+src/table/sample.s: src/table/sample.cpp.s
+.PHONY : src/table/sample.s
+
+# target to generate assembly for a file
+src/table/sample.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/sample.cpp.s
+.PHONY : src/table/sample.cpp.s
+
+src/table/table.o: src/table/table.cpp.o
+.PHONY : src/table/table.o
+
+# target to build an object file
+src/table/table.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/table.cpp.o
+.PHONY : src/table/table.cpp.o
+
+src/table/table.i: src/table/table.cpp.i
+.PHONY : src/table/table.i
+
+# target to preprocess a source file
+src/table/table.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/table.cpp.i
+.PHONY : src/table/table.cpp.i
+
+src/table/table.s: src/table/table.cpp.s
+.PHONY : src/table/table.s
+
+# target to generate assembly for a file
+src/table/table.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/table/table.cpp.s
+.PHONY : src/table/table.cpp.s
 
 src/tracker/simple_tracker.o: src/tracker/simple_tracker.cpp.o
 .PHONY : src/tracker/simple_tracker.o
@@ -725,12 +725,6 @@ help:
 	@echo "... quappo_autogen/mocs_compilation.o"
 	@echo "... quappo_autogen/mocs_compilation.i"
 	@echo "... quappo_autogen/mocs_compilation.s"
-	@echo "... src/dataset.o"
-	@echo "... src/dataset.i"
-	@echo "... src/dataset.s"
-	@echo "... src/dataset_io.o"
-	@echo "... src/dataset_io.i"
-	@echo "... src/dataset_io.s"
 	@echo "... src/gui/editable_header.o"
 	@echo "... src/gui/editable_header.i"
 	@echo "... src/gui/editable_header.s"
@@ -755,18 +749,24 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
-	@echo "... src/mask.o"
-	@echo "... src/mask.i"
-	@echo "... src/mask.s"
-	@echo "... src/mask_creator.o"
-	@echo "... src/mask_creator.i"
-	@echo "... src/mask_creator.s"
-	@echo "... src/sample.o"
-	@echo "... src/sample.i"
-	@echo "... src/sample.s"
-	@echo "... src/table.o"
-	@echo "... src/table.i"
-	@echo "... src/table.s"
+	@echo "... src/mask/mask.o"
+	@echo "... src/mask/mask.i"
+	@echo "... src/mask/mask.s"
+	@echo "... src/mask/mask_creator.o"
+	@echo "... src/mask/mask_creator.i"
+	@echo "... src/mask/mask_creator.s"
+	@echo "... src/table/dataset.o"
+	@echo "... src/table/dataset.i"
+	@echo "... src/table/dataset.s"
+	@echo "... src/table/dataset_io.o"
+	@echo "... src/table/dataset_io.i"
+	@echo "... src/table/dataset_io.s"
+	@echo "... src/table/sample.o"
+	@echo "... src/table/sample.i"
+	@echo "... src/table/sample.s"
+	@echo "... src/table/table.o"
+	@echo "... src/table/table.i"
+	@echo "... src/table/table.s"
 	@echo "... src/tracker/simple_tracker.o"
 	@echo "... src/tracker/simple_tracker.i"
 	@echo "... src/tracker/simple_tracker.s"

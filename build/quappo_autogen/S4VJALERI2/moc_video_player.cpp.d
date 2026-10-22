@@ -1,7 +1,7 @@
 /home/pudlowski/quappo/build/quappo_autogen/S4VJALERI2/moc_video_player.cpp: /home/pudlowski/quappo/include/quappo/video_player.hpp \
   /home/pudlowski/quappo/build/quappo_autogen/moc_predefs.h \
-  /home/pudlowski/quappo/include/quappo/mask_config.hpp \
-  /home/pudlowski/quappo/include/quappo/mask_creator.hpp \
+  /home/pudlowski/quappo/include/quappo/mask/mask_config.hpp \
+  /home/pudlowski/quappo/include/quappo/mask/mask_creator.hpp \
   /home/pudlowski/quappo/include/quappo/video_reader.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
@@ -426,8 +426,6 @@
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QElapsedTimer \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QPointF \
-  /usr/include/x86_64-linux-gnu/qt6/QtCore/QQueue \
-  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qanystringview.h \
@@ -478,7 +476,6 @@
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qpair.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qprocessordetection.h \
-  /usr/include/x86_64-linux-gnu/qt6/QtCore/qqueue.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qrect.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qrefcount.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopedpointer.h \

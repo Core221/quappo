@@ -1,5 +1,4 @@
 #include "quappo/tracker/tracker.hpp"
-#include <iostream>
 
 Tracker::Tracker(QObject* parent): 
     QObject(parent),
@@ -39,7 +38,7 @@ void Tracker::on_tracker_changed(int index)
     tracker_type_ = index;
 }
 
-void Tracker::on_sample_id_table_changed(const QString& video_id, const std::vector<QString>& sample_ids)
+void Tracker::on_sample_id_table_changed(const std::string& video_id, const std::vector<std::string>& sample_ids)
 {
     TrackerWorker* worker = get_tracker_worker(video_id);
     if(worker != nullptr){
@@ -47,14 +46,14 @@ void Tracker::on_sample_id_table_changed(const QString& video_id, const std::vec
     }
 }
 
-void Tracker::on_progress_changed(const QString& video_id, double progress)
+void Tracker::on_progress_changed(const std::string& video_id, double progress)
 {
     double total_progress = 0.0;
     if(all_videos_selected_){
         progress_workers_[video_id] = progress;
-        for (QHash<QString, double>::const_iterator it = progress_workers_.cbegin(); it != progress_workers_.cend(); it++)
+        for(const std::pair<const std::string, double>& pair: progress_workers_)
         {
-            total_progress += it.value();
+            total_progress += pair.second;
         }
         emit tracker_progress_changed(static_cast<int>((total_progress / progress_workers_.size())*100));
     }else
@@ -110,7 +109,7 @@ void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& d
 }
 
 
-TrackerWorker* Tracker::get_tracker_worker(const QString& id)
+TrackerWorker* Tracker::get_tracker_worker(const std::string& id)
 {
     for (const auto& worker : tracker_workers_) {
         if (worker->get_video_path() == id) return worker.get();
@@ -118,7 +117,7 @@ TrackerWorker* Tracker::get_tracker_worker(const QString& id)
     return nullptr;
 }
 
-void Tracker::on_start_tracking_at_frame_changed(QString video_id, int starting_point)
+void Tracker::on_start_tracking_at_frame_changed(const std::string& video_id, int starting_point)
 {
     std::cout << "Other starting point received" << starting_point << std::endl;
     start_tracking_at_ = starting_point;
@@ -129,7 +128,7 @@ void Tracker::on_start_tracking_at_frame_changed(QString video_id, int starting_
     }
 }
 
-void Tracker::on_dataset_cleared_changed(const QString& video_id)
+void Tracker::on_dataset_cleared_changed(const std::string& video_id)
 {
     std::cout << "Dataset cleard received" << std::endl;
     TrackerWorker* worker = get_tracker_worker(video_id);

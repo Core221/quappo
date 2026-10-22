@@ -1,8 +1,7 @@
-#include <iostream>
 #include "quappo/tracker/tracker_worker.hpp"
 
 
-TrackerWorker::TrackerWorker(const QString& video_path, QObject* parent):
+TrackerWorker::TrackerWorker(const std::string& video_path, QObject* parent):
     QObject(parent),
     video_path_(video_path),
     tracker_(nullptr),
@@ -29,7 +28,7 @@ void TrackerWorker::run()
     for(size_t frame_index = current_point_; frame_index < total_frames && is_running_; frame_index++)
     {
         cv::Mat frame = video_reader_->get_next_frame(); 
-        QHash<QString, QPointF> coordinates = tracker_->track(frame, frame_index, dataset_);
+        std::map<std::string, cv::Point2f> coordinates = tracker_->track(frame, frame_index, dataset_);
         emit coordinate_ready(video_path_, static_cast<int>(frame_index), coordinates);
         emit progress_changed(video_path_, static_cast<double>(frame_index + 1) / static_cast<double>(total_frames));
         current_point_++;
@@ -58,12 +57,12 @@ void TrackerWorker::stop()
 }
 
 
-const QString& TrackerWorker::get_video_path() const
+const std::string& TrackerWorker::get_video_path() const
 {
     return video_path_;
 }
 
-void TrackerWorker::set_video_path(const QString& video_path)
+void TrackerWorker::set_video_path(const std::string& video_path)
 {
     video_path_ = video_path;
 }

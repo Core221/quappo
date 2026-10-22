@@ -1,0 +1,39 @@
+#pragma once
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <opencv2/opencv.hpp>
+
+class Sample
+{
+public:
+    Sample();
+    Sample(const std::string& id);
+    Sample(const std::string& id, std::size_t size);
+
+    void add_coordinate(int frame, const cv::Point2f& coordinate, bool manually_set=false);
+    void add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates);
+    void add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set);
+
+    const cv::Point2f& get_coordinate(int frame) const;
+    std::vector<cv::Point2f> get_coordinates(const std::vector<int>& frames) const;
+
+    void set_manually(int frame, bool state);
+    bool get_manually_set(int frame) const;
+    std::vector<bool> get_manually_set(const std::vector<int>& frames) const;
+
+    void set_id(const std::string& id);
+    const std::string& get_id() const;
+
+    void set_size(std::size_t size);
+    std::size_t size() const;
+
+        
+
+
+private:
+    std::string id_;
+    std::vector<cv::Point2f> coordinates_;
+    std::vector<bool> manually_set_;
+};

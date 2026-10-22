@@ -47,19 +47,19 @@
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 109,
+				"line" : 112,
 				"parent" : 0
 			},
 			{
 				"command" : 2,
 				"file" : 0,
-				"line" : 84,
+				"line" : 87,
 				"parent" : 0
 			},
 			{
 				"command" : 2,
 				"file" : 0,
-				"line" : 101,
+				"line" : 104,
 				"parent" : 0
 			},
 			{
@@ -145,13 +145,13 @@
 			{
 				"command" : 10,
 				"file" : 0,
-				"line" : 91,
+				"line" : 94,
 				"parent" : 0
 			},
 			{
 				"command" : 10,
 				"file" : 0,
-				"line" : 97,
+				"line" : 100,
 				"parent" : 0
 			}
 		]
@@ -717,37 +717,37 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/mask.cpp",
+			"path" : "src/mask/mask.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/mask_creator.cpp",
+			"path" : "src/mask/mask_creator.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/dataset.cpp",
+			"path" : "src/table/dataset.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/table.cpp",
+			"path" : "src/table/table.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/sample.cpp",
+			"path" : "src/table/sample.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/dataset_io.cpp",
+			"path" : "src/table/dataset_io.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
@@ -827,37 +827,37 @@
 		},
 		{
 			"backtrace" : 1,
-			"path" : "include/quappo/mask.hpp",
+			"path" : "include/quappo/mask/mask.hpp",
 			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 1,
-			"path" : "include/quappo/mask_creator.hpp",
+			"path" : "include/quappo/mask/mask_creator.hpp",
 			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 1,
-			"path" : "include/quappo/mask_config.hpp",
+			"path" : "include/quappo/mask/mask_config.hpp",
 			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 1,
-			"path" : "include/quappo/dataset.hpp",
+			"path" : "include/quappo/table/dataset.hpp",
 			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 1,
-			"path" : "include/quappo/table.hpp",
+			"path" : "include/quappo/table/table.hpp",
 			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 1,
-			"path" : "include/quappo/sample.hpp",
+			"path" : "include/quappo/table/sample.hpp",
 			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 1,
-			"path" : "include/quappo/dataset_io.hpp",
+			"path" : "include/quappo/table/dataset_io.hpp",
 			"sourceGroupIndex" : 1
 		},
 		{

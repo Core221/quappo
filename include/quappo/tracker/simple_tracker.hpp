@@ -1,18 +1,19 @@
 #pragma once
 
+#include <iostream>
 #include <opencv2/opencv.hpp>
 #include <vector>
-#include <QString>
+#include <map>
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp>
 //#include <opencv2/geometry/2d.hpp>
-#include <QPointF>
-#include <QImage>
+#include <string>
+#include <iostream>
 
 #include "quappo/tracker/base_tracker.hpp"
-#include "quappo/mask_creator.hpp"
-#include "quappo/mask_config.hpp"
-#include "quappo/dataset.hpp"
+#include "quappo/mask/mask_creator.hpp"
+#include "quappo/mask/mask_config.hpp"
+#include "quappo/table/dataset.hpp"
 
 class SimpleTracker : public BaseTracker
 {
@@ -20,7 +21,7 @@ public:
     explicit SimpleTracker();
     explicit SimpleTracker(const MaskConfig& config);
 
-    QHash<QString, QPointF> track(const cv::Mat& video_frame, size_t current_position, const Dataset& dataset) override;
+    std::map<std::string, cv::Point2f> track(const cv::Mat& video_frame, size_t current_position, const Dataset& dataset) override;
 
 private:
     MaskCreator mask_creator_;

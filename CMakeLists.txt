@@ -32,12 +32,14 @@ add_executable(quappo #WIN32
   src/main.cpp
   src/video_player.cpp
   src/video_reader.cpp
-  src/mask.cpp
-  src/mask_creator.cpp
-  src/dataset.cpp
-  src/table.cpp
-  src/sample.cpp
-  src/dataset_io.cpp
+  
+  src/mask/mask.cpp
+  src/mask/mask_creator.cpp
+
+  src/table/dataset.cpp
+  src/table/table.cpp
+  src/table/sample.cpp
+  src/table/dataset_io.cpp
 
   src/gui/gui.cpp
   src/gui/gui_main.cpp
@@ -54,13 +56,14 @@ add_executable(quappo #WIN32
   include/quappo/main.hpp
   include/quappo/video_player.hpp
   include/quappo/video_reader.hpp
-  include/quappo/mask.hpp
-  include/quappo/mask_creator.hpp
-  include/quappo/mask_config.hpp
-  include/quappo/dataset.hpp
-  include/quappo/table.hpp
-  include/quappo/sample.hpp
-  include/quappo/dataset_io.hpp
+  include/quappo/mask/mask.hpp
+  include/quappo/mask/mask_creator.hpp
+  include/quappo/mask/mask_config.hpp
+
+  include/quappo/table/dataset.hpp
+  include/quappo/table/table.hpp
+  include/quappo/table/sample.hpp
+  include/quappo/table/dataset_io.hpp
 
   include/quappo/gui/gui.hpp
   include/quappo/gui/gui_main.hpp

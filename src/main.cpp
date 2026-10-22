@@ -1,5 +1,4 @@
 #include "quappo/main.hpp"
-#include <iostream>
 
 Main::Main(QObject* parent): QObject(parent)
 {
@@ -40,7 +39,6 @@ Main::~Main()
 
 void Main::connect_components(){
     connect(tracker_, &Tracker::coordinate_ready, table_, &Table::on_coordinate_ready);
-    connect(mask_, &Mask::mask_to_video_player, video_player_, &VideoPlayer::on_mask_to_video_player);
     connect(video_player_, &VideoPlayer::coordinates_requested, table_, &Table::on_coordinates_requested);
     connect(table_, &Table::coordinates_ready, video_player_, &VideoPlayer::on_coordinates_ready);
     connect(video_player_, &VideoPlayer::current_frame_changed, gui_, &Gui::current_frame_changed);

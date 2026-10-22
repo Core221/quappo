@@ -139,89 +139,89 @@ CMakeFiles/quappo.dir/src/video_reader.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/video_reader.cpp.s"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/video_reader.cpp -o CMakeFiles/quappo.dir/src/video_reader.cpp.s
 
-CMakeFiles/quappo.dir/src/mask.cpp.o: CMakeFiles/quappo.dir/flags.make
-CMakeFiles/quappo.dir/src/mask.cpp.o: /home/pudlowski/quappo/src/mask.cpp
-CMakeFiles/quappo.dir/src/mask.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/quappo.dir/src/mask.cpp.o"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/mask.cpp.o -MF CMakeFiles/quappo.dir/src/mask.cpp.o.d -o CMakeFiles/quappo.dir/src/mask.cpp.o -c /home/pudlowski/quappo/src/mask.cpp
+CMakeFiles/quappo.dir/src/mask/mask.cpp.o: CMakeFiles/quappo.dir/flags.make
+CMakeFiles/quappo.dir/src/mask/mask.cpp.o: /home/pudlowski/quappo/src/mask/mask.cpp
+CMakeFiles/quappo.dir/src/mask/mask.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/quappo.dir/src/mask/mask.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/mask/mask.cpp.o -MF CMakeFiles/quappo.dir/src/mask/mask.cpp.o.d -o CMakeFiles/quappo.dir/src/mask/mask.cpp.o -c /home/pudlowski/quappo/src/mask/mask.cpp
 
-CMakeFiles/quappo.dir/src/mask.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/mask.cpp.i"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/mask.cpp > CMakeFiles/quappo.dir/src/mask.cpp.i
+CMakeFiles/quappo.dir/src/mask/mask.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/mask/mask.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/mask/mask.cpp > CMakeFiles/quappo.dir/src/mask/mask.cpp.i
 
-CMakeFiles/quappo.dir/src/mask.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/mask.cpp.s"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/mask.cpp -o CMakeFiles/quappo.dir/src/mask.cpp.s
+CMakeFiles/quappo.dir/src/mask/mask.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/mask/mask.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/mask/mask.cpp -o CMakeFiles/quappo.dir/src/mask/mask.cpp.s
 
-CMakeFiles/quappo.dir/src/mask_creator.cpp.o: CMakeFiles/quappo.dir/flags.make
-CMakeFiles/quappo.dir/src/mask_creator.cpp.o: /home/pudlowski/quappo/src/mask_creator.cpp
-CMakeFiles/quappo.dir/src/mask_creator.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/quappo.dir/src/mask_creator.cpp.o"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/mask_creator.cpp.o -MF CMakeFiles/quappo.dir/src/mask_creator.cpp.o.d -o CMakeFiles/quappo.dir/src/mask_creator.cpp.o -c /home/pudlowski/quappo/src/mask_creator.cpp
+CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o: CMakeFiles/quappo.dir/flags.make
+CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o: /home/pudlowski/quappo/src/mask/mask_creator.cpp
+CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o -MF CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o.d -o CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o -c /home/pudlowski/quappo/src/mask/mask_creator.cpp
 
-CMakeFiles/quappo.dir/src/mask_creator.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/mask_creator.cpp.i"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/mask_creator.cpp > CMakeFiles/quappo.dir/src/mask_creator.cpp.i
+CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/mask/mask_creator.cpp > CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.i
 
-CMakeFiles/quappo.dir/src/mask_creator.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/mask_creator.cpp.s"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/mask_creator.cpp -o CMakeFiles/quappo.dir/src/mask_creator.cpp.s
+CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/mask/mask_creator.cpp -o CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.s
 
-CMakeFiles/quappo.dir/src/dataset.cpp.o: CMakeFiles/quappo.dir/flags.make
-CMakeFiles/quappo.dir/src/dataset.cpp.o: /home/pudlowski/quappo/src/dataset.cpp
-CMakeFiles/quappo.dir/src/dataset.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/quappo.dir/src/dataset.cpp.o"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/dataset.cpp.o -MF CMakeFiles/quappo.dir/src/dataset.cpp.o.d -o CMakeFiles/quappo.dir/src/dataset.cpp.o -c /home/pudlowski/quappo/src/dataset.cpp
+CMakeFiles/quappo.dir/src/table/dataset.cpp.o: CMakeFiles/quappo.dir/flags.make
+CMakeFiles/quappo.dir/src/table/dataset.cpp.o: /home/pudlowski/quappo/src/table/dataset.cpp
+CMakeFiles/quappo.dir/src/table/dataset.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/quappo.dir/src/table/dataset.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/table/dataset.cpp.o -MF CMakeFiles/quappo.dir/src/table/dataset.cpp.o.d -o CMakeFiles/quappo.dir/src/table/dataset.cpp.o -c /home/pudlowski/quappo/src/table/dataset.cpp
 
-CMakeFiles/quappo.dir/src/dataset.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/dataset.cpp.i"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/dataset.cpp > CMakeFiles/quappo.dir/src/dataset.cpp.i
+CMakeFiles/quappo.dir/src/table/dataset.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/table/dataset.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/table/dataset.cpp > CMakeFiles/quappo.dir/src/table/dataset.cpp.i
 
-CMakeFiles/quappo.dir/src/dataset.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/dataset.cpp.s"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/dataset.cpp -o CMakeFiles/quappo.dir/src/dataset.cpp.s
+CMakeFiles/quappo.dir/src/table/dataset.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/table/dataset.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/table/dataset.cpp -o CMakeFiles/quappo.dir/src/table/dataset.cpp.s
 
-CMakeFiles/quappo.dir/src/table.cpp.o: CMakeFiles/quappo.dir/flags.make
-CMakeFiles/quappo.dir/src/table.cpp.o: /home/pudlowski/quappo/src/table.cpp
-CMakeFiles/quappo.dir/src/table.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/quappo.dir/src/table.cpp.o"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/table.cpp.o -MF CMakeFiles/quappo.dir/src/table.cpp.o.d -o CMakeFiles/quappo.dir/src/table.cpp.o -c /home/pudlowski/quappo/src/table.cpp
+CMakeFiles/quappo.dir/src/table/table.cpp.o: CMakeFiles/quappo.dir/flags.make
+CMakeFiles/quappo.dir/src/table/table.cpp.o: /home/pudlowski/quappo/src/table/table.cpp
+CMakeFiles/quappo.dir/src/table/table.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/quappo.dir/src/table/table.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/table/table.cpp.o -MF CMakeFiles/quappo.dir/src/table/table.cpp.o.d -o CMakeFiles/quappo.dir/src/table/table.cpp.o -c /home/pudlowski/quappo/src/table/table.cpp
 
-CMakeFiles/quappo.dir/src/table.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/table.cpp.i"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/table.cpp > CMakeFiles/quappo.dir/src/table.cpp.i
+CMakeFiles/quappo.dir/src/table/table.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/table/table.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/table/table.cpp > CMakeFiles/quappo.dir/src/table/table.cpp.i
 
-CMakeFiles/quappo.dir/src/table.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/table.cpp.s"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/table.cpp -o CMakeFiles/quappo.dir/src/table.cpp.s
+CMakeFiles/quappo.dir/src/table/table.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/table/table.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/table/table.cpp -o CMakeFiles/quappo.dir/src/table/table.cpp.s
 
-CMakeFiles/quappo.dir/src/sample.cpp.o: CMakeFiles/quappo.dir/flags.make
-CMakeFiles/quappo.dir/src/sample.cpp.o: /home/pudlowski/quappo/src/sample.cpp
-CMakeFiles/quappo.dir/src/sample.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/quappo.dir/src/sample.cpp.o"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/sample.cpp.o -MF CMakeFiles/quappo.dir/src/sample.cpp.o.d -o CMakeFiles/quappo.dir/src/sample.cpp.o -c /home/pudlowski/quappo/src/sample.cpp
+CMakeFiles/quappo.dir/src/table/sample.cpp.o: CMakeFiles/quappo.dir/flags.make
+CMakeFiles/quappo.dir/src/table/sample.cpp.o: /home/pudlowski/quappo/src/table/sample.cpp
+CMakeFiles/quappo.dir/src/table/sample.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/quappo.dir/src/table/sample.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/table/sample.cpp.o -MF CMakeFiles/quappo.dir/src/table/sample.cpp.o.d -o CMakeFiles/quappo.dir/src/table/sample.cpp.o -c /home/pudlowski/quappo/src/table/sample.cpp
 
-CMakeFiles/quappo.dir/src/sample.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/sample.cpp.i"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/sample.cpp > CMakeFiles/quappo.dir/src/sample.cpp.i
+CMakeFiles/quappo.dir/src/table/sample.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/table/sample.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/table/sample.cpp > CMakeFiles/quappo.dir/src/table/sample.cpp.i
 
-CMakeFiles/quappo.dir/src/sample.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/sample.cpp.s"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/sample.cpp -o CMakeFiles/quappo.dir/src/sample.cpp.s
+CMakeFiles/quappo.dir/src/table/sample.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/table/sample.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/table/sample.cpp -o CMakeFiles/quappo.dir/src/table/sample.cpp.s
 
-CMakeFiles/quappo.dir/src/dataset_io.cpp.o: CMakeFiles/quappo.dir/flags.make
-CMakeFiles/quappo.dir/src/dataset_io.cpp.o: /home/pudlowski/quappo/src/dataset_io.cpp
-CMakeFiles/quappo.dir/src/dataset_io.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/quappo.dir/src/dataset_io.cpp.o"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/dataset_io.cpp.o -MF CMakeFiles/quappo.dir/src/dataset_io.cpp.o.d -o CMakeFiles/quappo.dir/src/dataset_io.cpp.o -c /home/pudlowski/quappo/src/dataset_io.cpp
+CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o: CMakeFiles/quappo.dir/flags.make
+CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o: /home/pudlowski/quappo/src/table/dataset_io.cpp
+CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o -MF CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o.d -o CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o -c /home/pudlowski/quappo/src/table/dataset_io.cpp
 
-CMakeFiles/quappo.dir/src/dataset_io.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/dataset_io.cpp.i"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/dataset_io.cpp > CMakeFiles/quappo.dir/src/dataset_io.cpp.i
+CMakeFiles/quappo.dir/src/table/dataset_io.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/table/dataset_io.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/table/dataset_io.cpp > CMakeFiles/quappo.dir/src/table/dataset_io.cpp.i
 
-CMakeFiles/quappo.dir/src/dataset_io.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/dataset_io.cpp.s"
-	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/dataset_io.cpp -o CMakeFiles/quappo.dir/src/dataset_io.cpp.s
+CMakeFiles/quappo.dir/src/table/dataset_io.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/table/dataset_io.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/table/dataset_io.cpp -o CMakeFiles/quappo.dir/src/table/dataset_io.cpp.s
 
 CMakeFiles/quappo.dir/src/gui/gui.cpp.o: CMakeFiles/quappo.dir/flags.make
 CMakeFiles/quappo.dir/src/gui/gui.cpp.o: /home/pudlowski/quappo/src/gui/gui.cpp
@@ -383,12 +383,12 @@ quappo_OBJECTS = \
 "CMakeFiles/quappo.dir/src/main.cpp.o" \
 "CMakeFiles/quappo.dir/src/video_player.cpp.o" \
 "CMakeFiles/quappo.dir/src/video_reader.cpp.o" \
-"CMakeFiles/quappo.dir/src/mask.cpp.o" \
-"CMakeFiles/quappo.dir/src/mask_creator.cpp.o" \
-"CMakeFiles/quappo.dir/src/dataset.cpp.o" \
-"CMakeFiles/quappo.dir/src/table.cpp.o" \
-"CMakeFiles/quappo.dir/src/sample.cpp.o" \
-"CMakeFiles/quappo.dir/src/dataset_io.cpp.o" \
+"CMakeFiles/quappo.dir/src/mask/mask.cpp.o" \
+"CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o" \
+"CMakeFiles/quappo.dir/src/table/dataset.cpp.o" \
+"CMakeFiles/quappo.dir/src/table/table.cpp.o" \
+"CMakeFiles/quappo.dir/src/table/sample.cpp.o" \
+"CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o" \
 "CMakeFiles/quappo.dir/src/gui/gui.cpp.o" \
 "CMakeFiles/quappo.dir/src/gui/gui_main.cpp.o" \
 "CMakeFiles/quappo.dir/src/gui/gui_mask.cpp.o" \
@@ -408,12 +408,12 @@ quappo: CMakeFiles/quappo.dir/quappo_autogen/mocs_compilation.cpp.o
 quappo: CMakeFiles/quappo.dir/src/main.cpp.o
 quappo: CMakeFiles/quappo.dir/src/video_player.cpp.o
 quappo: CMakeFiles/quappo.dir/src/video_reader.cpp.o
-quappo: CMakeFiles/quappo.dir/src/mask.cpp.o
-quappo: CMakeFiles/quappo.dir/src/mask_creator.cpp.o
-quappo: CMakeFiles/quappo.dir/src/dataset.cpp.o
-quappo: CMakeFiles/quappo.dir/src/table.cpp.o
-quappo: CMakeFiles/quappo.dir/src/sample.cpp.o
-quappo: CMakeFiles/quappo.dir/src/dataset_io.cpp.o
+quappo: CMakeFiles/quappo.dir/src/mask/mask.cpp.o
+quappo: CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o
+quappo: CMakeFiles/quappo.dir/src/table/dataset.cpp.o
+quappo: CMakeFiles/quappo.dir/src/table/table.cpp.o
+quappo: CMakeFiles/quappo.dir/src/table/sample.cpp.o
+quappo: CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o
 quappo: CMakeFiles/quappo.dir/src/gui/gui.cpp.o
 quappo: CMakeFiles/quappo.dir/src/gui/gui_main.cpp.o
 quappo: CMakeFiles/quappo.dir/src/gui/gui_mask.cpp.o

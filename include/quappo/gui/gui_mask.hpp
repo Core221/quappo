@@ -54,7 +54,7 @@ signals:
     void size_tolerance_value_changed(int value);
 
     void background_mode_changed(int mode);
-    void background_image_value_changed(const QString& value);
+    void background_image_value_changed(const std::string& value);
     void background_frame_value_changed(int value);
     
     void pipette_button_clicked();

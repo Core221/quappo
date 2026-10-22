@@ -9,7 +9,6 @@
 #include <memory>
 #include "../../../include/quappo/gui/gui_main.hpp"
 #include <QtCore/qmetatype.h>
-#include <QtCore/QList>
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'gui_main.hpp' doesn't include <QObject>."
 #elif Q_MOC_OUTPUT_REVISION != 68
@@ -27,86 +26,88 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 namespace {
 struct qt_meta_stringdata_GuiMain_t {
-    uint offsetsAndSizes[158];
+    uint offsetsAndSizes[162];
     char stringdata0[8];
     char stringdata1[21];
     char stringdata2[1];
-    char stringdata3[5];
-    char stringdata4[19];
-    char stringdata5[28];
-    char stringdata6[6];
-    char stringdata7[21];
-    char stringdata8[12];
-    char stringdata9[11];
-    char stringdata10[26];
-    char stringdata11[23];
-    char stringdata12[29];
-    char stringdata13[37];
-    char stringdata14[34];
-    char stringdata15[16];
-    char stringdata16[6];
-    char stringdata17[13];
-    char stringdata18[24];
-    char stringdata19[34];
-    char stringdata20[10];
-    char stringdata21[14];
-    char stringdata22[6];
-    char stringdata23[18];
-    char stringdata24[3];
-    char stringdata25[25];
-    char stringdata26[24];
-    char stringdata27[24];
-    char stringdata28[26];
-    char stringdata29[26];
-    char stringdata30[7];
-    char stringdata31[32];
-    char stringdata32[9];
-    char stringdata33[15];
-    char stringdata34[26];
-    char stringdata35[37];
-    char stringdata36[25];
-    char stringdata37[39];
-    char stringdata38[36];
-    char stringdata39[6];
-    char stringdata40[24];
-    char stringdata41[32];
-    char stringdata42[33];
-    char stringdata43[29];
-    char stringdata44[29];
-    char stringdata45[31];
-    char stringdata46[48];
-    char stringdata47[34];
-    char stringdata48[32];
-    char stringdata49[28];
-    char stringdata50[27];
-    char stringdata51[27];
-    char stringdata52[40];
-    char stringdata53[37];
-    char stringdata54[41];
-    char stringdata55[29];
-    char stringdata56[27];
-    char stringdata57[21];
-    char stringdata58[22];
-    char stringdata59[12];
-    char stringdata60[37];
-    char stringdata61[9];
-    char stringdata62[44];
-    char stringdata63[24];
-    char stringdata64[4];
-    char stringdata65[25];
-    char stringdata66[24];
-    char stringdata67[22];
+    char stringdata3[12];
+    char stringdata4[5];
+    char stringdata5[19];
+    char stringdata6[28];
+    char stringdata7[6];
+    char stringdata8[21];
+    char stringdata9[12];
+    char stringdata10[11];
+    char stringdata11[26];
+    char stringdata12[23];
+    char stringdata13[29];
+    char stringdata14[37];
+    char stringdata15[34];
+    char stringdata16[16];
+    char stringdata17[6];
+    char stringdata18[13];
+    char stringdata19[24];
+    char stringdata20[34];
+    char stringdata21[10];
+    char stringdata22[14];
+    char stringdata23[12];
+    char stringdata24[6];
+    char stringdata25[18];
+    char stringdata26[3];
+    char stringdata27[25];
+    char stringdata28[24];
+    char stringdata29[24];
+    char stringdata30[26];
+    char stringdata31[39];
+    char stringdata32[7];
+    char stringdata33[32];
+    char stringdata34[9];
+    char stringdata35[15];
+    char stringdata36[26];
+    char stringdata37[37];
+    char stringdata38[25];
+    char stringdata39[39];
+    char stringdata40[36];
+    char stringdata41[6];
+    char stringdata42[24];
+    char stringdata43[32];
+    char stringdata44[33];
+    char stringdata45[29];
+    char stringdata46[29];
+    char stringdata47[31];
+    char stringdata48[48];
+    char stringdata49[34];
+    char stringdata50[32];
+    char stringdata51[28];
+    char stringdata52[27];
+    char stringdata53[27];
+    char stringdata54[40];
+    char stringdata55[37];
+    char stringdata56[41];
+    char stringdata57[29];
+    char stringdata58[27];
+    char stringdata59[21];
+    char stringdata60[22];
+    char stringdata61[12];
+    char stringdata62[37];
+    char stringdata63[9];
+    char stringdata64[44];
+    char stringdata65[24];
+    char stringdata66[4];
+    char stringdata67[25];
     char stringdata68[24];
-    char stringdata69[21];
-    char stringdata70[6];
-    char stringdata71[20];
-    char stringdata72[28];
-    char stringdata73[27];
-    char stringdata74[25];
-    char stringdata75[6];
+    char stringdata69[22];
+    char stringdata70[24];
+    char stringdata71[21];
+    char stringdata72[6];
+    char stringdata73[20];
+    char stringdata74[28];
+    char stringdata75[27];
     char stringdata76[25];
-    char stringdata77[16];
-    char stringdata78[30];
+    char stringdata77[6];
+    char stringdata78[25];
+    char stringdata79[16];
+    char stringdata80[30];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_GuiMain_t::offsetsAndSizes) + ofs), len 
@@ -115,86 +116,89 @@ Q_CONSTINIT static const qt_meta_stringdata_GuiMain_t qt_meta_stringdata_GuiMain
         QT_MOC_LITERAL(0, 7),  // "GuiMain"
         QT_MOC_LITERAL(8, 20),  // "video_folder_changed"
         QT_MOC_LITERAL(29, 0),  // ""
-        QT_MOC_LITERAL(30, 4),  // "text"
-        QT_MOC_LITERAL(35, 18),  // "video_path_changed"
-        QT_MOC_LITERAL(54, 27),  // "all_videos_selected_changed"
-        QT_MOC_LITERAL(82, 5),  // "value"
-        QT_MOC_LITERAL(88, 20),  // "reset_button_clicked"
-        QT_MOC_LITERAL(109, 11),  // "skip_frames"
-        QT_MOC_LITERAL(121, 10),  // "seek_frame"
-        QT_MOC_LITERAL(132, 25),  // "play_pause_button_clicked"
-        QT_MOC_LITERAL(158, 22),  // "playback_speed_changed"
-        QT_MOC_LITERAL(181, 28),  // "mask_settings_button_clicked"
-        QT_MOC_LITERAL(210, 36),  // "skip_to_missing_frame_button_..."
-        QT_MOC_LITERAL(247, 33),  // "start_stop_tracker_button_cli..."
-        QT_MOC_LITERAL(281, 15),  // "tracker_changed"
-        QT_MOC_LITERAL(297, 5),  // "index"
-        QT_MOC_LITERAL(303, 12),  // "tail_changed"
-        QT_MOC_LITERAL(316, 23),  // "show_all_button_clicked"
-        QT_MOC_LITERAL(340, 33),  // "video_display_label_right_cli..."
-        QT_MOC_LITERAL(374, 9),  // "sample_id"
-        QT_MOC_LITERAL(384, 13),  // "current_frame"
-        QT_MOC_LITERAL(398, 5),  // "point"
-        QT_MOC_LITERAL(404, 17),  // "sample_id_changed"
-        QT_MOC_LITERAL(422, 2),  // "id"
-        QT_MOC_LITERAL(425, 24),  // "clear_csv_button_changed"
-        QT_MOC_LITERAL(450, 23),  // "load_csv_button_changed"
-        QT_MOC_LITERAL(474, 23),  // "save_csv_button_changed"
-        QT_MOC_LITERAL(498, 25),  // "clear_table_cells_changed"
-        QT_MOC_LITERAL(524, 25),  // "QHash<QString,QList<int>>"
-        QT_MOC_LITERAL(550, 6),  // "frames"
-        QT_MOC_LITERAL(557, 31),  // "start_tracking_at_frame_changed"
-        QT_MOC_LITERAL(589, 8),  // "video_id"
-        QT_MOC_LITERAL(598, 14),  // "starting_frame"
-        QT_MOC_LITERAL(613, 25),  // "make_coordinates_manually"
-        QT_MOC_LITERAL(639, 36),  // "on_video_folder_edit_editingF..."
-        QT_MOC_LITERAL(676, 24),  // "on_browse_button_clicked"
-        QT_MOC_LITERAL(701, 38),  // "on_video_combo_box_currentInd..."
-        QT_MOC_LITERAL(740, 35),  // "on_all_videos_checkbox_stateC..."
-        QT_MOC_LITERAL(776, 5),  // "state"
-        QT_MOC_LITERAL(782, 23),  // "on_reset_button_clicked"
-        QT_MOC_LITERAL(806, 31),  // "on_skip_backward_button_clicked"
-        QT_MOC_LITERAL(838, 32),  // "on_previous_frame_button_clicked"
-        QT_MOC_LITERAL(871, 28),  // "on_play_pause_button_clicked"
-        QT_MOC_LITERAL(900, 28),  // "on_next_frame_button_clicked"
-        QT_MOC_LITERAL(929, 30),  // "on_skip_forward_button_clicked"
-        QT_MOC_LITERAL(960, 47),  // "on_playback_speed_combo_box_c..."
-        QT_MOC_LITERAL(1008, 33),  // "on_position_slider_sliderRele..."
-        QT_MOC_LITERAL(1042, 31),  // "on_mask_settings_button_clicked"
-        QT_MOC_LITERAL(1074, 27),  // "on_clear_csv_button_clicked"
-        QT_MOC_LITERAL(1102, 26),  // "on_load_csv_button_clicked"
-        QT_MOC_LITERAL(1129, 26),  // "on_save_csv_button_clicked"
-        QT_MOC_LITERAL(1156, 39),  // "on_skip_to_missing_frame_butt..."
-        QT_MOC_LITERAL(1196, 36),  // "on_start_stop_tracker_button_..."
-        QT_MOC_LITERAL(1233, 40),  // "on_tracker_combo_box_currentI..."
-        QT_MOC_LITERAL(1274, 28),  // "on_tail_edit_editingFinished"
-        QT_MOC_LITERAL(1303, 26),  // "on_show_all_button_clicked"
-        QT_MOC_LITERAL(1330, 20),  // "on_sample_id_changed"
-        QT_MOC_LITERAL(1351, 21),  // "on_table_view_clicked"
-        QT_MOC_LITERAL(1373, 11),  // "QModelIndex"
-        QT_MOC_LITERAL(1385, 36),  // "on_video_display_label_right_..."
-        QT_MOC_LITERAL(1422, 8),  // "index_id"
-        QT_MOC_LITERAL(1431, 43),  // "on_start_tracking_at_frame_ed..."
-        QT_MOC_LITERAL(1475, 23),  // "show_table_context_menu"
-        QT_MOC_LITERAL(1499, 3),  // "pos"
-        QT_MOC_LITERAL(1503, 24),  // "on_current_frame_changed"
-        QT_MOC_LITERAL(1528, 23),  // "on_current_time_changed"
-        QT_MOC_LITERAL(1552, 21),  // "on_total_time_changed"
-        QT_MOC_LITERAL(1574, 23),  // "on_total_frames_changed"
-        QT_MOC_LITERAL(1598, 20),  // "on_video_frame_ready"
-        QT_MOC_LITERAL(1619, 5),  // "image"
-        QT_MOC_LITERAL(1625, 19),  // "on_mask_frame_ready"
-        QT_MOC_LITERAL(1645, 27),  // "on_tracker_progress_changed"
-        QT_MOC_LITERAL(1673, 26),  // "on_save_csv_status_changed"
-        QT_MOC_LITERAL(1700, 24),  // "on_skip_to_missing_frame"
-        QT_MOC_LITERAL(1725, 5),  // "frame"
-        QT_MOC_LITERAL(1731, 24),  // "on_tracker_state_changed"
-        QT_MOC_LITERAL(1756, 15),  // "on_tail_changed"
-        QT_MOC_LITERAL(1772, 29)   // "on_video_player_state_changed"
+        QT_MOC_LITERAL(30, 11),  // "std::string"
+        QT_MOC_LITERAL(42, 4),  // "text"
+        QT_MOC_LITERAL(47, 18),  // "video_path_changed"
+        QT_MOC_LITERAL(66, 27),  // "all_videos_selected_changed"
+        QT_MOC_LITERAL(94, 5),  // "value"
+        QT_MOC_LITERAL(100, 20),  // "reset_button_clicked"
+        QT_MOC_LITERAL(121, 11),  // "skip_frames"
+        QT_MOC_LITERAL(133, 10),  // "seek_frame"
+        QT_MOC_LITERAL(144, 25),  // "play_pause_button_clicked"
+        QT_MOC_LITERAL(170, 22),  // "playback_speed_changed"
+        QT_MOC_LITERAL(193, 28),  // "mask_settings_button_clicked"
+        QT_MOC_LITERAL(222, 36),  // "skip_to_missing_frame_button_..."
+        QT_MOC_LITERAL(259, 33),  // "start_stop_tracker_button_cli..."
+        QT_MOC_LITERAL(293, 15),  // "tracker_changed"
+        QT_MOC_LITERAL(309, 5),  // "index"
+        QT_MOC_LITERAL(315, 12),  // "tail_changed"
+        QT_MOC_LITERAL(328, 23),  // "show_all_button_clicked"
+        QT_MOC_LITERAL(352, 33),  // "video_display_label_right_cli..."
+        QT_MOC_LITERAL(386, 9),  // "sample_id"
+        QT_MOC_LITERAL(396, 13),  // "current_frame"
+        QT_MOC_LITERAL(410, 11),  // "cv::Point2f"
+        QT_MOC_LITERAL(422, 5),  // "point"
+        QT_MOC_LITERAL(428, 17),  // "sample_id_changed"
+        QT_MOC_LITERAL(446, 2),  // "id"
+        QT_MOC_LITERAL(449, 24),  // "clear_csv_button_changed"
+        QT_MOC_LITERAL(474, 23),  // "load_csv_button_changed"
+        QT_MOC_LITERAL(498, 23),  // "save_csv_button_changed"
+        QT_MOC_LITERAL(522, 25),  // "clear_table_cells_changed"
+        QT_MOC_LITERAL(548, 38),  // "std::map<std::string,std::vec..."
+        QT_MOC_LITERAL(587, 6),  // "frames"
+        QT_MOC_LITERAL(594, 31),  // "start_tracking_at_frame_changed"
+        QT_MOC_LITERAL(626, 8),  // "video_id"
+        QT_MOC_LITERAL(635, 14),  // "starting_frame"
+        QT_MOC_LITERAL(650, 25),  // "make_coordinates_manually"
+        QT_MOC_LITERAL(676, 36),  // "on_video_folder_edit_editingF..."
+        QT_MOC_LITERAL(713, 24),  // "on_browse_button_clicked"
+        QT_MOC_LITERAL(738, 38),  // "on_video_combo_box_currentInd..."
+        QT_MOC_LITERAL(777, 35),  // "on_all_videos_checkbox_stateC..."
+        QT_MOC_LITERAL(813, 5),  // "state"
+        QT_MOC_LITERAL(819, 23),  // "on_reset_button_clicked"
+        QT_MOC_LITERAL(843, 31),  // "on_skip_backward_button_clicked"
+        QT_MOC_LITERAL(875, 32),  // "on_previous_frame_button_clicked"
+        QT_MOC_LITERAL(908, 28),  // "on_play_pause_button_clicked"
+        QT_MOC_LITERAL(937, 28),  // "on_next_frame_button_clicked"
+        QT_MOC_LITERAL(966, 30),  // "on_skip_forward_button_clicked"
+        QT_MOC_LITERAL(997, 47),  // "on_playback_speed_combo_box_c..."
+        QT_MOC_LITERAL(1045, 33),  // "on_position_slider_sliderRele..."
+        QT_MOC_LITERAL(1079, 31),  // "on_mask_settings_button_clicked"
+        QT_MOC_LITERAL(1111, 27),  // "on_clear_csv_button_clicked"
+        QT_MOC_LITERAL(1139, 26),  // "on_load_csv_button_clicked"
+        QT_MOC_LITERAL(1166, 26),  // "on_save_csv_button_clicked"
+        QT_MOC_LITERAL(1193, 39),  // "on_skip_to_missing_frame_butt..."
+        QT_MOC_LITERAL(1233, 36),  // "on_start_stop_tracker_button_..."
+        QT_MOC_LITERAL(1270, 40),  // "on_tracker_combo_box_currentI..."
+        QT_MOC_LITERAL(1311, 28),  // "on_tail_edit_editingFinished"
+        QT_MOC_LITERAL(1340, 26),  // "on_show_all_button_clicked"
+        QT_MOC_LITERAL(1367, 20),  // "on_sample_id_changed"
+        QT_MOC_LITERAL(1388, 21),  // "on_table_view_clicked"
+        QT_MOC_LITERAL(1410, 11),  // "QModelIndex"
+        QT_MOC_LITERAL(1422, 36),  // "on_video_display_label_right_..."
+        QT_MOC_LITERAL(1459, 8),  // "index_id"
+        QT_MOC_LITERAL(1468, 43),  // "on_start_tracking_at_frame_ed..."
+        QT_MOC_LITERAL(1512, 23),  // "show_table_context_menu"
+        QT_MOC_LITERAL(1536, 3),  // "pos"
+        QT_MOC_LITERAL(1540, 24),  // "on_current_frame_changed"
+        QT_MOC_LITERAL(1565, 23),  // "on_current_time_changed"
+        QT_MOC_LITERAL(1589, 21),  // "on_total_time_changed"
+        QT_MOC_LITERAL(1611, 23),  // "on_total_frames_changed"
+        QT_MOC_LITERAL(1635, 20),  // "on_video_frame_ready"
+        QT_MOC_LITERAL(1656, 5),  // "image"
+        QT_MOC_LITERAL(1662, 19),  // "on_mask_frame_ready"
+        QT_MOC_LITERAL(1682, 27),  // "on_tracker_progress_changed"
+        QT_MOC_LITERAL(1710, 26),  // "on_save_csv_status_changed"
+        QT_MOC_LITERAL(1737, 24),  // "on_skip_to_missing_frame"
+        QT_MOC_LITERAL(1762, 5),  // "frame"
+        QT_MOC_LITERAL(1768, 24),  // "on_tracker_state_changed"
+        QT_MOC_LITERAL(1793, 15),  // "on_tail_changed"
+        QT_MOC_LITERAL(1809, 29)   // "on_video_player_state_changed"
     },
     "GuiMain",
     "video_folder_changed",
     "",
+    "std::string",
     "text",
     "video_path_changed",
     "all_videos_selected_changed",
@@ -214,6 +218,7 @@ Q_CONSTINIT static const qt_meta_stringdata_GuiMain_t qt_meta_stringdata_GuiMain
     "video_display_label_right_clicked",
     "sample_id",
     "current_frame",
+    "cv::Point2f",
     "point",
     "sample_id_changed",
     "id",
@@ -221,7 +226,7 @@ Q_CONSTINIT static const qt_meta_stringdata_GuiMain_t qt_meta_stringdata_GuiMain
     "load_csv_button_changed",
     "save_csv_button_changed",
     "clear_table_cells_changed",
-    "QHash<QString,QList<int>>",
+    "std::map<std::string,std::vector<int>>",
     "frames",
     "start_tracking_at_frame_changed",
     "video_id",
@@ -290,104 +295,104 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMain[] = {
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
        1,    1,  374,    2, 0x06,    1 /* Public */,
-       4,    1,  377,    2, 0x06,    3 /* Public */,
-       5,    1,  380,    2, 0x06,    5 /* Public */,
-       7,    0,  383,    2, 0x06,    7 /* Public */,
-       8,    1,  384,    2, 0x06,    8 /* Public */,
-       9,    1,  387,    2, 0x06,   10 /* Public */,
-      10,    0,  390,    2, 0x06,   12 /* Public */,
-      11,    1,  391,    2, 0x06,   13 /* Public */,
-      12,    0,  394,    2, 0x06,   15 /* Public */,
-      13,    0,  395,    2, 0x06,   16 /* Public */,
-      14,    0,  396,    2, 0x06,   17 /* Public */,
-      15,    1,  397,    2, 0x06,   18 /* Public */,
-      17,    1,  400,    2, 0x06,   20 /* Public */,
-      18,    0,  403,    2, 0x06,   22 /* Public */,
-      19,    3,  404,    2, 0x06,   23 /* Public */,
-      23,    2,  411,    2, 0x06,   27 /* Public */,
-      25,    0,  416,    2, 0x06,   30 /* Public */,
-      26,    1,  417,    2, 0x06,   31 /* Public */,
-      27,    1,  420,    2, 0x06,   33 /* Public */,
-      28,    1,  423,    2, 0x06,   35 /* Public */,
-      31,    2,  426,    2, 0x06,   37 /* Public */,
-      34,    1,  431,    2, 0x06,   40 /* Public */,
+       5,    1,  377,    2, 0x06,    3 /* Public */,
+       6,    1,  380,    2, 0x06,    5 /* Public */,
+       8,    0,  383,    2, 0x06,    7 /* Public */,
+       9,    1,  384,    2, 0x06,    8 /* Public */,
+      10,    1,  387,    2, 0x06,   10 /* Public */,
+      11,    0,  390,    2, 0x06,   12 /* Public */,
+      12,    1,  391,    2, 0x06,   13 /* Public */,
+      13,    0,  394,    2, 0x06,   15 /* Public */,
+      14,    0,  395,    2, 0x06,   16 /* Public */,
+      15,    0,  396,    2, 0x06,   17 /* Public */,
+      16,    1,  397,    2, 0x06,   18 /* Public */,
+      18,    1,  400,    2, 0x06,   20 /* Public */,
+      19,    0,  403,    2, 0x06,   22 /* Public */,
+      20,    3,  404,    2, 0x06,   23 /* Public */,
+      25,    2,  411,    2, 0x06,   27 /* Public */,
+      27,    0,  416,    2, 0x06,   30 /* Public */,
+      28,    1,  417,    2, 0x06,   31 /* Public */,
+      29,    1,  420,    2, 0x06,   33 /* Public */,
+      30,    1,  423,    2, 0x06,   35 /* Public */,
+      33,    2,  426,    2, 0x06,   37 /* Public */,
+      36,    1,  431,    2, 0x06,   40 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-      35,    0,  434,    2, 0x08,   42 /* Private */,
-      36,    0,  435,    2, 0x08,   43 /* Private */,
-      37,    1,  436,    2, 0x08,   44 /* Private */,
-      38,    1,  439,    2, 0x08,   46 /* Private */,
-      40,    0,  442,    2, 0x08,   48 /* Private */,
-      41,    0,  443,    2, 0x08,   49 /* Private */,
-      42,    0,  444,    2, 0x08,   50 /* Private */,
-      43,    0,  445,    2, 0x08,   51 /* Private */,
-      44,    0,  446,    2, 0x08,   52 /* Private */,
-      45,    0,  447,    2, 0x08,   53 /* Private */,
-      46,    1,  448,    2, 0x08,   54 /* Private */,
-      47,    0,  451,    2, 0x08,   56 /* Private */,
-      48,    0,  452,    2, 0x08,   57 /* Private */,
-      49,    0,  453,    2, 0x08,   58 /* Private */,
-      50,    0,  454,    2, 0x08,   59 /* Private */,
-      51,    0,  455,    2, 0x08,   60 /* Private */,
-      52,    0,  456,    2, 0x08,   61 /* Private */,
-      53,    0,  457,    2, 0x08,   62 /* Private */,
-      54,    1,  458,    2, 0x08,   63 /* Private */,
-      55,    0,  461,    2, 0x08,   65 /* Private */,
-      56,    0,  462,    2, 0x08,   66 /* Private */,
-      57,    2,  463,    2, 0x08,   67 /* Private */,
-      58,    1,  468,    2, 0x08,   70 /* Private */,
-      60,    2,  471,    2, 0x08,   72 /* Private */,
-      62,    1,  476,    2, 0x08,   75 /* Private */,
-      63,    1,  479,    2, 0x08,   77 /* Private */,
-      65,    1,  482,    2, 0x0a,   79 /* Public */,
-      66,    1,  485,    2, 0x0a,   81 /* Public */,
-      67,    1,  488,    2, 0x0a,   83 /* Public */,
-      68,    1,  491,    2, 0x0a,   85 /* Public */,
-      69,    1,  494,    2, 0x0a,   87 /* Public */,
-      71,    1,  497,    2, 0x0a,   89 /* Public */,
-      72,    1,  500,    2, 0x0a,   91 /* Public */,
-      73,    1,  503,    2, 0x0a,   93 /* Public */,
-      74,    2,  506,    2, 0x0a,   95 /* Public */,
-      76,    1,  511,    2, 0x0a,   98 /* Public */,
-      77,    1,  514,    2, 0x0a,  100 /* Public */,
-      78,    1,  517,    2, 0x0a,  102 /* Public */,
+      37,    0,  434,    2, 0x08,   42 /* Private */,
+      38,    0,  435,    2, 0x08,   43 /* Private */,
+      39,    1,  436,    2, 0x08,   44 /* Private */,
+      40,    1,  439,    2, 0x08,   46 /* Private */,
+      42,    0,  442,    2, 0x08,   48 /* Private */,
+      43,    0,  443,    2, 0x08,   49 /* Private */,
+      44,    0,  444,    2, 0x08,   50 /* Private */,
+      45,    0,  445,    2, 0x08,   51 /* Private */,
+      46,    0,  446,    2, 0x08,   52 /* Private */,
+      47,    0,  447,    2, 0x08,   53 /* Private */,
+      48,    1,  448,    2, 0x08,   54 /* Private */,
+      49,    0,  451,    2, 0x08,   56 /* Private */,
+      50,    0,  452,    2, 0x08,   57 /* Private */,
+      51,    0,  453,    2, 0x08,   58 /* Private */,
+      52,    0,  454,    2, 0x08,   59 /* Private */,
+      53,    0,  455,    2, 0x08,   60 /* Private */,
+      54,    0,  456,    2, 0x08,   61 /* Private */,
+      55,    0,  457,    2, 0x08,   62 /* Private */,
+      56,    1,  458,    2, 0x08,   63 /* Private */,
+      57,    0,  461,    2, 0x08,   65 /* Private */,
+      58,    0,  462,    2, 0x08,   66 /* Private */,
+      59,    2,  463,    2, 0x08,   67 /* Private */,
+      60,    1,  468,    2, 0x08,   70 /* Private */,
+      62,    2,  471,    2, 0x08,   72 /* Private */,
+      64,    1,  476,    2, 0x08,   75 /* Private */,
+      65,    1,  479,    2, 0x08,   77 /* Private */,
+      67,    1,  482,    2, 0x0a,   79 /* Public */,
+      68,    1,  485,    2, 0x0a,   81 /* Public */,
+      69,    1,  488,    2, 0x0a,   83 /* Public */,
+      70,    1,  491,    2, 0x0a,   85 /* Public */,
+      71,    1,  494,    2, 0x0a,   87 /* Public */,
+      73,    1,  497,    2, 0x0a,   89 /* Public */,
+      74,    1,  500,    2, 0x0a,   91 /* Public */,
+      75,    1,  503,    2, 0x0a,   93 /* Public */,
+      76,    2,  506,    2, 0x0a,   95 /* Public */,
+      78,    1,  511,    2, 0x0a,   98 /* Public */,
+      79,    1,  514,    2, 0x0a,  100 /* Public */,
+      80,    1,  517,    2, 0x0a,  102 /* Public */,
 
  // signals: parameters
-    QMetaType::Void, QMetaType::QString,    3,
-    QMetaType::Void, QMetaType::QString,    3,
-    QMetaType::Void, QMetaType::Bool,    6,
+    QMetaType::Void, 0x80000000 | 3,    4,
+    QMetaType::Void, 0x80000000 | 3,    4,
+    QMetaType::Void, QMetaType::Bool,    7,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,    6,
-    QMetaType::Void, QMetaType::Int,    6,
+    QMetaType::Void, QMetaType::Int,    7,
+    QMetaType::Void, QMetaType::Int,    7,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Double,    6,
+    QMetaType::Void, QMetaType::Double,    7,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   16,
-    QMetaType::Void, QMetaType::Int,    6,
+    QMetaType::Void, QMetaType::Int,   17,
+    QMetaType::Void, QMetaType::Int,    7,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::QString, QMetaType::Int, QMetaType::QPointF,   20,   21,   22,
-    QMetaType::Void, QMetaType::Int, QMetaType::QString,   16,   24,
+    QMetaType::Void, 0x80000000 | 3, QMetaType::Int, 0x80000000 | 23,   21,   22,   24,
+    QMetaType::Void, QMetaType::Int, 0x80000000 | 3,   17,   26,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::QString,    3,
-    QMetaType::Void, QMetaType::QString,    3,
-    QMetaType::Void, 0x80000000 | 29,   30,
-    QMetaType::Void, QMetaType::QString, QMetaType::Int,   32,   33,
-    QMetaType::Void, 0x80000000 | 29,   30,
+    QMetaType::Void, 0x80000000 | 3,    4,
+    QMetaType::Void, 0x80000000 | 3,    4,
+    QMetaType::Void, 0x80000000 | 31,   32,
+    QMetaType::Void, 0x80000000 | 3, QMetaType::Int,   34,   35,
+    QMetaType::Void, 0x80000000 | 31,   32,
 
  // slots: parameters
     QMetaType::Void,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   16,
-    QMetaType::Void, QMetaType::Int,   39,
+    QMetaType::Void, QMetaType::Int,   17,
+    QMetaType::Void, QMetaType::Int,   41,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   16,
+    QMetaType::Void, QMetaType::Int,   17,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
@@ -395,26 +400,26 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMain[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   16,
+    QMetaType::Void, QMetaType::Int,   17,
     QMetaType::Void,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int, QMetaType::QString,   16,   24,
-    QMetaType::Void, 0x80000000 | 59,   16,
-    QMetaType::Void, QMetaType::Int, QMetaType::QPointF,   61,   22,
-    QMetaType::Void, QMetaType::QString,    3,
-    QMetaType::Void, QMetaType::QPoint,   64,
-    QMetaType::Void, QMetaType::Int,    6,
-    QMetaType::Void, QMetaType::Double,    6,
-    QMetaType::Void, QMetaType::Double,    6,
-    QMetaType::Void, QMetaType::Int,    6,
-    QMetaType::Void, QMetaType::QImage,   70,
-    QMetaType::Void, QMetaType::QImage,   70,
-    QMetaType::Void, QMetaType::Int,    6,
-    QMetaType::Void, QMetaType::Bool,    6,
-    QMetaType::Void, QMetaType::QString, QMetaType::Int,   20,   75,
-    QMetaType::Void, QMetaType::Bool,    6,
-    QMetaType::Void, QMetaType::Int,    6,
-    QMetaType::Void, QMetaType::Bool,   39,
+    QMetaType::Void, QMetaType::Int, QMetaType::QString,   17,   26,
+    QMetaType::Void, 0x80000000 | 61,   17,
+    QMetaType::Void, QMetaType::Int, QMetaType::QPointF,   63,   24,
+    QMetaType::Void, QMetaType::QString,    4,
+    QMetaType::Void, QMetaType::QPoint,   66,
+    QMetaType::Void, QMetaType::Int,    7,
+    QMetaType::Void, QMetaType::Double,    7,
+    QMetaType::Void, QMetaType::Double,    7,
+    QMetaType::Void, QMetaType::Int,    7,
+    QMetaType::Void, QMetaType::QImage,   72,
+    QMetaType::Void, QMetaType::QImage,   72,
+    QMetaType::Void, QMetaType::Int,    7,
+    QMetaType::Void, QMetaType::Bool,    7,
+    QMetaType::Void, 0x80000000 | 3, QMetaType::Int,   21,   77,
+    QMetaType::Void, QMetaType::Bool,    7,
+    QMetaType::Void, QMetaType::Int,    7,
+    QMetaType::Void, QMetaType::Bool,   41,
 
        0        // eod
 };
@@ -430,10 +435,10 @@ Q_CONSTINIT const QMetaObject GuiMain::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<GuiMain, std::true_type>,
         // method 'video_folder_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'video_path_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'all_videos_selected_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<bool, std::false_type>,
@@ -466,31 +471,31 @@ Q_CONSTINIT const QMetaObject GuiMain::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'video_display_label_right_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         QtPrivate::TypeAndForceComplete<const int, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QPointF &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const cv::Point2f &, std::false_type>,
         // method 'sample_id_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'clear_csv_button_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'load_csv_button_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'save_csv_button_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'clear_table_cells_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QHash<QString,QVector<int>> &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::map<std::string,std::vector<int>> &, std::false_type>,
         // method 'start_tracking_at_frame_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<QString, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'make_coordinates_manually'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QHash<QString,QVector<int>> &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::map<std::string,std::vector<int>> &, std::false_type>,
         // method 'on_video_folder_edit_editingFinished'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'on_browse_button_clicked'
@@ -580,7 +585,7 @@ Q_CONSTINIT const QMetaObject GuiMain::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<bool, std::false_type>,
         // method 'on_skip_to_missing_frame'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'on_tracker_state_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
@@ -601,8 +606,8 @@ void GuiMain::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         auto *_t = static_cast<GuiMain *>(_o);
         (void)_t;
         switch (_id) {
-        case 0: _t->video_folder_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
-        case 1: _t->video_path_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 0: _t->video_folder_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1]))); break;
+        case 1: _t->video_path_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1]))); break;
         case 2: _t->all_videos_selected_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
         case 3: _t->reset_button_clicked(); break;
         case 4: _t->skip_frames((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
@@ -615,14 +620,14 @@ void GuiMain::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         case 11: _t->tracker_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 12: _t->tail_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 13: _t->show_all_button_clicked(); break;
-        case 14: _t->video_display_label_right_clicked((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<QPointF>>(_a[3]))); break;
-        case 15: _t->sample_id_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2]))); break;
+        case 14: _t->video_display_label_right_clicked((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast< std::add_pointer_t<cv::Point2f>>(_a[3]))); break;
+        case 15: _t->sample_id_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<std::string>>(_a[2]))); break;
         case 16: _t->clear_csv_button_changed(); break;
-        case 17: _t->load_csv_button_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
-        case 18: _t->save_csv_button_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
-        case 19: _t->clear_table_cells_changed((*reinterpret_cast< std::add_pointer_t<QHash<QString,QList<int>>>>(_a[1]))); break;
-        case 20: _t->start_tracking_at_frame_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
-        case 21: _t->make_coordinates_manually((*reinterpret_cast< std::add_pointer_t<QHash<QString,QList<int>>>>(_a[1]))); break;
+        case 17: _t->load_csv_button_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1]))); break;
+        case 18: _t->save_csv_button_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1]))); break;
+        case 19: _t->clear_table_cells_changed((*reinterpret_cast< std::add_pointer_t<std::map<std::string,std::vector<int>>>>(_a[1]))); break;
+        case 20: _t->start_tracking_at_frame_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
+        case 21: _t->make_coordinates_manually((*reinterpret_cast< std::add_pointer_t<std::map<std::string,std::vector<int>>>>(_a[1]))); break;
         case 22: _t->on_video_folder_edit_editingFinished(); break;
         case 23: _t->on_browse_button_clicked(); break;
         case 24: _t->on_video_combo_box_currentIndexChanged((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
@@ -657,7 +662,7 @@ void GuiMain::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         case 53: _t->on_mask_frame_ready((*reinterpret_cast< std::add_pointer_t<QImage>>(_a[1]))); break;
         case 54: _t->on_tracker_progress_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 55: _t->on_save_csv_status_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
-        case 56: _t->on_skip_to_missing_frame((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
+        case 56: _t->on_skip_to_missing_frame((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
         case 57: _t->on_tracker_state_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
         case 58: _t->on_tail_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 59: _t->on_video_player_state_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
@@ -666,14 +671,14 @@ void GuiMain::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
     } else if (_c == QMetaObject::IndexOfMethod) {
         int *result = reinterpret_cast<int *>(_a[0]);
         {
-            using _t = void (GuiMain::*)(const QString & );
+            using _t = void (GuiMain::*)(const std::string & );
             if (_t _q_method = &GuiMain::video_folder_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 0;
                 return;
             }
         }
         {
-            using _t = void (GuiMain::*)(const QString & );
+            using _t = void (GuiMain::*)(const std::string & );
             if (_t _q_method = &GuiMain::video_path_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 1;
                 return;
@@ -764,14 +769,14 @@ void GuiMain::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
             }
         }
         {
-            using _t = void (GuiMain::*)(const QString & , const int , const QPointF & );
+            using _t = void (GuiMain::*)(const std::string & , const int , const cv::Point2f & );
             if (_t _q_method = &GuiMain::video_display_label_right_clicked; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 14;
                 return;
             }
         }
         {
-            using _t = void (GuiMain::*)(int , const QString & );
+            using _t = void (GuiMain::*)(int , const std::string & );
             if (_t _q_method = &GuiMain::sample_id_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 15;
                 return;
@@ -785,35 +790,35 @@ void GuiMain::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
             }
         }
         {
-            using _t = void (GuiMain::*)(const QString & );
+            using _t = void (GuiMain::*)(const std::string & );
             if (_t _q_method = &GuiMain::load_csv_button_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 17;
                 return;
             }
         }
         {
-            using _t = void (GuiMain::*)(const QString & );
+            using _t = void (GuiMain::*)(const std::string & );
             if (_t _q_method = &GuiMain::save_csv_button_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 18;
                 return;
             }
         }
         {
-            using _t = void (GuiMain::*)(const QHash<QString,QVector<int>> & );
+            using _t = void (GuiMain::*)(const std::map<std::string,std::vector<int>> & );
             if (_t _q_method = &GuiMain::clear_table_cells_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 19;
                 return;
             }
         }
         {
-            using _t = void (GuiMain::*)(QString , int );
+            using _t = void (GuiMain::*)(const std::string & , int );
             if (_t _q_method = &GuiMain::start_tracking_at_frame_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 20;
                 return;
             }
         }
         {
-            using _t = void (GuiMain::*)(const QHash<QString,QVector<int>> & );
+            using _t = void (GuiMain::*)(const std::map<std::string,std::vector<int>> & );
             if (_t _q_method = &GuiMain::make_coordinates_manually; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 21;
                 return;
@@ -853,14 +858,14 @@ int GuiMain::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 }
 
 // SIGNAL 0
-void GuiMain::video_folder_changed(const QString & _t1)
+void GuiMain::video_folder_changed(const std::string & _t1)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 0, _a);
 }
 
 // SIGNAL 1
-void GuiMain::video_path_changed(const QString & _t1)
+void GuiMain::video_path_changed(const std::string & _t1)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 1, _a);
@@ -945,14 +950,14 @@ void GuiMain::show_all_button_clicked()
 }
 
 // SIGNAL 14
-void GuiMain::video_display_label_right_clicked(const QString & _t1, const int _t2, const QPointF & _t3)
+void GuiMain::video_display_label_right_clicked(const std::string & _t1, const int _t2, const cv::Point2f & _t3)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t3))) };
     QMetaObject::activate(this, &staticMetaObject, 14, _a);
 }
 
 // SIGNAL 15
-void GuiMain::sample_id_changed(int _t1, const QString & _t2)
+void GuiMain::sample_id_changed(int _t1, const std::string & _t2)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))) };
     QMetaObject::activate(this, &staticMetaObject, 15, _a);
@@ -965,35 +970,35 @@ void GuiMain::clear_csv_button_changed()
 }
 
 // SIGNAL 17
-void GuiMain::load_csv_button_changed(const QString & _t1)
+void GuiMain::load_csv_button_changed(const std::string & _t1)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 17, _a);
 }
 
 // SIGNAL 18
-void GuiMain::save_csv_button_changed(const QString & _t1)
+void GuiMain::save_csv_button_changed(const std::string & _t1)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 18, _a);
 }
 
 // SIGNAL 19
-void GuiMain::clear_table_cells_changed(const QHash<QString,QVector<int>> & _t1)
+void GuiMain::clear_table_cells_changed(const std::map<std::string,std::vector<int>> & _t1)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 19, _a);
 }
 
 // SIGNAL 20
-void GuiMain::start_tracking_at_frame_changed(QString _t1, int _t2)
+void GuiMain::start_tracking_at_frame_changed(const std::string & _t1, int _t2)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))), const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t2))) };
     QMetaObject::activate(this, &staticMetaObject, 20, _a);
 }
 
 // SIGNAL 21
-void GuiMain::make_coordinates_manually(const QHash<QString,QVector<int>> & _t1)
+void GuiMain::make_coordinates_manually(const std::map<std::string,std::vector<int>> & _t1)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 21, _a);

@@ -1,18 +1,21 @@
 #pragma once
 
+#include <iostream>
+#include <string>
+#include <opencv2/opencv.hpp>
+
 #include <QObject>
-#include <QQueue>
-#include <QImage>
-#include <QPointF>
 #include <QTimer>
 #include <QElapsedTimer>
 #include <QPainter>
 #include <QPen>
 #include <QBrush>
+#include <QImage>
+#include <QPointF>
 
 #include "quappo/video_reader.hpp"
-#include "quappo/mask_config.hpp"
-#include "quappo/mask_creator.hpp"
+#include "quappo/mask/mask_config.hpp"
+#include "quappo/mask/mask_creator.hpp"
 
 class VideoPlayer: public QObject
 {
@@ -44,9 +47,8 @@ public slots:
     void on_rectangle_button_clicked();
     void on_tail_changed(int value);
     void on_show_all_button_clicked();
-    void on_mask_to_video_player(const QImage& image);
-    void on_coordinates_ready(const QVector<QPointF>& coordinates);
-    void on_video_path_changed(const QString& text);
+    void on_coordinates_ready(const std::vector<QPointF>& coordinates);
+    void on_video_path_changed(const std::string& text);
     void on_mask_settings_changed(const MaskConfig& config);
     
 private:
@@ -55,9 +57,7 @@ private:
     VideoReader* video_reader_;
     MaskCreator mask_creator_;
 
-    QQueue<QImage> video_buffer_;
-    QQueue<QImage> mask_buffer_;
-    QVector<QPointF> tail_;
+    std::vector<cv::Point2f> tail_;
 
     QImage video_frame_;
     QImage mask_frame_;

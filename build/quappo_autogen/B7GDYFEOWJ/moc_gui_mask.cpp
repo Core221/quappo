@@ -26,7 +26,7 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 namespace {
 struct qt_meta_stringdata_GuiMask_t {
-    uint offsetsAndSizes[146];
+    uint offsetsAndSizes[148];
     char stringdata0[8];
     char stringdata1[16];
     char stringdata2[1];
@@ -51,55 +51,56 @@ struct qt_meta_stringdata_GuiMask_t {
     char stringdata21[24];
     char stringdata22[5];
     char stringdata23[31];
-    char stringdata24[31];
-    char stringdata25[23];
-    char stringdata26[25];
-    char stringdata27[11];
-    char stringdata28[32];
+    char stringdata24[12];
+    char stringdata25[31];
+    char stringdata26[23];
+    char stringdata27[25];
+    char stringdata28[11];
     char stringdata29[32];
-    char stringdata30[23];
+    char stringdata30[32];
     char stringdata31[23];
-    char stringdata32[39];
+    char stringdata32[23];
     char stringdata33[39];
-    char stringdata34[30];
+    char stringdata34[39];
     char stringdata35[30];
-    char stringdata36[34];
+    char stringdata36[30];
     char stringdata37[34];
-    char stringdata38[25];
+    char stringdata38[34];
     char stringdata39[25];
-    char stringdata40[39];
-    char stringdata41[6];
-    char stringdata42[37];
-    char stringdata43[43];
-    char stringdata44[41];
-    char stringdata45[39];
-    char stringdata46[45];
-    char stringdata47[33];
-    char stringdata48[31];
-    char stringdata49[37];
-    char stringdata50[33];
-    char stringdata51[31];
-    char stringdata52[37];
-    char stringdata53[30];
-    char stringdata54[36];
-    char stringdata55[35];
-    char stringdata56[38];
-    char stringdata57[39];
-    char stringdata58[31];
-    char stringdata59[41];
+    char stringdata40[25];
+    char stringdata41[39];
+    char stringdata42[6];
+    char stringdata43[37];
+    char stringdata44[43];
+    char stringdata45[41];
+    char stringdata46[39];
+    char stringdata47[45];
+    char stringdata48[33];
+    char stringdata49[31];
+    char stringdata50[37];
+    char stringdata51[33];
+    char stringdata52[31];
+    char stringdata53[37];
+    char stringdata54[30];
+    char stringdata55[36];
+    char stringdata56[35];
+    char stringdata57[38];
+    char stringdata58[39];
+    char stringdata59[31];
     char stringdata60[41];
-    char stringdata61[26];
-    char stringdata62[28];
+    char stringdata61[41];
+    char stringdata62[26];
     char stringdata63[28];
-    char stringdata64[36];
-    char stringdata65[38];
-    char stringdata66[41];
+    char stringdata64[28];
+    char stringdata65[36];
+    char stringdata66[38];
     char stringdata67[41];
-    char stringdata68[21];
-    char stringdata69[33];
-    char stringdata70[25];
-    char stringdata71[24];
-    char stringdata72[27];
+    char stringdata68[41];
+    char stringdata69[21];
+    char stringdata70[33];
+    char stringdata71[25];
+    char stringdata72[24];
+    char stringdata73[27];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_GuiMask_t::offsetsAndSizes) + ofs), len 
@@ -129,55 +130,56 @@ Q_CONSTINIT static const qt_meta_stringdata_GuiMask_t qt_meta_stringdata_GuiMask
         QT_MOC_LITERAL(447, 23),  // "background_mode_changed"
         QT_MOC_LITERAL(471, 4),  // "mode"
         QT_MOC_LITERAL(476, 30),  // "background_image_value_changed"
-        QT_MOC_LITERAL(507, 30),  // "background_frame_value_changed"
-        QT_MOC_LITERAL(538, 22),  // "pipette_button_clicked"
-        QT_MOC_LITERAL(561, 24),  // "rectangle_button_clicked"
-        QT_MOC_LITERAL(586, 10),  // "seek_frame"
-        QT_MOC_LITERAL(597, 31),  // "on_hue_min_edit_editingFinished"
-        QT_MOC_LITERAL(629, 31),  // "on_hue_max_edit_editingFinished"
-        QT_MOC_LITERAL(661, 22),  // "hue_min_slider_changed"
-        QT_MOC_LITERAL(684, 22),  // "hue_max_slider_changed"
-        QT_MOC_LITERAL(707, 38),  // "on_saturation_min_edit_editin..."
-        QT_MOC_LITERAL(746, 38),  // "on_saturation_max_edit_editin..."
-        QT_MOC_LITERAL(785, 29),  // "saturation_min_slider_changed"
-        QT_MOC_LITERAL(815, 29),  // "saturation_max_slider_changed"
-        QT_MOC_LITERAL(845, 33),  // "on_value_min_edit_editingFini..."
-        QT_MOC_LITERAL(879, 33),  // "on_value_max_edit_editingFini..."
-        QT_MOC_LITERAL(913, 24),  // "value_min_slider_changed"
-        QT_MOC_LITERAL(938, 24),  // "value_max_slider_changed"
-        QT_MOC_LITERAL(963, 38),  // "on_median_filter_checkbox_sta..."
-        QT_MOC_LITERAL(1002, 5),  // "state"
-        QT_MOC_LITERAL(1008, 36),  // "on_median_filter_slider_value..."
-        QT_MOC_LITERAL(1045, 42),  // "on_median_filter_size_edit_ed..."
-        QT_MOC_LITERAL(1088, 40),  // "on_gaussian_filter_checkbox_s..."
-        QT_MOC_LITERAL(1129, 38),  // "on_gaussian_filter_slider_val..."
-        QT_MOC_LITERAL(1168, 44),  // "on_gaussian_filter_size_edit_..."
-        QT_MOC_LITERAL(1213, 32),  // "on_opening_checkbox_stateChanged"
-        QT_MOC_LITERAL(1246, 30),  // "on_opening_slider_valueChanged"
-        QT_MOC_LITERAL(1277, 36),  // "on_opening_size_edit_editingF..."
-        QT_MOC_LITERAL(1314, 32),  // "on_closing_checkbox_stateChanged"
-        QT_MOC_LITERAL(1347, 30),  // "on_closing_slider_valueChanged"
-        QT_MOC_LITERAL(1378, 36),  // "on_closing_size_edit_editingF..."
-        QT_MOC_LITERAL(1415, 29),  // "on_size_checkbox_stateChanged"
-        QT_MOC_LITERAL(1445, 35),  // "on_size_height_edit_editingFi..."
-        QT_MOC_LITERAL(1481, 34),  // "on_size_width_edit_editingFin..."
-        QT_MOC_LITERAL(1516, 37),  // "on_size_tolerance_slider_valu..."
-        QT_MOC_LITERAL(1554, 38),  // "on_size_tolerance_edit_editin..."
-        QT_MOC_LITERAL(1593, 30),  // "on_video_slider_sliderReleased"
-        QT_MOC_LITERAL(1624, 40),  // "on_background_image_edit_edit..."
-        QT_MOC_LITERAL(1665, 40),  // "on_background_frame_edit_edit..."
-        QT_MOC_LITERAL(1706, 25),  // "on_pipette_button_clicked"
-        QT_MOC_LITERAL(1732, 27),  // "on_hsv_reset_button_clicked"
-        QT_MOC_LITERAL(1760, 27),  // "on_rectangle_button_clicked"
-        QT_MOC_LITERAL(1788, 35),  // "on_background_browse_button_c..."
-        QT_MOC_LITERAL(1824, 37),  // "on_no_background_radio_button..."
-        QT_MOC_LITERAL(1862, 40),  // "on_image_background_radio_but..."
-        QT_MOC_LITERAL(1903, 40),  // "on_frame_background_radio_but..."
-        QT_MOC_LITERAL(1944, 20),  // "on_ok_button_clicked"
-        QT_MOC_LITERAL(1965, 32),  // "on_reset_settings_button_clicked"
-        QT_MOC_LITERAL(1998, 24),  // "on_current_frame_changed"
-        QT_MOC_LITERAL(2023, 23),  // "on_total_frames_changed"
-        QT_MOC_LITERAL(2047, 26)   // "on_mask_settings_requested"
+        QT_MOC_LITERAL(507, 11),  // "std::string"
+        QT_MOC_LITERAL(519, 30),  // "background_frame_value_changed"
+        QT_MOC_LITERAL(550, 22),  // "pipette_button_clicked"
+        QT_MOC_LITERAL(573, 24),  // "rectangle_button_clicked"
+        QT_MOC_LITERAL(598, 10),  // "seek_frame"
+        QT_MOC_LITERAL(609, 31),  // "on_hue_min_edit_editingFinished"
+        QT_MOC_LITERAL(641, 31),  // "on_hue_max_edit_editingFinished"
+        QT_MOC_LITERAL(673, 22),  // "hue_min_slider_changed"
+        QT_MOC_LITERAL(696, 22),  // "hue_max_slider_changed"
+        QT_MOC_LITERAL(719, 38),  // "on_saturation_min_edit_editin..."
+        QT_MOC_LITERAL(758, 38),  // "on_saturation_max_edit_editin..."
+        QT_MOC_LITERAL(797, 29),  // "saturation_min_slider_changed"
+        QT_MOC_LITERAL(827, 29),  // "saturation_max_slider_changed"
+        QT_MOC_LITERAL(857, 33),  // "on_value_min_edit_editingFini..."
+        QT_MOC_LITERAL(891, 33),  // "on_value_max_edit_editingFini..."
+        QT_MOC_LITERAL(925, 24),  // "value_min_slider_changed"
+        QT_MOC_LITERAL(950, 24),  // "value_max_slider_changed"
+        QT_MOC_LITERAL(975, 38),  // "on_median_filter_checkbox_sta..."
+        QT_MOC_LITERAL(1014, 5),  // "state"
+        QT_MOC_LITERAL(1020, 36),  // "on_median_filter_slider_value..."
+        QT_MOC_LITERAL(1057, 42),  // "on_median_filter_size_edit_ed..."
+        QT_MOC_LITERAL(1100, 40),  // "on_gaussian_filter_checkbox_s..."
+        QT_MOC_LITERAL(1141, 38),  // "on_gaussian_filter_slider_val..."
+        QT_MOC_LITERAL(1180, 44),  // "on_gaussian_filter_size_edit_..."
+        QT_MOC_LITERAL(1225, 32),  // "on_opening_checkbox_stateChanged"
+        QT_MOC_LITERAL(1258, 30),  // "on_opening_slider_valueChanged"
+        QT_MOC_LITERAL(1289, 36),  // "on_opening_size_edit_editingF..."
+        QT_MOC_LITERAL(1326, 32),  // "on_closing_checkbox_stateChanged"
+        QT_MOC_LITERAL(1359, 30),  // "on_closing_slider_valueChanged"
+        QT_MOC_LITERAL(1390, 36),  // "on_closing_size_edit_editingF..."
+        QT_MOC_LITERAL(1427, 29),  // "on_size_checkbox_stateChanged"
+        QT_MOC_LITERAL(1457, 35),  // "on_size_height_edit_editingFi..."
+        QT_MOC_LITERAL(1493, 34),  // "on_size_width_edit_editingFin..."
+        QT_MOC_LITERAL(1528, 37),  // "on_size_tolerance_slider_valu..."
+        QT_MOC_LITERAL(1566, 38),  // "on_size_tolerance_edit_editin..."
+        QT_MOC_LITERAL(1605, 30),  // "on_video_slider_sliderReleased"
+        QT_MOC_LITERAL(1636, 40),  // "on_background_image_edit_edit..."
+        QT_MOC_LITERAL(1677, 40),  // "on_background_frame_edit_edit..."
+        QT_MOC_LITERAL(1718, 25),  // "on_pipette_button_clicked"
+        QT_MOC_LITERAL(1744, 27),  // "on_hsv_reset_button_clicked"
+        QT_MOC_LITERAL(1772, 27),  // "on_rectangle_button_clicked"
+        QT_MOC_LITERAL(1800, 35),  // "on_background_browse_button_c..."
+        QT_MOC_LITERAL(1836, 37),  // "on_no_background_radio_button..."
+        QT_MOC_LITERAL(1874, 40),  // "on_image_background_radio_but..."
+        QT_MOC_LITERAL(1915, 40),  // "on_frame_background_radio_but..."
+        QT_MOC_LITERAL(1956, 20),  // "on_ok_button_clicked"
+        QT_MOC_LITERAL(1977, 32),  // "on_reset_settings_button_clicked"
+        QT_MOC_LITERAL(2010, 24),  // "on_current_frame_changed"
+        QT_MOC_LITERAL(2035, 23),  // "on_total_frames_changed"
+        QT_MOC_LITERAL(2059, 26)   // "on_mask_settings_requested"
     },
     "GuiMask",
     "hue_min_changed",
@@ -203,6 +205,7 @@ Q_CONSTINIT static const qt_meta_stringdata_GuiMask_t qt_meta_stringdata_GuiMask
     "background_mode_changed",
     "mode",
     "background_image_value_changed",
+    "std::string",
     "background_frame_value_changed",
     "pipette_button_clicked",
     "rectangle_button_clicked",
@@ -290,56 +293,56 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMask[] = {
       20,    1,  473,    2, 0x06,   35 /* Public */,
       21,    1,  476,    2, 0x06,   37 /* Public */,
       23,    1,  479,    2, 0x06,   39 /* Public */,
-      24,    1,  482,    2, 0x06,   41 /* Public */,
-      25,    0,  485,    2, 0x06,   43 /* Public */,
-      26,    0,  486,    2, 0x06,   44 /* Public */,
-      27,    1,  487,    2, 0x06,   45 /* Public */,
+      25,    1,  482,    2, 0x06,   41 /* Public */,
+      26,    0,  485,    2, 0x06,   43 /* Public */,
+      27,    0,  486,    2, 0x06,   44 /* Public */,
+      28,    1,  487,    2, 0x06,   45 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-      28,    0,  490,    2, 0x08,   47 /* Private */,
-      29,    0,  491,    2, 0x08,   48 /* Private */,
-      30,    1,  492,    2, 0x08,   49 /* Private */,
-      31,    1,  495,    2, 0x08,   51 /* Private */,
-      32,    0,  498,    2, 0x08,   53 /* Private */,
-      33,    0,  499,    2, 0x08,   54 /* Private */,
-      34,    1,  500,    2, 0x08,   55 /* Private */,
-      35,    1,  503,    2, 0x08,   57 /* Private */,
-      36,    0,  506,    2, 0x08,   59 /* Private */,
-      37,    0,  507,    2, 0x08,   60 /* Private */,
-      38,    1,  508,    2, 0x08,   61 /* Private */,
-      39,    1,  511,    2, 0x08,   63 /* Private */,
-      40,    1,  514,    2, 0x08,   65 /* Private */,
-      42,    1,  517,    2, 0x08,   67 /* Private */,
-      43,    0,  520,    2, 0x08,   69 /* Private */,
-      44,    1,  521,    2, 0x08,   70 /* Private */,
-      45,    1,  524,    2, 0x08,   72 /* Private */,
-      46,    0,  527,    2, 0x08,   74 /* Private */,
-      47,    1,  528,    2, 0x08,   75 /* Private */,
-      48,    1,  531,    2, 0x08,   77 /* Private */,
-      49,    0,  534,    2, 0x08,   79 /* Private */,
-      50,    1,  535,    2, 0x08,   80 /* Private */,
-      51,    1,  538,    2, 0x08,   82 /* Private */,
-      52,    0,  541,    2, 0x08,   84 /* Private */,
-      53,    1,  542,    2, 0x08,   85 /* Private */,
-      54,    0,  545,    2, 0x08,   87 /* Private */,
-      55,    0,  546,    2, 0x08,   88 /* Private */,
-      56,    1,  547,    2, 0x08,   89 /* Private */,
-      57,    0,  550,    2, 0x08,   91 /* Private */,
-      58,    0,  551,    2, 0x08,   92 /* Private */,
-      59,    0,  552,    2, 0x08,   93 /* Private */,
-      60,    0,  553,    2, 0x08,   94 /* Private */,
-      61,    0,  554,    2, 0x08,   95 /* Private */,
-      62,    0,  555,    2, 0x08,   96 /* Private */,
-      63,    0,  556,    2, 0x08,   97 /* Private */,
-      64,    0,  557,    2, 0x08,   98 /* Private */,
-      65,    0,  558,    2, 0x08,   99 /* Private */,
-      66,    0,  559,    2, 0x08,  100 /* Private */,
-      67,    0,  560,    2, 0x08,  101 /* Private */,
-      68,    0,  561,    2, 0x08,  102 /* Private */,
-      69,    0,  562,    2, 0x08,  103 /* Private */,
-      70,    1,  563,    2, 0x0a,  104 /* Public */,
-      71,    1,  566,    2, 0x0a,  106 /* Public */,
-      72,    0,  569,    2, 0x0a,  108 /* Public */,
+      29,    0,  490,    2, 0x08,   47 /* Private */,
+      30,    0,  491,    2, 0x08,   48 /* Private */,
+      31,    1,  492,    2, 0x08,   49 /* Private */,
+      32,    1,  495,    2, 0x08,   51 /* Private */,
+      33,    0,  498,    2, 0x08,   53 /* Private */,
+      34,    0,  499,    2, 0x08,   54 /* Private */,
+      35,    1,  500,    2, 0x08,   55 /* Private */,
+      36,    1,  503,    2, 0x08,   57 /* Private */,
+      37,    0,  506,    2, 0x08,   59 /* Private */,
+      38,    0,  507,    2, 0x08,   60 /* Private */,
+      39,    1,  508,    2, 0x08,   61 /* Private */,
+      40,    1,  511,    2, 0x08,   63 /* Private */,
+      41,    1,  514,    2, 0x08,   65 /* Private */,
+      43,    1,  517,    2, 0x08,   67 /* Private */,
+      44,    0,  520,    2, 0x08,   69 /* Private */,
+      45,    1,  521,    2, 0x08,   70 /* Private */,
+      46,    1,  524,    2, 0x08,   72 /* Private */,
+      47,    0,  527,    2, 0x08,   74 /* Private */,
+      48,    1,  528,    2, 0x08,   75 /* Private */,
+      49,    1,  531,    2, 0x08,   77 /* Private */,
+      50,    0,  534,    2, 0x08,   79 /* Private */,
+      51,    1,  535,    2, 0x08,   80 /* Private */,
+      52,    1,  538,    2, 0x08,   82 /* Private */,
+      53,    0,  541,    2, 0x08,   84 /* Private */,
+      54,    1,  542,    2, 0x08,   85 /* Private */,
+      55,    0,  545,    2, 0x08,   87 /* Private */,
+      56,    0,  546,    2, 0x08,   88 /* Private */,
+      57,    1,  547,    2, 0x08,   89 /* Private */,
+      58,    0,  550,    2, 0x08,   91 /* Private */,
+      59,    0,  551,    2, 0x08,   92 /* Private */,
+      60,    0,  552,    2, 0x08,   93 /* Private */,
+      61,    0,  553,    2, 0x08,   94 /* Private */,
+      62,    0,  554,    2, 0x08,   95 /* Private */,
+      63,    0,  555,    2, 0x08,   96 /* Private */,
+      64,    0,  556,    2, 0x08,   97 /* Private */,
+      65,    0,  557,    2, 0x08,   98 /* Private */,
+      66,    0,  558,    2, 0x08,   99 /* Private */,
+      67,    0,  559,    2, 0x08,  100 /* Private */,
+      68,    0,  560,    2, 0x08,  101 /* Private */,
+      69,    0,  561,    2, 0x08,  102 /* Private */,
+      70,    0,  562,    2, 0x08,  103 /* Private */,
+      71,    1,  563,    2, 0x0a,  104 /* Public */,
+      72,    1,  566,    2, 0x0a,  106 /* Public */,
+      73,    0,  569,    2, 0x0a,  108 /* Public */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::Int,    3,
@@ -361,7 +364,7 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMask[] = {
     QMetaType::Void, QMetaType::Int,    3,
     QMetaType::Void, QMetaType::Int,    3,
     QMetaType::Void, QMetaType::Int,   22,
-    QMetaType::Void, QMetaType::QString,    3,
+    QMetaType::Void, 0x80000000 | 24,    3,
     QMetaType::Void, QMetaType::Int,    3,
     QMetaType::Void,
     QMetaType::Void,
@@ -380,19 +383,19 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMask[] = {
     QMetaType::Void,
     QMetaType::Void, QMetaType::Int,    3,
     QMetaType::Void, QMetaType::Int,    3,
-    QMetaType::Void, QMetaType::Int,   41,
+    QMetaType::Void, QMetaType::Int,   42,
     QMetaType::Void, QMetaType::Int,    3,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   41,
+    QMetaType::Void, QMetaType::Int,   42,
     QMetaType::Void, QMetaType::Int,    3,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   41,
+    QMetaType::Void, QMetaType::Int,   42,
     QMetaType::Void, QMetaType::Int,    3,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   41,
+    QMetaType::Void, QMetaType::Int,   42,
     QMetaType::Void, QMetaType::Int,    3,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   41,
+    QMetaType::Void, QMetaType::Int,   42,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void, QMetaType::Int,    3,
@@ -484,7 +487,7 @@ Q_CONSTINIT const QMetaObject GuiMask::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'background_image_value_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const QString &, std::false_type>,
+        QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'background_frame_value_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
@@ -630,7 +633,7 @@ void GuiMask::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         case 16: _t->size_width_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 17: _t->size_tolerance_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 18: _t->background_mode_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 19: _t->background_image_value_changed((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 19: _t->background_image_value_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1]))); break;
         case 20: _t->background_frame_value_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
         case 21: _t->pipette_button_clicked(); break;
         case 22: _t->rectangle_button_clicked(); break;
@@ -817,7 +820,7 @@ void GuiMask::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
             }
         }
         {
-            using _t = void (GuiMask::*)(const QString & );
+            using _t = void (GuiMask::*)(const std::string & );
             if (_t _q_method = &GuiMask::background_image_value_changed; *reinterpret_cast<_t *>(_a[1]) == _q_method) {
                 *result = 19;
                 return;
@@ -1018,7 +1021,7 @@ void GuiMask::background_mode_changed(int _t1)
 }
 
 // SIGNAL 19
-void GuiMask::background_image_value_changed(const QString & _t1)
+void GuiMask::background_image_value_changed(const std::string & _t1)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 19, _a);

@@ -306,7 +306,7 @@ void GuiMask::on_video_slider_sliderReleased()
 
 void GuiMask::on_background_image_edit_editingFinished()
 {
-    emit background_image_value_changed(ui->background_image_edit->text());
+    emit background_image_value_changed(ui->background_image_edit->text().toStdString());
 }
 
 void GuiMask::on_background_frame_edit_editingFinished()
@@ -573,7 +573,7 @@ void GuiMask::emit_current_settings()
     emit size_width_value_changed(ui->size_width_edit->text().toInt());
     emit size_tolerance_value_changed(ui->size_tolerance_slider->value());
 
-    emit background_image_value_changed(ui->background_image_edit->text());
+    emit background_image_value_changed(ui->background_image_edit->text().toStdString());
     emit background_frame_value_changed(ui->background_frame_edit->text().toInt());
 
     if (ui->no_background_radio_button->isChecked())
