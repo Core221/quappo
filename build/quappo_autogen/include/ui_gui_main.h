@@ -24,11 +24,12 @@
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QProgressBar>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QSlider>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QTableView>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
+#include "quappo/gui/clickable_slider.hpp"
+#include "quappo/gui/video_label.hpp"
 #include "quappo/gui/zoom_label.hpp"
 
 QT_BEGIN_NAMESPACE
@@ -86,7 +87,7 @@ public:
     QPushButton *reset_button;
     QLabel *playback_speed_label;
     QComboBox *playback_speed_combo_box;
-    QSlider *position_slider;
+    ClickableSlider *position_slider;
     QLabel *frame_label;
     QLabel *time_label;
     QLabel *fps_label;
@@ -94,7 +95,7 @@ public:
     QHBoxLayout *mask_header_layout;
     QLabel *mask_label;
     QPushButton *mask_settings_button;
-    QLabel *mask_display_label;
+    VideoLabel *mask_display_label;
     QHBoxLayout *horizontalLayout;
     QPushButton *add_sample_button;
     QPushButton *remove_sample_button;
@@ -322,7 +323,7 @@ public:
 
         video_controls_layout->addWidget(playback_speed_combo_box, 2, 8, 1, 1);
 
-        position_slider = new QSlider(central_widget);
+        position_slider = new ClickableSlider(central_widget);
         position_slider->setObjectName("position_slider");
         position_slider->setOrientation(Qt::Horizontal);
 
@@ -369,7 +370,7 @@ public:
 
         analysis_panel_layout->addLayout(mask_header_layout);
 
-        mask_display_label = new QLabel(central_widget);
+        mask_display_label = new VideoLabel(central_widget);
         mask_display_label->setObjectName("mask_display_label");
 
         analysis_panel_layout->addWidget(mask_display_label);

@@ -79,6 +79,7 @@ void Main::connect_gui_to_video_player()
     connect(gui_, &Gui::tail_changed, video_player_, &VideoPlayer::on_tail_changed);
     connect(gui_, &Gui::show_all_button_clicked, video_player_, &VideoPlayer::on_show_all_button_clicked);
     connect(gui_, &Gui::video_path_changed, video_player_, &VideoPlayer::on_video_path_changed);
+    connect(gui_, &Gui::load_csv_button_changed, video_player_, &VideoPlayer::on_load_csv_button_changed);
 }
 
 void Main::connect_gui_to_mask()

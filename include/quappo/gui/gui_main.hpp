@@ -75,6 +75,7 @@ signals:
 private:
     Ui::GuiMain* ui;
     QElapsedTimer fps_clock_;
+    QElapsedTimer slider_clock_;
     int fps_frame_count_;
 
     void init_zoom_labels();
@@ -98,7 +99,7 @@ private slots:
     void on_next_frame_button_clicked();
     void on_skip_forward_button_clicked();
     void on_playback_speed_combo_box_currentIndexChanged(int index);
-    //void on_position_slider_valueChanged(int value);
+    void on_position_slider_valueChanged(int value);
     void on_position_slider_sliderReleased();
     void on_mask_settings_button_clicked();
     void on_clear_csv_button_clicked();

@@ -26,7 +26,7 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 namespace {
 struct qt_meta_stringdata_GuiMain_t {
-    uint offsetsAndSizes[162];
+    uint offsetsAndSizes[164];
     char stringdata0[8];
     char stringdata1[21];
     char stringdata2[1];
@@ -76,38 +76,39 @@ struct qt_meta_stringdata_GuiMain_t {
     char stringdata46[29];
     char stringdata47[31];
     char stringdata48[48];
-    char stringdata49[34];
-    char stringdata50[32];
-    char stringdata51[28];
-    char stringdata52[27];
+    char stringdata49[32];
+    char stringdata50[34];
+    char stringdata51[32];
+    char stringdata52[28];
     char stringdata53[27];
-    char stringdata54[40];
-    char stringdata55[37];
-    char stringdata56[41];
-    char stringdata57[29];
-    char stringdata58[27];
-    char stringdata59[21];
-    char stringdata60[22];
-    char stringdata61[12];
-    char stringdata62[37];
-    char stringdata63[9];
-    char stringdata64[44];
-    char stringdata65[24];
-    char stringdata66[4];
-    char stringdata67[25];
-    char stringdata68[24];
-    char stringdata69[22];
-    char stringdata70[24];
-    char stringdata71[21];
-    char stringdata72[6];
-    char stringdata73[20];
-    char stringdata74[28];
-    char stringdata75[27];
-    char stringdata76[25];
-    char stringdata77[6];
-    char stringdata78[25];
-    char stringdata79[16];
-    char stringdata80[30];
+    char stringdata54[27];
+    char stringdata55[40];
+    char stringdata56[37];
+    char stringdata57[41];
+    char stringdata58[29];
+    char stringdata59[27];
+    char stringdata60[21];
+    char stringdata61[22];
+    char stringdata62[12];
+    char stringdata63[37];
+    char stringdata64[9];
+    char stringdata65[44];
+    char stringdata66[24];
+    char stringdata67[4];
+    char stringdata68[25];
+    char stringdata69[24];
+    char stringdata70[22];
+    char stringdata71[24];
+    char stringdata72[21];
+    char stringdata73[6];
+    char stringdata74[20];
+    char stringdata75[28];
+    char stringdata76[27];
+    char stringdata77[25];
+    char stringdata78[6];
+    char stringdata79[25];
+    char stringdata80[16];
+    char stringdata81[30];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_GuiMain_t::offsetsAndSizes) + ofs), len 
@@ -162,38 +163,39 @@ Q_CONSTINIT static const qt_meta_stringdata_GuiMain_t qt_meta_stringdata_GuiMain
         QT_MOC_LITERAL(937, 28),  // "on_next_frame_button_clicked"
         QT_MOC_LITERAL(966, 30),  // "on_skip_forward_button_clicked"
         QT_MOC_LITERAL(997, 47),  // "on_playback_speed_combo_box_c..."
-        QT_MOC_LITERAL(1045, 33),  // "on_position_slider_sliderRele..."
-        QT_MOC_LITERAL(1079, 31),  // "on_mask_settings_button_clicked"
-        QT_MOC_LITERAL(1111, 27),  // "on_clear_csv_button_clicked"
-        QT_MOC_LITERAL(1139, 26),  // "on_load_csv_button_clicked"
-        QT_MOC_LITERAL(1166, 26),  // "on_save_csv_button_clicked"
-        QT_MOC_LITERAL(1193, 39),  // "on_skip_to_missing_frame_butt..."
-        QT_MOC_LITERAL(1233, 36),  // "on_start_stop_tracker_button_..."
-        QT_MOC_LITERAL(1270, 40),  // "on_tracker_combo_box_currentI..."
-        QT_MOC_LITERAL(1311, 28),  // "on_tail_edit_editingFinished"
-        QT_MOC_LITERAL(1340, 26),  // "on_show_all_button_clicked"
-        QT_MOC_LITERAL(1367, 20),  // "on_sample_id_changed"
-        QT_MOC_LITERAL(1388, 21),  // "on_table_view_clicked"
-        QT_MOC_LITERAL(1410, 11),  // "QModelIndex"
-        QT_MOC_LITERAL(1422, 36),  // "on_video_display_label_right_..."
-        QT_MOC_LITERAL(1459, 8),  // "index_id"
-        QT_MOC_LITERAL(1468, 43),  // "on_start_tracking_at_frame_ed..."
-        QT_MOC_LITERAL(1512, 23),  // "show_table_context_menu"
-        QT_MOC_LITERAL(1536, 3),  // "pos"
-        QT_MOC_LITERAL(1540, 24),  // "on_current_frame_changed"
-        QT_MOC_LITERAL(1565, 23),  // "on_current_time_changed"
-        QT_MOC_LITERAL(1589, 21),  // "on_total_time_changed"
-        QT_MOC_LITERAL(1611, 23),  // "on_total_frames_changed"
-        QT_MOC_LITERAL(1635, 20),  // "on_video_frame_ready"
-        QT_MOC_LITERAL(1656, 5),  // "image"
-        QT_MOC_LITERAL(1662, 19),  // "on_mask_frame_ready"
-        QT_MOC_LITERAL(1682, 27),  // "on_tracker_progress_changed"
-        QT_MOC_LITERAL(1710, 26),  // "on_save_csv_status_changed"
-        QT_MOC_LITERAL(1737, 24),  // "on_skip_to_missing_frame"
-        QT_MOC_LITERAL(1762, 5),  // "frame"
-        QT_MOC_LITERAL(1768, 24),  // "on_tracker_state_changed"
-        QT_MOC_LITERAL(1793, 15),  // "on_tail_changed"
-        QT_MOC_LITERAL(1809, 29)   // "on_video_player_state_changed"
+        QT_MOC_LITERAL(1045, 31),  // "on_position_slider_valueChanged"
+        QT_MOC_LITERAL(1077, 33),  // "on_position_slider_sliderRele..."
+        QT_MOC_LITERAL(1111, 31),  // "on_mask_settings_button_clicked"
+        QT_MOC_LITERAL(1143, 27),  // "on_clear_csv_button_clicked"
+        QT_MOC_LITERAL(1171, 26),  // "on_load_csv_button_clicked"
+        QT_MOC_LITERAL(1198, 26),  // "on_save_csv_button_clicked"
+        QT_MOC_LITERAL(1225, 39),  // "on_skip_to_missing_frame_butt..."
+        QT_MOC_LITERAL(1265, 36),  // "on_start_stop_tracker_button_..."
+        QT_MOC_LITERAL(1302, 40),  // "on_tracker_combo_box_currentI..."
+        QT_MOC_LITERAL(1343, 28),  // "on_tail_edit_editingFinished"
+        QT_MOC_LITERAL(1372, 26),  // "on_show_all_button_clicked"
+        QT_MOC_LITERAL(1399, 20),  // "on_sample_id_changed"
+        QT_MOC_LITERAL(1420, 21),  // "on_table_view_clicked"
+        QT_MOC_LITERAL(1442, 11),  // "QModelIndex"
+        QT_MOC_LITERAL(1454, 36),  // "on_video_display_label_right_..."
+        QT_MOC_LITERAL(1491, 8),  // "index_id"
+        QT_MOC_LITERAL(1500, 43),  // "on_start_tracking_at_frame_ed..."
+        QT_MOC_LITERAL(1544, 23),  // "show_table_context_menu"
+        QT_MOC_LITERAL(1568, 3),  // "pos"
+        QT_MOC_LITERAL(1572, 24),  // "on_current_frame_changed"
+        QT_MOC_LITERAL(1597, 23),  // "on_current_time_changed"
+        QT_MOC_LITERAL(1621, 21),  // "on_total_time_changed"
+        QT_MOC_LITERAL(1643, 23),  // "on_total_frames_changed"
+        QT_MOC_LITERAL(1667, 20),  // "on_video_frame_ready"
+        QT_MOC_LITERAL(1688, 5),  // "image"
+        QT_MOC_LITERAL(1694, 19),  // "on_mask_frame_ready"
+        QT_MOC_LITERAL(1714, 27),  // "on_tracker_progress_changed"
+        QT_MOC_LITERAL(1742, 26),  // "on_save_csv_status_changed"
+        QT_MOC_LITERAL(1769, 24),  // "on_skip_to_missing_frame"
+        QT_MOC_LITERAL(1794, 5),  // "frame"
+        QT_MOC_LITERAL(1800, 24),  // "on_tracker_state_changed"
+        QT_MOC_LITERAL(1825, 15),  // "on_tail_changed"
+        QT_MOC_LITERAL(1841, 29)   // "on_video_player_state_changed"
     },
     "GuiMain",
     "video_folder_changed",
@@ -244,6 +246,7 @@ Q_CONSTINIT static const qt_meta_stringdata_GuiMain_t qt_meta_stringdata_GuiMain
     "on_next_frame_button_clicked",
     "on_skip_forward_button_clicked",
     "on_playback_speed_combo_box_currentIndexChanged",
+    "on_position_slider_valueChanged",
     "on_position_slider_sliderReleased",
     "on_mask_settings_button_clicked",
     "on_clear_csv_button_clicked",
@@ -286,7 +289,7 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMain[] = {
       10,       // revision
        0,       // classname
        0,    0, // classinfo
-      60,   14, // methods
+      61,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -294,68 +297,69 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMain[] = {
       22,       // signalCount
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    1,  374,    2, 0x06,    1 /* Public */,
-       5,    1,  377,    2, 0x06,    3 /* Public */,
-       6,    1,  380,    2, 0x06,    5 /* Public */,
-       8,    0,  383,    2, 0x06,    7 /* Public */,
-       9,    1,  384,    2, 0x06,    8 /* Public */,
-      10,    1,  387,    2, 0x06,   10 /* Public */,
-      11,    0,  390,    2, 0x06,   12 /* Public */,
-      12,    1,  391,    2, 0x06,   13 /* Public */,
-      13,    0,  394,    2, 0x06,   15 /* Public */,
-      14,    0,  395,    2, 0x06,   16 /* Public */,
-      15,    0,  396,    2, 0x06,   17 /* Public */,
-      16,    1,  397,    2, 0x06,   18 /* Public */,
-      18,    1,  400,    2, 0x06,   20 /* Public */,
-      19,    0,  403,    2, 0x06,   22 /* Public */,
-      20,    3,  404,    2, 0x06,   23 /* Public */,
-      25,    2,  411,    2, 0x06,   27 /* Public */,
-      27,    0,  416,    2, 0x06,   30 /* Public */,
-      28,    1,  417,    2, 0x06,   31 /* Public */,
-      29,    1,  420,    2, 0x06,   33 /* Public */,
-      30,    1,  423,    2, 0x06,   35 /* Public */,
-      33,    2,  426,    2, 0x06,   37 /* Public */,
-      36,    1,  431,    2, 0x06,   40 /* Public */,
+       1,    1,  380,    2, 0x06,    1 /* Public */,
+       5,    1,  383,    2, 0x06,    3 /* Public */,
+       6,    1,  386,    2, 0x06,    5 /* Public */,
+       8,    0,  389,    2, 0x06,    7 /* Public */,
+       9,    1,  390,    2, 0x06,    8 /* Public */,
+      10,    1,  393,    2, 0x06,   10 /* Public */,
+      11,    0,  396,    2, 0x06,   12 /* Public */,
+      12,    1,  397,    2, 0x06,   13 /* Public */,
+      13,    0,  400,    2, 0x06,   15 /* Public */,
+      14,    0,  401,    2, 0x06,   16 /* Public */,
+      15,    0,  402,    2, 0x06,   17 /* Public */,
+      16,    1,  403,    2, 0x06,   18 /* Public */,
+      18,    1,  406,    2, 0x06,   20 /* Public */,
+      19,    0,  409,    2, 0x06,   22 /* Public */,
+      20,    3,  410,    2, 0x06,   23 /* Public */,
+      25,    2,  417,    2, 0x06,   27 /* Public */,
+      27,    0,  422,    2, 0x06,   30 /* Public */,
+      28,    1,  423,    2, 0x06,   31 /* Public */,
+      29,    1,  426,    2, 0x06,   33 /* Public */,
+      30,    1,  429,    2, 0x06,   35 /* Public */,
+      33,    2,  432,    2, 0x06,   37 /* Public */,
+      36,    1,  437,    2, 0x06,   40 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-      37,    0,  434,    2, 0x08,   42 /* Private */,
-      38,    0,  435,    2, 0x08,   43 /* Private */,
-      39,    1,  436,    2, 0x08,   44 /* Private */,
-      40,    1,  439,    2, 0x08,   46 /* Private */,
-      42,    0,  442,    2, 0x08,   48 /* Private */,
-      43,    0,  443,    2, 0x08,   49 /* Private */,
-      44,    0,  444,    2, 0x08,   50 /* Private */,
-      45,    0,  445,    2, 0x08,   51 /* Private */,
-      46,    0,  446,    2, 0x08,   52 /* Private */,
-      47,    0,  447,    2, 0x08,   53 /* Private */,
-      48,    1,  448,    2, 0x08,   54 /* Private */,
-      49,    0,  451,    2, 0x08,   56 /* Private */,
-      50,    0,  452,    2, 0x08,   57 /* Private */,
-      51,    0,  453,    2, 0x08,   58 /* Private */,
-      52,    0,  454,    2, 0x08,   59 /* Private */,
-      53,    0,  455,    2, 0x08,   60 /* Private */,
-      54,    0,  456,    2, 0x08,   61 /* Private */,
-      55,    0,  457,    2, 0x08,   62 /* Private */,
-      56,    1,  458,    2, 0x08,   63 /* Private */,
-      57,    0,  461,    2, 0x08,   65 /* Private */,
-      58,    0,  462,    2, 0x08,   66 /* Private */,
-      59,    2,  463,    2, 0x08,   67 /* Private */,
-      60,    1,  468,    2, 0x08,   70 /* Private */,
-      62,    2,  471,    2, 0x08,   72 /* Private */,
-      64,    1,  476,    2, 0x08,   75 /* Private */,
-      65,    1,  479,    2, 0x08,   77 /* Private */,
-      67,    1,  482,    2, 0x0a,   79 /* Public */,
-      68,    1,  485,    2, 0x0a,   81 /* Public */,
-      69,    1,  488,    2, 0x0a,   83 /* Public */,
-      70,    1,  491,    2, 0x0a,   85 /* Public */,
-      71,    1,  494,    2, 0x0a,   87 /* Public */,
-      73,    1,  497,    2, 0x0a,   89 /* Public */,
-      74,    1,  500,    2, 0x0a,   91 /* Public */,
-      75,    1,  503,    2, 0x0a,   93 /* Public */,
-      76,    2,  506,    2, 0x0a,   95 /* Public */,
-      78,    1,  511,    2, 0x0a,   98 /* Public */,
-      79,    1,  514,    2, 0x0a,  100 /* Public */,
-      80,    1,  517,    2, 0x0a,  102 /* Public */,
+      37,    0,  440,    2, 0x08,   42 /* Private */,
+      38,    0,  441,    2, 0x08,   43 /* Private */,
+      39,    1,  442,    2, 0x08,   44 /* Private */,
+      40,    1,  445,    2, 0x08,   46 /* Private */,
+      42,    0,  448,    2, 0x08,   48 /* Private */,
+      43,    0,  449,    2, 0x08,   49 /* Private */,
+      44,    0,  450,    2, 0x08,   50 /* Private */,
+      45,    0,  451,    2, 0x08,   51 /* Private */,
+      46,    0,  452,    2, 0x08,   52 /* Private */,
+      47,    0,  453,    2, 0x08,   53 /* Private */,
+      48,    1,  454,    2, 0x08,   54 /* Private */,
+      49,    1,  457,    2, 0x08,   56 /* Private */,
+      50,    0,  460,    2, 0x08,   58 /* Private */,
+      51,    0,  461,    2, 0x08,   59 /* Private */,
+      52,    0,  462,    2, 0x08,   60 /* Private */,
+      53,    0,  463,    2, 0x08,   61 /* Private */,
+      54,    0,  464,    2, 0x08,   62 /* Private */,
+      55,    0,  465,    2, 0x08,   63 /* Private */,
+      56,    0,  466,    2, 0x08,   64 /* Private */,
+      57,    1,  467,    2, 0x08,   65 /* Private */,
+      58,    0,  470,    2, 0x08,   67 /* Private */,
+      59,    0,  471,    2, 0x08,   68 /* Private */,
+      60,    2,  472,    2, 0x08,   69 /* Private */,
+      61,    1,  477,    2, 0x08,   72 /* Private */,
+      63,    2,  480,    2, 0x08,   74 /* Private */,
+      65,    1,  485,    2, 0x08,   77 /* Private */,
+      66,    1,  488,    2, 0x08,   79 /* Private */,
+      68,    1,  491,    2, 0x0a,   81 /* Public */,
+      69,    1,  494,    2, 0x0a,   83 /* Public */,
+      70,    1,  497,    2, 0x0a,   85 /* Public */,
+      71,    1,  500,    2, 0x0a,   87 /* Public */,
+      72,    1,  503,    2, 0x0a,   89 /* Public */,
+      74,    1,  506,    2, 0x0a,   91 /* Public */,
+      75,    1,  509,    2, 0x0a,   93 /* Public */,
+      76,    1,  512,    2, 0x0a,   95 /* Public */,
+      77,    2,  515,    2, 0x0a,   97 /* Public */,
+      79,    1,  520,    2, 0x0a,  100 /* Public */,
+      80,    1,  523,    2, 0x0a,  102 /* Public */,
+      81,    1,  526,    2, 0x0a,  104 /* Public */,
 
  // signals: parameters
     QMetaType::Void, 0x80000000 | 3,    4,
@@ -393,6 +397,7 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMain[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void, QMetaType::Int,   17,
+    QMetaType::Void, QMetaType::Int,    7,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
@@ -404,19 +409,19 @@ Q_CONSTINIT static const uint qt_meta_data_GuiMain[] = {
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void, QMetaType::Int, QMetaType::QString,   17,   26,
-    QMetaType::Void, 0x80000000 | 61,   17,
-    QMetaType::Void, QMetaType::Int, QMetaType::QPointF,   63,   24,
+    QMetaType::Void, 0x80000000 | 62,   17,
+    QMetaType::Void, QMetaType::Int, QMetaType::QPointF,   64,   24,
     QMetaType::Void, QMetaType::QString,    4,
-    QMetaType::Void, QMetaType::QPoint,   66,
+    QMetaType::Void, QMetaType::QPoint,   67,
     QMetaType::Void, QMetaType::Int,    7,
     QMetaType::Void, QMetaType::Double,    7,
     QMetaType::Void, QMetaType::Double,    7,
     QMetaType::Void, QMetaType::Int,    7,
-    QMetaType::Void, QMetaType::QImage,   72,
-    QMetaType::Void, QMetaType::QImage,   72,
+    QMetaType::Void, QMetaType::QImage,   73,
+    QMetaType::Void, QMetaType::QImage,   73,
     QMetaType::Void, QMetaType::Int,    7,
     QMetaType::Void, QMetaType::Bool,    7,
-    QMetaType::Void, 0x80000000 | 3, QMetaType::Int,   21,   77,
+    QMetaType::Void, 0x80000000 | 3, QMetaType::Int,   21,   78,
     QMetaType::Void, QMetaType::Bool,    7,
     QMetaType::Void, QMetaType::Int,    7,
     QMetaType::Void, QMetaType::Bool,   41,
@@ -519,6 +524,9 @@ Q_CONSTINIT const QMetaObject GuiMain::staticMetaObject = { {
         // method 'on_skip_forward_button_clicked'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         // method 'on_playback_speed_combo_box_currentIndexChanged'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>,
+        QtPrivate::TypeAndForceComplete<int, std::false_type>,
+        // method 'on_position_slider_valueChanged'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
         QtPrivate::TypeAndForceComplete<int, std::false_type>,
         // method 'on_position_slider_sliderReleased'
@@ -639,33 +647,34 @@ void GuiMain::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         case 30: _t->on_next_frame_button_clicked(); break;
         case 31: _t->on_skip_forward_button_clicked(); break;
         case 32: _t->on_playback_speed_combo_box_currentIndexChanged((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 33: _t->on_position_slider_sliderReleased(); break;
-        case 34: _t->on_mask_settings_button_clicked(); break;
-        case 35: _t->on_clear_csv_button_clicked(); break;
-        case 36: _t->on_load_csv_button_clicked(); break;
-        case 37: _t->on_save_csv_button_clicked(); break;
-        case 38: _t->on_skip_to_missing_frame_button_clicked(); break;
-        case 39: _t->on_start_stop_tracker_button_clicked(); break;
-        case 40: _t->on_tracker_combo_box_currentIndexChanged((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 41: _t->on_tail_edit_editingFinished(); break;
-        case 42: _t->on_show_all_button_clicked(); break;
-        case 43: _t->on_sample_id_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2]))); break;
-        case 44: _t->on_table_view_clicked((*reinterpret_cast< std::add_pointer_t<QModelIndex>>(_a[1]))); break;
-        case 45: _t->on_video_display_label_right_clicked((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QPointF>>(_a[2]))); break;
-        case 46: _t->on_start_tracking_at_frame_edit_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
-        case 47: _t->show_table_context_menu((*reinterpret_cast< std::add_pointer_t<QPoint>>(_a[1]))); break;
-        case 48: _t->on_current_frame_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 49: _t->on_current_time_changed((*reinterpret_cast< std::add_pointer_t<double>>(_a[1]))); break;
-        case 50: _t->on_total_time_changed((*reinterpret_cast< std::add_pointer_t<double>>(_a[1]))); break;
-        case 51: _t->on_total_frames_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 52: _t->on_video_frame_ready((*reinterpret_cast< std::add_pointer_t<QImage>>(_a[1]))); break;
-        case 53: _t->on_mask_frame_ready((*reinterpret_cast< std::add_pointer_t<QImage>>(_a[1]))); break;
-        case 54: _t->on_tracker_progress_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 55: _t->on_save_csv_status_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
-        case 56: _t->on_skip_to_missing_frame((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
-        case 57: _t->on_tracker_state_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
-        case 58: _t->on_tail_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
-        case 59: _t->on_video_player_state_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 33: _t->on_position_slider_valueChanged((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 34: _t->on_position_slider_sliderReleased(); break;
+        case 35: _t->on_mask_settings_button_clicked(); break;
+        case 36: _t->on_clear_csv_button_clicked(); break;
+        case 37: _t->on_load_csv_button_clicked(); break;
+        case 38: _t->on_save_csv_button_clicked(); break;
+        case 39: _t->on_skip_to_missing_frame_button_clicked(); break;
+        case 40: _t->on_start_stop_tracker_button_clicked(); break;
+        case 41: _t->on_tracker_combo_box_currentIndexChanged((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 42: _t->on_tail_edit_editingFinished(); break;
+        case 43: _t->on_show_all_button_clicked(); break;
+        case 44: _t->on_sample_id_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QString>>(_a[2]))); break;
+        case 45: _t->on_table_view_clicked((*reinterpret_cast< std::add_pointer_t<QModelIndex>>(_a[1]))); break;
+        case 46: _t->on_video_display_label_right_clicked((*reinterpret_cast< std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<QPointF>>(_a[2]))); break;
+        case 47: _t->on_start_tracking_at_frame_edit_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 48: _t->show_table_context_menu((*reinterpret_cast< std::add_pointer_t<QPoint>>(_a[1]))); break;
+        case 49: _t->on_current_frame_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 50: _t->on_current_time_changed((*reinterpret_cast< std::add_pointer_t<double>>(_a[1]))); break;
+        case 51: _t->on_total_time_changed((*reinterpret_cast< std::add_pointer_t<double>>(_a[1]))); break;
+        case 52: _t->on_total_frames_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 53: _t->on_video_frame_ready((*reinterpret_cast< std::add_pointer_t<QImage>>(_a[1]))); break;
+        case 54: _t->on_mask_frame_ready((*reinterpret_cast< std::add_pointer_t<QImage>>(_a[1]))); break;
+        case 55: _t->on_tracker_progress_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 56: _t->on_save_csv_status_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 57: _t->on_skip_to_missing_frame((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1])),(*reinterpret_cast< std::add_pointer_t<int>>(_a[2]))); break;
+        case 58: _t->on_tracker_state_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
+        case 59: _t->on_tail_changed((*reinterpret_cast< std::add_pointer_t<int>>(_a[1]))); break;
+        case 60: _t->on_video_player_state_changed((*reinterpret_cast< std::add_pointer_t<bool>>(_a[1]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
@@ -846,13 +855,13 @@ int GuiMain::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 60)
+        if (_id < 61)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 60;
+        _id -= 61;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 60)
+        if (_id < 61)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 60;
+        _id -= 61;
     }
     return _id;
 }

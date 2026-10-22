@@ -321,10 +321,38 @@ CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.s"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/gui/splash_screen.cpp -o CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.s
 
+CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o: CMakeFiles/quappo.dir/flags.make
+CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o: /home/pudlowski/quappo/src/gui/clickable_slider.cpp
+CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o -MF CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o.d -o CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o -c /home/pudlowski/quappo/src/gui/clickable_slider.cpp
+
+CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/gui/clickable_slider.cpp > CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.i
+
+CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/gui/clickable_slider.cpp -o CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.s
+
+CMakeFiles/quappo.dir/src/gui/video_label.cpp.o: CMakeFiles/quappo.dir/flags.make
+CMakeFiles/quappo.dir/src/gui/video_label.cpp.o: /home/pudlowski/quappo/src/gui/video_label.cpp
+CMakeFiles/quappo.dir/src/gui/video_label.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/quappo.dir/src/gui/video_label.cpp.o"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/gui/video_label.cpp.o -MF CMakeFiles/quappo.dir/src/gui/video_label.cpp.o.d -o CMakeFiles/quappo.dir/src/gui/video_label.cpp.o -c /home/pudlowski/quappo/src/gui/video_label.cpp
+
+CMakeFiles/quappo.dir/src/gui/video_label.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quappo.dir/src/gui/video_label.cpp.i"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/pudlowski/quappo/src/gui/video_label.cpp > CMakeFiles/quappo.dir/src/gui/video_label.cpp.i
+
+CMakeFiles/quappo.dir/src/gui/video_label.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quappo.dir/src/gui/video_label.cpp.s"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/pudlowski/quappo/src/gui/video_label.cpp -o CMakeFiles/quappo.dir/src/gui/video_label.cpp.s
+
 CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o: CMakeFiles/quappo.dir/flags.make
 CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o: /home/pudlowski/quappo/src/tracker/tracker.cpp
 CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o -MF CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o.d -o CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o -c /home/pudlowski/quappo/src/tracker/tracker.cpp
 
 CMakeFiles/quappo.dir/src/tracker/tracker.cpp.i: cmake_force
@@ -338,7 +366,7 @@ CMakeFiles/quappo.dir/src/tracker/tracker.cpp.s: cmake_force
 CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o: CMakeFiles/quappo.dir/flags.make
 CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o: /home/pudlowski/quappo/src/tracker/tracker_worker.cpp
 CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o -MF CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o.d -o CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o -c /home/pudlowski/quappo/src/tracker/tracker_worker.cpp
 
 CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.i: cmake_force
@@ -352,7 +380,7 @@ CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.s: cmake_force
 CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o: CMakeFiles/quappo.dir/flags.make
 CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o: /home/pudlowski/quappo/src/tracker/simple_tracker.cpp
 CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o -MF CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o.d -o CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o -c /home/pudlowski/quappo/src/tracker/simple_tracker.cpp
 
 CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.i: cmake_force
@@ -366,7 +394,7 @@ CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.s: cmake_force
 CMakeFiles/quappo.dir/qrc_resources.cpp.o: CMakeFiles/quappo.dir/flags.make
 CMakeFiles/quappo.dir/qrc_resources.cpp.o: qrc_resources.cpp
 CMakeFiles/quappo.dir/qrc_resources.cpp.o: CMakeFiles/quappo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/quappo.dir/qrc_resources.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/quappo.dir/qrc_resources.cpp.o"
 	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quappo.dir/qrc_resources.cpp.o -MF CMakeFiles/quappo.dir/qrc_resources.cpp.o.d -o CMakeFiles/quappo.dir/qrc_resources.cpp.o -c /home/pudlowski/quappo/build/qrc_resources.cpp
 
 CMakeFiles/quappo.dir/qrc_resources.cpp.i: cmake_force
@@ -396,6 +424,8 @@ quappo_OBJECTS = \
 "CMakeFiles/quappo.dir/src/gui/zoom_label.cpp.o" \
 "CMakeFiles/quappo.dir/src/gui/editable_header.cpp.o" \
 "CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.o" \
+"CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o" \
+"CMakeFiles/quappo.dir/src/gui/video_label.cpp.o" \
 "CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o" \
 "CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o" \
 "CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o" \
@@ -421,6 +451,8 @@ quappo: CMakeFiles/quappo.dir/src/gui/range_slider.cpp.o
 quappo: CMakeFiles/quappo.dir/src/gui/zoom_label.cpp.o
 quappo: CMakeFiles/quappo.dir/src/gui/editable_header.cpp.o
 quappo: CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.o
+quappo: CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o
+quappo: CMakeFiles/quappo.dir/src/gui/video_label.cpp.o
 quappo: CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o
 quappo: CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o
 quappo: CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o
@@ -487,7 +519,7 @@ quappo: /usr/lib/x86_64-linux-gnu/libopencv_photo.so.4.6.0
 quappo: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0
 quappo: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0
 quappo: CMakeFiles/quappo.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Linking CXX executable quappo"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/pudlowski/quappo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Linking CXX executable quappo"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/quappo.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

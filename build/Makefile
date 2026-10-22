@@ -248,6 +248,30 @@ quappo_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/quappo_autogen/mocs_compilation.cpp.s
 .PHONY : quappo_autogen/mocs_compilation.cpp.s
 
+src/gui/clickable_slider.o: src/gui/clickable_slider.cpp.o
+.PHONY : src/gui/clickable_slider.o
+
+# target to build an object file
+src/gui/clickable_slider.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o
+.PHONY : src/gui/clickable_slider.cpp.o
+
+src/gui/clickable_slider.i: src/gui/clickable_slider.cpp.i
+.PHONY : src/gui/clickable_slider.i
+
+# target to preprocess a source file
+src/gui/clickable_slider.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.i
+.PHONY : src/gui/clickable_slider.cpp.i
+
+src/gui/clickable_slider.s: src/gui/clickable_slider.cpp.s
+.PHONY : src/gui/clickable_slider.s
+
+# target to generate assembly for a file
+src/gui/clickable_slider.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.s
+.PHONY : src/gui/clickable_slider.cpp.s
+
 src/gui/editable_header.o: src/gui/editable_header.cpp.o
 .PHONY : src/gui/editable_header.o
 
@@ -391,6 +415,30 @@ src/gui/splash_screen.s: src/gui/splash_screen.cpp.s
 src/gui/splash_screen.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.s
 .PHONY : src/gui/splash_screen.cpp.s
+
+src/gui/video_label.o: src/gui/video_label.cpp.o
+.PHONY : src/gui/video_label.o
+
+# target to build an object file
+src/gui/video_label.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/gui/video_label.cpp.o
+.PHONY : src/gui/video_label.cpp.o
+
+src/gui/video_label.i: src/gui/video_label.cpp.i
+.PHONY : src/gui/video_label.i
+
+# target to preprocess a source file
+src/gui/video_label.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/gui/video_label.cpp.i
+.PHONY : src/gui/video_label.cpp.i
+
+src/gui/video_label.s: src/gui/video_label.cpp.s
+.PHONY : src/gui/video_label.s
+
+# target to generate assembly for a file
+src/gui/video_label.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quappo.dir/build.make CMakeFiles/quappo.dir/src/gui/video_label.cpp.s
+.PHONY : src/gui/video_label.cpp.s
 
 src/gui/zoom_label.o: src/gui/zoom_label.cpp.o
 .PHONY : src/gui/zoom_label.o
@@ -725,6 +773,9 @@ help:
 	@echo "... quappo_autogen/mocs_compilation.o"
 	@echo "... quappo_autogen/mocs_compilation.i"
 	@echo "... quappo_autogen/mocs_compilation.s"
+	@echo "... src/gui/clickable_slider.o"
+	@echo "... src/gui/clickable_slider.i"
+	@echo "... src/gui/clickable_slider.s"
 	@echo "... src/gui/editable_header.o"
 	@echo "... src/gui/editable_header.i"
 	@echo "... src/gui/editable_header.s"
@@ -743,6 +794,9 @@ help:
 	@echo "... src/gui/splash_screen.o"
 	@echo "... src/gui/splash_screen.i"
 	@echo "... src/gui/splash_screen.s"
+	@echo "... src/gui/video_label.o"
+	@echo "... src/gui/video_label.i"
+	@echo "... src/gui/video_label.s"
 	@echo "... src/gui/zoom_label.o"
 	@echo "... src/gui/zoom_label.i"
 	@echo "... src/gui/zoom_label.s"

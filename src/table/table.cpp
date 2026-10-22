@@ -135,7 +135,6 @@ void Table::on_video_folder_changed(const std::string& text)
     {
         create_dataset(file_info.absoluteFilePath().toStdString());
     }
-
     endResetModel();
 }
 
@@ -163,7 +162,7 @@ void Table::on_skip_to_missing_frame_button_clicked()
         for(const std::pair<const std::string, cv::Point2f>& pair: coordinates)
         {
             const cv::Point2f& point = pair.second;
-            if ((point.x == 0.0 && point.y == 0.0) || std::isnan(point.x) || std::isnan(point.y))
+            if (std::isnan(point.x) || std::isnan(point.y))
             {
                 emit skip_to_missing_frame(pair.first, frame);
                 return;
@@ -225,7 +224,7 @@ void Table::on_coordinate_ready(const std::string& video_id, int frame, const st
     }
     for(const std::pair<const std::string, cv::Point2f>& pair: coordinates)
     {
-        dataset->add_coordinate(pair.first, frame, pair.second, false);
+        dataset->add_coordinate(pair.first, frame, pair.second);
     }
 
     if(dataset == active_dataset_ && !coordinates.empty())
@@ -259,14 +258,13 @@ void Table::on_clear_csv_button_changed()
 
     beginResetModel();
     std::vector<Sample>& samples = active_dataset_->get_samples();
-    emit dataset_cleared_changed(active_dataset_->get_id());
     for (Sample& sample : samples)
     {
-        for (int frame = 0; frame < static_cast<int>(sample.size()); ++frame){
-            sample.add_coordinate(frame, cv::Point2f(0.0, 0.0), false);
+        for (int frame = 0; frame < static_cast<int>(sample.size()); frame++){
+            sample.add_coordinate(frame, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()), false);
         }
     }
-
+    emit dataset_cleared_changed(active_dataset_->get_id());
     endResetModel();
 }
 
@@ -315,7 +313,7 @@ void Table::on_fps_changed(const double fps)
     }
     beginResetModel();
     std::vector<double>& times = active_dataset_->get_times();
-    for (std::size_t i = 0; i < times.size(); ++i)
+    for(std::size_t i = 0; i < times.size(); i++)
     {
         times[i] = static_cast<double>(i) / fps;
     }
@@ -424,8 +422,6 @@ bool Table::create_dataset(const std::string& id)
         }
         return true;
     }
-
-
     return false;
 }
 

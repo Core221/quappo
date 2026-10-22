@@ -89,7 +89,6 @@ size_t TrackerWorker::get_starting_point() const
 
 void TrackerWorker::set_starting_point(size_t starting_point)
 {
-    std::cout << "Starting point set to : " << starting_point << std::endl;
     starting_point_ = starting_point;
 }
 

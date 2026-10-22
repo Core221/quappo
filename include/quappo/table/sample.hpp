@@ -12,7 +12,8 @@ public:
     Sample(const std::string& id);
     Sample(const std::string& id, std::size_t size);
 
-    void add_coordinate(int frame, const cv::Point2f& coordinate, bool manually_set=false);
+    void add_coordinate(int frame, const cv::Point2f& coordinate);
+    void add_coordinate(int frame, const cv::Point2f& coordinate, bool manually_set);
     void add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates);
     void add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set);
 

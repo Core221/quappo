@@ -26,7 +26,7 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 namespace {
 struct qt_meta_stringdata_VideoPlayer_t {
-    uint offsetsAndSizes[70];
+    uint offsetsAndSizes[72];
     char stringdata0[12];
     char stringdata1[22];
     char stringdata2[1];
@@ -62,6 +62,7 @@ struct qt_meta_stringdata_VideoPlayer_t {
     char stringdata32[25];
     char stringdata33[11];
     char stringdata34[7];
+    char stringdata35[27];
 };
 #define QT_MOC_LITERAL(ofs, len) \
     uint(sizeof(qt_meta_stringdata_VideoPlayer_t::offsetsAndSizes) + ofs), len 
@@ -101,7 +102,8 @@ Q_CONSTINIT static const qt_meta_stringdata_VideoPlayer_t qt_meta_stringdata_Vid
         QT_MOC_LITERAL(542, 4),  // "text"
         QT_MOC_LITERAL(547, 24),  // "on_mask_settings_changed"
         QT_MOC_LITERAL(572, 10),  // "MaskConfig"
-        QT_MOC_LITERAL(583, 6)   // "config"
+        QT_MOC_LITERAL(583, 6),  // "config"
+        QT_MOC_LITERAL(590, 26)   // "on_load_csv_button_changed"
     },
     "VideoPlayer",
     "coordinates_requested",
@@ -137,7 +139,8 @@ Q_CONSTINIT static const qt_meta_stringdata_VideoPlayer_t qt_meta_stringdata_Vid
     "text",
     "on_mask_settings_changed",
     "MaskConfig",
-    "config"
+    "config",
+    "on_load_csv_button_changed"
 };
 #undef QT_MOC_LITERAL
 } // unnamed namespace
@@ -148,7 +151,7 @@ Q_CONSTINIT static const uint qt_meta_data_VideoPlayer[] = {
       10,       // revision
        0,       // classname
        0,    0, // classinfo
-      22,   14, // methods
+      23,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -156,30 +159,31 @@ Q_CONSTINIT static const uint qt_meta_data_VideoPlayer[] = {
       10,       // signalCount
 
  // signals: name, argc, parameters, tag, flags, initial metatype offsets
-       1,    2,  146,    2, 0x06,    1 /* Public */,
-       5,    1,  151,    2, 0x06,    4 /* Public */,
-       7,    1,  154,    2, 0x06,    6 /* Public */,
-       8,    1,  157,    2, 0x06,    8 /* Public */,
-       9,    1,  160,    2, 0x06,   10 /* Public */,
-      10,    1,  163,    2, 0x06,   12 /* Public */,
-      11,    1,  166,    2, 0x06,   14 /* Public */,
-      13,    1,  169,    2, 0x06,   16 /* Public */,
-      14,    1,  172,    2, 0x06,   18 /* Public */,
-      15,    1,  175,    2, 0x06,   20 /* Public */,
+       1,    2,  152,    2, 0x06,    1 /* Public */,
+       5,    1,  157,    2, 0x06,    4 /* Public */,
+       7,    1,  160,    2, 0x06,    6 /* Public */,
+       8,    1,  163,    2, 0x06,    8 /* Public */,
+       9,    1,  166,    2, 0x06,   10 /* Public */,
+      10,    1,  169,    2, 0x06,   12 /* Public */,
+      11,    1,  172,    2, 0x06,   14 /* Public */,
+      13,    1,  175,    2, 0x06,   16 /* Public */,
+      14,    1,  178,    2, 0x06,   18 /* Public */,
+      15,    1,  181,    2, 0x06,   20 /* Public */,
 
  // slots: name, argc, parameters, tag, flags, initial metatype offsets
-      17,    1,  178,    2, 0x0a,   22 /* Public */,
-      18,    0,  181,    2, 0x0a,   24 /* Public */,
-      19,    1,  182,    2, 0x0a,   25 /* Public */,
-      20,    0,  185,    2, 0x0a,   27 /* Public */,
-      21,    1,  186,    2, 0x0a,   28 /* Public */,
-      22,    0,  189,    2, 0x0a,   30 /* Public */,
-      23,    0,  190,    2, 0x0a,   31 /* Public */,
-      24,    1,  191,    2, 0x0a,   32 /* Public */,
-      25,    0,  194,    2, 0x0a,   34 /* Public */,
-      26,    1,  195,    2, 0x0a,   35 /* Public */,
-      29,    1,  198,    2, 0x0a,   37 /* Public */,
-      32,    1,  201,    2, 0x0a,   39 /* Public */,
+      17,    1,  184,    2, 0x0a,   22 /* Public */,
+      18,    0,  187,    2, 0x0a,   24 /* Public */,
+      19,    1,  188,    2, 0x0a,   25 /* Public */,
+      20,    0,  191,    2, 0x0a,   27 /* Public */,
+      21,    1,  192,    2, 0x0a,   28 /* Public */,
+      22,    0,  195,    2, 0x0a,   30 /* Public */,
+      23,    0,  196,    2, 0x0a,   31 /* Public */,
+      24,    1,  197,    2, 0x0a,   32 /* Public */,
+      25,    0,  200,    2, 0x0a,   34 /* Public */,
+      26,    1,  201,    2, 0x0a,   35 /* Public */,
+      29,    1,  204,    2, 0x0a,   37 /* Public */,
+      32,    1,  207,    2, 0x0a,   39 /* Public */,
+      35,    0,  210,    2, 0x0a,   41 /* Public */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::Int, QMetaType::Int,    3,    4,
@@ -206,6 +210,7 @@ Q_CONSTINIT static const uint qt_meta_data_VideoPlayer[] = {
     QMetaType::Void, 0x80000000 | 27,   28,
     QMetaType::Void, 0x80000000 | 30,   31,
     QMetaType::Void, 0x80000000 | 33,   34,
+    QMetaType::Void,
 
        0        // eod
 };
@@ -280,7 +285,9 @@ Q_CONSTINIT const QMetaObject VideoPlayer::staticMetaObject = { {
         QtPrivate::TypeAndForceComplete<const std::string &, std::false_type>,
         // method 'on_mask_settings_changed'
         QtPrivate::TypeAndForceComplete<void, std::false_type>,
-        QtPrivate::TypeAndForceComplete<const MaskConfig &, std::false_type>
+        QtPrivate::TypeAndForceComplete<const MaskConfig &, std::false_type>,
+        // method 'on_load_csv_button_changed'
+        QtPrivate::TypeAndForceComplete<void, std::false_type>
     >,
     nullptr
 } };
@@ -313,6 +320,7 @@ void VideoPlayer::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
         case 19: _t->on_coordinates_ready((*reinterpret_cast< std::add_pointer_t<std::vector<QPointF>>>(_a[1]))); break;
         case 20: _t->on_video_path_changed((*reinterpret_cast< std::add_pointer_t<std::string>>(_a[1]))); break;
         case 21: _t->on_mask_settings_changed((*reinterpret_cast< std::add_pointer_t<MaskConfig>>(_a[1]))); break;
+        case 22: _t->on_load_csv_button_changed(); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
@@ -409,13 +417,13 @@ int VideoPlayer::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 22)
+        if (_id < 23)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 22;
+        _id -= 23;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 22)
+        if (_id < 23)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 22;
+        _id -= 23;
     }
     return _id;
 }

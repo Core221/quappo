@@ -48,6 +48,8 @@ add_executable(quappo #WIN32
   src/gui/zoom_label.cpp
   src/gui/editable_header.cpp
   src/gui/splash_screen.cpp
+  src/gui/clickable_slider.cpp
+  src/gui/video_label.cpp
 
   src/tracker/tracker.cpp
   src/tracker/tracker_worker.cpp
@@ -72,6 +74,8 @@ add_executable(quappo #WIN32
   include/quappo/gui/zoom_label.hpp
   include/quappo/gui/editable_header.hpp
   include/quappo/gui/splash_screen.hpp
+  include/quappo/gui/clickable_slider.hpp
+  include/quappo/gui/video_label.hpp
 
   include/quappo/tracker/tracker.hpp
   include/quappo/tracker/tracker_worker.hpp

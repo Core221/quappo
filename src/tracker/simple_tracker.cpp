@@ -36,18 +36,27 @@ std::map<std::string, cv::Point2f> SimpleTracker::track(const cv::Mat& video_fra
         //Map new objects to closest objects from last position
         new_positions = closest_proximity(samples.size(), contours);
     }
+    if(last_positions_.empty())
+    {
+        last_positions_ = new_positions;
+    }
 
     //Don't overwrite points set by the user
     std::map<std::string, cv::Point2f> result;
     for (size_t i = 0; i < samples.size(); i++) {
         if (samples[i].get_manually_set(current_position)){
-            result[samples[i].get_id()] = samples[i].get_coordinate(current_position);
+            cv::Point2f manual_position = samples[i].get_coordinate(current_position);
+            result[samples[i].get_id()] = manual_position;
+            last_positions_[i] = manual_position;
             continue;
         }
+        
         result[samples[i].get_id()] = new_positions[i];
+        if(!(std::isnan(new_positions[i].x) || std::isnan(new_positions[i].y)))
+        {
+            last_positions_[i] = new_positions[i];
+        }
     }
-
-    last_positions_ = new_positions;
     
     return result;
 }
@@ -127,7 +136,6 @@ std::vector<cv::Point2f> SimpleTracker::closest_proximity(size_t N, const std::v
         }
         return coordinates;
     }
-
 
     //Case: more or same amount of contours to objects
     //Compute center of contours once for efficiency

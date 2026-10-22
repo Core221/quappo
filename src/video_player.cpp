@@ -191,6 +191,11 @@ void VideoPlayer::on_rectangle_button_clicked()
 void VideoPlayer::on_tail_changed(int value)
 {
     tail_length_ = value;
+    if(!is_playing_)
+    {
+        load_next_frame(video_reader_->seek_frame(current_frame_));
+        emit coordinates_requested(current_frame_, tail_length_);
+    }
 }
 
 void VideoPlayer::on_show_all_button_clicked()
@@ -223,5 +228,14 @@ void VideoPlayer::on_mask_settings_changed(const MaskConfig& config)
         cv::Mat mask = mask_creator_.process(frame);
         mask_frame_ = QImage(mask.data, mask.cols,mask.rows, static_cast<int>(mask.step), QImage::Format_Grayscale8).copy();
         emit mask_frame_ready(mask_frame_);
+    }
+}
+
+void VideoPlayer::on_load_csv_button_changed()
+{
+    if(!is_playing_)
+    {
+        load_next_frame(video_reader_->seek_frame(current_frame_));
+        emit coordinates_requested(current_frame_, tail_length_);
     }
 }

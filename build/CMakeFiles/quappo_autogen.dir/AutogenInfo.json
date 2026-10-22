@@ -182,6 +182,12 @@
 	"HEADERS" : 
 	[
 		[
+			"/home/pudlowski/quappo/include/quappo/gui/clickable_slider.hpp",
+			"MU",
+			"B7GDYFEOWJ/moc_clickable_slider.cpp",
+			null
+		],
+		[
 			"/home/pudlowski/quappo/include/quappo/gui/editable_header.hpp",
 			"MU",
 			"B7GDYFEOWJ/moc_editable_header.cpp",
@@ -215,6 +221,12 @@
 			"/home/pudlowski/quappo/include/quappo/gui/splash_screen.hpp",
 			"MU",
 			"B7GDYFEOWJ/moc_splash_screen.cpp",
+			null
+		],
+		[
+			"/home/pudlowski/quappo/include/quappo/gui/video_label.hpp",
+			"MU",
+			"B7GDYFEOWJ/moc_video_label.cpp",
 			null
 		],
 		[
@@ -367,12 +379,14 @@
 	"SETTINGS_FILE" : "/home/pudlowski/quappo/build/CMakeFiles/quappo_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
+		[ "/home/pudlowski/quappo/src/gui/clickable_slider.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/editable_header.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/gui.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/gui_main.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/gui_mask.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/range_slider.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/splash_screen.cpp", "MU", null ],
+		[ "/home/pudlowski/quappo/src/gui/video_label.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/gui/zoom_label.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/main.cpp", "MU", null ],
 		[ "/home/pudlowski/quappo/src/mask/mask.cpp", "MU", null ],

@@ -243,7 +243,7 @@
          </widget>
         </item>
         <item row="1" column="1" colspan="8">
-         <widget class="QSlider" name="position_slider">
+         <widget class="ClickableSlider" name="position_slider">
           <property name="orientation">
            <enum>Qt::Horizontal</enum>
           </property>
@@ -295,7 +295,7 @@
        </layout>
       </item>
       <item>
-       <widget class="QLabel" name="mask_display_label">
+       <widget class="VideoLabel" name="mask_display_label">
         <property name="text">
          <string/>
         </property>
@@ -537,6 +537,16 @@
    <class>ZoomLabel</class>
    <extends>QLabel</extends>
    <header>quappo/gui/zoom_label.hpp</header>
+  </customwidget>
+  <customwidget>
+   <class>ClickableSlider</class>
+   <extends>QSlider</extends>
+   <header>quappo/gui/clickable_slider.hpp</header>
+  </customwidget>
+  <customwidget>
+   <class>VideoLabel</class>
+   <extends>QLabel</extends>
+   <header>quappo/gui/video_label.hpp</header>
   </customwidget>
  </customwidgets>
  <resources/>

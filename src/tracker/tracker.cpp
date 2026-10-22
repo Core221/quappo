@@ -142,7 +142,7 @@ void Tracker::on_dataset_cleared_changed(const std::string& video_id)
     worker->set_tracker(std::make_unique<SimpleTracker>(config_)); //TODO dynamic
     worker->set_starting_point(start_tracking_at_);
     emit tracker_progress_changed(0);
-    emit tracker_progress_changed(tracker_started_);
+    emit tracker_state_changed(tracker_started_);
     
 }
 

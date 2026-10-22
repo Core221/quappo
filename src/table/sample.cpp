@@ -31,11 +31,24 @@ void Sample::add_coordinate(int frame, const cv::Point2f& coordinate, bool manua
     manually_set_[frame] = manually_set;
 }
 
+void Sample::add_coordinate(int frame, const cv::Point2f& coordinate)
+{
+    if (frame >= static_cast<int>(coordinates_.size()))
+    {
+        coordinates_.resize(frame + 1);
+    }
+    if(frame >= static_cast<int>(manually_set_.size())){
+        manually_set_.resize(frame +1);
+        manually_set_[frame] = false;
+    } 
+    coordinates_[frame] = coordinate;
+}
+
 void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates)
 {
     for (size_t i = 0; i < frames.size(); i++)
     {
-        add_coordinate(frames[i], coordinates[i], false);
+        add_coordinate(frames[i], coordinates[i]);
     }
 }
 
@@ -93,7 +106,7 @@ const std::string& Sample::get_id() const
 
 void Sample::set_size(std::size_t size)
 {
-    coordinates_.resize(size);
+    coordinates_.resize(size, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()));
     manually_set_.resize(size);
 }
 

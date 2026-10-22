@@ -50,6 +50,7 @@ public slots:
     void on_coordinates_ready(const std::vector<QPointF>& coordinates);
     void on_video_path_changed(const std::string& text);
     void on_mask_settings_changed(const MaskConfig& config);
+    void on_load_csv_button_changed();
     
 private:
     QTimer* playback_timer_;

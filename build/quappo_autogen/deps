@@ -4,12 +4,14 @@ quappo_autogen/timestamp: \
 	/home/pudlowski/quappo/build/CMakeFiles/3.28.3/CMakeCXXCompiler.cmake \
 	/home/pudlowski/quappo/build/CMakeFiles/3.28.3/CMakeSystem.cmake \
 	/home/pudlowski/quappo/build/quappo_autogen/moc_predefs.h \
+	/home/pudlowski/quappo/include/quappo/gui/clickable_slider.hpp \
 	/home/pudlowski/quappo/include/quappo/gui/editable_header.hpp \
 	/home/pudlowski/quappo/include/quappo/gui/gui.hpp \
 	/home/pudlowski/quappo/include/quappo/gui/gui_main.hpp \
 	/home/pudlowski/quappo/include/quappo/gui/gui_mask.hpp \
 	/home/pudlowski/quappo/include/quappo/gui/range_slider.hpp \
 	/home/pudlowski/quappo/include/quappo/gui/splash_screen.hpp \
+	/home/pudlowski/quappo/include/quappo/gui/video_label.hpp \
 	/home/pudlowski/quappo/include/quappo/gui/zoom_label.hpp \
 	/home/pudlowski/quappo/include/quappo/main.hpp \
 	/home/pudlowski/quappo/include/quappo/mask/mask.hpp \
@@ -26,12 +28,14 @@ quappo_autogen/timestamp: \
 	/home/pudlowski/quappo/include/quappo/video_player.hpp \
 	/home/pudlowski/quappo/include/quappo/video_reader.hpp \
 	/home/pudlowski/quappo/resources/resources.qrc \
+	/home/pudlowski/quappo/src/gui/clickable_slider.cpp \
 	/home/pudlowski/quappo/src/gui/editable_header.cpp \
 	/home/pudlowski/quappo/src/gui/gui.cpp \
 	/home/pudlowski/quappo/src/gui/gui_main.cpp \
 	/home/pudlowski/quappo/src/gui/gui_mask.cpp \
 	/home/pudlowski/quappo/src/gui/range_slider.cpp \
 	/home/pudlowski/quappo/src/gui/splash_screen.cpp \
+	/home/pudlowski/quappo/src/gui/video_label.cpp \
 	/home/pudlowski/quappo/src/gui/zoom_label.cpp \
 	/home/pudlowski/quappo/src/main.cpp \
 	/home/pudlowski/quappo/src/mask/mask.cpp \
@@ -622,6 +626,7 @@ quappo_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QKeyEvent \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QMouseEvent \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QMovie \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/QPaintEvent \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QPainter \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QPen \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QResizeEvent \
@@ -678,6 +683,9 @@ quappo_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMainWindow \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMenu \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMessageBox \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QStyle \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QStyleOptionSlider \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemdelegate.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemview.h \

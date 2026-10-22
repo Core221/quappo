@@ -20,6 +20,7 @@ GuiMain::GuiMain(QWidget* parent):
     ui->table_view->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(ui->table_view, &QTableView::customContextMenuRequested, this, &GuiMain::show_table_context_menu);
     fps_clock_.start();
+    slider_clock_.start();
 }
 
 
@@ -158,15 +159,16 @@ void GuiMain::on_playback_speed_combo_box_currentIndexChanged(int index)
     emit playback_speed_changed(speed);
 }
 
-/*void GuiMain::on_position_slider_valueChanged(int value)
+void GuiMain::on_position_slider_valueChanged(int value)
 {
-    TODO
     if (ui->position_slider->isSliderDown())
     {
-       emit seek_frame(value);
+        if (slider_clock_.elapsed() >= 200) {
+            slider_clock_.restart();
+            emit seek_frame(value);
+        }
     }
-       
-}*/
+}
 
 void GuiMain::on_position_slider_sliderReleased()
 {
@@ -382,15 +384,9 @@ void GuiMain::on_video_frame_ready(const QImage& image)
 
 void GuiMain::on_mask_frame_ready(const QImage& image)
 {
-    ui->mask_display_label->setMinimumSize(0, 0);
-    ui->mask_display_label->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
-    ui->mask_display_label->setAlignment(Qt::AlignCenter);
-    ui->mask_display_label->setStyleSheet("background-color: black;");
-    ui->mask_display_label->setPixmap(QPixmap::fromImage(image).scaled(
-        ui->mask_display_label->size(),
-        Qt::KeepAspectRatio,
-        Qt::FastTransformation)
-    );
+    ui->mask_display_label->setImage(image);
+    ui->mask_display_label->display();
+
 }
 
 
@@ -568,7 +564,6 @@ void GuiMain::show_table_context_menu(const QPoint& pos)
     );
 
     if (selected_action == start_tracking_action) {
-        // Koordinate bearbeiten
         if(ui->start_stop_tracker_button->text().toStdString() == "Pause Tracking"){
             emit start_stop_tracker_button_clicked();
         }

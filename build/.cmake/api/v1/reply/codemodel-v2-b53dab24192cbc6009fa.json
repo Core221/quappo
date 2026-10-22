@@ -7,7 +7,7 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-1012c3a8af74fbe11ce3.json",
+					"jsonFile" : "directory-.-Debug-8306aaf24bb878f858f2.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -44,7 +44,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "quappo::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-quappo-Debug-e2be9ea32557c8d82271.json",
+					"jsonFile" : "target-quappo-Debug-1ad819f059c55f1ac1b5.json",
 					"name" : "quappo",
 					"projectIndex" : 0
 				},
