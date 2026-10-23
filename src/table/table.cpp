@@ -197,7 +197,7 @@ void Table::on_coordinates_requested(int current_frame, int tail_length)
         return;
     }
     
-    const int start = std::max(0, current_frame - tail_length + 1);
+    const int start = std::max(0, current_frame - tail_length);
     const int count = current_frame - start + 1;
 
     std::vector<int> frames(count);
@@ -253,9 +253,9 @@ void Table::on_sample_id_changed(int index, const std::string& id)
 
 void Table::on_clear_csv_button_changed()
 {
-    if (active_dataset_ == nullptr)
+    if (active_dataset_ == nullptr){
         return;
-
+    }
     beginResetModel();
     std::vector<Sample>& samples = active_dataset_->get_samples();
     for (Sample& sample : samples)
@@ -264,8 +264,8 @@ void Table::on_clear_csv_button_changed()
             sample.add_coordinate(frame, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()), false);
         }
     }
-    emit dataset_cleared_changed(active_dataset_->get_id());
     endResetModel();
+    emit dataset_cleared_changed(active_dataset_->get_id());
 }
 
 void Table::on_load_csv_button_changed(const std::string& text)

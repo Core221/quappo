@@ -21,16 +21,16 @@ void TrackerWorker::run()
 {
     video_reader_->load_video(video_path_);
     size_t total_frames = video_reader_->get_total_frames();
-    if(current_point_ != 0){
-        video_reader_->seek_frame(current_point_);
-    }
+    cv::Mat frame =  video_reader_->seek_frame(current_point_);
+
     resume_ = true;
     for(size_t frame_index = current_point_; frame_index < total_frames && is_running_; frame_index++)
     {
-        cv::Mat frame = video_reader_->get_next_frame(); 
         std::map<std::string, cv::Point2f> coordinates = tracker_->track(frame, frame_index, dataset_);
         emit coordinate_ready(video_path_, static_cast<int>(frame_index), coordinates);
         emit progress_changed(video_path_, static_cast<double>(frame_index + 1) / static_cast<double>(total_frames));
+
+        frame = video_reader_->get_next_frame();
         current_point_++;
     }
     is_running_ = false;

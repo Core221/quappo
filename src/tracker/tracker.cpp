@@ -130,20 +130,14 @@ void Tracker::on_start_tracking_at_frame_changed(const std::string& video_id, in
 
 void Tracker::on_dataset_cleared_changed(const std::string& video_id)
 {
-    std::cout << "Dataset cleard received" << std::endl;
     TrackerWorker* worker = get_tracker_worker(video_id);
     if(worker == nullptr){
         return;
     }
     tracker_started_ = false;
-    
     worker->stop();
-    worker->set_resume(false);
-    worker->set_tracker(std::make_unique<SimpleTracker>(config_)); //TODO dynamic
-    worker->set_starting_point(start_tracking_at_);
     emit tracker_progress_changed(0);
     emit tracker_state_changed(tracker_started_);
-    
 }
 
 void Tracker::on_mask_settings_changed(const MaskConfig& config)

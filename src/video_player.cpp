@@ -60,6 +60,7 @@ void VideoPlayer::playback_step()
         }else{
             is_playing_ = false;
             playback_timer_->stop();
+            emit_status();
         }
     }
     //Wait for time to publish frame
@@ -110,7 +111,7 @@ void VideoPlayer::on_video_path_changed(const std::string& text)
 
 void VideoPlayer::on_seek_frame(int value)
 {
-    if(value < total_frames_)
+    if(value <= total_frames_-1)
     {
         load_next_frame(video_reader_->seek_frame(value));
         current_frame_ = value;
@@ -166,6 +167,12 @@ void VideoPlayer::on_play_pause_button_clicked()
     if(!is_playing_){
         is_playing_ = true;
         next_frame_time_ = 0.0;
+        if(current_frame_ == total_frames_-1)
+        {
+            load_next_frame(video_reader_->seek_frame(0));
+            current_frame_ = 0;
+        }
+
         playback_clock_.restart();
         playback_timer_->start();
     }else{
