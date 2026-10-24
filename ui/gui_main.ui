@@ -13,6 +13,10 @@
   <property name="windowTitle">
    <string>Quappo</string>
   </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>../assets/quappo_icon.ico</normaloff>../assets/quappo_icon.ico</iconset>
+  </property>
   <widget class="QWidget" name="central_widget">
    <layout class="QGridLayout" name="main_layout" columnstretch="8,4">
     <item row="1" column="0" colspan="2">
