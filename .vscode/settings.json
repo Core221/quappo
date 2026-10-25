@@ -1,0 +1,25 @@
+
+{
+    "cmake.generator": "MinGW Makefiles",
+    "cmake.cmakePath": "C:/msys64/ucrt64/bin/cmake.exe",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+
+    "cmake.configureEnvironment": {
+        "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+    },
+
+    "cmake.buildEnvironment": {
+        "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+    },
+
+    "cmake.configureSettings": {
+        "CMAKE_MAKE_PROGRAM": "C:/msys64/ucrt64/bin/mingw32-make.exe",
+        "CMAKE_C_COMPILER": "C:/msys64/ucrt64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/msys64/ucrt64/bin/g++.exe",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${workspaceFolder}/build/bin",
+        "CMAKE_PREFIX_PATH": "C:/msys64/ucrt64",
+        "Qt6_DIR": "C:/msys64/ucrt64/lib/cmake/Qt6",
+        "OpenCV_DIR": "C:/msys64/ucrt64/lib/cmake/opencv4"
+    }
+}

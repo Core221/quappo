@@ -7,7 +7,7 @@ Gui::Gui(QObject* parent):
     QObject(parent)
 {
     //Load stylesheet
-    //load_style();
+    load_style();
 
     //Init elements
     guiMain_ = new GuiMain();
@@ -23,7 +23,7 @@ void Gui::show(){
 
 void Gui::load_style()
 {
-    QFile file(":/style.qss");
+    QFile file(":/light.qss");
     if (file.open(QFile::ReadOnly | QFile::Text)){
         qApp->setStyleSheet(QString::fromUtf8(file.readAll()));
     }

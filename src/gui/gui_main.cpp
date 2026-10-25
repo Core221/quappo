@@ -15,7 +15,6 @@ GuiMain::GuiMain(QWidget* parent):
     load_settings();
     find_videos();
 
-
     ui->video_combo_box->setFocusPolicy(Qt::NoFocus);
     ui->table_view->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(ui->table_view, &QTableView::customContextMenuRequested, this, &GuiMain::show_table_context_menu);

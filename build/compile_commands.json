@@ -1,140 +1,140 @@
 [
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/quappo_autogen/mocs_compilation.cpp.o -c /home/pudlowski/quappo/build/quappo_autogen/mocs_compilation.cpp",
-  "file": "/home/pudlowski/quappo/build/quappo_autogen/mocs_compilation.cpp",
-  "output": "CMakeFiles/quappo.dir/quappo_autogen/mocs_compilation.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\quappo_autogen\\mocs_compilation.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\build\\quappo_autogen\\mocs_compilation.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build/quappo_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/quappo.dir/quappo_autogen/mocs_compilation.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/main.cpp.o -c /home/pudlowski/quappo/src/main.cpp",
-  "file": "/home/pudlowski/quappo/src/main.cpp",
-  "output": "CMakeFiles/quappo.dir/src/main.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\main.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\main.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/main.cpp",
+  "output": "CMakeFiles/quappo.dir/src/main.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/video_player.cpp.o -c /home/pudlowski/quappo/src/video_player.cpp",
-  "file": "/home/pudlowski/quappo/src/video_player.cpp",
-  "output": "CMakeFiles/quappo.dir/src/video_player.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\video_player.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\video_player.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/video_player.cpp",
+  "output": "CMakeFiles/quappo.dir/src/video_player.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/video_reader.cpp.o -c /home/pudlowski/quappo/src/video_reader.cpp",
-  "file": "/home/pudlowski/quappo/src/video_reader.cpp",
-  "output": "CMakeFiles/quappo.dir/src/video_reader.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\video_reader.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\video_reader.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/video_reader.cpp",
+  "output": "CMakeFiles/quappo.dir/src/video_reader.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/mask/mask.cpp.o -c /home/pudlowski/quappo/src/mask/mask.cpp",
-  "file": "/home/pudlowski/quappo/src/mask/mask.cpp",
-  "output": "CMakeFiles/quappo.dir/src/mask/mask.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\mask\\mask.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\mask\\mask.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/mask/mask.cpp",
+  "output": "CMakeFiles/quappo.dir/src/mask/mask.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o -c /home/pudlowski/quappo/src/mask/mask_creator.cpp",
-  "file": "/home/pudlowski/quappo/src/mask/mask_creator.cpp",
-  "output": "CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\mask\\mask_creator.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\mask\\mask_creator.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/mask/mask_creator.cpp",
+  "output": "CMakeFiles/quappo.dir/src/mask/mask_creator.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/table/dataset.cpp.o -c /home/pudlowski/quappo/src/table/dataset.cpp",
-  "file": "/home/pudlowski/quappo/src/table/dataset.cpp",
-  "output": "CMakeFiles/quappo.dir/src/table/dataset.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\table\\dataset.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\table\\dataset.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/table/dataset.cpp",
+  "output": "CMakeFiles/quappo.dir/src/table/dataset.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/table/table.cpp.o -c /home/pudlowski/quappo/src/table/table.cpp",
-  "file": "/home/pudlowski/quappo/src/table/table.cpp",
-  "output": "CMakeFiles/quappo.dir/src/table/table.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\table\\table.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\table\\table.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/table/table.cpp",
+  "output": "CMakeFiles/quappo.dir/src/table/table.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/table/sample.cpp.o -c /home/pudlowski/quappo/src/table/sample.cpp",
-  "file": "/home/pudlowski/quappo/src/table/sample.cpp",
-  "output": "CMakeFiles/quappo.dir/src/table/sample.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\table\\sample.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\table\\sample.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/table/sample.cpp",
+  "output": "CMakeFiles/quappo.dir/src/table/sample.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o -c /home/pudlowski/quappo/src/table/dataset_io.cpp",
-  "file": "/home/pudlowski/quappo/src/table/dataset_io.cpp",
-  "output": "CMakeFiles/quappo.dir/src/table/dataset_io.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\table\\dataset_io.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\table\\dataset_io.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/table/dataset_io.cpp",
+  "output": "CMakeFiles/quappo.dir/src/table/dataset_io.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/gui.cpp.o -c /home/pudlowski/quappo/src/gui/gui.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/gui.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/gui.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\gui.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\gui.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/gui.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/gui.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/gui_main.cpp.o -c /home/pudlowski/quappo/src/gui/gui_main.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/gui_main.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/gui_main.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\gui_main.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\gui_main.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/gui_main.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/gui_main.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/gui_mask.cpp.o -c /home/pudlowski/quappo/src/gui/gui_mask.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/gui_mask.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/gui_mask.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\gui_mask.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\gui_mask.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/gui_mask.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/gui_mask.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/range_slider.cpp.o -c /home/pudlowski/quappo/src/gui/range_slider.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/range_slider.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/range_slider.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\range_slider.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\range_slider.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/range_slider.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/range_slider.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/zoom_label.cpp.o -c /home/pudlowski/quappo/src/gui/zoom_label.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/zoom_label.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/zoom_label.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\zoom_label.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\zoom_label.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/zoom_label.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/zoom_label.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/editable_header.cpp.o -c /home/pudlowski/quappo/src/gui/editable_header.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/editable_header.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/editable_header.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\editable_header.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\editable_header.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/editable_header.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/editable_header.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.o -c /home/pudlowski/quappo/src/gui/splash_screen.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/splash_screen.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\splash_screen.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\splash_screen.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/splash_screen.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/splash_screen.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o -c /home/pudlowski/quappo/src/gui/clickable_slider.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/clickable_slider.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\clickable_slider.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\clickable_slider.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/clickable_slider.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/clickable_slider.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/gui/video_label.cpp.o -c /home/pudlowski/quappo/src/gui/video_label.cpp",
-  "file": "/home/pudlowski/quappo/src/gui/video_label.cpp",
-  "output": "CMakeFiles/quappo.dir/src/gui/video_label.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\gui\\video_label.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\gui\\video_label.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/gui/video_label.cpp",
+  "output": "CMakeFiles/quappo.dir/src/gui/video_label.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o -c /home/pudlowski/quappo/src/tracker/tracker.cpp",
-  "file": "/home/pudlowski/quappo/src/tracker/tracker.cpp",
-  "output": "CMakeFiles/quappo.dir/src/tracker/tracker.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\tracker\\tracker.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\tracker\\tracker.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/tracker/tracker.cpp",
+  "output": "CMakeFiles/quappo.dir/src/tracker/tracker.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o -c /home/pudlowski/quappo/src/tracker/tracker_worker.cpp",
-  "file": "/home/pudlowski/quappo/src/tracker/tracker_worker.cpp",
-  "output": "CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\tracker\\tracker_worker.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\tracker\\tracker_worker.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/tracker/tracker_worker.cpp",
+  "output": "CMakeFiles/quappo.dir/src/tracker/tracker_worker.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o -c /home/pudlowski/quappo/src/tracker/simple_tracker.cpp",
-  "file": "/home/pudlowski/quappo/src/tracker/simple_tracker.cpp",
-  "output": "CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\src\\tracker\\simple_tracker.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\src\\tracker\\simple_tracker.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/src/tracker/simple_tracker.cpp",
+  "output": "CMakeFiles/quappo.dir/src/tracker/simple_tracker.cpp.obj"
 },
 {
-  "directory": "/home/pudlowski/quappo/build",
-  "command": "/usr/bin/g++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/pudlowski/quappo/build/quappo_autogen/include -I/home/pudlowski/quappo/include -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -Wall -Wextra -Wpedantic -fPIC -o CMakeFiles/quappo.dir/qrc_resources.cpp.o -c /home/pudlowski/quappo/build/qrc_resources.cpp",
-  "file": "/home/pudlowski/quappo/build/qrc_resources.cpp",
-  "output": "CMakeFiles/quappo.dir/qrc_resources.cpp.o"
+  "directory": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 @CMakeFiles\\quappo.dir\\includes_CXX.rsp -O3 -DNDEBUG -std=c++17 -o CMakeFiles\\quappo.dir\\qrc_resources.cpp.obj -c C:\\Users\\admin\\Desktop\\quappo_cpp\\quappo-main\\quappo\\build\\qrc_resources.cpp",
+  "file": "C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build/qrc_resources.cpp",
+  "output": "CMakeFiles/quappo.dir/qrc_resources.cpp.obj"
 }
 ]

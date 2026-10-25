@@ -6,13 +6,14 @@ DatasetIO::DatasetIO()
 
 bool DatasetIO::export_csv(const Dataset& dataset, const std::string& file_path) const
 {
+    std::cout << file_path << std::endl;
     std::ofstream file(file_path);
     if(!file.is_open())
     {
         std::cerr << "Error opening file!" << std::endl;
         return false;
     }
-
+    
     //Header
     file << "frame,time";
     for (const Sample& sample : dataset.get_samples())
@@ -43,13 +44,14 @@ bool DatasetIO::export_csv(const Dataset& dataset, const std::string& file_path)
 
     file.close();
     return true;
-
 }
+
 
 
 
 Dataset DatasetIO::import_csv(const std::string& file_path)
 {
+    
     std::ifstream file(file_path);
     if(!file.is_open())
     {
@@ -67,7 +69,7 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
         std::cerr << "Invalid header format" << std::endl;
         return Dataset();
     }
-    for (int i = 2; i < header.size(); i += 2)
+    for (size_t i = 2; i < header.size(); i += 2)
     {
         if (i + 1 >= header.size()) //uneven number of entries
         {

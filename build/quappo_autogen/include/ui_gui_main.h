@@ -1,7 +1,7 @@
 /********************************************************************************
 ** Form generated from reading UI file 'gui_main.ui'
 **
-** Created by: Qt User Interface Compiler version 6.4.2
+** Created by: Qt User Interface Compiler version 6.12.0
 **
 ** WARNING! All changes made in this file will be lost when recompiling UI file!
 ********************************************************************************/
@@ -11,6 +11,7 @@
 
 #include <QtCore/QVariant>
 #include <QtGui/QAction>
+#include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QCheckBox>
 #include <QtWidgets/QComboBox>
@@ -121,6 +122,9 @@ public:
         if (GuiMain->objectName().isEmpty())
             GuiMain->setObjectName("GuiMain");
         GuiMain->resize(1034, 600);
+        QIcon icon;
+        icon.addFile(QString::fromUtf8("../assets/quappo_icon.ico"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        GuiMain->setWindowIcon(icon);
         actionDark_Mode = new QAction(GuiMain);
         actionDark_Mode->setObjectName("actionDark_Mode");
         actionDark_Mode_2 = new QAction(GuiMain);

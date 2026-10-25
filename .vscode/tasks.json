@@ -2,41 +2,146 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "CMake: Configure",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/cmake.exe",
+            "args": [
+                "-S",
+                "${workspaceFolder}",
+                "-B",
+                "${workspaceFolder}/build",
+                "-G",
+                "MinGW Makefiles",
+                "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/mingw32-make.exe",
+                "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe",
+                "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe",
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${workspaceFolder}/build/bin",
+                "-DQt6_DIR=C:/msys64/ucrt64/lib/cmake/Qt6",
+                "-DOpenCV_DIR=C:/msys64/ucrt64/lib/cmake/opencv5"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "CMake: Build",
-            "type": "shell",
-            "command": "cmake",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/cmake.exe",
             "args": [
                 "--build",
                 "${workspaceFolder}/build",
+                "--config",
+                "Release",
                 "--parallel"
+            ],
+            "dependsOn": "CMake: Configure",
+            "dependsOrder": "sequence",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Deploy Qt",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/windeployqt.exe",
+            "args": [
+                "--release",
+                "--compiler-runtime",
+                "${workspaceFolder}/build/bin/quappo.exe"
+            ],
+            "dependsOn": "CMake: Build",
+            "dependsOrder": "sequence",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Deploy OpenCV DLLs",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "$src = 'C:/msys64/ucrt64/bin'; $dst = '${workspaceFolder}/build/bin'; if (!(Test-Path $src)) { throw \"OpenCV DLL-Ordner nicht gefunden: $src\" }; if (!(Test-Path $dst)) { throw \"Zielordner nicht gefunden: $dst\" }; $dlls = Get-ChildItem -Path $src -Filter '*.dll'; if (!$dlls) { throw 'Keine DLLs gefunden' }; Copy-Item -Path $dlls.FullName -Destination $dst -Force; Write-Host 'DLLs kopiert.'"
+            ],
+            "dependsOn": "Deploy Qt",
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "Deploy MinGW DLLs",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "$src = 'C:/msys64/ucrt64/bin'; $dst = '${workspaceFolder}/build/bin'; $names = @('libgcc_s_seh-1.dll', 'libstdc++-6.dll', 'libwinpthread-1.dll'); if (!(Test-Path $dst)) { throw \"Zielordner nicht gefunden: $dst\" }; foreach ($name in $names) { $file = Join-Path $src $name; if (!(Test-Path $file)) { throw \"GCC-Runtime-DLL nicht gefunden: $file\" }; Copy-Item -LiteralPath $file -Destination $dst -Force; Write-Host \"Kopiert: $name\" }; Write-Host 'MinGW-Runtime-DLLs erfolgreich kopiert.'"
+            ],
+            "dependsOn": "Deploy OpenCV DLLs",
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build and Deploy",
+            "dependsOn": "Deploy MinGW DLLs",
+            "dependsOrder": "sequence",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Clean Build",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/cmake.exe",
+            "args": [
+                "-E",
+                "rm",
+                "-rf",
+                "${workspaceFolder}/build"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
-            "group": "build",
-            "problemMatcher": "$gcc"
+            "problemMatcher": []
         },
         {
             "type": "cppbuild",
-            "label": "C/C++: g++ build active file",
-            "command": "/usr/bin/g++",
+            "label": "C/C++: g++.exe build active file",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
                 "${file}",
                 "-o",
-                "${fileDirname}/${fileBasenameNoExtension}"
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "C:\\msys64\\ucrt64\\bin"
             },
             "problemMatcher": [
                 "$gcc"
             ],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
             "detail": "Task generated by Debugger."
         }
     ]

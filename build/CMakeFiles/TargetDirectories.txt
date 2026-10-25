@@ -1,9 +1,5 @@
-/home/pudlowski/quappo/build/CMakeFiles/quappo.dir
-/home/pudlowski/quappo/build/CMakeFiles/edit_cache.dir
-/home/pudlowski/quappo/build/CMakeFiles/rebuild_cache.dir
-/home/pudlowski/quappo/build/CMakeFiles/list_install_components.dir
-/home/pudlowski/quappo/build/CMakeFiles/install.dir
-/home/pudlowski/quappo/build/CMakeFiles/install/local.dir
-/home/pudlowski/quappo/build/CMakeFiles/install/strip.dir
-/home/pudlowski/quappo/build/CMakeFiles/quappo_autogen_timestamp_deps.dir
-/home/pudlowski/quappo/build/CMakeFiles/quappo_autogen.dir
+C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build/CMakeFiles/quappo.dir
+C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build/CMakeFiles/edit_cache.dir
+C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build/CMakeFiles/rebuild_cache.dir
+C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build/CMakeFiles/quappo_autogen_timestamp_deps.dir
+C:/Users/admin/Desktop/quappo_cpp/quappo-main/quappo/build/CMakeFiles/quappo_autogen.dir

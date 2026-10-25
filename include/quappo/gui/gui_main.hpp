@@ -12,6 +12,7 @@
 #include <QAction>
 #include <QMenu>
 
+
 #include <opencv2/core.hpp>
 #include "quappo/gui/editable_header.hpp"
 #include "ui_gui_main.h"

@@ -1,120 +1,128 @@
-cmake_minimum_required(VERSION 3.16)
-project(quappo)
 
-if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  add_compile_options(-Wall -Wextra -Wpedantic)
-endif()
+cmake_minimum_required(VERSION 3.21)
 
-# find dependencies
-#find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Multimedia MultimediaWidgets)
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-find_package(OpenCV REQUIRED)
+project(quappo VERSION 1.0 LANGUAGES CXX)
 
-# Qt soll automatisch MOC/UIC/RCC ausführen
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_AUTORCC ON)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+# Ausführbare Datei immer nach build/bin schreiben
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
 set(CMAKE_AUTOUIC_SEARCH_PATHS
   ${CMAKE_CURRENT_SOURCE_DIR}/ui
 )
 
-# ============================================================
-# Qt GUI
-# ============================================================
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Multimedia MultimediaWidgets)
+find_package(OpenCV REQUIRED)
+
+
+# Quelldateien: bei Bedarf ergänzen
+set(PROJECT_SOURCES
+    src/main.cpp
+    src/video_player.cpp
+    src/video_reader.cpp
+    
+    src/mask/mask.cpp
+    src/mask/mask_creator.cpp
+
+    src/table/dataset.cpp
+    src/table/table.cpp
+    src/table/sample.cpp
+    src/table/dataset_io.cpp
+
+    src/gui/gui.cpp
+    src/gui/gui_main.cpp
+    src/gui/gui_mask.cpp
+    src/gui/range_slider.cpp
+    src/gui/zoom_label.cpp
+    src/gui/editable_header.cpp
+    src/gui/splash_screen.cpp
+    src/gui/clickable_slider.cpp
+    src/gui/video_label.cpp
+
+    src/tracker/tracker.cpp
+    src/tracker/tracker_worker.cpp
+    src/tracker/simple_tracker.cpp
+)
+set(PROJECT_HEADER
+    include/quappo/main.hpp
+    include/quappo/video_player.hpp
+    include/quappo/video_reader.hpp
+    include/quappo/mask/mask.hpp
+    include/quappo/mask/mask_creator.hpp
+    include/quappo/mask/mask_config.hpp
+
+    include/quappo/table/dataset.hpp
+    include/quappo/table/table.hpp
+    include/quappo/table/sample.hpp
+    include/quappo/table/dataset_io.hpp
+
+    include/quappo/gui/gui.hpp
+    include/quappo/gui/gui_main.hpp
+    include/quappo/gui/gui_mask.hpp
+    include/quappo/gui/range_slider.hpp
+    include/quappo/gui/zoom_label.hpp
+    include/quappo/gui/editable_header.hpp
+    include/quappo/gui/splash_screen.hpp
+    include/quappo/gui/clickable_slider.hpp
+    include/quappo/gui/video_label.hpp
+
+    include/quappo/tracker/tracker.hpp
+    include/quappo/tracker/tracker_worker.hpp
+    include/quappo/tracker/simple_tracker.hpp
+    include/quappo/tracker/base_tracker.hpp
+)
+set(PROJECT_UI
+    ui/gui_main.ui
+    ui/gui_mask.ui
+)
+
+
 qt_add_resources(quappo_resources
     resources/resources.qrc
 )
 
-add_executable(quappo #WIN32
-  src/main.cpp
-  src/video_player.cpp
-  src/video_reader.cpp
-  
-  src/mask/mask.cpp
-  src/mask/mask_creator.cpp
-
-  src/table/dataset.cpp
-  src/table/table.cpp
-  src/table/sample.cpp
-  src/table/dataset_io.cpp
-
-  src/gui/gui.cpp
-  src/gui/gui_main.cpp
-  src/gui/gui_mask.cpp
-  src/gui/range_slider.cpp
-  src/gui/zoom_label.cpp
-  src/gui/editable_header.cpp
-  src/gui/splash_screen.cpp
-  src/gui/clickable_slider.cpp
-  src/gui/video_label.cpp
-
-  src/tracker/tracker.cpp
-  src/tracker/tracker_worker.cpp
-  src/tracker/simple_tracker.cpp
-
-  include/quappo/main.hpp
-  include/quappo/video_player.hpp
-  include/quappo/video_reader.hpp
-  include/quappo/mask/mask.hpp
-  include/quappo/mask/mask_creator.hpp
-  include/quappo/mask/mask_config.hpp
-
-  include/quappo/table/dataset.hpp
-  include/quappo/table/table.hpp
-  include/quappo/table/sample.hpp
-  include/quappo/table/dataset_io.hpp
-
-  include/quappo/gui/gui.hpp
-  include/quappo/gui/gui_main.hpp
-  include/quappo/gui/gui_mask.hpp
-  include/quappo/gui/range_slider.hpp
-  include/quappo/gui/zoom_label.hpp
-  include/quappo/gui/editable_header.hpp
-  include/quappo/gui/splash_screen.hpp
-  include/quappo/gui/clickable_slider.hpp
-  include/quappo/gui/video_label.hpp
-
-  include/quappo/tracker/tracker.hpp
-  include/quappo/tracker/tracker_worker.hpp
-  include/quappo/tracker/simple_tracker.hpp
-  include/quappo/tracker/base_tracker.hpp
-
-  ui/gui_main.ui
-  ui/gui_mask.ui
-
-  ${quappo_resources}
+add_executable(quappo 
+    ${PROJECT_SOURCES}
+    ${PROJECT_HEADER}
+    ${PROJECT_UI}
+    ${quappo_resources}
 )
 
-target_link_libraries(quappo
-  Qt6::Core
-  Qt6::Gui
-  Qt6::Widgets
+# Falls du Qt-Widgets verwendest:
+set_target_properties(quappo PROPERTIES
+    AUTOMOC ON
+    AUTOUIC ON
+    AUTORCC ON
 )
 
-
-target_include_directories(quappo PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
-)
-target_compile_features(quappo PUBLIC cxx_std_17)
 
 target_include_directories(quappo PRIVATE
-  ${OpenCV_INCLUDE_DIRS}
+    ${OpenCV_INCLUDE_DIRS}
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-target_link_libraries(quappo
-  ${OpenCV_LIBS}
+
+target_link_libraries(quappo PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
+    ${OpenCV_LIBS}
 )
 
-# ============================================================
-# Installation
-# ============================================================
-
-install(TARGETS
-  quappo
-  DESTINATION lib/${PROJECT_NAME}
-)
-
+# MSVC: benötigte Laufzeit-DLLs von importierten Targets kopieren.
+# Das erfasst u.a. DLLs, die CMake über die Targets kennt.
+if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
+    add_custom_command(TARGET quappo POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy
+            $<TARGET_RUNTIME_DLLS:quappo>
+            "$<TARGET_FILE_DIR:quappo>"
+        COMMAND_EXPAND_LISTS
+        VERBATIM
+    )
+    target_sources(quappo PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon.rc"
+    )
+endif()
