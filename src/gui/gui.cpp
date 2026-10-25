@@ -6,28 +6,97 @@
 Gui::Gui(QObject* parent): 
     QObject(parent)
 {
-    //Load stylesheet
-    load_style();
-
     //Init elements
     guiMain_ = new GuiMain();
     guiMask_ = new GuiMask();
 
     connect_to_gui_mask();
     connect_to_gui_main();
+
+    guiMain_->init_theme();
 }
 
 void Gui::show(){
     guiMain_->show();
 }
 
-void Gui::load_style()
+
+
+/*void Gui::on_window_appearance_style_changed(const std::string& style)
 {
-    QFile file(":/light.qss");
+    QFile file(QString::fromStdString(style));
     if (file.open(QFile::ReadOnly | QFile::Text)){
         qApp->setStyleSheet(QString::fromUtf8(file.readAll()));
     }
+}*/
+
+
+
+void Gui::on_window_appearance_style_changed(
+    const std::string& style)
+{
+    // Basis-Stylesheet laden
+    QFile baseFile(":/styles/base.qss");
+
+    if (!baseFile.open(QFile::ReadOnly | QFile::Text)) {
+        qWarning() << "Could not file base stylesheet";
+        return;
+    }
+
+    QString stylesheet = QString::fromUtf8(baseFile.readAll());
+    QFile themeFile(QString::fromStdString(style));
+    if (!themeFile.open(QFile::ReadOnly | QFile::Text)) {
+        qWarning() << "Theme couldn't be loaded:" << QString::fromStdString(style);
+        return;
+    }
+
+    const QString theme = QString::fromUtf8(themeFile.readAll());
+    const QStringList lines = theme.split('\n');
+    QMap<QString, QString> colors;
+    for (QString line : lines) {
+        line = line.trimmed();
+
+        if (line.isEmpty() || line.startsWith("//")){
+            continue;
+        }
+            
+
+        const qsizetype separator = line.indexOf('=');
+
+        if (separator < 0){
+            continue;
+        }
+        const QString key = line.left(separator).trimmed();
+        const QString value = line.mid(separator + 1).trimmed();
+        if (!key.isEmpty() && !value.isEmpty()){
+            colors.insert(key, value);
+        }
+            
+    }
+    const QRegularExpression regex(R"(\{\{([A-Z0-9_]+)\}\})");
+
+    auto matches = regex.globalMatch(stylesheet);
+
+    while (matches.hasNext()) {
+        const auto match = matches.next();
+        const QString placeholder = match.captured(0);
+        const QString key = match.captured(1);
+
+        if (!colors.contains(key)) {
+            qWarning() << "Farbdefinition fehlt:" << key;
+            return;
+        }
+
+        stylesheet.replace(placeholder, colors.value(key));
+    }
+
+    if (stylesheet.contains("{{")) {
+        qWarning() << "Unresolved Placeholder for color";
+        return;
+    }
+    qApp->setStyleSheet(stylesheet);
 }
+
 
 
 void Gui::init(QAbstractItemModel* model)
@@ -61,14 +130,13 @@ void Gui::connect_to_gui_main()
     connect(guiMain_, &GuiMain::show_all_button_clicked, this, &Gui::show_all_button_clicked);
     connect(guiMain_, &GuiMain::video_display_label_right_clicked, this, &Gui::video_display_label_right_clicked);
     connect(guiMain_, &GuiMain::sample_id_changed, this, &Gui::sample_id_changed);
-
     connect(guiMain_, &GuiMain::clear_csv_button_changed, this, &Gui::clear_csv_button_changed);
     connect(guiMain_, &GuiMain::load_csv_button_changed, this, &Gui::load_csv_button_changed);
     connect(guiMain_, &GuiMain::save_csv_button_changed, this, &Gui::save_csv_button_changed);
     connect(guiMain_, &GuiMain::clear_table_cells_changed, this, &Gui::clear_table_cells_changed);
-
     connect(guiMain_, &GuiMain::start_tracking_at_frame_changed, this, &Gui::start_tracking_at_frame_changed);
     connect(guiMain_, &GuiMain::make_coordinates_manually, this, &Gui::make_coordinates_manually);
+    connect(guiMain_, &GuiMain::window_appearance_style_changed, this, &Gui::on_window_appearance_style_changed);
 
 
     connect(this, &Gui::current_frame_changed, guiMain_, &GuiMain::on_current_frame_changed);

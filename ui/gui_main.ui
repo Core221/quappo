@@ -249,7 +249,7 @@
         <item row="1" column="1" colspan="8">
          <widget class="ClickableSlider" name="position_slider">
           <property name="orientation">
-           <enum>Qt::Horizontal</enum>
+           <enum>Qt::Orientation::Horizontal</enum>
           </property>
          </widget>
         </item>
@@ -279,7 +279,7 @@
      </layout>
     </item>
     <item row="0" column="1">
-     <layout class="QVBoxLayout" name="analysis_panel_layout" stretch="1,8,0,11,1">
+     <layout class="QVBoxLayout" name="analysis_panel_layout" stretch="1,8,11,1">
       <item>
        <layout class="QHBoxLayout" name="mask_header_layout">
         <item>
@@ -304,33 +304,6 @@
          <string/>
         </property>
        </widget>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayout">
-        <property name="spacing">
-         <number>76</number>
-        </property>
-        <property name="topMargin">
-         <number>0</number>
-        </property>
-        <property name="rightMargin">
-         <number>0</number>
-        </property>
-        <item>
-         <widget class="QPushButton" name="add_sample_button">
-          <property name="text">
-           <string>Add Sample</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="remove_sample_button">
-          <property name="text">
-           <string>Remove Sample</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
       </item>
       <item>
        <widget class="QTableView" name="table_view"/>
@@ -377,7 +350,7 @@
      <x>0</x>
      <y>0</y>
      <width>1034</width>
-     <height>24</height>
+     <height>22</height>
     </rect>
    </property>
    <widget class="QMenu" name="file_menu">
@@ -404,9 +377,29 @@
      <property name="title">
       <string>Appearance</string>
      </property>
-     <addaction name="actionDark_Mode"/>
-     <addaction name="actionDark_Mode_2"/>
-     <addaction name="actionDark_Mode_3"/>
+     <addaction name="alpine_mint_action"/>
+     <addaction name="amber_noir_action"/>
+     <addaction name="amethyst_night_action"/>
+     <addaction name="arctic_silver_action"/>
+     <addaction name="champagne_noir_action"/>
+     <addaction name="copper_luxe_action"/>
+     <addaction name="crimson_obsidian_action"/>
+     <addaction name="cyberpunk_neon_action"/>
+     <addaction name="emerald_noir_action"/>
+     <addaction name="graphite_orange_action"/>
+     <addaction name="graphite_pro_action"/>
+     <addaction name="lavender_mist_action"/>
+     <addaction name="midnight_ocean_action"/>
+     <addaction name="midnight_purple_action"/>
+     <addaction name="midnight_teal_action"/>
+     <addaction name="monochrome_action"/>
+     <addaction name="nordic_frost_action"/>
+     <addaction name="obsidian_violet_action"/>
+     <addaction name="rosewood_action"/>
+     <addaction name="ruby_dark_action"/>
+     <addaction name="sage_stone_action"/>
+     <addaction name="sapphire_action"/>
+     <addaction name="sunset_ember_action"/>
     </widget>
     <addaction name="menuAppearance"/>
    </widget>
@@ -435,19 +428,19 @@
    <addaction name="help_menu"/>
   </widget>
   <widget class="QStatusBar" name="status_bar"/>
-  <action name="actionDark_Mode">
+  <action name="blue_steel_action">
    <property name="text">
-    <string>Quappo Mode</string>
+    <string>Blue Steel</string>
    </property>
   </action>
-  <action name="actionDark_Mode_2">
+  <action name="light_action">
    <property name="text">
-    <string>Light Mode</string>
+    <string>Light</string>
    </property>
   </action>
-  <action name="actionDark_Mode_3">
+  <action name="dark_action">
    <property name="text">
-    <string>Dark Mode</string>
+    <string>Dark</string>
    </property>
   </action>
   <action name="actionPlay_Intro_again">
@@ -533,6 +526,121 @@
   <action name="actionPipette">
    <property name="text">
     <string>Pipette</string>
+   </property>
+  </action>
+  <action name="midnight_purple_action">
+   <property name="text">
+    <string>Midnight Purple</string>
+   </property>
+  </action>
+  <action name="emerald_noir_action">
+   <property name="text">
+    <string>Emerald Noir</string>
+   </property>
+  </action>
+  <action name="graphite_orange_action">
+   <property name="text">
+    <string>Graphite Orange</string>
+   </property>
+  </action>
+  <action name="arctic_silver_action">
+   <property name="text">
+    <string>Arctic Silver</string>
+   </property>
+  </action>
+  <action name="crimson_obsidian_action">
+   <property name="text">
+    <string>Crimson Obsidian</string>
+   </property>
+  </action>
+  <action name="obsidian_violet_action">
+   <property name="text">
+    <string>Obsidian Violet</string>
+   </property>
+  </action>
+  <action name="midnight_ocean_action">
+   <property name="text">
+    <string>Midnight Ocean</string>
+   </property>
+  </action>
+  <action name="graphite_pro_action">
+   <property name="text">
+    <string>Graphite Pro</string>
+   </property>
+  </action>
+  <action name="rosewood_action">
+   <property name="text">
+    <string>Rosewood</string>
+   </property>
+  </action>
+  <action name="amber_noir_action">
+   <property name="text">
+    <string>Amber Noir</string>
+   </property>
+  </action>
+  <action name="cyberpunk_neon_action">
+   <property name="text">
+    <string>Cyberpunk Neon</string>
+   </property>
+  </action>
+  <action name="sage_stone_action">
+   <property name="text">
+    <string>Sage Stone</string>
+   </property>
+  </action>
+  <action name="nordic_frost_action">
+   <property name="text">
+    <string>Nordic Frost</string>
+   </property>
+  </action>
+  <action name="ruby_dark_action">
+   <property name="text">
+    <string>Ruby Dark</string>
+   </property>
+  </action>
+  <action name="sapphire_action">
+   <property name="text">
+    <string>Sapphire</string>
+   </property>
+  </action>
+  <action name="copper_luxe_action">
+   <property name="text">
+    <string>Copper Luxe</string>
+   </property>
+  </action>
+  <action name="monochrome_action">
+   <property name="text">
+    <string>Monochrome</string>
+   </property>
+  </action>
+  <action name="lavender_mist_action">
+   <property name="text">
+    <string>Lavender Mist</string>
+   </property>
+  </action>
+  <action name="midnight_teal_action">
+   <property name="text">
+    <string>Midnight Teal</string>
+   </property>
+  </action>
+  <action name="sunset_ember_action">
+   <property name="text">
+    <string>Sunset Ember</string>
+   </property>
+  </action>
+  <action name="amethyst_night_action">
+   <property name="text">
+    <string>Amethyst Night</string>
+   </property>
+  </action>
+  <action name="alpine_mint_action">
+   <property name="text">
+    <string>Alpine Mint</string>
+   </property>
+  </action>
+  <action name="champagne_noir_action">
+   <property name="text">
+    <string>Champagne Noir</string>
    </property>
   </action>
  </widget>

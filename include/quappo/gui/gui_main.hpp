@@ -36,6 +36,7 @@ public:
     void init_video_path();
     void init_tail_length();
     void init_all_videos_checkbox();
+    void init_theme();
 
 protected:
     void closeEvent(QCloseEvent *event) override;
@@ -71,6 +72,7 @@ signals:
     void start_tracking_at_frame_changed(const std::string& video_id, int starting_frame);
     void make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);
 
+    void window_appearance_style_changed(const std::string& style);
 
 
 private:
@@ -78,6 +80,7 @@ private:
     QElapsedTimer fps_clock_;
     QElapsedTimer slider_clock_;
     int fps_frame_count_;
+    std::string theme_;
 
     void init_zoom_labels();
     void connect_zoom_labels();
@@ -115,8 +118,33 @@ private slots:
     void on_table_view_clicked(const QModelIndex& index);
     void on_video_display_label_right_clicked(const int index_id, const QPointF& point);
     void on_start_tracking_at_frame_edit_textChanged(const QString& text);
-
     void show_table_context_menu(const QPoint& pos);
+
+    void on_midnight_purple_action_triggered();
+    void on_graphite_orange_action_triggered();
+    void on_crimson_obsidian_action_triggered();
+
+    void on_obsidian_violet_action_triggered();
+    void on_midnight_ocean_action_triggered();
+    void on_emerald_noir_action_triggered();
+    void on_graphite_pro_action_triggered();
+    void on_rosewood_action_triggered();
+    void on_arctic_silver_action_triggered();
+    void on_amber_noir_action_triggered();
+    void on_cyberpunk_neon_action_triggered();
+    void on_sage_stone_action_triggered();
+    void on_nordic_frost_action_triggered();
+    void on_ruby_dark_action_triggered();
+    void on_sapphire_action_triggered();
+    void on_copper_luxe_action_triggered();
+    void on_monochrome_action_triggered();
+    void on_lavender_mist_action_triggered();
+    void on_midnight_teal_action_triggered();
+    void on_sunset_ember_action_triggered();
+    void on_amethyst_night_action_triggered();
+    void on_alpine_mint_action_triggered();
+    void on_champagne_noir_action_triggered();
+
 
 public slots:
     void on_current_frame_changed(int value);

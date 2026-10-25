@@ -8,6 +8,7 @@
 #include <QDebug>
 #include <QApplication>
 #include <QFile>
+#include <QRegularExpression>
 
 #include "quappo/gui/gui_main.hpp"
 #include "quappo/gui/gui_mask.hpp"
@@ -28,7 +29,7 @@ private:
 
     void connect_to_gui_mask();
     void connect_to_gui_main();
-    void load_style();
+    
     
 
 signals:
@@ -121,4 +122,7 @@ signals:
 
 private slots:
     void on_mask_settings_button_clicked();
+
+public slots:
+    void on_window_appearance_style_changed(const std::string& style);
 };

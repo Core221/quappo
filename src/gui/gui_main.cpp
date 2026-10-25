@@ -17,6 +17,7 @@ GuiMain::GuiMain(QWidget* parent):
 
     ui->video_combo_box->setFocusPolicy(Qt::NoFocus);
     ui->table_view->setContextMenuPolicy(Qt::CustomContextMenu);
+    
     connect(ui->table_view, &QTableView::customContextMenuRequested, this, &GuiMain::show_table_context_menu);
     fps_clock_.start();
     slider_clock_.start();
@@ -34,6 +35,9 @@ void GuiMain::closeEvent(QCloseEvent *event)
     event->accept();
 }
 
+void GuiMain::init_theme(){
+    emit window_appearance_style_changed(theme_);
+}
 
 void GuiMain::init_table_view(QAbstractItemModel* model)
 {
@@ -270,6 +274,7 @@ void GuiMain::save_settings()
     settings.setValue("tracker/index", ui->tracker_combo_box->currentIndex());
     settings.setValue("tracker/tail", ui->tail_edit->text());
     settings.setValue("tracker/start_track_at", ui->start_tracking_at_frame_edit->text());
+    settings.setValue("appearance/theme", QString::fromStdString(theme_));
     settings.sync();
 }
 
@@ -282,6 +287,7 @@ void GuiMain::load_settings()
     ui->tracker_combo_box->setCurrentIndex(settings.value("tracker/index", 0).toInt());
     ui->tail_edit->setText(settings.value("tracker/tail", "10").toString());
     ui->start_tracking_at_frame_edit->setText(settings.value("tracker/start_track_at", "0").toString());
+    theme_ = (settings.value("appearance/theme", ":/styles/arctic_silver.qss").toString()).toStdString();
 }
 
 //CALLBACKS FROM OTHER COMPONENTS
@@ -327,6 +333,147 @@ void GuiMain::on_current_time_changed(double value)
         ui->time_label->setText(text);
     }
 }
+
+//Styles 
+
+void GuiMain::on_midnight_purple_action_triggered()
+{
+    theme_ = ":/styles/midnight_purple.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_graphite_orange_action_triggered()
+{
+    theme_ = ":/styles/graphite_orange.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_crimson_obsidian_action_triggered()
+{
+    theme_ = ":/styles/crimson_obsidian.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_obsidian_violet_action_triggered()
+{
+    theme_ = ":/styles/obsidian_violet.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_midnight_ocean_action_triggered()
+{
+    theme_ = ":/styles/midnight_ocean.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_emerald_noir_action_triggered()
+{
+    theme_ = ":/styles/emerald_noir.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_graphite_pro_action_triggered()
+{
+    theme_ = ":/styles/graphite_pro.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_rosewood_action_triggered()
+{
+    theme_ = ":/styles/rosewood.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_arctic_silver_action_triggered()
+{
+    theme_ = ":/styles/arctic_silver.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_amber_noir_action_triggered()
+{
+    theme_ = ":/styles/amber_noir.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_cyberpunk_neon_action_triggered()
+{
+    theme_ = ":/styles/cyberpunk_neon.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_sage_stone_action_triggered()
+{
+    theme_ = ":/styles/sage_stone.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_nordic_frost_action_triggered()
+{
+    theme_ = ":/styles/nordic_frost.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_ruby_dark_action_triggered()
+{
+    theme_ = ":/styles/ruby_dark.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_sapphire_action_triggered()
+{
+    theme_ = ":/styles/sapphire.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_copper_luxe_action_triggered()
+{
+    theme_ = ":/styles/copper_luxe.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_monochrome_action_triggered()
+{
+    theme_ = ":/styles/monochrome.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_lavender_mist_action_triggered()
+{
+    theme_ = ":/styles/lavender_mist.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_midnight_teal_action_triggered()
+{
+    theme_ = ":/styles/midnight_teal.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_sunset_ember_action_triggered()
+{
+    theme_ = ":/styles/sunset_ember.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_amethyst_night_action_triggered()
+{
+    theme_ = ":/styles/amethyst_night.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_alpine_mint_action_triggered()
+{
+    theme_ = ":/styles/alpine_mint.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
+void GuiMain::on_champagne_noir_action_triggered()
+{
+    theme_ = ":/styles/champagne_noir.qss";
+    emit window_appearance_style_changed(theme_);
+}
+
 
 /*void GuiMain::on_fps_changed(double value) 
 {
