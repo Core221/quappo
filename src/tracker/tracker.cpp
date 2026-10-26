@@ -29,8 +29,8 @@ void Tracker::on_start_stop_tracker_button_clicked()
             tracker_worker->stop();
         }
         tracker_started_ = false;
+        emit tracker_state_changed(tracker_started_);
     }
-    emit tracker_state_changed(tracker_started_);
 }
 
 void Tracker::on_tracker_changed(int index)
@@ -73,6 +73,10 @@ void Tracker::on_progress_changed(const std::string& video_id, double progress)
 
 void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& datasets) 
 {
+    if(datasets.empty()){
+        tracker_started_ = false;
+        return;
+    }
     for(const Dataset& dataset: datasets)
     {
         //Create or get tracker worker
@@ -105,7 +109,7 @@ void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& d
             worker->start();
         }
     }
-
+    emit tracker_state_changed(tracker_started_);
 }
 
 

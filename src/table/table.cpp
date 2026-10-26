@@ -131,6 +131,9 @@ void Table::on_video_folder_changed(const std::string& text)
     beginResetModel();
     QDir dir(QString::fromStdString(text));
     const QFileInfoList video_files = dir.entryInfoList(QStringList() << "*.mp4", QDir::Files | QDir::Readable, QDir::Name);
+    if(video_files.empty()){
+        return;
+    }
     for (const QFileInfo& file_info : video_files)
     {
         create_dataset(file_info.absoluteFilePath().toStdString());
@@ -347,7 +350,11 @@ void Table::on_tracker_requests_datasets_changed(bool all_videos_selected)
     if(all_videos_selected){
         emit table_datasets_to_tracker_changed(get_datasets());
     }else{
-        emit table_datasets_to_tracker_changed(std::vector<Dataset>{*active_dataset_});
+        if(active_dataset_ != nullptr){
+            emit table_datasets_to_tracker_changed(std::vector<Dataset>{*active_dataset_});
+        }else{
+            emit table_datasets_to_tracker_changed(std::vector<Dataset>());
+        }
     }    
 }
 

@@ -442,3 +442,39 @@ QSplitter::handle {
 QSplitter::handle:hover {
     background-color: {{ACCENT}};
 }
+
+/* Radio Buttons */
+
+QRadioButton {
+    spacing: 7px;
+    color: {{LABEL_TEXT}};
+    background-color: transparent;
+}
+
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid {{BORDER}};
+    border-radius: 9px;
+    background-color: {{INPUT_BG}};
+}
+
+QRadioButton::indicator:hover {
+    border-color: {{ACCENT}};
+    background-color: {{ITEM_HOVER}};
+}
+
+QRadioButton::indicator:checked {
+    background-color: {{ACCENT}};
+    border-color: {{ACCENT}};
+}
+
+QRadioButton::indicator:checked:hover {
+    background-color: {{ACCENT_DARK}};
+    border-color: {{ACCENT_DARK}};
+}
+
+QRadioButton::indicator:disabled {
+    background-color: {{BUTTON_DISABLED_BG}};
+    border-color: {{BORDER_DISABLED}};
+}

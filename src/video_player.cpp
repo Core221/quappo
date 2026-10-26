@@ -111,6 +111,9 @@ void VideoPlayer::on_video_path_changed(const std::string& text)
 
 void VideoPlayer::on_seek_frame(int value)
 {
+    if(!video_reader_->is_loaded()){
+        return;
+    }
     if(value <= total_frames_-1)
     {
         load_next_frame(video_reader_->seek_frame(value));
@@ -126,6 +129,9 @@ void VideoPlayer::on_seek_frame(int value)
 
 void VideoPlayer::on_reset_button_clicked()
 {
+    if(!video_reader_->is_loaded()){
+        return;
+    }
     is_playing_ = false;
     playback_timer_->stop();
     load_next_frame(video_reader_->seek_frame(0));
@@ -138,6 +144,9 @@ void VideoPlayer::on_reset_button_clicked()
 
 void VideoPlayer::on_skip_frames(int value)
 {
+    if(!video_reader_->is_loaded()){
+        return;
+    }
     if(value + current_frame_ > total_frames_-1){
         load_next_frame(video_reader_->seek_frame(total_frames_-1));
         current_frame_ = total_frames_-1;
@@ -164,6 +173,9 @@ void VideoPlayer::emit_status(){
 
 void VideoPlayer::on_play_pause_button_clicked()
 {
+    if(!video_reader_->is_loaded()){
+        return;
+    }
     if(!is_playing_){
         is_playing_ = true;
         next_frame_time_ = 0.0;
@@ -198,7 +210,7 @@ void VideoPlayer::on_rectangle_button_clicked()
 void VideoPlayer::on_tail_changed(int value)
 {
     tail_length_ = value;
-    if(!is_playing_)
+    if(!is_playing_ && video_reader_->is_loaded())
     {
         load_next_frame(video_reader_->seek_frame(current_frame_));
         emit coordinates_requested(current_frame_, tail_length_);
@@ -230,7 +242,7 @@ void VideoPlayer::on_mask_settings_changed(const MaskConfig& config)
 {
     mask_creator_.set_config(config);
 
-    if(!is_playing_ && !video_frame_.isNull()){
+    if(!is_playing_ && video_reader_->is_loaded()){
         cv::Mat frame(video_frame_.height(), video_frame_.width(), CV_8UC3, const_cast<uchar*>(video_frame_.bits()), video_frame_.bytesPerLine());
         cv::Mat mask = mask_creator_.process(frame);
         mask_frame_ = QImage(mask.data, mask.cols,mask.rows, static_cast<int>(mask.step), QImage::Format_Grayscale8).copy();
@@ -240,7 +252,7 @@ void VideoPlayer::on_mask_settings_changed(const MaskConfig& config)
 
 void VideoPlayer::on_load_csv_button_changed()
 {
-    if(!is_playing_)
+    if(!is_playing_ && video_reader_->is_loaded())
     {
         load_next_frame(video_reader_->seek_frame(current_frame_));
         emit coordinates_requested(current_frame_, tail_length_);

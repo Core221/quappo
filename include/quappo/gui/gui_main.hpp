@@ -83,7 +83,6 @@ private:
     std::string theme_;
 
     void init_zoom_labels();
-    void connect_zoom_labels();
 
     void find_videos();
     void save_settings();

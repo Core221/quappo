@@ -11,13 +11,12 @@ GuiMain::GuiMain(QWidget* parent):
     ui->setupUi(this);
     init_zoom_labels();
     init_editable_header();
-    connect_zoom_labels();
+    
     load_settings();
     find_videos();
 
     ui->video_combo_box->setFocusPolicy(Qt::NoFocus);
-    ui->table_view->setContextMenuPolicy(Qt::CustomContextMenu);
-    
+    ui->table_view->setContextMenuPolicy(Qt::CustomContextMenu);    
     connect(ui->table_view, &QTableView::customContextMenuRequested, this, &GuiMain::show_table_context_menu);
     fps_clock_.start();
     slider_clock_.start();
@@ -53,7 +52,7 @@ void GuiMain::init_editable_header(){
 }
 
 void GuiMain::init_zoom_labels(){
-
+    connect(ui->video_display_label, &ZoomLabel::zoom_label_right_clicked, this, &GuiMain::on_video_display_label_right_clicked);
 }
 
 void GuiMain::init_tail_length(){
@@ -65,15 +64,12 @@ void GuiMain::init_all_videos_checkbox(){
 }
 
 
-void GuiMain::connect_zoom_labels(){
-    connect(ui->video_display_label, &ZoomLabel::zoom_label_right_clicked, this, &GuiMain::on_video_display_label_right_clicked);
-}
-
 void GuiMain::init_video_path()
 {
     int index = ui->video_combo_box->currentIndex();
-    if (index < 0)
+    if (index < 0){
         return;
+    }
     emit video_folder_changed(ui->video_folder_edit->text().toStdString());
     emit video_path_changed(ui->video_combo_box->itemData(index).toString().toStdString());
 }
@@ -104,7 +100,7 @@ void GuiMain::on_video_folder_edit_editingFinished()
 
 void GuiMain::on_browse_button_clicked()
 {
-    QString folder = QFileDialog::getExistingDirectory(this, "Video-Ordner auswählen", "");
+    QString folder = QFileDialog::getExistingDirectory(this,  tr("Video-Ordner auswählen"), "", QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks);
     if (!folder.isEmpty())
     {
         ui->video_folder_edit->setText(folder);
@@ -273,8 +269,14 @@ void GuiMain::save_settings()
     settings.setValue("video/all_videos", ui->all_videos_checkbox->isChecked());
     settings.setValue("tracker/index", ui->tracker_combo_box->currentIndex());
     settings.setValue("tracker/tail", ui->tail_edit->text());
-    settings.setValue("tracker/start_track_at", ui->start_tracking_at_frame_edit->text());
     settings.setValue("appearance/theme", QString::fromStdString(theme_));
+
+    settings.setValue("geometry", saveGeometry());
+    settings.setValue("windowState", saveState());
+    settings.setValue("maximized", isMaximized());
+    settings.setValue("fullscreen", isFullScreen());
+
+
     settings.sync();
 }
 
@@ -286,8 +288,19 @@ void GuiMain::load_settings()
     ui->playback_speed_combo_box->setCurrentIndex(3);
     ui->tracker_combo_box->setCurrentIndex(settings.value("tracker/index", 0).toInt());
     ui->tail_edit->setText(settings.value("tracker/tail", "10").toString());
-    ui->start_tracking_at_frame_edit->setText(settings.value("tracker/start_track_at", "0").toString());
+    ui->start_tracking_at_frame_edit->setText("0");
     theme_ = (settings.value("appearance/theme", ":/styles/arctic_silver.qss").toString()).toStdString();
+
+    restoreGeometry(settings.value("geometry").toByteArray());
+    restoreState(settings.value("windowState").toByteArray());
+
+    if (settings.value("fullscreen", false).toBool()) {
+        showFullScreen();
+    } else if (settings.value("maximized", false).toBool()) {
+        showMaximized();
+    } else {
+        showNormal();
+    }
 }
 
 //CALLBACKS FROM OTHER COMPONENTS

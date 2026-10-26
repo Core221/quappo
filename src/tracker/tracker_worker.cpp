@@ -20,6 +20,12 @@ TrackerWorker::TrackerWorker(const std::string& video_path, QObject* parent):
 void TrackerWorker::run()
 {
     video_reader_->load_video(video_path_);
+    if(!video_reader_->is_loaded()){
+        is_running_ = false;
+        thread_->quit();
+        return;
+    }
+
     size_t total_frames = video_reader_->get_total_frames();
     cv::Mat frame =  video_reader_->seek_frame(current_point_);
 

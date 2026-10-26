@@ -89,3 +89,7 @@ int VideoReader::get_video_height() const
     return static_cast<int>(cap_.get(cv::CAP_PROP_FRAME_HEIGHT));
 }
 
+bool VideoReader::is_loaded() const
+{
+    return video_loaded_;
+}

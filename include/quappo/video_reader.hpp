@@ -25,6 +25,7 @@ public:
     double get_fps() const;
     int get_video_width() const;
     int get_video_height() const;
+    bool is_loaded() const;
 
 private:
     cv::VideoCapture cap_;
