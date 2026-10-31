@@ -309,6 +309,28 @@ QSlider::handle:horizontal:pressed {
     border-color: {{INPUT_FOCUS_BG}};
 }
 
+/* RangeSlider */
+
+
+RangeSlider {
+    qproperty-trackColor: {{SLIDER_TRACK}};
+    qproperty-remainderColor: {{SLIDER_REMAINDER}};
+    qproperty-backgroundColorEnabled: {{ACCENT}};
+    qproperty-backgroundColorDisabled: {{TEXT_DISABLED}};
+
+    qproperty-handleColor: {{ACCENT}};
+    qproperty-handleBorderColor: {{INPUT_BG}};
+    qproperty-handleHoverColor: {{ACCENT_DARK}};
+    qproperty-handleHoverBorderColor: {{INPUT_FOCUS_BG}};
+    qproperty-handlePressedColor: {{ACCENT_PRESSED}};
+    qproperty-handlePressedBorderColor: {{INPUT_FOCUS_BG}};
+
+    qproperty-trackHeight: 6;
+    qproperty-trackRadius: 3;
+    qproperty-handleSize: 14;
+    qproperty-handleRadius: 8;
+}
+
 /* Progressbar */
 
 QProgressBar {
@@ -478,3 +500,4 @@ QRadioButton::indicator:disabled {
     background-color: {{BUTTON_DISABLED_BG}};
     border-color: {{BORDER_DISABLED}};
 }
+

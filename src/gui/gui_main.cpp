@@ -15,7 +15,6 @@ GuiMain::GuiMain(QWidget* parent):
     load_settings();
     find_videos();
 
-    ui->video_combo_box->setFocusPolicy(Qt::NoFocus);
     ui->table_view->setContextMenuPolicy(Qt::CustomContextMenu);    
     connect(ui->table_view, &QTableView::customContextMenuRequested, this, &GuiMain::show_table_context_menu);
     fps_clock_.start();
@@ -27,6 +26,8 @@ GuiMain::~GuiMain()
 {
     delete ui;
 }
+
+
 
 void GuiMain::closeEvent(QCloseEvent *event)
 {
@@ -96,6 +97,7 @@ void GuiMain::find_videos(){
 void GuiMain::on_video_folder_edit_editingFinished()
 {
     find_videos();
+    ui->video_folder_edit->clearFocus();
 }
 
 void GuiMain::on_browse_button_clicked()
@@ -106,6 +108,7 @@ void GuiMain::on_browse_button_clicked()
         ui->video_folder_edit->setText(folder);
         find_videos();
     }
+    ui->browse_button->clearFocus();
 }
 
 void GuiMain::on_video_combo_box_currentIndexChanged(int index)
@@ -113,11 +116,13 @@ void GuiMain::on_video_combo_box_currentIndexChanged(int index)
     if (index < 0)
         return;
     emit video_path_changed(ui->video_combo_box->itemData(index).toString().toStdString());
+    ui->video_combo_box->clearFocus();
 }
 
 void GuiMain::on_all_videos_checkbox_stateChanged(int state)
 {
     emit all_videos_selected_changed(state != 0);
+    ui->all_videos_checkbox->clearFocus();
 }
 
 
@@ -125,37 +130,44 @@ void GuiMain::on_all_videos_checkbox_stateChanged(int state)
 void GuiMain::on_reset_button_clicked()
 {
     emit reset_button_clicked();
+    ui->reset_button->clearFocus();
 }
 
 void GuiMain::on_skip_backward_button_clicked()
 {
     emit skip_frames(-10);
+    ui->skip_backward_button->clearFocus();
 }
 
 void GuiMain::on_previous_frame_button_clicked()
 {
     emit skip_frames(-1);
+    ui->previous_frame_button->clearFocus();
 }
 
 void GuiMain::on_play_pause_button_clicked()
 {
     emit play_pause_button_clicked();
+    ui->play_pause_button->clearFocus();
 }
 
 void GuiMain::on_next_frame_button_clicked()
 {
     emit skip_frames(1);
+    ui->next_frame_button->clearFocus();
 }
 
 void GuiMain::on_skip_forward_button_clicked()
 {
     emit skip_frames(10);
+    ui->skip_forward_button->clearFocus();
 }
 
 void GuiMain::on_playback_speed_combo_box_currentIndexChanged(int index)
 {
     double speed = ui->playback_speed_combo_box->itemText(index).remove('x').toDouble();
     emit playback_speed_changed(speed);
+    ui->playback_speed_combo_box->clearFocus();
 }
 
 void GuiMain::on_position_slider_valueChanged(int value)
@@ -180,6 +192,7 @@ void GuiMain::on_position_slider_sliderReleased()
 void GuiMain::on_mask_settings_button_clicked()
 {
     emit mask_settings_button_clicked();
+    ui->mask_settings_button->clearFocus();
 }
 
 
@@ -192,6 +205,7 @@ void GuiMain::on_clear_csv_button_clicked()
     {
         emit clear_csv_button_changed();
     }
+    ui->clear_csv_button->clearFocus();
 }
 
 void GuiMain::on_load_csv_button_clicked()
@@ -205,6 +219,7 @@ void GuiMain::on_load_csv_button_clicked()
     {
         emit load_csv_button_changed(file_name.toStdString());
     }
+    ui->load_csv_button->clearFocus();
 }
 
 void GuiMain::on_save_csv_button_clicked()
@@ -228,23 +243,28 @@ void GuiMain::on_save_csv_button_clicked()
             emit save_csv_button_changed(file_name.toStdString());
         }
     }
+    ui->save_csv_button->clearFocus();
 }
 
 void GuiMain::on_skip_to_missing_frame_button_clicked()
 {
     emit skip_to_missing_frame_button_clicked();
+    ui->skip_to_missing_frame_button->clearFocus();
 }
 
 // Tracker
 
 void GuiMain::on_start_stop_tracker_button_clicked()
 {
-    emit start_stop_tracker_button_clicked();
+    int index = ui->video_combo_box->currentIndex();
+    emit start_stop_tracker_button_clicked(ui->video_combo_box->itemData(index).toString().toStdString());
+    ui->start_stop_tracker_button->clearFocus();
 }
 
 void GuiMain::on_tracker_combo_box_currentIndexChanged(int index)
 {
     emit tracker_changed(index);
+    ui->tracker_combo_box->clearFocus();
 }
 
 void GuiMain::on_tail_edit_editingFinished()
@@ -255,6 +275,7 @@ void GuiMain::on_tail_edit_editingFinished()
 void GuiMain::on_show_all_button_clicked()
 {
     emit show_all_button_clicked();
+    ui->show_all_button->clearFocus();
 }
 
 void GuiMain::on_start_tracking_at_frame_edit_textChanged(const QString& text)
@@ -651,6 +672,13 @@ void GuiMain::on_skip_to_missing_frame(const std::string& sample_id, int frame)
 
 void GuiMain::keyPressEvent(QKeyEvent* event)
 {
+    if (event->key() == Qt::Key_Space)
+    {
+        emit play_pause_button_clicked();
+        event->accept();
+        return;
+    }
+
     if (event->key() == Qt::Key_Delete)
     {
         clear_cells();
@@ -723,11 +751,9 @@ void GuiMain::show_table_context_menu(const QPoint& pos)
     );
 
     if (selected_action == start_tracking_action) {
-        if(ui->start_stop_tracker_button->text().toStdString() == "Pause Tracking"){
-            emit start_stop_tracker_button_clicked();
-        }
-        ui->start_tracking_at_frame_edit->setText(QString::number(index.row()));
-        emit start_stop_tracker_button_clicked();
+        int index_video_combo_box = ui->video_combo_box->currentIndex();
+        emit start_tracking_from_clicked(ui->video_combo_box->itemData(index_video_combo_box).toString().toStdString(), index.row());
+        ui->video_combo_box->clearFocus();
     } 
     else if (selected_action == write_protected_action) {
         const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();

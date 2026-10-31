@@ -39,12 +39,13 @@ signals:
     void play_pause_button_clicked();
     void playback_speed_changed(double value);
     void skip_to_missing_frame_button_clicked();
-    void start_stop_tracker_button_clicked();
+    void start_stop_tracker_button_clicked(const std::string& text);
     void tracker_changed(int index);
     void tail_changed(int value);
     void show_all_button_clicked();
     void video_display_label_right_clicked(const std::string& sample_id, const int current_frame, const cv::Point2f& point);
     void start_tracking_at_frame_changed(std::string video_id, int starting_frame);
+    void start_tracking_from_clicked(const std::string& id, int index);
 
     //GUI MASK
     void hue_min_changed(int value);
@@ -95,8 +96,10 @@ signals:
     void sample_id_table_changed(const std::string& video_id, const std::vector<std::string>& sample_id);
     void tracker_state_changed(bool value);
     
-    void tracker_requests_datasets_changed(bool all_videos_selected);
+    void tracker_request_datasets_changed();
+    void tracker_request_dataset_changed(const std::string& id);
     void table_datasets_to_tracker_changed(const std::vector<Dataset>& datasets);
+    void table_dataset_to_tracker_changed(const std::string& id, const Dataset* dataset);
     void dataset_cleared_changed(const std::string& id);
     void make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);
 

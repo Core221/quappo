@@ -4,6 +4,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <atomic>
 
 #include <QObject>
 #include <QThread>
@@ -34,29 +35,28 @@ public:
     Dataset& get_dataset();
     void set_dataset(const Dataset& dataset);
 
-    size_t get_starting_point() const;
-    void set_starting_point(size_t starting_point);
+    size_t get_current_frame() const;
+    void set_current_frame(size_t index);
 
-    bool get_resume() const;
-    void set_resume(bool resume);
+    float get_progress() const;
+    void set_progress(float index);
+
+    bool is_running() const;
 
 private:
     std::string video_path_;
     Dataset dataset_;
     std::unique_ptr<BaseTracker> tracker_;
     std::unique_ptr<VideoReader> video_reader_;
-    std::unique_ptr<QThread> thread_;
-    bool is_running_;
-    double progress_;
-    bool resume_;
-    
-    size_t starting_point_;
-    size_t current_point_;
+    QThread* thread_;
+    std::atomic_bool is_running_;
+    float progress_;
+    size_t current_frame_;
 
     void run();
 
 signals:
     void coordinate_ready(const std::string& video_id, int frame, const std::map<std::string, cv::Point2f>& coordinates);
-    void progress_changed(const std::string& video_id, double progress);
+    void progress_changed(const std::string& video_id, float progress);
 
 };

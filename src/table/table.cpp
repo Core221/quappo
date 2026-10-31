@@ -7,7 +7,6 @@ Table::Table(QObject* parent):
     dataset_io_(new DatasetIO()),
     auto_id_(true)
 {
-    
 }
 
 
@@ -345,17 +344,13 @@ void Table::on_clear_table_cells_changed(const std::map<std::string, std::vector
     emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1));
 }
 
-void Table::on_tracker_requests_datasets_changed(bool all_videos_selected)
-{
-    if(all_videos_selected){
-        emit table_datasets_to_tracker_changed(get_datasets());
-    }else{
-        if(active_dataset_ != nullptr){
-            emit table_datasets_to_tracker_changed(std::vector<Dataset>{*active_dataset_});
-        }else{
-            emit table_datasets_to_tracker_changed(std::vector<Dataset>());
-        }
-    }    
+
+void Table::on_tracker_request_datasets_changed(){
+    emit table_datasets_to_tracker_changed(get_datasets());
+}
+
+void Table::on_tracker_request_dataset_changed(const std::string& id){
+    emit table_datasets_to_tracker_changed({*get_dataset(id)});
 }
 
 void Table::on_make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames)

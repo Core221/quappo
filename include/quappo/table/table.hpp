@@ -49,7 +49,8 @@ public slots:
     void on_total_frames_changed(const int value);
     void on_fps_changed(const double value);
     void on_clear_table_cells_changed(const std::map<std::string, std::vector<int>>& frames);
-    void on_tracker_requests_datasets_changed(bool all_videos_selected);
+    void on_tracker_request_datasets_changed();
+    void on_tracker_request_dataset_changed(const std::string& id);
     void on_make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);
 
 signals:

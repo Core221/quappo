@@ -11,7 +11,7 @@
 #include <QElapsedTimer>
 #include <QAction>
 #include <QMenu>
-
+#include <QTextEdit>
 
 #include <opencv2/core.hpp>
 #include "quappo/gui/editable_header.hpp"
@@ -56,7 +56,7 @@ signals:
     void mask_settings_button_clicked();
     void skip_to_missing_frame_button_clicked();
 
-    void start_stop_tracker_button_clicked();
+    void start_stop_tracker_button_clicked(const std::string& text);
     void tracker_changed(int index);
     void tail_changed(int value);
     void show_all_button_clicked();
@@ -70,6 +70,7 @@ signals:
 
     void clear_table_cells_changed(const std::map<std::string, std::vector<int>>& frames);
     void start_tracking_at_frame_changed(const std::string& video_id, int starting_frame);
+    void start_tracking_from_clicked(const std::string& id, int index);
     void make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);
 
     void window_appearance_style_changed(const std::string& style);

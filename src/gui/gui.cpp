@@ -21,19 +21,7 @@ void Gui::show(){
 }
 
 
-
-/*void Gui::on_window_appearance_style_changed(const std::string& style)
-{
-    QFile file(QString::fromStdString(style));
-    if (file.open(QFile::ReadOnly | QFile::Text)){
-        qApp->setStyleSheet(QString::fromUtf8(file.readAll()));
-    }
-}*/
-
-
-
-void Gui::on_window_appearance_style_changed(
-    const std::string& style)
+void Gui::on_window_appearance_style_changed(const std::string& style)
 {
     // Basis-Stylesheet laden
     QFile baseFile(":/styles/base.qss");
@@ -98,7 +86,6 @@ void Gui::on_window_appearance_style_changed(
 }
 
 
-
 void Gui::init(QAbstractItemModel* model)
 {
     guiMain_->init_table_view(model);
@@ -137,6 +124,7 @@ void Gui::connect_to_gui_main()
     connect(guiMain_, &GuiMain::start_tracking_at_frame_changed, this, &Gui::start_tracking_at_frame_changed);
     connect(guiMain_, &GuiMain::make_coordinates_manually, this, &Gui::make_coordinates_manually);
     connect(guiMain_, &GuiMain::window_appearance_style_changed, this, &Gui::on_window_appearance_style_changed);
+    connect(guiMain_, &GuiMain::start_tracking_from_clicked, this, &Gui::start_tracking_from_clicked);
 
 
     connect(this, &Gui::current_frame_changed, guiMain_, &GuiMain::on_current_frame_changed);
@@ -149,11 +137,10 @@ void Gui::connect_to_gui_main()
     connect(this, &Gui::tracker_state_changed, guiMain_, &GuiMain::on_tracker_state_changed);
     connect(this, &Gui::save_csv_status_changed, guiMain_, &GuiMain::on_save_csv_status_changed);
     connect(this, &Gui::video_player_state_changed, guiMain_, &GuiMain::on_video_player_state_changed);
-
     connect(this, &Gui::skip_to_missing_frame, guiMain_, &GuiMain::on_skip_to_missing_frame);   
     connect(this, &Gui::mask_settings_requested, guiMask_, &GuiMask::on_mask_settings_requested);   
-
     connect(this, &Gui::tail_changed, guiMain_, &GuiMain::on_tail_changed);
+
     
 }
 

@@ -4,33 +4,104 @@ Tracker::Tracker(QObject* parent):
     QObject(parent),
     tracker_workers_(),
     tracker_type_(0),
-    all_videos_selected_(false),
-    tracker_started_(false),
-    start_tracking_at_(0)
+    all_videos_selected_(false)
 {
 
+}
+
+//Start Stop Tracker
+
+void Tracker::on_start_tracking_from_clicked(const std::string& id, int index)
+{
+    TrackerWorker* worker = get_tracker_worker(id);
+    if(worker == nullptr){
+        worker = create_tracker_worker(id);
+    }
+    stop_tracker_worker(id);
+    worker->set_current_frame(index);
+    tracker_request_dataset_changed(id);
+}
+
+void Tracker::on_start_stop_tracker_button_clicked(const std::string& id)
+{
+    TrackerWorker* worker = get_tracker_worker(id);
+    if(worker == nullptr){
+        worker = create_tracker_worker(id);
+    }
+
+    if(worker->is_running()){
+        if(all_videos_selected_){
+            stop_tracker_workers();
+        }else{
+            stop_tracker_worker(id);
+        }
+        
+    }else{
+        if(all_videos_selected_){
+            tracker_request_datasets_changed();
+        }else{
+            tracker_request_dataset_changed(id);
+        }
+        
+        
+    }
+
+}
+
+void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& datasets) 
+{
+    for(const Dataset& dataset: datasets)
+    {
+        std::string id = dataset.get_id();
+        TrackerWorker* worker = get_tracker_worker(id);
+        if(worker == nullptr){
+            worker = create_tracker_worker(id);
+        }
+        if(worker->is_running()){
+            stop_tracker_worker(id);
+            worker->set_dataset(dataset);
+            start_tracker_worker(id);
+            return;
+        }
+        worker->set_dataset(dataset);
+        start_tracker_worker(id);
+    }
+    
+}
+
+void Tracker::on_dataset_cleared_changed(const std::string& id)
+{
+    TrackerWorker* worker = get_tracker_worker(id);
+    stop_tracker_worker(id);
+    worker->set_current_frame(0);  
+}
+
+//Normal handles
+void Tracker::on_video_folder_changed(const std::string& text)
+{
+    tracker_workers_.clear();
+}
+
+void Tracker::on_video_path_changed(const std::string& id)
+{
+    TrackerWorker* worker = get_tracker_worker(id);
+    if(worker != nullptr){
+        on_progress_changed(id ,worker->get_progress());
+        emit tracker_state_changed(worker->is_running());
+    }else{
+        on_progress_changed(id ,0);
+        emit tracker_state_changed(false);
+    }
+}
+
+void Tracker::on_mask_settings_changed(const MaskConfig& config)
+{
+    config_ = config;
 }
 
 void Tracker::on_all_videos_selected_changed(bool value)
 {
     all_videos_selected_ = value;
-}
-
-void Tracker::on_start_stop_tracker_button_clicked()
-{
-    if(!tracker_started_)
-    {
-        tracker_started_ = true;
-        emit tracker_requests_datasets_changed(all_videos_selected_);
-    }
-    else{
-        for(const std::unique_ptr<TrackerWorker>& tracker_worker: tracker_workers_)
-        {
-            tracker_worker->stop();
-        }
-        tracker_started_ = false;
-        emit tracker_state_changed(tracker_started_);
-    }
 }
 
 void Tracker::on_tracker_changed(int index)
@@ -46,106 +117,108 @@ void Tracker::on_sample_id_table_changed(const std::string& video_id, const std:
     }
 }
 
-void Tracker::on_progress_changed(const std::string& video_id, double progress)
+void Tracker::on_progress_changed(const std::string& id, float progress)
 {
-    double total_progress = 0.0;
+   std::map<std::string, float>::iterator it = tracker_progress_.find(id);
+    if(it!=tracker_progress_.end()){
+        it->second = progress;
+    }else{
+        tracker_progress_.insert({id, progress});
+    }
+    
+    float total_progress = 0;
+    int count = 0;
+    for (auto it = tracker_progress_.begin(); it != tracker_progress_.end(); it++){
+        total_progress+=it->second;
+        if(it->second != 0){
+            count++;
+        }
+    }
+    total_progress /= count;
+
+    emit tracker_progress_changed(static_cast<int>(total_progress*100));
+}
+
+void Tracker::on_start_tracking_at_frame_changed(const std::string& id, int index)
+{
     if(all_videos_selected_){
-        progress_workers_[video_id] = progress;
-        for(const std::pair<const std::string, double>& pair: progress_workers_)
-        {
-            total_progress += pair.second;
+        for(const std::unique_ptr<TrackerWorker>& worker: tracker_workers_){
+            worker->set_current_frame(index);
         }
-        emit tracker_progress_changed(static_cast<int>((total_progress / progress_workers_.size())*100));
-    }else
-    {
-        total_progress = progress;
-        emit tracker_progress_changed(static_cast<int>(total_progress*100));
-    }
-    if(total_progress == 1){
-        for(const std::unique_ptr<TrackerWorker>& tracker_worker: tracker_workers_)
-        {
-            tracker_worker->stop();
-        }
-        tracker_started_ = false;
-        emit tracker_state_changed(tracker_started_);
+    }else{
+        TrackerWorker* worker = get_tracker_worker(id);
+        worker->set_current_frame(index);
     }
 }
 
-void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& datasets) 
+//Private Functions
+
+void Tracker::start_tracker_worker(const std::string& id)
 {
-    if(datasets.empty()){
-        tracker_started_ = false;
-        return;
+    TrackerWorker* worker = get_tracker_worker(id);
+    if(!worker->is_running()){
+        if (SimpleTracker* simple_tracker = dynamic_cast<SimpleTracker*>(worker->get_tracker().get())) {
+            simple_tracker->set_config(config_);
+        }
+        worker->start();
     }
-    for(const Dataset& dataset: datasets)
-    {
-        //Create or get tracker worker
-        TrackerWorker* worker = get_tracker_worker(dataset.get_id());
-        if(worker == nullptr)
-        {
-            tracker_workers_.push_back(std::make_unique<TrackerWorker>(dataset.get_id()));
-            worker = tracker_workers_.back().get();
-            connect(worker, &TrackerWorker::progress_changed, this, &Tracker::on_progress_changed);
-            connect(worker, &TrackerWorker::coordinate_ready, this, &Tracker::coordinate_ready);
-        }
-
-        //Load data to tracker
-        worker->set_dataset(dataset);
-        
-        //Load tracker type
-        if(tracker_type_ == 0)
-        {
-            worker->set_tracker(std::make_unique<SimpleTracker>(config_));
-        }else{
-            //TODO other trackers
-            worker->set_tracker(std::make_unique<SimpleTracker>(config_));
-        }
-        
-        //Set tracking modes
-        worker->set_starting_point(start_tracking_at_);
-        
-        //Start if should track is enabled
-        if(tracker_started_){
-            worker->start();
-        }
-    }
-    emit tracker_state_changed(tracker_started_);
+    tracker_state_changed(worker->is_running());
 }
 
+void Tracker::stop_tracker_worker(const std::string& id)
+{
+    TrackerWorker* worker = get_tracker_worker(id);
+    if(worker->is_running()){
+        worker->stop();
+        tracker_state_changed(worker->is_running());
+    }
+}
+
+void Tracker::stop_tracker_workers()
+{
+    for (const std::unique_ptr<TrackerWorker>& worker: tracker_workers_) {
+        if(worker->is_running()){
+            worker->stop();
+            tracker_state_changed(worker->is_running());
+        }
+    }
+}
+
+void Tracker::delete_tracker_worker(const std::string& id)
+{
+    for (auto it = tracker_workers_.begin(); it != tracker_workers_.end(); it++) {
+        if ((*it)->get_video_path() == id) {
+            tracker_workers_.erase(it);
+            return;
+        }
+    }
+}
 
 TrackerWorker* Tracker::get_tracker_worker(const std::string& id)
 {
-    for (const auto& worker : tracker_workers_) {
-        if (worker->get_video_path() == id) return worker.get();
+    for (const std::unique_ptr<TrackerWorker>& worker: tracker_workers_) {
+        if (worker->get_video_path() == id){
+            return worker.get();
+        }
     }
     return nullptr;
 }
 
-void Tracker::on_start_tracking_at_frame_changed(const std::string& video_id, int starting_point)
+TrackerWorker* Tracker::create_tracker_worker(const std::string& id)
 {
-    std::cout << "Other starting point received" << starting_point << std::endl;
-    start_tracking_at_ = starting_point;
-    TrackerWorker*  worker = get_tracker_worker(video_id);
-    if(worker != nullptr){
-        worker->set_resume(false);
-        worker->set_starting_point(starting_point);
+    tracker_workers_.push_back(std::make_unique<TrackerWorker>(id));
+
+    TrackerWorker* worker = tracker_workers_.back().get();        
+    connect(worker, &TrackerWorker::progress_changed, this, &Tracker::on_progress_changed);
+    connect(worker, &TrackerWorker::coordinate_ready, this, &Tracker::coordinate_ready);
+
+    if(tracker_type_ == 0)
+    {
+        worker->set_tracker(std::make_unique<SimpleTracker>(config_));
+    }else
+    {
+        //TODO add other trackers, this is just a dummy
+        worker->set_tracker(std::make_unique<SimpleTracker>(config_));
     }
+    return worker;
 }
-
-void Tracker::on_dataset_cleared_changed(const std::string& video_id)
-{
-    TrackerWorker* worker = get_tracker_worker(video_id);
-    if(worker == nullptr){
-        return;
-    }
-    tracker_started_ = false;
-    worker->stop();
-    emit tracker_progress_changed(0);
-    emit tracker_state_changed(tracker_started_);
-}
-
-void Tracker::on_mask_settings_changed(const MaskConfig& config)
-{
-    config_ = config;
-}
-

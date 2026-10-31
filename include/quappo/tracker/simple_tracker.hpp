@@ -22,6 +22,7 @@ public:
     explicit SimpleTracker(const MaskConfig& config);
 
     std::map<std::string, cv::Point2f> track(const cv::Mat& video_frame, size_t current_position, const Dataset& dataset) override;
+    void set_config(const MaskConfig& config);
 
 private:
     MaskCreator mask_creator_;

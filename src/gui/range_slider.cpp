@@ -4,27 +4,26 @@
 
 namespace
 {
-
 const int scHandleSideLength = 11;
 const int scSliderBarHeight = 5;
 const int scLeftRightMargin = 1;
 
 }
 
-RangeSlider::RangeSlider(QWidget* aParent)
-    : QWidget(aParent),
-      mMinimum(0),
-      mMaximum(100),
-      mLowerValue(0),
-      mUpperValue(100),
-      mFirstHandlePressed(false),
-      mSecondHandlePressed(false),
-      mInterval(mMaximum - mMinimum),
-      mBackgroudColorEnabled(QColor(0x1E, 0x90, 0xFF)),
-      mBackgroudColorDisabled(Qt::darkGray),
-      mBackgroudColor(mBackgroudColorEnabled),
-      orientation(Qt::Horizontal),
-      type(DoubleHandles)
+RangeSlider::RangeSlider(QWidget* aParent): 
+    QWidget(aParent),
+    mMinimum(0),
+    mMaximum(100),
+    mLowerValue(0),
+    mUpperValue(100),
+    mFirstHandlePressed(false),
+    mSecondHandlePressed(false),
+    mInterval(mMaximum - mMinimum),
+    mBackgroudColorEnabled(palette().color(QPalette::Highlight)),
+    mBackgroudColorDisabled(palette().color(QPalette::Disabled, QPalette::Highlight)),
+    mBackgroudColor(mBackgroudColorEnabled),
+    orientation(Qt::Horizontal),
+    type(DoubleHandles)
 {
     setMouseTracking(true);
 }
@@ -368,4 +367,169 @@ void RangeSlider::setOrientation(Qt::Orientation orientation)
 Qt::Orientation RangeSlider::getOrientation() const
 {
     return orientation;
+}
+
+
+QColor RangeSlider::backgroundColorEnabled() const
+{
+    return mBackgroudColorEnabled;
+}
+
+void RangeSlider::setBackgroundColorEnabled(const QColor& color)
+{
+    mBackgroudColorEnabled = color;
+
+    if (isEnabled()) {
+        mBackgroudColor = mBackgroudColorEnabled;
+    }
+
+    update();
+}
+
+QColor RangeSlider::backgroundColorDisabled() const
+{
+    return mBackgroudColorDisabled;
+}
+
+void RangeSlider::setBackgroundColorDisabled(const QColor& color)
+{
+    mBackgroudColorDisabled = color;
+
+    if (!isEnabled()) {
+        mBackgroudColor = mBackgroudColorDisabled;
+    }
+
+    update();
+}
+
+QColor RangeSlider::trackColor() const
+{
+    return mTrackColor;
+}
+
+void RangeSlider::setTrackColor(const QColor& color)
+{
+    mTrackColor = color;
+    update();
+}
+
+QColor RangeSlider::remainderColor() const
+{
+    return mRemainderColor;
+}
+
+void RangeSlider::setRemainderColor(const QColor& color)
+{
+    mRemainderColor = color;
+    update();
+}
+
+QColor RangeSlider::handleColor() const
+{
+    return mHandleColor;
+}
+
+void RangeSlider::setHandleColor(const QColor& color)
+{
+    mHandleColor = color;
+    update();
+}
+
+QColor RangeSlider::handleBorderColor() const
+{
+    return mHandleBorderColor;
+}
+
+void RangeSlider::setHandleBorderColor(const QColor& color)
+{
+    mHandleBorderColor = color;
+    update();
+}
+
+QColor RangeSlider::handleHoverColor() const
+{
+    return mHandleHoverColor;
+}
+
+void RangeSlider::setHandleHoverColor(const QColor& color)
+{
+    mHandleHoverColor = color;
+    update();
+}
+
+QColor RangeSlider::handleHoverBorderColor() const
+{
+    return mHandleHoverBorderColor;
+}
+
+void RangeSlider::setHandleHoverBorderColor(const QColor& color)
+{
+    mHandleHoverBorderColor = color;
+    update();
+}
+
+QColor RangeSlider::handlePressedColor() const
+{
+    return mHandlePressedColor;
+}
+
+void RangeSlider::setHandlePressedColor(const QColor& color)
+{
+    mHandlePressedColor = color;
+    update();
+}
+
+QColor RangeSlider::handlePressedBorderColor() const
+{
+    return mHandlePressedBorderColor;
+}
+
+void RangeSlider::setHandlePressedBorderColor(const QColor& color)
+{
+    mHandlePressedBorderColor = color;
+    update();
+}
+
+int RangeSlider::trackHeight() const
+{
+    return mTrackHeight;
+}
+
+void RangeSlider::setTrackHeight(int height)
+{
+    mTrackHeight = qMax(1, height);
+    update();
+}
+
+int RangeSlider::trackRadius() const
+{
+    return mTrackRadius;
+}
+
+void RangeSlider::setTrackRadius(int radius)
+{
+    mTrackRadius = qMax(0, radius);
+    update();
+}
+
+int RangeSlider::handleSize() const
+{
+    return mHandleSize;
+}
+
+void RangeSlider::setHandleSize(int size)
+{
+    mHandleSize = qMax(1, size);
+    update();
+}
+
+int RangeSlider::handleRadius() const
+{
+    return mHandleRadius;
+}
+
+void RangeSlider::setHandleRadius(int radius)
+{
+    mHandleRadius = qMax(0, radius);
+    update();
 }

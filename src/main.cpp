@@ -17,7 +17,7 @@ Main::Main(QObject* parent): QObject(parent)
     gui_->init(table_);
     mask_->init();
 
-    /*splash_ = new SplashScreen();
+   /*splash_ = new SplashScreen();
 
     connect(splash_, &SplashScreen::finished, this, [this]() {
         gui_->show();
@@ -39,6 +39,8 @@ Main::~Main()
 
 void Main::connect_components(){
     connect(tracker_, &Tracker::coordinate_ready, table_, &Table::on_coordinate_ready);
+    connect(tracker_, &Tracker::tracker_request_dataset_changed, table_, &Table::on_tracker_request_dataset_changed);
+    connect(tracker_, &Tracker::tracker_request_datasets_changed, table_, &Table::on_tracker_request_datasets_changed);
     connect(video_player_, &VideoPlayer::coordinates_requested, table_, &Table::on_coordinates_requested);
     connect(table_, &Table::coordinates_ready, video_player_, &VideoPlayer::on_coordinates_ready);
     connect(video_player_, &VideoPlayer::current_frame_changed, gui_, &Gui::current_frame_changed);
@@ -58,7 +60,6 @@ void Main::connect_components(){
     connect(mask_, &Mask::mask_settings_requested, gui_, &Gui::mask_settings_requested);
     connect(table_, &Table::sample_id_table_changed, tracker_, &Tracker::on_sample_id_table_changed);
     connect(table_, &Table::table_datasets_to_tracker_changed, tracker_, &Tracker::on_table_datasets_to_tracker_changed);
-    connect(tracker_, &Tracker::tracker_requests_datasets_changed, table_, &Table::on_tracker_requests_datasets_changed);
     connect(table_, &Table::dataset_cleared_changed, tracker_, &Tracker::on_dataset_cleared_changed);
     connect(video_player_, &VideoPlayer::tail_changed, gui_, &Gui::tail_changed);
     connect(mask_, &Mask::mask_settings_changed, tracker_, &Tracker::on_mask_settings_changed);
@@ -109,10 +110,14 @@ void Main::connect_gui_to_mask()
 
 void Main::connect_gui_to_tracker()
 {
+    connect(gui_, &Gui::video_folder_changed, tracker_, &Tracker::on_video_folder_changed);
+    connect(gui_, &Gui::video_path_changed, tracker_, &Tracker::on_video_path_changed);
     connect(gui_, &Gui::all_videos_selected_changed, tracker_, &Tracker::on_all_videos_selected_changed);
     connect(gui_, &Gui::start_stop_tracker_button_clicked, tracker_, &Tracker::on_start_stop_tracker_button_clicked);
     connect(gui_, &Gui::tracker_changed, tracker_, &Tracker::on_tracker_changed);    
     connect(gui_, &Gui::start_tracking_at_frame_changed, tracker_, &Tracker::on_start_tracking_at_frame_changed);    
+    connect(gui_, &Gui::start_tracking_from_clicked, tracker_, &Tracker::on_start_tracking_from_clicked);
+    
 }
 void Main::connect_gui_to_table()
 {

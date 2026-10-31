@@ -21,6 +21,7 @@ std::map<std::string, cv::Point2f> SimpleTracker::track(const cv::Mat& video_fra
 
     //Create binary mask from frame
     cv::Mat mask = mask_creator_.process(video_frame);
+    cv::imwrite("mask.png", mask);
 
     //Find contours
     std::vector<std::vector<cv::Point>> contours;
@@ -57,7 +58,7 @@ std::map<std::string, cv::Point2f> SimpleTracker::track(const cv::Mat& video_fra
             last_positions_[i] = new_positions[i];
         }
     }
-    
+
     return result;
 }
 
@@ -177,3 +178,6 @@ std::vector<cv::Point2f> SimpleTracker::closest_proximity(size_t N, const std::v
     return coordinates;
 }
 
+void SimpleTracker::set_config(const MaskConfig& config){
+    mask_creator_.set_config(config);
+}

@@ -6,15 +6,10 @@ TrackerWorker::TrackerWorker(const std::string& video_path, QObject* parent):
     video_path_(video_path),
     tracker_(nullptr),
     video_reader_(std::make_unique<VideoReader>()),
-    thread_(std::make_unique<QThread>()),
     is_running_(false),
     progress_(0.0),
-    resume_(false),
-    starting_point_(0),
-    current_point_(0)
+    current_frame_(0)
 {
-    moveToThread(thread_.get());
-    connect(thread_.get(), &QThread::started, this, &TrackerWorker::run);
 }
 
 void TrackerWorker::run()
@@ -22,36 +17,35 @@ void TrackerWorker::run()
     video_reader_->load_video(video_path_);
     if(!video_reader_->is_loaded()){
         is_running_ = false;
-        thread_->quit();
         return;
     }
 
     size_t total_frames = video_reader_->get_total_frames();
-    cv::Mat frame =  video_reader_->seek_frame(current_point_);
-
-    resume_ = true;
-    for(size_t frame_index = current_point_; frame_index < total_frames && is_running_; frame_index++)
+    cv::Mat frame =  video_reader_->seek_frame(current_frame_);
+    for(size_t frame_index = current_frame_; frame_index < total_frames && is_running_; frame_index++)
     {
         std::map<std::string, cv::Point2f> coordinates = tracker_->track(frame, frame_index, dataset_);
+        progress_ = static_cast<float>(static_cast<float>((frame_index + 1)) / static_cast<float>(total_frames));
         emit coordinate_ready(video_path_, static_cast<int>(frame_index), coordinates);
-        emit progress_changed(video_path_, static_cast<double>(frame_index + 1) / static_cast<double>(total_frames));
+        emit progress_changed(video_path_, progress_);
 
         frame = video_reader_->get_next_frame();
-        current_point_++;
+        current_frame_++;
     }
     is_running_ = false;
-    thread_->quit();
 }
 
 void TrackerWorker::start()
 {
-    if(is_running_){
+    bool expected = false;
+
+    if (!is_running_.compare_exchange_strong(expected, true)) {
         return;
     }
+
     is_running_ = true;
-    if(!resume_){
-        current_point_ = starting_point_;
-    }
+    thread_ = QThread::create([this]() {run();});
+    connect(thread_, &QThread::finished, thread_, &QObject::deleteLater);
     if(!thread_->isRunning()){
         thread_->start();
     }
@@ -60,8 +54,11 @@ void TrackerWorker::start()
 void TrackerWorker::stop()
 {
     is_running_ = false;
+    if (thread_) {
+        thread_->wait();
+        thread_ = nullptr;
+    }
 }
-
 
 const std::string& TrackerWorker::get_video_path() const
 {
@@ -88,25 +85,16 @@ void TrackerWorker::set_dataset(const Dataset& dataset)
     dataset_ = dataset;
 }
 
-size_t TrackerWorker::get_starting_point() const
+size_t TrackerWorker::get_current_frame() const
 {
-    return starting_point_;
+    return current_frame_;
 }
 
-void TrackerWorker::set_starting_point(size_t starting_point)
+void TrackerWorker::set_current_frame(size_t index)
 {
-    starting_point_ = starting_point;
+    current_frame_ = index;
 }
 
-bool TrackerWorker::get_resume() const
-{
-    return resume_;
-}
-
-void TrackerWorker::set_resume(bool resume)
-{
-    resume_ = resume;
-}
 
 const std::unique_ptr<BaseTracker>& TrackerWorker::get_tracker() const
 {
@@ -118,3 +106,17 @@ void TrackerWorker::set_tracker(std::unique_ptr<BaseTracker> tracker)
     tracker_ = std::move(tracker);
 }
 
+bool TrackerWorker::is_running() const
+{
+    return is_running_.load();
+}
+
+float TrackerWorker::get_progress() const
+{
+    return progress_;
+}
+
+void TrackerWorker::set_progress(float index)
+{
+    progress_ = index;
+}
