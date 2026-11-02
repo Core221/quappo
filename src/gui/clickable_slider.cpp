@@ -20,7 +20,6 @@ void ClickableSlider::mousePressEvent(QMouseEvent* event)
             setValue(new_value);
             emit sliderReleased();
             event->accept();
-            return;
         }
     }
 
