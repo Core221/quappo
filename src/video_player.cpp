@@ -252,7 +252,6 @@ void VideoPlayer::on_coordinates_ready(const std::map<std::string, std::vector<Q
     {
         emit video_frame_ready(video_frame_);
     }
-
 }
 
 void VideoPlayer::on_mask_settings_changed(const MaskConfig& config)

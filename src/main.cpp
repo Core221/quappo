@@ -126,6 +126,8 @@ void Main::connect_gui_to_table()
     connect(gui_, &Gui::skip_to_missing_frame_button_clicked, table_, &Table::on_skip_to_missing_frame_button_clicked);
     connect(gui_, &Gui::video_display_label_right_clicked, table_, &Table::on_video_display_label_right_clicked);
     connect(gui_, &Gui::sample_id_changed, table_, &Table::on_sample_id_changed);
+    connect(gui_, &Gui::sample_added_changed, table_, &Table::on_sample_added_changed);
+    connect(gui_, &Gui::sample_removed_changed, table_, &Table::on_sample_removed_changed);
     connect(gui_, &Gui::clear_csv_button_changed, table_, &Table::on_clear_csv_button_changed);
     connect(gui_, &Gui::load_csv_button_changed, table_, &Table::on_load_csv_button_changed);
     connect(gui_, &Gui::save_csv_button_changed, table_, &Table::on_save_csv_button_changed);

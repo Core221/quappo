@@ -50,6 +50,8 @@ void GuiMain::init_editable_header(){
     auto* header = new EditableHeader(Qt::Horizontal, ui->table_view);
     ui->table_view->setHorizontalHeader(header);
     connect(header, &EditableHeader::sample_id_changed, this, &GuiMain::on_sample_id_changed);
+    connect(header, &EditableHeader::sample_added_changed, this, &GuiMain::sample_added_changed);
+    connect(header, &EditableHeader::sample_removed_changed, this, &GuiMain::sample_removed_changed);
 }
 
 void GuiMain::init_zoom_labels(){

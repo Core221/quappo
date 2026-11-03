@@ -48,6 +48,8 @@ public slots:
     void on_coordinates_requested(int current_frame, int tail_length);
     void on_coordinate_ready(const std::string& video_id, int frame, const std::map<std::string, cv::Point2f>& coordinates);
     void on_sample_id_changed(int index, const std::string& id);
+    void on_sample_added_changed(int index, bool place_right);
+    void on_sample_removed_changed(int index);
     void on_clear_csv_button_changed();
     void on_load_csv_button_changed(const std::string& text);
     void on_save_csv_button_changed(const std::string& text);
@@ -74,4 +76,5 @@ private:
     bool auto_id_;
 
     bool create_dataset(const std::string& id);
+    std::string get_next_default_sample_id() const;
 };

@@ -98,6 +98,8 @@ signals:
     void tracker_state_changed(bool value);
     void video_player_state_changed(bool state);
 
+    void sample_added_changed(int index, bool place_right);
+    void sample_removed_changed(int index);
     
 
 private slots:

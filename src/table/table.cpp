@@ -200,23 +200,29 @@ void Table::on_coordinates_requested(int current_frame, int tail_length)
     {
         return;
     }
-    
+
     const int start = std::max(0, current_frame - tail_length);
     const int count = current_frame - start + 1;
 
     std::vector<int> frames(count);
     std::iota(frames.begin(), frames.end(), start);
 
-    const auto coordinates = active_dataset_->get_coordinates(frames);
+    const std::map<std::string, std::vector<cv::Point2f>> coordinates = active_dataset_->get_coordinates(frames);
 
     std::map<std::string, std::vector<QPointF>> result;
 
-    for (const auto& [id, points] : coordinates)
+    for (const std::pair<const std::string, std::vector<cv::Point2f>>& entry : coordinates)
     {
-        auto& converted_points = result[id];
-        converted_points.reserve(points.size());
+        std::vector<QPointF>& converted_points = result[entry.first];
+        converted_points.reserve(entry.second.size());
 
-        std::transform(points.begin(), points.end(), std::back_inserter(converted_points), [](const cv::Point2f& p) {return QPointF(p.x, p.y);});
+        for (const cv::Point2f& point : entry.second)
+        {
+            if (std::isfinite(point.x) && std::isfinite(point.y))
+            {
+                converted_points.emplace_back(point.x, point.y);
+            }
+        }
     }
 
     emit coordinates_ready(result);
@@ -231,7 +237,10 @@ void Table::on_coordinate_ready(const std::string& video_id, int frame, const st
     }
     for(const std::pair<const std::string, cv::Point2f>& pair: coordinates)
     {
-        dataset->add_coordinate(pair.first, frame, pair.second);
+        if(dataset->sample_id_exist(pair.first)){
+            dataset->add_coordinate(pair.first, frame, pair.second);
+        }
+        
     }
 
     if(dataset == active_dataset_ && !coordinates.empty())
@@ -244,16 +253,84 @@ void Table::on_coordinate_ready(const std::string& video_id, int frame, const st
 
 void Table::on_sample_id_changed(int index, const std::string& id)
 {
+    if (active_dataset_ == nullptr){
+        return;
+    }
+        
+
+    std::vector<Sample>& samples = active_dataset_->get_samples();
+
+    if (index < 0 || index >= static_cast<int>(samples.size())){
+        return;
+    }
+       
+
+    std::unordered_set<std::string> existing_ids;
+
+    for (std::size_t i = 0; i < samples.size(); ++i)
+    {
+        if (static_cast<int>(i) != index){
+            existing_ids.insert(samples[i].get_id());
+        }
+    }
+
+    std::string unique_id = id;
+
+    for (int counter = 1; existing_ids.count(unique_id); ++counter)
+    {
+        unique_id = id + " (" + std::to_string(counter) + ")";
+    }
+
+    samples[index].set_id(unique_id);
+
+    emit headerDataChanged(Qt::Horizontal, index + 2, index + 2);
+    emit sample_id_table_changed(active_dataset_->get_id(), active_dataset_->get_sample_ids());
+}
+
+std::string Table::get_next_default_sample_id() const
+{
+    int counter = 1;
+    std::vector<std::string> sample_ids = active_dataset_->get_sample_ids();
+
+    while (true)
+    {
+        const std::string id = "Default_Sample" + std::to_string(counter);
+
+        if (std::find(sample_ids.begin(), sample_ids.end(), id) == sample_ids.end()){
+            return id;
+        }
+        counter++;
+    }
+}
+
+void Table::on_sample_added_changed(int index, bool place_right)
+{
     if (active_dataset_ == nullptr)
     {
         return;
     }
-    std::vector<Sample>& samples = active_dataset_->get_samples();
-    if (index < 0 || index >= static_cast<int>(samples.size()))
+    if(place_right){
+        index+=1;
+    }
+    const std::string id = get_next_default_sample_id();
+    active_dataset_->add_sample(id, index);
+
+    emit headerDataChanged(Qt::Horizontal, index + 2, index + 2);
+    emit sample_id_table_changed(active_dataset_->get_id(), active_dataset_->get_sample_ids());
+}
+
+void Table::on_sample_removed_changed(int index)
+{
+    if (active_dataset_ == nullptr)
     {
         return;
+    }    
+    active_dataset_->remove_sample(index);
+
+    if(active_dataset_->size() == 0)
+    {
+        active_dataset_->add_sample("Default_Sample1");
     }
-    samples[index].set_id(id);
     emit headerDataChanged(Qt::Horizontal, index + 2, index + 2);
     emit sample_id_table_changed(active_dataset_->get_id(), active_dataset_->get_sample_ids());
 }
@@ -431,3 +508,5 @@ bool Table::create_dataset(const std::string& id)
     }
     return false;
 }
+
+

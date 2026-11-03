@@ -47,7 +47,12 @@ public:
     const std::vector<Sample>& get_samples() const;
     std::vector<Sample>& get_samples();
     void add_sample(const std::string& id);
+    void add_sample(const std::string& id, int index);
 
+    void remove_sample(const std::string& id);
+    void remove_sample(int index);
+
+    bool sample_id_exist(const std::string& id) const;
     std::vector<std::string> get_sample_ids();
     const std::vector<std::string>& get_sample_ids() const;
     void set_sample_ids(std::vector<std::string> sample_ids);

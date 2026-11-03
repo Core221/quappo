@@ -125,7 +125,8 @@ void Gui::connect_to_gui_main()
     connect(guiMain_, &GuiMain::make_coordinates_manually, this, &Gui::make_coordinates_manually);
     connect(guiMain_, &GuiMain::window_appearance_style_changed, this, &Gui::on_window_appearance_style_changed);
     connect(guiMain_, &GuiMain::start_tracking_from_clicked, this, &Gui::start_tracking_from_clicked);
-
+    connect(guiMain_, &GuiMain::sample_added_changed, this, &Gui::sample_added_changed);   
+    connect(guiMain_, &GuiMain::sample_removed_changed, this, &Gui::sample_removed_changed);
 
     connect(this, &Gui::current_frame_changed, guiMain_, &GuiMain::on_current_frame_changed);
     connect(this, &Gui::current_time_changed, guiMain_, &GuiMain::on_current_time_changed);

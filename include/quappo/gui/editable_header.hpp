@@ -1,6 +1,9 @@
 #pragma once
 
 #include <QHeaderView>
+#include <QMenu>
+#include <QAction>
+#include <QContextMenuEvent>
 
 class QLineEdit;
 
@@ -13,9 +16,13 @@ public:
 
 signals:
     void sample_id_changed(int index, const QString& id);
+    void sample_added_changed(int index, bool place_right);
+    void sample_removed_changed(int index);
 
 protected:
     void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void contextMenuEvent(QContextMenuEvent* event) override;
+    void keyPressEvent(QKeyEvent* event) override;
 
 private:
     void start_editing(int section);

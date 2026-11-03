@@ -11,10 +11,9 @@ Sample::Sample(const std::string& id):
 }
 
 Sample::Sample(const std::string& id, std::size_t size): 
-    id_(id),
-    coordinates_(size),
-    manually_set_(size)
+    id_(id)
 {
+    set_size(size);
 }
 
 void Sample::add_coordinate(int frame, const cv::Point2f& coordinate, bool manually_set)

@@ -218,7 +218,48 @@ Sample* Dataset::get_sample(const std::string& id)
 
 void Dataset::add_sample(const std::string& id)
 {
-    samples_.emplace_back(id);
+    if(times_.size()!=0){
+        samples_.emplace_back(id, times_.size());
+    }else{
+        samples_.emplace_back(id);
+    }
+    
+}
+
+void Dataset::add_sample(const std::string& id, int index)
+{
+    if (index < 0 || index > static_cast<int>(samples_.size())){
+        return;
+    }
+    if(times_.size()!=0){
+        samples_.insert(samples_.begin() + index, Sample{id, times_.size()});
+    }else{
+        samples_.insert(samples_.begin() + index, Sample{id});
+    }
+
+}
+
+void Dataset::remove_sample(const std::string& id)
+{
+    std::vector<Sample>::iterator it = std::find_if(samples_.begin(), samples_.end(), [&id](const Sample& sample){return sample.get_id() == id;});
+
+    if (it != samples_.end()){
+        samples_.erase(it);
+    }
+}
+
+void Dataset::remove_sample(int index)
+{
+    if (index < 0 || index >= static_cast<int>(samples_.size()))
+    {
+        return;
+    }
+    samples_.erase(samples_.begin() + index);
+}
+
+bool Dataset::sample_id_exist(const std::string& id) const
+{
+    return std::find_if(samples_.begin(), samples_.end(), [&id](const Sample& sample){return sample.get_id() == id;}) != samples_.end();
 }
 
 const std::vector<Sample>& Dataset::get_samples() const

@@ -75,6 +75,9 @@ signals:
 
     void window_appearance_style_changed(const std::string& style);
 
+    void sample_added_changed(int index, bool place_right);
+    void sample_removed_changed(int index);
+
 
 private:
     Ui::GuiMain* ui;
@@ -114,16 +117,16 @@ private slots:
     void on_tracker_combo_box_currentIndexChanged(int index);
     void on_tail_edit_editingFinished();
     void on_show_all_button_clicked();
-    void on_sample_id_changed(int index, const QString& id);
     void on_table_view_clicked(const QModelIndex& index);
     void on_video_display_label_right_clicked(const int index_id, const QPointF& point);
     void on_start_tracking_at_frame_edit_textChanged(const QString& text);
     void show_table_context_menu(const QPoint& pos);
 
+    void on_sample_id_changed(int index, const QString& id);
+
     void on_midnight_purple_action_triggered();
     void on_graphite_orange_action_triggered();
     void on_crimson_obsidian_action_triggered();
-
     void on_obsidian_violet_action_triggered();
     void on_midnight_ocean_action_triggered();
     void on_emerald_noir_action_triggered();
