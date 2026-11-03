@@ -72,8 +72,11 @@ void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& d
 void Tracker::on_dataset_cleared_changed(const std::string& id)
 {
     TrackerWorker* worker = get_tracker_worker(id);
-    stop_tracker_worker(id);
-    worker->set_current_frame(0);  
+    if(worker != nullptr){
+        stop_tracker_worker(id);
+        worker->set_current_frame(0); 
+    }
+     
 }
 
 //Normal handles
@@ -159,6 +162,7 @@ void Tracker::start_tracker_worker(const std::string& id)
     if(!worker->is_running()){
         if (SimpleTracker* simple_tracker = dynamic_cast<SimpleTracker*>(worker->get_tracker().get())) {
             simple_tracker->set_config(config_);
+            simple_tracker->set_first_frame(true);
         }
         worker->start();
     }

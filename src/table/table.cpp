@@ -9,8 +9,6 @@ Table::Table(QObject* parent):
 {
 }
 
-
-
 //Abstract table view
 int Table::rowCount(const QModelIndex& parent) const
 {
@@ -176,14 +174,18 @@ void Table::on_skip_to_missing_frame_button_clicked()
 
 void Table::on_video_display_label_right_clicked(const std::string& sample_id, const int current_frame, const cv::Point2f& point)
 {
-    if (active_dataset_ == nullptr)
+    if (active_dataset_ == nullptr){
         return;
+    }
 
     std::vector<Sample>& samples = active_dataset_->get_samples();
-    for (int i = 0; i < static_cast<int>(samples.size()); ++i)
+    for (int i = 0; i < static_cast<int>(samples.size()); i++)
     {
         if (samples[i].get_id() == sample_id)
         {
+            if(samples[i].get_manually_set(current_frame)){
+                return;
+            }
             samples[i].add_coordinate(current_frame, point, true);
             const QModelIndex index = createIndex(current_frame, i + 2);
             emit dataChanged(index, index, {Qt::DisplayRole});
@@ -205,15 +207,18 @@ void Table::on_coordinates_requested(int current_frame, int tail_length)
     std::vector<int> frames(count);
     std::iota(frames.begin(), frames.end(), start);
 
-    std::vector<cv::Point2f> coordinates = active_dataset_->get_coordinate_points(frames);
-    std::vector<cv::Point2f> tail(coordinates.begin(), coordinates.end());
+    const auto coordinates = active_dataset_->get_coordinates(frames);
 
-    //Convert to QPointF for QPainter
-    std::vector<QPointF> result(static_cast<int>(tail.size()));
-    for(const cv::Point2f& p: tail)
+    std::map<std::string, std::vector<QPointF>> result;
+
+    for (const auto& [id, points] : coordinates)
     {
-        result.emplace_back(QPointF(p.x,p.y));
+        auto& converted_points = result[id];
+        converted_points.reserve(points.size());
+
+        std::transform(points.begin(), points.end(), std::back_inserter(converted_points), [](const cv::Point2f& p) {return QPointF(p.x, p.y);});
     }
+
     emit coordinates_ready(result);
 }
 
@@ -258,6 +263,7 @@ void Table::on_clear_csv_button_changed()
     if (active_dataset_ == nullptr){
         return;
     }
+    
     beginResetModel();
     std::vector<Sample>& samples = active_dataset_->get_samples();
     for (Sample& sample : samples)
@@ -344,7 +350,6 @@ void Table::on_clear_table_cells_changed(const std::map<std::string, std::vector
     emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1));
 }
 
-
 void Table::on_tracker_request_datasets_changed(){
     emit table_datasets_to_tracker_changed(get_datasets());
 }
@@ -426,4 +431,3 @@ bool Table::create_dataset(const std::string& id)
     }
     return false;
 }
-

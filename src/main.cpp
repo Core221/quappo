@@ -7,7 +7,7 @@ Main::Main(QObject* parent): QObject(parent)
     video_player_ = new VideoPlayer(mask_config_, this);
     tracker_ = new Tracker(this);
     table_ = new Table(this);
-    
+
     connect_gui_to_table();
     connect_gui_to_mask();
     connect_gui_to_tracker();

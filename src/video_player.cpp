@@ -224,15 +224,32 @@ void VideoPlayer::on_show_all_button_clicked()
 }
 
 
-void VideoPlayer::on_coordinates_ready(const std::vector<QPointF>& coordinates)
+void VideoPlayer::on_coordinates_ready(const std::map<std::string, std::vector<QPointF>>& coordinates)
 {
-    if(video_frame_.isNull()){
+    if (video_frame_.isNull()){
         return;
     }
+
     QPainter painter(&video_frame_);
-    painter.setPen(QPen(Qt::red, 3));
-    painter.drawPoints(coordinates.data(), static_cast<int>(coordinates.size()));
-    if (!is_playing_){
+    int color_index = 0;
+    for (const auto& [id, points] : coordinates)
+    {
+        if (points.empty()){
+            continue;
+        }
+        const int hue = (color_index * 137) % 360;
+        QColor color = QColor::fromHsv(hue, 255, 255);
+
+        painter.setPen(QPen(color, 3));
+
+        painter.drawPoints(points.data(), static_cast<int>(points.size()));
+        painter.drawPolyline(points.data(), static_cast<int>(points.size()));
+
+        color_index++;
+    }
+
+    if (!is_playing_)
+    {
         emit video_frame_ready(video_frame_);
     }
 

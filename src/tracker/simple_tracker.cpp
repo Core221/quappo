@@ -181,3 +181,8 @@ std::vector<cv::Point2f> SimpleTracker::closest_proximity(size_t N, const std::v
 void SimpleTracker::set_config(const MaskConfig& config){
     mask_creator_.set_config(config);
 }
+
+void SimpleTracker::set_first_frame(bool first_frame)
+{
+    first_frame_ = first_frame;
+}

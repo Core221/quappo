@@ -47,7 +47,7 @@ public slots:
     void on_rectangle_button_clicked();
     void on_tail_changed(int value);
     void on_show_all_button_clicked();
-    void on_coordinates_ready(const std::vector<QPointF>& coordinates);
+    void on_coordinates_ready(const std::map<std::string, std::vector<QPointF>>& coordinates);
     void on_video_path_changed(const std::string& text);
     void on_mask_settings_changed(const MaskConfig& config);
     void on_load_csv_button_changed();

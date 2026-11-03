@@ -8,11 +8,16 @@
 #include <numeric>
 #include <map>
 
+
 #include <QAbstractTableModel>
 #include <QFileInfo>
 #include <QDir>
 #include <QFont>
 #include <QPointF>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QDataStream>
+#include <QFile>
 
 #include "quappo/table/dataset.hpp"
 #include "quappo/table/dataset_io.hpp"
@@ -34,7 +39,7 @@ public:
     Dataset* get_dataset(const std::string& id);
     std::vector<Dataset>& get_datasets();
     const std::vector<Dataset>& get_datasets() const;
-
+    
 public slots:
     void on_video_folder_changed(const std::string& text);
     void on_video_path_changed(const std::string& text);
@@ -54,7 +59,7 @@ public slots:
     void on_make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);
 
 signals:
-    void coordinates_ready(const std::vector<QPointF>& coordinates);
+    void coordinates_ready(const std::map<std::string, std::vector<QPointF>>& coordinates);
     void seek_frame(int value);
     void save_csv_status_changed(bool value);
     void skip_to_missing_frame(const std::string& sample_id, int frame);

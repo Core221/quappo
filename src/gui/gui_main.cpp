@@ -337,9 +337,6 @@ void GuiMain::on_current_frame_changed(int value)
     //Update table view selection
     const QModelIndex index = ui->table_view->model()->index(value, 0);
     ui->table_view->scrollTo(index, QAbstractItemView::EnsureVisible);
-    if(!ui->table_view->hasFocus() && !ui->video_display_label->hasFocus()){
-        ui->table_view->selectRow(index.row());
-    }
     
 
     //Update GUI View
@@ -662,8 +659,8 @@ void GuiMain::on_skip_to_missing_frame(const std::string& sample_id, int frame)
         if (model->headerData(column, Qt::Horizontal, Qt::DisplayRole).toString().toStdString() == sample_id)
         {
             const QModelIndex index = model->index(frame, column);
-            ui->table_view->setCurrentIndex(index);
-            ui->table_view->scrollTo(index, QAbstractItemView::EnsureVisible);
+            //ui->table_view->setCurrentIndex(index);
+            //ui->table_view->scrollTo(index, QAbstractItemView::EnsureVisible);
             emit seek_frame(frame);
             return;
         }

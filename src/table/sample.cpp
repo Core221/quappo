@@ -60,6 +60,11 @@ void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<c
     }
 }
 
+std::vector<cv::Point2f> Sample::get_coordinates() const
+{
+    return coordinates_;
+}
+
 const cv::Point2f& Sample::get_coordinate(int frame) const
 {
     return coordinates_.at(frame);
@@ -120,3 +125,4 @@ void Sample::set_manually(int frame, bool state)
 
     manually_set_[frame] = state;
 }
+

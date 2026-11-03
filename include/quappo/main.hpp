@@ -5,9 +5,13 @@
 #include <string>
 #include <map>
 #include <opencv2/opencv.hpp>
+#include <numeric>
 
 #include <QObject>
 #include <QApplication>
+#include <QSettings>
+#include <QDataStream>
+
 
 #include "quappo/gui/gui.hpp"
 #include "quappo/video_player.hpp"
