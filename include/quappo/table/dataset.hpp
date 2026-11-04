@@ -26,6 +26,8 @@ public:
     void set_size(std::size_t size);
     std::size_t size() const;
 
+    std::size_t count_missing_coordinates() const;
+
     std::map<std::string, cv::Point2f> get_coordinate(int frame) const;
     std::map<std::string, std::vector<cv::Point2f>> get_coordinates(const std::vector<int>& frames) const;
     std::vector<cv::Point2f> get_coordinate_points(const std::vector<int>& frames) const;

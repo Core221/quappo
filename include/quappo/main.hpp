@@ -106,7 +106,7 @@ signals:
     void table_dataset_to_tracker_changed(const std::string& id, const Dataset* dataset);
     void dataset_cleared_changed(const std::string& id);
     void make_coordinates_manually(const std::map<std::string, std::vector<int>>& frames);
-
+    void missing_data_count_changed(std::size_t count);
 
 private:
     Gui* gui_;

@@ -236,7 +236,6 @@ void Dataset::add_sample(const std::string& id, int index)
     }else{
         samples_.insert(samples_.begin() + index, Sample{id});
     }
-
 }
 
 void Dataset::remove_sample(const std::string& id)
@@ -335,4 +334,17 @@ void Dataset::set_sample_ids(std::vector<std::string> sample_ids)
     {
         samples_.emplace_back(id);
     }
+}
+
+std::size_t Dataset::count_missing_coordinates() const
+{
+    if(samples_.empty()){
+        return 0;
+    }
+    std::size_t count = 0;
+    for (const Sample& sample : samples_)
+    {
+        count += sample.get_missing_coordinates();
+    }
+    return count;
 }

@@ -31,6 +31,8 @@ public:
     void set_size(std::size_t size);
     std::size_t size() const;
 
+    std::size_t get_missing_coordinates() const;
+
         
 
 
@@ -38,4 +40,5 @@ private:
     std::string id_;
     std::vector<cv::Point2f> coordinates_;
     std::vector<bool> manually_set_;
+    size_t missing_coordinates_;
 };

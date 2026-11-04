@@ -125,7 +125,7 @@ if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
     target_sources(quappo PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon.rc"
     )
-    #set_target_properties(quappo PROPERTIES
-    #    WIN32_EXECUTABLE TRUE
-    #)
+    set_target_properties(quappo PROPERTIES
+        WIN32_EXECUTABLE TRUE
+    )
 endif()

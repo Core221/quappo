@@ -776,3 +776,8 @@ void GuiMain::show_table_context_menu(const QPoint& pos)
     }
 
 }
+
+void GuiMain::on_missing_data_count_changed(std::size_t count)
+{
+    ui->skip_to_missing_frame_button->setText(QString("Skip to missing frames (%1)").arg(count));
+}

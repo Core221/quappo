@@ -68,6 +68,7 @@ signals:
     void sample_id_table_changed(const std::string& video_id, const std::vector<std::string>& sample_id);
     void table_datasets_to_tracker_changed(const std::vector<Dataset>& datasets);
     void dataset_cleared_changed(const std::string& id);
+    void missing_data_count_changed(std::size_t count);
 
 private:
     std::vector<Dataset> datasets_;

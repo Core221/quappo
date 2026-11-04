@@ -1,17 +1,20 @@
 #include "quappo/table/sample.hpp"
 
 
-Sample::Sample()
+Sample::Sample():
+    missing_coordinates_(0)
 {
 }
 
 Sample::Sample(const std::string& id): 
-    id_(id)
+    id_(id),
+    missing_coordinates_(0)
 {
 }
 
 Sample::Sample(const std::string& id, std::size_t size): 
-    id_(id)
+    id_(id),
+    missing_coordinates_(0)
 {
     set_size(size);
 }
@@ -22,6 +25,12 @@ void Sample::add_coordinate(int frame, const cv::Point2f& coordinate, bool manua
     {
         coordinates_.resize(frame + 1);
         
+    }
+    if (!(std::isnan(coordinate.x) || std::isnan(coordinate.y)) && missing_coordinates_ > 0){
+        missing_coordinates_--;
+    }
+    if (std::isnan(coordinate.x) || std::isnan(coordinate.y)){
+        missing_coordinates_++;
     }
     if(frame >= static_cast<int>(manually_set_.size())){
         manually_set_.resize(frame +1);
@@ -36,6 +45,14 @@ void Sample::add_coordinate(int frame, const cv::Point2f& coordinate)
     {
         coordinates_.resize(frame + 1);
     }
+
+    if (!(std::isnan(coordinate.x) || std::isnan(coordinate.y)) && missing_coordinates_ > 0){
+        missing_coordinates_--;
+    }
+    if (std::isnan(coordinate.x) && std::isnan(coordinate.y)){
+        missing_coordinates_++;
+    }
+
     if(frame >= static_cast<int>(manually_set_.size())){
         manually_set_.resize(frame +1);
         manually_set_[frame] = false;
@@ -112,6 +129,12 @@ void Sample::set_size(std::size_t size)
 {
     coordinates_.resize(size, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()));
     manually_set_.resize(size);
+    for (const cv::Point2f& coordinate : coordinates_)
+    {
+        if(std::isnan(coordinate.x) || std::isnan(coordinate.y)){
+            missing_coordinates_++;
+        }
+    }
 }
 
 std::size_t Sample::size() const
@@ -125,3 +148,7 @@ void Sample::set_manually(int frame, bool state)
     manually_set_[frame] = state;
 }
 
+std::size_t Sample::get_missing_coordinates() const
+{
+    return missing_coordinates_;
+}

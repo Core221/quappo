@@ -163,5 +163,5 @@ public slots:
     void on_tracker_state_changed(bool value);
     void on_tail_changed(int value);
     void on_video_player_state_changed(bool state);
-
+    void on_missing_data_count_changed(std::size_t count);
 };

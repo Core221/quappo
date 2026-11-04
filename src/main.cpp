@@ -65,6 +65,7 @@ void Main::connect_components(){
     connect(mask_, &Mask::mask_settings_changed, tracker_, &Tracker::on_mask_settings_changed);
     connect(video_player_, &VideoPlayer::video_player_state_changed, gui_, &Gui::video_player_state_changed);
 
+    connect(table_, &Table::missing_data_count_changed, gui_, &Gui::missing_data_count_changed);
 }
 
 

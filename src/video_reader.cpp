@@ -23,7 +23,9 @@ cv::Mat VideoReader::get_next_frame()
         return cv::Mat();
     }
     cv::Mat frame;
-    cap_.read(frame);
+    if (!cap_.read(frame) || frame.empty()) {
+        return {};
+    }
     return frame;
 }
 

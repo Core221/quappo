@@ -2,7 +2,7 @@
 
 
 MaskCreator::MaskCreator(const MaskConfig& config): 
-config_(config)
+    config_(config)
 {
 }
 

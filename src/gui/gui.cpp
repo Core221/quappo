@@ -141,7 +141,7 @@ void Gui::connect_to_gui_main()
     connect(this, &Gui::skip_to_missing_frame, guiMain_, &GuiMain::on_skip_to_missing_frame);   
     connect(this, &Gui::mask_settings_requested, guiMask_, &GuiMask::on_mask_settings_requested);   
     connect(this, &Gui::tail_changed, guiMain_, &GuiMain::on_tail_changed);
-
+    connect(this, &Gui::missing_data_count_changed, guiMain_, &GuiMain::on_missing_data_count_changed);
     
 }
 

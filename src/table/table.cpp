@@ -168,7 +168,6 @@ void Table::on_skip_to_missing_frame_button_clicked()
                 return;
             }
         }
-        
     }
 }
 
@@ -189,6 +188,7 @@ void Table::on_video_display_label_right_clicked(const std::string& sample_id, c
             samples[i].add_coordinate(current_frame, point, true);
             const QModelIndex index = createIndex(current_frame, i + 2);
             emit dataChanged(index, index, {Qt::DisplayRole});
+            emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
             return;
         }
     }
@@ -248,6 +248,7 @@ void Table::on_coordinate_ready(const std::string& video_id, int frame, const st
         const int first_column = 2;
         const int last_column = columnCount() - 1;
         emit dataChanged(index(frame, first_column), index(frame, last_column), {Qt::DisplayRole});
+        emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
     }
 }
 
@@ -317,6 +318,7 @@ void Table::on_sample_added_changed(int index, bool place_right)
 
     emit headerDataChanged(Qt::Horizontal, index + 2, index + 2);
     emit sample_id_table_changed(active_dataset_->get_id(), active_dataset_->get_sample_ids());
+    emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
 }
 
 void Table::on_sample_removed_changed(int index)
@@ -333,6 +335,7 @@ void Table::on_sample_removed_changed(int index)
     }
     emit headerDataChanged(Qt::Horizontal, index + 2, index + 2);
     emit sample_id_table_changed(active_dataset_->get_id(), active_dataset_->get_sample_ids());
+    emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
 }
 
 void Table::on_clear_csv_button_changed()
@@ -351,6 +354,7 @@ void Table::on_clear_csv_button_changed()
     }
     endResetModel();
     emit dataset_cleared_changed(active_dataset_->get_id());
+    emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
 }
 
 void Table::on_load_csv_button_changed(const std::string& text)
@@ -388,6 +392,8 @@ void Table::on_total_frames_changed(const int total_frames)
     {
         active_dataset_->set_size(static_cast<std::size_t>(total_frames));
     }
+    
+    emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
 }
 
 void Table::on_fps_changed(const double fps)
@@ -425,6 +431,7 @@ void Table::on_clear_table_cells_changed(const std::map<std::string, std::vector
         }
     }
     emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1));
+    emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
 }
 
 void Table::on_tracker_request_datasets_changed(){
@@ -454,6 +461,7 @@ void Table::on_make_coordinates_manually(const std::map<std::string, std::vector
         }
     }
     emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1));
+    emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
 }
 
 //GETTER UND SETTER

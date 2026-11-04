@@ -100,7 +100,7 @@ signals:
 
     void sample_added_changed(int index, bool place_right);
     void sample_removed_changed(int index);
-    
+    void missing_data_count_changed(std::size_t count);
 
 private slots:
     void on_mask_settings_button_clicked();
