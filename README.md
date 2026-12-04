@@ -1,18 +1,20 @@
-Quappo – gonna track them all!
+# Quappo – gonna track them all!
 
 Quappo ist eine Anwendung zum Tracken von Objekten in Videodateien. Das Projekt ist aus privatem Interesse entstanden und nicht für die kommerzielle Nutzung vorgesehen.
 
-Features
-Tracking von beliebig vielen Objekten innerhalb eines Videos
-Unterstützung verschiedener Trackeroptionen
-Konfigurierbare Filtermaske zur Anpassung der Objekterkennung
-Export der erfassten Objektkoordinaten als CSV-Datei
-Plattformunterstützung
+## Features
+
+- Tracking von beliebig vielen Objekten innerhalb eines Videos
+- Unterstützung verschiedener Trackeroptionen
+- Konfigurierbare Filtermaske zur Anpassung der Objekterkennung
+- Export der erfassten Objektkoordinaten als CSV-Datei
+
+## Plattformunterstützung
 
 Quappo ist für Windows und Linux vorgesehen.
 
-Unter Windows müssen die benötigten .dll-Dateien installiert bzw. mitgeliefert werden, damit die Anwendung korrekt ausgeführt werden kann.
+Unter Windows müssen die benötigten `.dll`-Dateien installiert bzw. mitgeliefert werden, damit die Anwendung korrekt ausgeführt werden kann.
 
-Screenshot
+## Screenshot
 
 ![Quappo Dashboard](quappo.png)
