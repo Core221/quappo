@@ -14,6 +14,7 @@ Quappo ist eine Anwendung zum Tracken von Objekten in Videodateien. Das Projekt 
 Quappo ist für Windows und Linux vorgesehen.
 
 Unter Windows müssen die benötigten `.dll`-Dateien installiert bzw. mitgeliefert werden, damit die Anwendung korrekt ausgeführt werden kann. Eine Version die bei mir läuft liegt in dem build dir.
+Unter Linux am besten mit Cmake neu kompilieren.
 
 ## Screenshot
 
