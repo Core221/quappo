@@ -1,0 +1,5 @@
+C:/Users/admin/Desktop/quappo/build/CMakeFiles/quappo.dir
+C:/Users/admin/Desktop/quappo/build/CMakeFiles/edit_cache.dir
+C:/Users/admin/Desktop/quappo/build/CMakeFiles/rebuild_cache.dir
+C:/Users/admin/Desktop/quappo/build/CMakeFiles/quappo_autogen_timestamp_deps.dir
+C:/Users/admin/Desktop/quappo/build/CMakeFiles/quappo_autogen.dir
