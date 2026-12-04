@@ -19,9 +19,7 @@ Quappo ist eine Desktop-Anwendung zum Verfolgen beliebig vieler Objekte in Video
 
 ## Screenshots
 
-![Quappo Dashboard](quappo.png)
-
-![Quappo Tracking](assets/quappo_gotta_track_them_all.gif)
+![Quappo Dashboard](FilterMask.png)
 
 ## Voraussetzungen
 
