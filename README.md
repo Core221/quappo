@@ -15,4 +15,4 @@ Unter Windows müssen die benötigten .dll-Dateien installiert bzw. mitgeliefert
 
 Screenshot
 
-!Quappo Dashboard
+![Quappo Dashboard](quappo.png)
