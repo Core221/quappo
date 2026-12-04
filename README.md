@@ -10,7 +10,7 @@ Tracking – Den aktuellen Status und Zustand von Objekten verfolgen.
 Suche & Filter – Objekte schnell finden und kategorisieren.
 Detailinformationen – Individuelle Informationen zu jedem Objekt speichern.
 
-![Quappo Dashboard](screenshots/dashboard.png)
+![Quappo Dashboard](quappo.png)
 
 Dashboard	Objektübersicht
 Screenshot	Screenshot
