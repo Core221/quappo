@@ -23,7 +23,8 @@ bool DatasetIO::export_csv(const Dataset& dataset, const std::string& file_path)
     file << "\n";
 
     //Content
-    std::size_t frame_count = 0;
+    std::size_t frame_count = dataset.get_times().size();
+
     for (const Sample& sample : dataset.get_samples())
     {
         frame_count = std::max(frame_count, sample.size());
@@ -37,6 +38,9 @@ bool DatasetIO::export_csv(const Dataset& dataset, const std::string& file_path)
             {
                 const cv::Point2f coordinate = sample.get_coordinate(static_cast<int>(i));
                 file << "," << coordinate.x << "," << coordinate.y;
+            }else
+            {
+                file << ",,";
             }
         }
         file << "\n";
@@ -64,6 +68,10 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
     
     //Read Header
     std::getline(file, line);
+    if (!line.empty() && line.back() == '\r')   //only relevant under windows
+    {
+        line.pop_back();
+    }
     std::vector<std::string> header = split(line, ',');
     if(header[0] != "frame" || header[1] != "time" || header.size() <=2){
         std::cerr << "Invalid header format" << std::endl;
@@ -88,12 +96,22 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
         {
             return Dataset();
         }
+        if (dataset.sample_id_exist(sample_id))
+        {
+            //TODO Namens schema anwenden um Sample trotzdem zu importieren
+            return Dataset();
+        }
+
         dataset.add_sample(sample_id);
     }
 
     //Read Content
     while(std::getline(file, line))
     {
+        if (!line.empty() && line.back() == '\r')   //only relevant under windows
+    {
+        line.pop_back();
+    }
         std::vector<std::string> row = split(line, ',');
         if(row.size() != header.size()){
             std::cerr << "Row has not the same dimension as header!" << std::endl;
@@ -103,11 +121,25 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
         //Load Frame + Time 
         int frame;
         double time;
-        try {
-            frame = std::stoi(row[0]);
-            time = std::stod(row[1]);            
+        std::size_t parsed = 0;
+       try {
+            frame = std::stoi(row[0], &parsed);
+            if (parsed != row[0].size()) {
+                std::cerr << "Frame is not a valid integer" << std::endl;
+                return Dataset();
+            }
+            time = std::stod(row[1], &parsed);
+            if (parsed != row[1].size()) {
+                std::cerr << "Time is not a valid number" << std::endl;
+                return Dataset();
+            }
+
         }catch(const std::invalid_argument&){
             std::cerr << "Frame or time not valid" << std::endl;
+            return Dataset();
+        }
+        catch (const std::out_of_range&)
+        {
             return Dataset();
         }
         dataset.add_time(frame, time);
@@ -123,8 +155,30 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
             float y = std::numeric_limits<float>::quiet_NaN();
             if (!(row[x_index].empty() || row[y_index].empty()))
             {
-                x = std::stof(row[x_index]);
-                y = std::stof(row[y_index]);         
+                try {
+                    std::size_t parsed = 0;
+
+                    x = std::stof(row[x_index], &parsed);
+                    if (parsed != row[x_index].size()) {
+                        std::cerr << "X coordinate is not a valid number" << std::endl;
+                        return Dataset();
+                    }
+
+                    y = std::stof(row[y_index], &parsed);
+                    if (parsed != row[y_index].size()) {
+                        std::cerr << "Y coordinate is not a valid number" << std::endl;
+                        return Dataset();
+                    }
+                    
+
+                }
+                catch (const std::invalid_argument&) {
+                    std::cerr << "Coordinates are not valid numbers" << std::endl;
+                    return Dataset();
+                }
+                catch (const std::out_of_range&) {
+                    return Dataset();
+                }
             }
             dataset.add_coordinate(samples[i].get_id(), frame, cv::Point2f(x, y));
         }
