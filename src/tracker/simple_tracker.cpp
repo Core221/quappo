@@ -19,6 +19,11 @@ std::map<std::string, cv::Point2f> SimpleTracker::track(const cv::Mat& video_fra
     //Get tracking object count
     const std::vector<Sample>& samples = dataset.get_samples();
 
+    if (samples.empty() || video_frame.empty())
+    {
+        return {};
+    }
+
     //Create binary mask from frame
     cv::Mat mask = mask_creator_.process(video_frame);
 

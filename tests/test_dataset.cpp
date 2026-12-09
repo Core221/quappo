@@ -639,4 +639,41 @@ TEST(DatasetTest, MultipleSamplesMissingCoordinatesAreCounted)
     EXPECT_EQ(dataset.count_missing_coordinates(), 5u);
 }
 
+TEST(DatasetTest, SetSampleIdsPreservesInitializedFrameCount)
+{
+    Dataset dataset;
+
+    dataset.set_size(10);
+    dataset.set_sample_ids({"A", "B"});
+
+    ASSERT_EQ(dataset.get_samples().size(), 2u);
+
+    // Newly created samples should have the dataset's frame count.
+    EXPECT_EQ(dataset.get_sample("A")->size(), 10u);
+    EXPECT_EQ(dataset.get_sample("B")->size(), 10u);
+}
+
+TEST(DatasetTest, DuplicateSampleIdsAreNotAllowed)
+{
+    Dataset dataset;
+
+    dataset.add_sample("A");
+    dataset.add_sample("A");
+
+    EXPECT_EQ(dataset.get_samples().size(), 1u);
+}
+
+TEST(DatasetTest, AddingCoordinateForExistingDuplicateIdDoesNotCreateAmbiguity)
+{
+    Dataset dataset;
+
+    dataset.add_sample("A");
+    dataset.add_sample("A");
+
+    dataset.add_coordinate("A", 0, cv::Point2f(10, 20));
+
+    EXPECT_EQ(dataset.get_sample_ids().size(), 1u);
+}
+
+
 

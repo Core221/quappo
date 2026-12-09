@@ -10,6 +10,11 @@ MaskCreator::MaskCreator(const MaskConfig& config):
 
 cv::Mat MaskCreator::process(const cv::Mat& frame)
 {
+    if (frame.empty() || frame.type() != CV_8UC3)
+    {
+        return {};
+    }
+
     //Process Pipeline
     cv::Mat mask = create_hsv_mask(frame);
 

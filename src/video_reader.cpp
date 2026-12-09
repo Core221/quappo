@@ -46,6 +46,10 @@ cv::Mat VideoReader::seek_frame(int value)
     if(!video_loaded_){
         return cv::Mat();
     }
+    if(value < 0 || value >= get_total_frames())
+    {
+        return cv::Mat();
+    }
     cap_.set(cv::CAP_PROP_POS_FRAMES, value);
     cv::Mat frame;
     if (!cap_.read(frame) || frame.empty())

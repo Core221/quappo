@@ -82,7 +82,12 @@ void Tracker::on_dataset_cleared_changed(const std::string& id)
 //Normal handles
 void Tracker::on_video_folder_changed(const std::string& text)
 {
+    stop_tracker_workers();
     tracker_workers_.clear();
+    tracker_progress_.clear();
+
+    emit tracker_progress_changed(0);
+    emit tracker_state_changed(false);
 }
 
 void Tracker::on_video_path_changed(const std::string& id)
@@ -122,24 +127,30 @@ void Tracker::on_sample_id_table_changed(const std::string& video_id, const std:
 
 void Tracker::on_progress_changed(const std::string& id, float progress)
 {
-   std::map<std::string, float>::iterator it = tracker_progress_.find(id);
-    if(it!=tracker_progress_.end()){
-        it->second = progress;
-    }else{
-        tracker_progress_.insert({id, progress});
+    if (!std::isfinite(progress))
+    {
+        return;
     }
-    
-    float total_progress = 0;
-    int count = 0;
-    for (auto it = tracker_progress_.begin(); it != tracker_progress_.end(); it++){
-        total_progress+=it->second;
-        if(it->second != 0){
-            count++;
-        }
-    }
-    total_progress /= count;
 
-    emit tracker_progress_changed(static_cast<int>(total_progress*100));
+    // Insert or update the progress of this video.
+    tracker_progress_[id] = progress;
+    
+    // Calculate the average across ALL registered videos, including videos with 0% progress.
+    if (tracker_progress_.empty())
+    {
+        emit tracker_progress_changed(0);
+        return;
+    }
+
+    float total_progress = 0.0f;
+
+    for (const std::pair<const std::string, float>& progress : tracker_progress_)
+    {
+        total_progress += progress.second;
+    }
+
+    const float average_progress = total_progress / static_cast<float>(tracker_progress_.size());
+    emit tracker_progress_changed(static_cast<int>(std::round(average_progress * 100.0f)));
 }
 
 void Tracker::on_start_tracking_at_frame_changed(const std::string& id, int index)
