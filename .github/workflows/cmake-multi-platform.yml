@@ -42,8 +42,19 @@ jobs:
             libjpeg-dev \
             libpng-dev \
             libtiff-dev
-
+            
+      - name: Cache OpenCV 5
+        id: opencv-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /usr/local/include/opencv5
+            /usr/local/lib
+            /usr/local/cmake/opencv5
+          key: opencv5-ubuntu-${{ runner.arch }}-5x-v1
+          
       - name: Build and install OpenCV 5
+        if: steps.opencv-cache.outputs.cache-hit != 'true'
         run: |
           git clone --depth 1 --branch 5.x \
             https://github.com/opencv/opencv.git
@@ -59,7 +70,6 @@ jobs:
             -DBUILD_opencv_python3=OFF
 
           cmake --build opencv-build --parallel 2
-
           sudo cmake --install opencv-build
 
       - name: Verify OpenCV version
