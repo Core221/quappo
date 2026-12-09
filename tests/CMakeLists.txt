@@ -3,14 +3,53 @@ add_executable(quappo_tests
     test_sample.cpp
     test_dataset.cpp
     test_dataset_io.cpp
+    test_mask_creator.cpp
+    test_mask.cpp
+    test_simple_tracker.cpp
+    test_video_reader.cpp
+    test_video_player.cpp
+    test_tracker_worker.cpp
+    test_tracker.cpp
+    test_table.cpp
+    test_gui_widgets.cpp
+    test_zoom_label.cpp
+    test_gui.cpp
+    test_gui_main.cpp
+    test_gui_mask.cpp
+
     ../src/table/sample.cpp
     ../src/table/dataset.cpp
     ../src/table/dataset_io.cpp
+    ../src/table/table.cpp
+
+    ../src/mask/mask.cpp
+    ../src/mask/mask_creator.cpp
+
+    ../src/video_reader.cpp
+    ../src/video_player.cpp
+
+    ../src/tracker/simple_tracker.cpp
+    ../src/tracker/tracker_worker.cpp
+    ../src/tracker/tracker.cpp
+
+    ../src/gui/gui.cpp
+    ../src/gui/gui_main.cpp
+    ../src/gui/gui_mask.cpp
+    ../src/gui/range_slider.cpp
+    ../src/gui/zoom_label.cpp
+    ../src/gui/editable_header.cpp
+    ../src/gui/video_label.cpp
+
+    ../ui/gui_main.ui
+    ../ui/gui_mask.ui
 )
 
 set_target_properties(quappo_tests PROPERTIES
     CXX_STANDARD 17
     CXX_STANDARD_REQUIRED ON
+    AUTOMOC ON
+    AUTOUIC ON
+    AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR}/../ui"
 )
 
 target_include_directories(quappo_tests
@@ -30,4 +69,7 @@ target_link_libraries(quappo_tests
 
 include(GoogleTest)
 
-gtest_discover_tests(quappo_tests)
+gtest_discover_tests(quappo_tests
+    PROPERTIES
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+)
