@@ -2,6 +2,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(quappo VERSION 1.0 LANGUAGES CXX)
+include(CTest)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -128,4 +129,29 @@ if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
     set_target_properties(quappo PROPERTIES
         WIN32_EXECUTABLE TRUE
     )
+endif()
+
+
+# ==================================================
+# Testing
+# ==================================================
+
+if(BUILD_TESTING)
+
+    include(FetchContent)
+
+    FetchContent_Declare(
+        googletest
+        URL https://github.com/google/googletest/archive/refs/tags/v1.16.0.zip
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    )
+
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+
+    FetchContent_MakeAvailable(googletest)
+
+    enable_testing()
+
+    add_subdirectory(tests)
+
 endif()
