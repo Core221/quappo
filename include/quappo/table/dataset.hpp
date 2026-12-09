@@ -39,7 +39,7 @@ public:
     void add_coordinate(const std::string& id, int frame, const cv::Point2f& coordinates, bool manually_set);
     void add_coordinates(const std::string& id, const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates);
     void add_coordinates(const std::string& id, const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set);
-    
+
     void add_coordinate(const std::map<std::string, cv::Point2f>& coordinates, int frame);
     void add_coordinate(const std::map<std::string, cv::Point2f>& coordinates, int frame, bool manually_set);
     void add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames);
@@ -56,7 +56,7 @@ public:
 
     bool sample_id_exist(const std::string& id) const;
     std::vector<std::string> get_sample_ids();
-    const std::vector<std::string>& get_sample_ids() const;
+    std::vector<std::string> get_sample_ids() const;
     void set_sample_ids(std::vector<std::string> sample_ids);
 
     void add_time(int frame, double time);
@@ -64,7 +64,7 @@ public:
 
     const std::vector<double>& get_times() const;
     std::vector<double>& get_times();
-    
+
 private:
     std::vector<Sample> samples_;
     std::vector<double> times_;

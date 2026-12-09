@@ -17,9 +17,23 @@ add_executable(quappo_tests
     test_gui_main.cpp
     test_gui_mask.cpp
 
-    # Include UI-owning headers explicitly so AUTOUIC can discover their forms.
+    # List Q_OBJECT headers explicitly so AUTOMOC generates meta-object code.
+    ../include/quappo/video_player.hpp
+    ../include/quappo/video_reader.hpp
+    ../include/quappo/mask/mask.hpp
+    ../include/quappo/table/table.hpp
+    ../include/quappo/tracker/tracker.hpp
+    ../include/quappo/tracker/tracker_worker.hpp
+    ../include/quappo/gui/gui.hpp
     ../include/quappo/gui/gui_main.hpp
     ../include/quappo/gui/gui_mask.hpp
+    ../include/quappo/gui/range_slider.hpp
+    ../include/quappo/gui/zoom_label.hpp
+    ../include/quappo/gui/editable_header.hpp
+    ../include/quappo/gui/clickable_slider.hpp
+    ../include/quappo/gui/video_label.hpp
+
+    # Forms for AUTOUIC.
     ../ui/gui_main.ui
     ../ui/gui_mask.ui
 
