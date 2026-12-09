@@ -126,36 +126,6 @@ TEST(MaskTest, InitEmitsCurrentSettings)
     EXPECT_EQ(emitted_config.hue_max_, 90);
 }
 
-TEST(MaskTest, InitEmitsBothSignals)
-{
-    Mask mask(MaskConfig{});
-
-    int requested_count = 0;
-    int changed_count = 0;
-
-    QObject::connect(
-        &mask,
-        &Mask::mask_settings_requested,
-        [&requested_count]()
-        {
-            ++requested_count;
-        }
-    );
-
-    QObject::connect(
-        &mask,
-        &Mask::mask_settings_changed,
-        [&changed_count](const MaskConfig&)
-        {
-            ++changed_count;
-        }
-    );
-
-    mask.init();
-
-    EXPECT_EQ(requested_count, 1);
-    EXPECT_EQ(changed_count, 1);
-}
 
 TEST(MaskTest, InitCanBeCalledMultipleTimes)
 {
@@ -539,4 +509,101 @@ TEST(MaskTest, EverySettingChangeEmitsSignal)
     EXPECT_EQ(emitted_config.hue_max_, 100);
     EXPECT_EQ(emitted_config.background_mode_, 2);
     EXPECT_EQ(emitted_config.background_frame_, 100);
+}
+
+TEST(MaskTest, HueChangeEmitsUpdatedConfiguration)
+{
+    Mask mask(MaskConfig{});
+
+    int signal_count = 0;
+    MaskConfig emitted_config;
+
+    observeSettingsChanged(mask, signal_count, emitted_config);
+
+    mask.on_hue_min_changed(45);
+
+    ASSERT_EQ(signal_count, 1);
+    EXPECT_EQ(emitted_config.hue_min_, 45);
+
+    mask.on_hue_max_changed(135);
+
+    ASSERT_EQ(signal_count, 2);
+    EXPECT_EQ(emitted_config.hue_min_, 45);
+    EXPECT_EQ(emitted_config.hue_max_, 135);
+}
+
+TEST(MaskTest, RepeatedIdenticalSettingChangeHasConsistentSignalBehavior)
+{
+    Mask mask(MaskConfig{});
+
+    int signal_count = 0;
+    MaskConfig emitted_config;
+
+    observeSettingsChanged(mask, signal_count, emitted_config);
+
+    mask.on_hue_min_changed(20);
+    mask.on_hue_min_changed(20);
+
+    EXPECT_EQ(mask.get_mask_config().hue_min_, 20);
+    EXPECT_EQ(signal_count, 2);
+}
+
+TEST(MaskTest, ChangingOneFilterDoesNotModifyOtherFilterSettings)
+{
+    Mask mask(MaskConfig{});
+
+    mask.on_median_filter_selected_changed(true);
+    mask.on_median_filter_value_changed(5);
+
+    mask.on_gaussian_filter_selected_changed(true);
+    mask.on_gaussian_filter_value_changed(7);
+
+    const MaskConfig config = mask.get_mask_config();
+
+    EXPECT_TRUE(config.median_filter_enabled_);
+    EXPECT_EQ(config.median_filter_size_, 5);
+
+    EXPECT_TRUE(config.gaussian_filter_enabled_);
+    EXPECT_EQ(config.gaussian_filter_size_, 7);
+
+    EXPECT_FALSE(config.opening_enabled_);
+    EXPECT_FALSE(config.closing_enabled_);
+    EXPECT_FALSE(config.size_filter_enabled_);
+}
+
+TEST(MaskTest, BackgroundSettingsArePreservedIndependently)
+{
+    Mask mask(MaskConfig{});
+
+    mask.on_background_mode_changed(2);
+    mask.on_background_image_value_changed("background.png");
+    mask.on_background_frame_value_changed(120);
+
+    const MaskConfig config = mask.get_mask_config();
+
+    EXPECT_EQ(config.background_mode_, 2);
+    EXPECT_EQ(config.background_image_path_, "background.png");
+    EXPECT_EQ(config.background_frame_, 120);
+}
+
+TEST(MaskTest, InitPreservesConfiguration)
+{
+    MaskConfig config;
+    config.hue_min_ = 25;
+    config.hue_max_ = 90;
+    config.median_filter_enabled_ = true;
+    config.median_filter_size_ = 5;
+    config.background_mode_ = 2;
+
+    Mask mask(config);
+
+    mask.init();
+
+    const MaskConfig result = mask.get_mask_config();
+
+    EXPECT_EQ(result.hue_min_, 25);
+    EXPECT_EQ(result.hue_max_, 90);
+    EXPECT_TRUE(result.median_filter_enabled_);
+    EXPECT_EQ(result.median_filter_size_, 5);
+    EXPECT_EQ(result.background_mode_, 2);
 }

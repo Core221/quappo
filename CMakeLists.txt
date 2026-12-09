@@ -16,7 +16,7 @@ set(CMAKE_AUTOUIC_SEARCH_PATHS
 )
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Multimedia MultimediaWidgets)
-find_package(OpenCV REQUIRED)
+find_package(OpenCV 5 REQUIRED)
 
 
 # Quelldateien: bei Bedarf ergänzen
@@ -110,6 +110,8 @@ target_link_libraries(quappo PRIVATE
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets
+    Qt6::Multimedia
+    Qt6::MultimediaWidgets
     ${OpenCV_LIBS}
 )
 

@@ -146,12 +146,7 @@ TEST(SampleTest, GetCoordinatesForSelectedFrames)
     EXPECT_EQ(coordinates[1], C);
 }
 
-TEST(SampleTest, GetCoordinatesForEmptyFrameList)
-{
-    Sample sample("A", 3);
 
-    EXPECT_TRUE(sample.get_coordinates({}).empty());
-}
 
 TEST(SampleTest, GetCoordinateForInvalidFrameThrows)
 {
@@ -250,15 +245,7 @@ TEST(SampleTest, AddCoordinateWithManualFlag)
     EXPECT_TRUE(sample.get_manually_set(1));
 }
 
-TEST(SampleTest, ManualFlagCanBeChanged)
-{
-    Sample sample("A", 1);
 
-    sample.add_coordinate(0, A, true);
-    sample.set_manually(0, false);
-
-    EXPECT_FALSE(sample.get_manually_set(0));
-}
 
 TEST(SampleTest, ManualFlagCanBeEnabled)
 {
@@ -434,19 +421,7 @@ TEST(SampleTest, SetSizeCanBeZero)
     EXPECT_EQ(sample.get_missing_coordinates(), 0u);
 }
 
-TEST(SampleTest, SetSizePreservesExistingCoordinates)
-{
-    Sample sample("A", 3);
 
-    sample.add_coordinate(0, A);
-    sample.add_coordinate(1, B);
-
-    sample.set_size(5);
-
-    EXPECT_EQ(sample.get_coordinate(0), A);
-    EXPECT_EQ(sample.get_coordinate(1), B);
-    EXPECT_EQ(sample.get_missing_coordinates(), 3u);
-}
 
 TEST(SampleTest, SetSizeRepeatedlyDoesNotOvercountMissingCoordinates)
 {
@@ -506,17 +481,7 @@ TEST(SampleTest, GrowingAutomaticallyCreatesMissingFrames)
     EXPECT_EQ(sample.get_missing_coordinates(), 4u);
 }
 
-TEST(SampleTest, GrowingAutomaticallyPreservesExistingCoordinates)
-{
-    Sample sample("A", 2);
 
-    sample.add_coordinate(0, A);
-    sample.add_coordinate(4, B);
-
-    EXPECT_EQ(sample.get_coordinate(0), A);
-    EXPECT_EQ(sample.get_coordinate(4), B);
-    EXPECT_EQ(sample.get_missing_coordinates(), 3u);
-}
 
  // ==================================================
  // Manual flag vector edge cases

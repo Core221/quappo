@@ -961,3 +961,137 @@ TEST(DatasetIOTest, ImportMissingFramesAreFilledForAllSamples)
 
     EXPECT_TRUE(std::isnan(dataset.get_time(1)));
 }
+TEST(DatasetIOTest, ImportSingleColumnHeaderDoesNotCrashAndReturnsEmpty)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const std::string path = write_test_csv(
+    dir, "single_column.csv",
+    "frame\n"
+    );
+    ASSERT_FALSE(path.empty());
+    DatasetIO io;
+    Dataset dataset;
+    EXPECT_NO_THROW(dataset = io.import_csv(path));
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
+}
+
+
+TEST(DatasetIOTest, ImportInvalidXWithEmptyYIsRejected)
+{
+QTemporaryDir dir;
+ASSERT_TRUE(dir.isValid());
+const std::string path = write_test_csv(
+dir, "invalid_x_empty_y.csv",
+"frame,time,A_x,A_y\n"
+"0,0.5,invalid,\n"
+);
+ASSERT_FALSE(path.empty());
+DatasetIO io;
+Dataset dataset = io.import_csv(path);
+EXPECT_TRUE(dataset.get_samples().empty());
+EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ImportUppercaseCoordinateSuffixesAreAccepted)
+{
+QTemporaryDir dir;
+ASSERT_TRUE(dir.isValid());
+const std::string path = write_test_csv(
+dir, "uppercase_suffixes.csv",
+"frame,time,A_X,A_Y\n"
+"0,0.5,10,20\n"
+);
+ASSERT_FALSE(path.empty());
+DatasetIO io;
+Dataset dataset = io.import_csv(path);
+ASSERT_TRUE(dataset.sample_id_exist("A"));
+EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).x, 10.0f);
+EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).y, 20.0f);
+}
+
+TEST(DatasetIOTest, ImportEmptySampleIdIsRejected)
+{
+QTemporaryDir dir;
+ASSERT_TRUE(dir.isValid());
+const std::string path = write_test_csv(
+dir, "empty_sample_id.csv",
+"frame,time,_x,_y\n"
+"0,0.5,10,20\n"
+);
+ASSERT_FALSE(path.empty());
+DatasetIO io;
+Dataset dataset = io.import_csv(path);
+EXPECT_TRUE(dataset.get_samples().empty());
+EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ImportNegativeCoordinatesAreAccepted)
+{
+QTemporaryDir dir;
+ASSERT_TRUE(dir.isValid());
+const std::string path = write_test_csv(
+dir, "negative_coordinates.csv",
+"frame,time,A_x,A_y\n"
+"0,0.5,-15.5,-42.25\n"
+);
+ASSERT_FALSE(path.empty());
+DatasetIO io;
+Dataset dataset = io.import_csv(path);
+ASSERT_TRUE(dataset.sample_id_exist("A"));
+EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).x, -15.5f);
+EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).y, -42.25f);
+}
+
+TEST(DatasetIOTest, ImportLeadingSpacesInNumericFieldsAreAccepted)
+{
+QTemporaryDir dir;
+ASSERT_TRUE(dir.isValid());
+const std::string path = write_test_csv(
+dir, "leading_spaces.csv",
+"frame,time,A_x,A_y\n"
+" 0, 0.5, 10.5, 20.5\n"
+);
+ASSERT_FALSE(path.empty());
+DatasetIO io;
+Dataset dataset = io.import_csv(path);
+ASSERT_TRUE(dataset.sample_id_exist("A"));
+EXPECT_DOUBLE_EQ(dataset.get_time(0), 0.5);
+EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).x, 10.5f);
+EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).y, 20.5f);
+}
+
+TEST(DatasetIOTest, ImportEmptyXWithInvalidYIsRejected)
+{
+QTemporaryDir dir;
+ASSERT_TRUE(dir.isValid());
+const std::string path = write_test_csv(
+dir, "empty_x_invalid_y.csv",
+"frame,time,A_x,A_y\n"
+"0,0.5,,invalid\n"
+);
+ASSERT_FALSE(path.empty());
+DatasetIO io;
+Dataset dataset = io.import_csv(path);
+EXPECT_TRUE(dataset.get_samples().empty());
+EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ExportAndImportWithoutSamplesPreservesTimes)
+{
+QTemporaryDir dir;
+ASSERT_TRUE(dir.isValid());
+Dataset original;
+original.add_time(0, 0.0);
+original.add_time(1, 0.5);
+const std::string path =
+dir.filePath("times_only_roundtrip.csv").toStdString();
+DatasetIO io;
+ASSERT_TRUE(io.export_csv(original, path));
+Dataset imported = io.import_csv(path);
+EXPECT_TRUE(imported.get_samples().empty());
+ASSERT_EQ(imported.get_times().size(), 2u);
+EXPECT_DOUBLE_EQ(imported.get_time(0), 0.0);
+EXPECT_DOUBLE_EQ(imported.get_time(1), 0.5);
+}

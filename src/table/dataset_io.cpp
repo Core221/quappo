@@ -73,7 +73,7 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
         line.pop_back();
     }
     std::vector<std::string> header = split(line, ',');
-    if(header[0] != "frame" || header[1] != "time" || header.size() <=2){
+    if(header.size() < 2 || header[0] != "frame" || header[1] != "time"){
         std::cerr << "Invalid header format" << std::endl;
         return Dataset();
     }
@@ -92,7 +92,7 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
             return Dataset();
         }
         const std::string sample_id = x_column.substr(0, x_column.size() - 2);
-        if (y_column != sample_id + "_y")
+        if (sample_id.empty() || (y_column != sample_id + "_y" && y_column != sample_id + "_Y"))
         {
             return Dataset();
         }
@@ -160,34 +160,37 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
 
             float x = std::numeric_limits<float>::quiet_NaN();
             float y = std::numeric_limits<float>::quiet_NaN();
-            if (!(row[x_index].empty() || row[y_index].empty()))
-            {
-                try {
-                    std::size_t parsed = 0;
 
+            try {
+                std::size_t parsed = 0;
+                if (!row[x_index].empty()) {
                     x = std::stof(row[x_index], &parsed);
                     if (parsed != row[x_index].size()) {
                         std::cerr << "X coordinate is not a valid number" << std::endl;
                         return Dataset();
                     }
-
+                }
+                if (!row[y_index].empty()) {
                     y = std::stof(row[y_index], &parsed);
                     if (parsed != row[y_index].size()) {
                         std::cerr << "Y coordinate is not a valid number" << std::endl;
                         return Dataset();
                     }
-                    
-                    if (std::isinf(x) || std::isinf(y)) {
-                        return Dataset();
-                    }
                 }
-                catch (const std::invalid_argument&) {
-                    std::cerr << "Coordinates are not valid numbers" << std::endl;
+                if (std::isinf(x) || std::isinf(y)) {
                     return Dataset();
                 }
-                catch (const std::out_of_range&) {
-                    return Dataset();
-                }
+            }
+            catch (const std::invalid_argument&) {
+                std::cerr << "Coordinates are not valid numbers" << std::endl;
+                return Dataset();
+            }
+            catch (const std::out_of_range&) {
+                return Dataset();
+            }
+            if (row[x_index].empty() || row[y_index].empty()) {
+                x = std::numeric_limits<float>::quiet_NaN();
+                y = std::numeric_limits<float>::quiet_NaN();
             }
             dataset.add_coordinate(samples[i].get_id(), frame, cv::Point2f(x, y));
         }
