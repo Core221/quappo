@@ -1,0 +1,3 @@
+cff-version: 1.2.0 message: "If you use Quappo in your research, please cite it as follows." type: software title: "Quappo" abstract: "Open-source C++ desktop application for multi-object tracking in video files using Qt 6 and OpenCV." authors:
+
+family-names: "Core221" repository-code: "https://github.com/Core221/quappo" url: "https://github.com/Core221/quappo" license: MIT version: "1.0.0" date-released: 2026-12-09
