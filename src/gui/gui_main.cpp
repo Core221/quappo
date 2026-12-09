@@ -336,9 +336,15 @@ void GuiMain::on_current_frame_changed(int value)
         ui->position_slider->setValue(value);
     }
 
-    //Update table view selection
-    const QModelIndex index = ui->table_view->model()->index(value, 0);
-    ui->table_view->scrollTo(index, QAbstractItemView::EnsureVisible);
+    // Update table view selection, if a model exists
+    if (QAbstractItemModel* model = ui->table_view->model())
+    {
+        if (value >= 0 && value < model->rowCount())
+        {
+            const QModelIndex index = model->index(value, 0);
+            ui->table_view->scrollTo(index, QAbstractItemView::EnsureVisible);
+        }
+    }
     
 
     //Update GUI View
@@ -690,6 +696,11 @@ void GuiMain::keyPressEvent(QKeyEvent* event)
 
 void GuiMain::clear_cells()
 {
+    if (ui->table_view == nullptr || ui->table_view->model() == nullptr || ui->table_view->selectionModel() == nullptr)
+    {
+        return;
+    }
+
     const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();
     std::map<std::string, std::vector<int>> selected_frames;
     for (const QModelIndex& index : indexes)
