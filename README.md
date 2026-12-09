@@ -1,4 +1,3 @@
-
 # Quappo – Gotta Track Them All
 
 Quappo is an open-source C++ desktop application for tracking multiple objects in video files. It combines Qt 6 for the interface with OpenCV for image processing and object tracking.
@@ -32,16 +31,16 @@ Quappo is an open-source C++ desktop application for tracking multiple objects i
   - Multimedia
   - MultimediaWidgets
 - OpenCV >= 4
-- Windows: a working Qt/OpenCV toolchain and the required runtime DLLs 
+- Windows: a working Qt/OpenCV toolchain and the required runtime DLLs
 
 ### Windows Development Environment
 
 The Windows build instructions assume:
 
 - MinGW-w64 GCC
-- Qt 6 installed 
+- Qt 6 installed
 - OpenCV installed
-- Toolchain in MSYS2 UCRT64 recommended!
+- Toolchain in MSYS2 UCRT64 recommended
 
 ## Build on Linux
 
@@ -75,39 +74,61 @@ $env:PATH = "C:\msys64\ucrt64\bin;C:\Program Files\CMake\bin;$env:PATH"
 
 ### Configure
 
-Add correct paths to your installation
+Replace the example Qt and OpenCV paths with your installations:
 
 ```powershell
 cmake -S . -B build `
   -G "MinGW Makefiles" `
-  -DCMAKE_C_COMPILER=path/to/gcc.exe `
-  -DCMAKE_CXX_COMPILER=path/to/g++.exe `
-  -DCMAKE_PREFIX_PATH=path/to/Qt;path/to/OpenCV `
-  -DQt6_DIR=path/to/Qt/lib/cmake/Qt6 `
-  -DOpenCV_DIR=path/to/OpenCV/lib/cmake/opencv4 `
+  "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" `
+  "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" `
+  "-DCMAKE_PREFIX_PATH=C:/path/to/Qt;C:/path/to/OpenCV" `
+  "-DQt6_DIR=C:/path/to/Qt/lib/cmake/Qt6" `
+  "-DOpenCV_DIR=C:/path/to/OpenCV/lib/cmake/opencv4" `
   -DBUILD_TESTING=ON `
   -DCMAKE_BUILD_TYPE=Release
 ```
 
-### Build only
+Qt and OpenCV must have been built with the same compiler and architecture as the selected MinGW toolchain.
+
+### Build
 
 ```powershell
 cmake --build build --config Release --parallel
 ```
 
-### Release:
-
-(adjust paths in CMakeLists.txt)
-
-## Deployment (Installation of .dll dependencies)
-
-Adjust paths to opencv, gcc and qt in CmakeLists.txt!
+### Run
 
 ```powershell
-cmake -S . -B build ` -DCMAKE_BUILD_TYPE=Release ` -DQUAPPO_DEPLOY=ON
+.\build\bin\quappo.exe
 ```
 
-### Run
+## Deployment (installation of DLL dependencies)
+
+To collect Qt, OpenCV, and MinGW runtime DLLs beside `quappo.exe`, configure the deployment paths in `CMakeLists.txt` if they differ from the defaults:
+
+```cmake
+set(QUAPPO_MINGW_BIN "C:/msys64/ucrt64/bin" CACHE PATH "MinGW binary directory")
+set(QUAPPO_OPENCV_DLL_DIR "C:/msys64/ucrt64/bin" CACHE PATH "OpenCV DLL directory")
+set(QUAPPO_QT_BIN "C:/msys64/ucrt64/bin" CACHE PATH "Qt binary directory")
+```
+
+Then configure deployment and build again:
+
+```powershell
+cmake -S . -B build `
+  -G "MinGW Makefiles" `
+  "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" `
+  "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" `
+  "-DCMAKE_PREFIX_PATH=C:/path/to/Qt;C:/path/to/OpenCV" `
+  "-DQt6_DIR=C:/path/to/Qt/lib/cmake/Qt6" `
+  "-DOpenCV_DIR=C:/path/to/OpenCV/lib/cmake/opencv4" `
+  -DCMAKE_BUILD_TYPE=Release `
+  -DQUAPPO_DEPLOY=ON
+
+cmake --build build --config Release --parallel
+```
+
+Run the deployed executable:
 
 ```powershell
 .\build\bin\quappo.exe
@@ -128,9 +149,6 @@ cmake --build build --target quappo_tests --config Release --parallel
 ```powershell
 ctest --test-dir build --output-on-failure
 ```
-
-
-
 
 ## Usage
 
@@ -163,6 +181,8 @@ src/
 include/quappo/     Public C++ headers for Quappo components
 ui/                 Qt Designer .ui files
 resources/          Icons and embedded Qt styles
+assets/             Icons and embedded Qt styles
+
 assets/             Media used by project documentation
 
 tests/
