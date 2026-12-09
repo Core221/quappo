@@ -8,6 +8,8 @@ video_loaded_(false)
 
 bool VideoReader::load_video(const std::string& video_path)
 {
+    video_loaded_ = false;
+    cap_.release();
     if (!cap_.open(video_path))
     {
         return false;

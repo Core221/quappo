@@ -99,6 +99,8 @@ void VideoPlayer::on_video_path_changed(const std::string& text)
 
         current_frame_ = 0;
         current_time_ = 0.0;
+        
+        tail_length_ = std::min(tail_length_, total_frames_);
         emit_status();
         emit total_frames_changed(total_frames_);
         emit total_time_changed(total_time_);
@@ -213,7 +215,7 @@ void VideoPlayer::on_rectangle_button_clicked()
 
 void VideoPlayer::on_tail_changed(int value)
 {
-    tail_length_ = value;
+    set_tail_length(value);
     if(!is_playing_ && video_reader_->is_loaded())
     {
         load_next_frame(video_reader_->seek_frame(current_frame_));
@@ -277,4 +279,24 @@ void VideoPlayer::on_load_csv_button_changed()
         load_next_frame(video_reader_->seek_frame(current_frame_));
         emit coordinates_requested(current_frame_, tail_length_);
     }
+}
+
+double VideoPlayer::get_playback_speed() const 
+{ 
+    return speed_; 
+}
+
+int VideoPlayer::get_tail_length() const 
+{ 
+    return tail_length_; 
+}
+
+int VideoPlayer::get_current_frame() const 
+{ 
+    return current_frame_; 
+}
+
+void VideoPlayer::set_tail_length(int length)
+{
+    tail_length_ = std::max(0, length);
 }

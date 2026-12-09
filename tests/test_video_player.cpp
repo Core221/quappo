@@ -3,6 +3,11 @@
 
 #include "quappo/video_player.hpp"
 
+#include <limits>
+#include <cmath>
+#include <map>
+#include <vector>
+
 // ==================================================
 // Construction
 // ==================================================
@@ -11,7 +16,8 @@ TEST(VideoPlayerTest, Construction)
 {
     VideoPlayer player(MaskConfig{});
 
-    EXPECT_NO_THROW(player.on_playback_speed_changed(1.0));
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 1.0);
+    EXPECT_EQ(player.get_tail_length(), 0);
 }
 
 TEST(VideoPlayerTest, ConstructionWithCustomMaskConfig)
@@ -30,41 +36,97 @@ TEST(VideoPlayerTest, ConstructionWithCustomMaskConfig)
 // Playback speed
 // ==================================================
 
-TEST(VideoPlayerTest, PlaybackSpeedCanBeChanged)
+TEST(VideoPlayerTest, AcceptsPositivePlaybackSpeed)
 {
     VideoPlayer player(MaskConfig{});
 
-    EXPECT_NO_THROW(player.on_playback_speed_changed(2.5));
+    player.on_playback_speed_changed(2.5);
+
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 2.5);
 }
 
-TEST(VideoPlayerTest, PlaybackSpeedCanBeSetToSlowMotion)
+TEST(VideoPlayerTest, AcceptsSlowMotionPlaybackSpeed)
 {
     VideoPlayer player(MaskConfig{});
 
-    EXPECT_NO_THROW(player.on_playback_speed_changed(0.5));
+    player.on_playback_speed_changed(0.5);
+
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 0.5);
 }
 
-TEST(VideoPlayerTest, PlaybackSpeedCanBeSetRepeatedly)
+TEST(VideoPlayerTest, PlaybackSpeedCanBeChangedRepeatedly)
 {
     VideoPlayer player(MaskConfig{});
 
-    EXPECT_NO_THROW(player.on_playback_speed_changed(2.0));
-    EXPECT_NO_THROW(player.on_playback_speed_changed(0.5));
-    EXPECT_NO_THROW(player.on_playback_speed_changed(1.0));
+    player.on_playback_speed_changed(2.0);
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 2.0);
+
+    player.on_playback_speed_changed(0.5);
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 0.5);
+
+    player.on_playback_speed_changed(1.0);
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 1.0);
 }
 
-TEST(VideoPlayerTest, PlaybackSpeedCanBeSetToZero)
+TEST(VideoPlayerTest, RejectsZeroPlaybackSpeed)
 {
     VideoPlayer player(MaskConfig{});
 
-    EXPECT_NO_THROW(player.on_playback_speed_changed(0.0));
+    player.on_playback_speed_changed(0.0);
+
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 1.0);
 }
 
-TEST(VideoPlayerTest, PlaybackSpeedCanBeSetToNegativeValue)
+TEST(VideoPlayerTest, RejectsNegativePlaybackSpeed)
 {
     VideoPlayer player(MaskConfig{});
 
-    EXPECT_NO_THROW(player.on_playback_speed_changed(-1.0));
+    player.on_playback_speed_changed(-1.0);
+
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 1.0);
+}
+
+TEST(VideoPlayerTest, RejectsNaNPlaybackSpeed)
+{
+    VideoPlayer player(MaskConfig{});
+
+    player.on_playback_speed_changed(
+        std::numeric_limits<double>::quiet_NaN()
+    );
+
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 1.0);
+}
+
+TEST(VideoPlayerTest, RejectsInfinitePlaybackSpeed)
+{
+    VideoPlayer player(MaskConfig{});
+
+    player.on_playback_speed_changed(
+        std::numeric_limits<double>::infinity()
+    );
+
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 1.0);
+}
+
+TEST(VideoPlayerTest, InvalidSpeedDoesNotOverwritePreviousValidSpeed)
+{
+    VideoPlayer player(MaskConfig{});
+
+    player.on_playback_speed_changed(2.0);
+    player.on_playback_speed_changed(-5.0);
+
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 2.0);
+}
+
+TEST(VideoPlayerTest, NegativeInfinityPlaybackSpeedIsRejected)
+{
+    VideoPlayer player(MaskConfig{});
+
+    player.on_playback_speed_changed(
+        -std::numeric_limits<double>::infinity()
+    );
+
+    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 1.0);
 }
 
 // ==================================================
@@ -153,7 +215,9 @@ TEST(VideoPlayerTest, TailLengthCanBeSetToZero)
 {
     VideoPlayer player(MaskConfig{});
 
-    EXPECT_NO_THROW(player.on_tail_changed(0));
+    player.on_tail_changed(0);
+
+    EXPECT_EQ(player.get_tail_length(), 0);
 }
 
 TEST(VideoPlayerTest, TailLengthCanBeChangedRepeatedly)
@@ -163,6 +227,36 @@ TEST(VideoPlayerTest, TailLengthCanBeChangedRepeatedly)
     EXPECT_NO_THROW(player.on_tail_changed(10));
     EXPECT_NO_THROW(player.on_tail_changed(20));
     EXPECT_NO_THROW(player.on_tail_changed(0));
+}
+
+TEST(VideoPlayerTest, AcceptsPositiveTailLength)
+{
+    VideoPlayer player(MaskConfig{});
+
+    player.on_tail_changed(20);
+
+    EXPECT_EQ(player.get_tail_length(), 20);
+}
+
+TEST(VideoPlayerTest, RejectsNegativeTailLength)
+{
+    VideoPlayer player(MaskConfig{});
+
+    player.on_tail_changed(-5);
+
+    EXPECT_EQ(player.get_tail_length(), 0);
+}
+
+TEST(VideoPlayerTest, NegativeTailLengthAfterValidValueBecomesZero)
+{
+    VideoPlayer player(MaskConfig{});
+
+    player.on_tail_changed(10);
+    EXPECT_EQ(player.get_tail_length(), 10);
+
+    player.on_tail_changed(-1);
+
+    EXPECT_EQ(player.get_tail_length(), 0);
 }
 
 TEST(VideoPlayerTest, ShowAllEmitsTotalFrameCount)
@@ -348,27 +442,7 @@ TEST(VideoPlayerTest, NegativeFrameIndexIsRejected)
         }
     );
 
-    EXPECT_NO_THROW(player.on_seek_frame(-1));
+    player.on_seek_frame(-1);
 
     EXPECT_EQ(signal_count, 0);
-}
-
-TEST(VideoPlayerTest, InvalidPlaybackSpeedsAreRejected)
-{
-    VideoPlayer player(MaskConfig{});
-
-    EXPECT_NO_THROW(player.on_playback_speed_changed(0.0));
-    EXPECT_NO_THROW(player.on_playback_speed_changed(-1.0));
-
-    EXPECT_NO_THROW(
-        player.on_playback_speed_changed(
-            std::numeric_limits<double>::quiet_NaN()
-        )
-    );
-
-    EXPECT_NO_THROW(
-        player.on_playback_speed_changed(
-            std::numeric_limits<double>::infinity()
-        )
-    );
 }

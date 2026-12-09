@@ -12,6 +12,7 @@
 #include <QBrush>
 #include <QImage>
 #include <QPointF>
+#include <QApplication>
 
 #include "quappo/video_reader.hpp"
 #include "quappo/mask/mask_config.hpp"
@@ -23,6 +24,10 @@ class VideoPlayer: public QObject
 
 public:
     explicit VideoPlayer(const MaskConfig& config, QObject* parent = nullptr);  
+    double get_playback_speed() const;
+    int get_tail_length() const;
+    int get_current_frame() const;
+    void set_tail_length(int length);
 
 signals:
     void coordinates_requested(int current_frame, int tail_length);
