@@ -26,13 +26,46 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
+            build-essential \
             cmake \
             ninja-build \
+            git \
+            pkg-config \
             clang \
             g++ \
             qt6-base-dev \
             qt6-multimedia-dev \
-            libopencv-dev
+            libavcodec-dev \
+            libavformat-dev \
+            libavutil-dev \
+            libswscale-dev \
+            libjpeg-dev \
+            libpng-dev \
+            libtiff-dev
+
+      - name: Build and install OpenCV 5
+        run: |
+          git clone --depth 1 --branch 5.x \
+            https://github.com/opencv/opencv.git
+
+          cmake -S opencv -B opencv-build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX=/usr/local \
+            -DBUILD_TESTS=OFF \
+            -DBUILD_PERF_TESTS=OFF \
+            -DBUILD_EXAMPLES=OFF \
+            -DBUILD_opencv_apps=OFF \
+            -DBUILD_JAVA=OFF \
+            -DBUILD_opencv_python3=OFF
+
+          cmake --build opencv-build --parallel 2
+
+          sudo cmake --install opencv-build
+
+      - name: Verify OpenCV version
+        run: |
+          pkg-config --modversion opencv5
+          test -f /usr/local/include/opencv5/opencv2/geometry/2d.hpp
 
       - name: Configure CMake
         run: |
@@ -40,14 +73,13 @@ jobs:
             -DCMAKE_C_COMPILER=${{ matrix.compiler.c }} \
             -DCMAKE_CXX_COMPILER=${{ matrix.compiler.cpp }} \
             -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_TESTING=ON
+            -DBUILD_TESTING=ON \
+            -DOpenCV_DIR=/usr/local/cmake/opencv5
 
       - name: Build
-        run: |
-          cmake --build build --parallel
+        run: cmake --build build --parallel
 
       - name: Run tests
         env:
           QT_QPA_PLATFORM: offscreen
-        run: |
-          ctest --test-dir build --output-on-failure
+        run: ctest --test-dir build --output-on-failure
