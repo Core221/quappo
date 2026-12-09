@@ -74,9 +74,9 @@ jobs:
           sudo cmake --install opencv-build
 
       - name: Verify OpenCV installation
-          run: |
-            find /usr/local -name "OpenCVConfig.cmake"
-            find /usr/local -path "*/opencv2/geometry/2d.hpp"
+        run: |
+          find /usr/local -name "OpenCVConfig.cmake"
+          find /usr/local -path "*/opencv2/geometry/2d.hpp"
 
       - name: Configure CMake
         run: |
