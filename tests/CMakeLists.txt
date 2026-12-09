@@ -17,6 +17,12 @@ add_executable(quappo_tests
     test_gui_main.cpp
     test_gui_mask.cpp
 
+    # Include UI-owning headers explicitly so AUTOUIC can discover their forms.
+    ../include/quappo/gui/gui_main.hpp
+    ../include/quappo/gui/gui_mask.hpp
+    ../ui/gui_main.ui
+    ../ui/gui_mask.ui
+
     ../src/table/sample.cpp
     ../src/table/dataset.cpp
     ../src/table/dataset_io.cpp
@@ -39,9 +45,6 @@ add_executable(quappo_tests
     ../src/gui/zoom_label.cpp
     ../src/gui/editable_header.cpp
     ../src/gui/video_label.cpp
-
-    ../ui/gui_main.ui
-    ../ui/gui_mask.ui
 )
 
 set_target_properties(quappo_tests PROPERTIES
