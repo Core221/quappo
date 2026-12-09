@@ -1,6 +1,5 @@
 
 add_executable(quappo_tests
-    test_example.cpp
     test_sample.cpp
     test_dataset.cpp
     test_dataset_io.cpp
