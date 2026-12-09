@@ -67,6 +67,12 @@ Run:
 
 The following commands assume MSYS2 UCRT64 is installed at `C:/msys64/ucrt64`.
 
+### Add Path
+
+```powershell
+$env:PATH = "C:\msys64\ucrt64\bin;C:\Program Files\CMake\bin;$env:PATH"
+```
+
 ### Configure
 
 Add correct paths to your installation
