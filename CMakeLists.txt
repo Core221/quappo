@@ -132,6 +132,107 @@ if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
 endif()
 
 
+
+# ==========================================
+# QUAPPO - WINDOWS RELEASE DEPLOYMENT
+# ==========================================
+
+option(QUAPPO_DEPLOY
+    "Deploy Quappo runtime dependencies"
+    OFF
+)
+
+##########################################
+### Adjust paths of your installations ###
+##########################################
+set(QUAPPO_MINGW_BIN    
+    "C:/msys64/ucrt64/bin"
+    CACHE PATH "MinGW binary directory"
+)
+
+set(QUAPPO_OPENCV_DLL_DIR
+    "C:/msys64/ucrt64/bin"
+    CACHE PATH "OpenCV DLL directory"
+)
+
+set(QUAPPO_QT_BIN
+    "C:/msys64/ucrt64/bin"
+    CACHE PATH "Qt binary directory"
+)
+##########################################
+##########################################
+##########################################
+
+if(WIN32 AND QUAPPO_DEPLOY AND TARGET quappo)
+
+    set(DEPLOY_DIR "$<TARGET_FILE_DIR:quappo>")
+
+    # Qt deployment tool
+    find_program(WINDEPLOYQT_EXECUTABLE
+        windeployqt.exe
+        PATHS "${QUAPPO_QT_BIN}"
+        NO_DEFAULT_PATH
+        REQUIRED
+    )
+
+    add_custom_command(TARGET quappo POST_BUILD
+        COMMAND "${WINDEPLOYQT_EXECUTABLE}"
+            --release
+            --compiler-runtime
+            "$<TARGET_FILE:quappo>"
+        COMMENT "Deploying Qt dependencies..."
+        VERBATIM
+    )
+
+    # OpenCV DLLs
+    file(GLOB OPENCV_DLLS
+        "${QUAPPO_OPENCV_DLL_DIR}/libopencv*.dll"
+        "${QUAPPO_OPENCV_DLL_DIR}/opencv*.dll"
+    )
+
+    if(NOT OPENCV_DLLS)
+        message(WARNING "No OpenCV DLLs found in ${QUAPPO_OPENCV_DLL_DIR}")
+    endif()
+
+    foreach(DLL IN LISTS OPENCV_DLLS)
+        add_custom_command(TARGET quappo POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${DLL}" "${DEPLOY_DIR}"
+            VERBATIM
+        )
+    endforeach()
+
+    # MinGW runtime DLLs
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+
+        set(MINGW_RUNTIME_DLLS
+            libgcc_s_seh-1.dll
+            libstdc++-6.dll
+            libwinpthread-1.dll
+        )
+
+        foreach(DLL IN LISTS MINGW_RUNTIME_DLLS)
+            if(EXISTS "${QUAPPO_MINGW_BIN}/${DLL}")
+                add_custom_command(TARGET quappo POST_BUILD
+                    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                        "${QUAPPO_MINGW_BIN}/${DLL}"
+                        "${DEPLOY_DIR}/${DLL}"
+                    COMMENT "Deploying ${DLL}"
+                    VERBATIM
+                )
+            else()
+                message(WARNING "Runtime DLL not found: ${QUAPPO_MINGW_BIN}/${DLL}")
+            endif()
+        endforeach()
+
+    endif()
+
+    message(STATUS "Quappo deployment enabled")
+
+endif()
+
+
+
 # ==================================================
 # Testing
 # ==================================================

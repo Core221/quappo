@@ -31,17 +31,17 @@ Quappo is an open-source C++ desktop application for tracking multiple objects i
   - Widgets
   - Multimedia
   - MultimediaWidgets
-- OpenCV 5
-- Windows: a working Qt/OpenCV toolchain and the required runtime DLLs
+- OpenCV >= 4
+- Windows: a working Qt/OpenCV toolchain and the required runtime DLLs 
 
 ### Windows Development Environment
 
 The Windows build instructions assume:
 
-- MSYS2 UCRT64
 - MinGW-w64 GCC
-- Qt 6 installed in the UCRT64 environment
-- OpenCV installed in the UCRT64 environment
+- Qt 6 installed 
+- OpenCV installed
+- Toolchain in MSYS2 UCRT64 recommended!
 
 ## Build on Linux
 
@@ -69,21 +69,36 @@ The following commands assume MSYS2 UCRT64 is installed at `C:/msys64/ucrt64`.
 
 ### Configure
 
+Add correct paths to your installation
+
 ```powershell
-cmake -S . -B build -G "MinGW Makefiles" `
-  -DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe `
-  -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe `
-  -DCMAKE_PREFIX_PATH=C:/msys64/ucrt64 `
-  -DQt6_DIR=C:/msys64/ucrt64/lib/cmake/Qt6 `
-  -DOpenCV_DIR=C:/msys64/ucrt64/lib/cmake/opencv4 `
+cmake -S . -B build `
+  -G "MinGW Makefiles" `
+  -DCMAKE_C_COMPILER=path/to/gcc.exe `
+  -DCMAKE_CXX_COMPILER=path/to/g++.exe `
+  -DCMAKE_PREFIX_PATH=path/to/Qt;path/to/OpenCV `
+  -DQt6_DIR=path/to/Qt/lib/cmake/Qt6 `
+  -DOpenCV_DIR=path/to/OpenCV/lib/cmake/opencv4 `
   -DBUILD_TESTING=ON `
   -DCMAKE_BUILD_TYPE=Release
 ```
 
-### Build
+### Build only
 
 ```powershell
 cmake --build build --config Release --parallel
+```
+
+### Release:
+
+(adjust paths in CMakeLists.txt)
+
+## Deployment (Installation of .dll dependencies)
+
+Adjust paths to opencv, gcc and qt in CmakeLists.txt!
+
+```powershell
+cmake -S . -B build ` -DCMAKE_BUILD_TYPE=Release ` -DQUAPPO_DEPLOY=ON
 ```
 
 ### Run
@@ -108,30 +123,8 @@ cmake --build build --target quappo_tests --config Release --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-## Deployment
 
-### Windows
 
-Use `windeployqt` to collect the required Qt runtime dependencies:
-
-```powershell
-C:/msys64/ucrt64/bin/windeployqt.exe `
-  --release `
-  --compiler-runtime `
-  build/bin/quappo.exe
-```
-
-The deployment directory is:
-
-```text
-build/bin/
-```
-
-It contains the application executable and the Qt runtime dependencies.
-
-Additional OpenCV and MinGW runtime DLLs may be required depending on the target system.
-
-Before distributing the application, test it on a clean Windows environment without MSYS2 or Qt development tools in the system PATH.
 
 ## Usage
 
