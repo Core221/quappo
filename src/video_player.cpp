@@ -114,7 +114,7 @@ void VideoPlayer::on_seek_frame(int value)
     if(!video_reader_->is_loaded()){
         return;
     }
-    if(value <= total_frames_-1)
+    if(value >= 0 && value < total_frames_)
     {
         load_next_frame(video_reader_->seek_frame(value));
         current_frame_ = value;
@@ -196,6 +196,10 @@ void VideoPlayer::on_play_pause_button_clicked()
 
 void VideoPlayer::on_playback_speed_changed(double value)
 {
+    if (!std::isfinite(value) || value <= 0.0)
+    {
+        return;
+    }
     speed_ = value;
 }
 
