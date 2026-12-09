@@ -19,46 +19,40 @@ Sample::Sample(const std::string& id, std::size_t size):
     set_size(size);
 }
 
+
 void Sample::add_coordinate(int frame, const cv::Point2f& coordinate, bool manually_set)
 {
-    if (frame >= static_cast<int>(coordinates_.size()))
-    {
-        coordinates_.resize(frame + 1);
-        
+    if (frame < 0) {
+        throw std::out_of_range("Frame index cannot be negative");
     }
-    if (!(std::isnan(coordinate.x) || std::isnan(coordinate.y)) && missing_coordinates_ > 0){
+
+    if (frame >= static_cast<int>(coordinates_.size())) {
+        set_size(static_cast<std::size_t>(frame + 1));
+    }
+
+    const auto is_missing = [](const cv::Point2f& point) {
+        return std::isnan(point.x) || std::isnan(point.y);
+    };
+
+    const bool was_missing = is_missing(coordinates_[frame]);
+    const bool now_missing = is_missing(coordinate);
+
+    if (was_missing && !now_missing) {
         missing_coordinates_--;
     }
-    if (std::isnan(coordinate.x) || std::isnan(coordinate.y)){
+    else if (!was_missing && now_missing) {
         missing_coordinates_++;
     }
-    if(frame >= static_cast<int>(manually_set_.size())){
-        manually_set_.resize(frame +1);
-    } 
+
     coordinates_[frame] = coordinate;
     manually_set_[frame] = manually_set;
 }
 
 void Sample::add_coordinate(int frame, const cv::Point2f& coordinate)
 {
-    if (frame >= static_cast<int>(coordinates_.size()))
-    {
-        coordinates_.resize(frame + 1);
-    }
-
-    if (!(std::isnan(coordinate.x) || std::isnan(coordinate.y)) && missing_coordinates_ > 0){
-        missing_coordinates_--;
-    }
-    if (std::isnan(coordinate.x) && std::isnan(coordinate.y)){
-        missing_coordinates_++;
-    }
-
-    if(frame >= static_cast<int>(manually_set_.size())){
-        manually_set_.resize(frame +1);
-        manually_set_[frame] = false;
-    } 
-    coordinates_[frame] = coordinate;
+    add_coordinate(frame, coordinate, false);
 }
+
 
 void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates)
 {
@@ -128,7 +122,8 @@ const std::string& Sample::get_id() const
 void Sample::set_size(std::size_t size)
 {
     coordinates_.resize(size, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()));
-    manually_set_.resize(size);
+    manually_set_.resize(size, false);
+    missing_coordinates_ = 0;
     for (const cv::Point2f& coordinate : coordinates_)
     {
         if(std::isnan(coordinate.x) || std::isnan(coordinate.y)){
@@ -144,6 +139,9 @@ std::size_t Sample::size() const
 
 void Sample::set_manually(int frame, bool state)
 {
+    if (frame < 0 || static_cast<std::size_t>(frame) >= manually_set_.size()) {
+        throw std::out_of_range("Frame index out of range");
+    }
 
     manually_set_[frame] = state;
 }
