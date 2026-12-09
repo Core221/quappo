@@ -1095,3 +1095,132 @@ ASSERT_EQ(imported.get_times().size(), 2u);
 EXPECT_DOUBLE_EQ(imported.get_time(0), 0.0);
 EXPECT_DOUBLE_EQ(imported.get_time(1), 0.5);
 }
+
+TEST(DatasetIOTest, ImportFinalRowWithoutTrailingNewline)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "no_trailing_newline.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.5,10,20"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    ASSERT_EQ(dataset.get_times().size(), 1u);
+    EXPECT_DOUBLE_EQ(dataset.get_time(0), 0.5);
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).x, 10.0f);
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).y, 20.0f);
+}
+
+TEST(DatasetIOTest, ImportRowWithMissingColumnReturnsEmptyDataset)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "missing_column.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.5,10,20\n"
+        "1,0.6,30\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ImportInvalidYCoordinateReturnsEmptyDataset)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "invalid_y.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.5,10,invalid\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ImportFractionalFrameIndexReturnsEmptyDataset)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "fractional_frame.csv",
+        "frame,time,A_x,A_y\n"
+        "0.5,0.5,10,20\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ImportTimeWithTrailingCharactersReturnsEmptyDataset)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "time_trailing_characters.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.5seconds,10,20\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ExportOverwritesExistingFile)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "overwrite.csv",
+        "old contents that must be replaced\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    Dataset dataset;
+    dataset.add_time(0, 0.25);
+
+    DatasetIO io;
+    ASSERT_TRUE(io.export_csv(dataset, path));
+
+    std::ifstream file(path);
+    ASSERT_TRUE(file.is_open());
+
+    std::string header;
+    std::string row;
+    ASSERT_TRUE(static_cast<bool>(std::getline(file, header)));
+    ASSERT_TRUE(static_cast<bool>(std::getline(file, row)));
+
+    EXPECT_EQ(header, "frame,time");
+    EXPECT_EQ(row, "0,0.25");
+    EXPECT_FALSE(static_cast<bool>(std::getline(file, row)));
+}
