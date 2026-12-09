@@ -1224,3 +1224,208 @@ TEST(DatasetIOTest, ExportOverwritesExistingFile)
     EXPECT_EQ(row, "0,0.25");
     EXPECT_FALSE(static_cast<bool>(std::getline(file, row)));
 }
+
+TEST(DatasetIOTest, ImportWhitespaceOnlyNumericFieldsReturnEmptyDataset)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "whitespace_numeric.csv",
+        "frame,time,A_x,A_y\n"
+        "   ,   ,   ,   \n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ImportCrLfWithoutFinalNewline)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "crlf_no_final_newline.csv",
+        "frame,time,A_x,A_y\r\n"
+        "0,0.5,10,20\r\n"
+        "1,1.5,30,40"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    ASSERT_EQ(dataset.get_times().size(), 2u);
+    EXPECT_DOUBLE_EQ(dataset.get_time(1), 1.5);
+}
+
+TEST(DatasetIOTest, ImportMixedCaseCoordinateSuffixesAreAccepted)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "mixed_case_suffixes.csv",
+        "frame,time,A_X,A_y,B_x,B_Y\n"
+        "0,0.5,10,20,30,40\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    ASSERT_TRUE(dataset.sample_id_exist("B"));
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).x, 10.0f);
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 0).y, 20.0f);
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("B", 0).x, 30.0f);
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("B", 0).y, 40.0f);
+}
+
+TEST(DatasetIOTest, ImportMultipleSamplesWithMixedMissingCoordinates)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "mixed_missing_samples.csv",
+        "frame,time,A_x,A_y,B_x,B_y\n"
+        "0,0.0,10,20,,\n"
+        "1,0.1,,30,40,50\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    ASSERT_TRUE(dataset.sample_id_exist("B"));
+
+    EXPECT_TRUE(std::isnan(dataset.get_coordinate_from_sample("A", 1).x));
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("A", 1).y, 30.0f);
+    EXPECT_TRUE(std::isnan(dataset.get_coordinate_from_sample("B", 0).x));
+    EXPECT_TRUE(std::isnan(dataset.get_coordinate_from_sample("B", 0).y));
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("B", 1).x, 40.0f);
+    EXPECT_FLOAT_EQ(dataset.get_coordinate_from_sample("B", 1).y, 50.0f);
+}
+
+TEST(DatasetIOTest, ImportUnsortedFramesWithMissingIntermediateFrame)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "unsorted_missing_frame.csv",
+        "frame,time,A_x,A_y\n"
+        "3,0.3,40,50\n"
+        "0,0.0,10,20\n"
+        "2,0.2,30,40\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    ASSERT_EQ(dataset.get_times().size(), 4u);
+
+    EXPECT_TRUE(std::isnan(dataset.get_time(1)));
+    EXPECT_TRUE(std::isnan(dataset.get_coordinate_from_sample("A", 1).x));
+    EXPECT_DOUBLE_EQ(dataset.get_time(2), 0.2);
+    EXPECT_DOUBLE_EQ(dataset.get_time(3), 0.3);
+}
+
+TEST(DatasetIOTest, ExportAndImportNanAndInfiniteCoordinates)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    Dataset original;
+    original.add_time(0, 0.5);
+    original.add_coordinate("A", 0, cv::Point2f(
+        std::numeric_limits<float>::quiet_NaN(),
+        std::numeric_limits<float>::infinity()));
+
+    const std::string path =
+        dir.filePath("nan_inf_export.csv").toStdString();
+
+    DatasetIO io;
+    ASSERT_TRUE(io.export_csv(original, path));
+
+    Dataset imported = io.import_csv(path);
+    EXPECT_TRUE(imported.get_samples().empty());
+}
+
+TEST(DatasetIOTest, ImportExtremelySmallAndLargeCoordinates)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "numeric_range.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.5,1e-40,1e38\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    const cv::Point2f coordinate =
+        dataset.get_coordinate_from_sample("A", 0);
+
+    EXPECT_NEAR(coordinate.x, 1e-40f, 1e-45f);
+    EXPECT_GT(coordinate.y, 1e37f);
+}
+
+TEST(DatasetIOTest, ImportBlankRowsAfterHeader)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "blank_rows.csv",
+        "frame,time,A_x,A_y\n"
+        "\n"
+        "\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
+}
+
+TEST(DatasetIOTest, ExportToReadOnlyFileReturnsFalse)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "readonly.csv", "existing data\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    QFile file(QString::fromStdString(path));
+    ASSERT_TRUE(file.exists());
+    ASSERT_TRUE(file.setPermissions(QFileDevice::ReadOwner));
+
+    Dataset dataset;
+    DatasetIO io;
+
+    if (file.permissions().testFlag(QFileDevice::WriteOwner))
+    {
+        GTEST_SKIP() << "Current platform still permits writing read-only files";
+    }
+
+    EXPECT_FALSE(io.export_csv(dataset, path));
+}
