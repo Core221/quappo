@@ -58,6 +58,7 @@ add_executable(quappo_tests
     ../src/gui/range_slider.cpp
     ../src/gui/zoom_label.cpp
     ../src/gui/editable_header.cpp
+    ../src/gui/clickable_slider.cpp
     ../src/gui/video_label.cpp
 )
 
