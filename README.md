@@ -1,3 +1,4 @@
+
 # Quappo – Gotta Track Them All
 
 Quappo is an open-source C++ desktop application for tracking multiple objects in video files. It combines Qt 6 for the interface with OpenCV for image processing and object tracking.
@@ -30,30 +31,107 @@ Quappo is an open-source C++ desktop application for tracking multiple objects i
   - Widgets
   - Multimedia
   - MultimediaWidgets
-- OpenCV
+- OpenCV 5
 - Windows: a working Qt/OpenCV toolchain and the required runtime DLLs
 
-On Windows, CMake copies runtime DLLs associated with imported targets into the output directory automatically.
+### Windows Development Environment
+
+The Windows build instructions assume:
+
+- MSYS2 UCRT64
+- MinGW-w64 GCC
+- Qt 6 installed in the UCRT64 environment
+- OpenCV installed in the UCRT64 environment
 
 ## Build on Linux
 
+Configure:
+
 ```bash
-cmake -S . -B build
+cmake -S . -B build -DBUILD_TESTING=ON
+```
+
+Build:
+
+```bash
 cmake --build build --parallel
+```
+
+Run:
+
+```bash
 ./build/bin/quappo
 ```
 
 ## Build on Windows
 
-The Visual Studio generator can be used with an appropriate Qt and OpenCV installation:
+The following commands assume MSYS2 UCRT64 is installed at `C:/msys64/ucrt64`.
+
+### Configure
 
 ```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-.\build\bin\Release\quappo.exe
+cmake -S . -B build -G "MinGW Makefiles" `
+  -DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe `
+  -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe `
+  -DCMAKE_PREFIX_PATH=C:/msys64/ucrt64 `
+  -DQt6_DIR=C:/msys64/ucrt64/lib/cmake/Qt6 `
+  -DOpenCV_DIR=C:/msys64/ucrt64/lib/cmake/opencv4 `
+  -DBUILD_TESTING=ON `
+  -DCMAKE_BUILD_TYPE=Release
 ```
 
-A prebuilt Windows version may be available in the `build/` directory. The exact executable layout depends on the installed Qt and OpenCV build configuration.
+### Build
+
+```powershell
+cmake --build build --config Release --parallel
+```
+
+### Run
+
+```powershell
+.\build\bin\quappo.exe
+```
+
+## Testing
+
+Quappo uses GoogleTest and CTest for automated testing.
+
+### Build Tests
+
+```powershell
+cmake --build build --target quappo_tests --config Release --parallel
+```
+
+### Run Tests
+
+```powershell
+ctest --test-dir build --output-on-failure
+```
+
+## Deployment
+
+### Windows
+
+Use `windeployqt` to collect the required Qt runtime dependencies:
+
+```powershell
+C:/msys64/ucrt64/bin/windeployqt.exe `
+  --release `
+  --compiler-runtime `
+  build/bin/quappo.exe
+```
+
+The deployment directory is:
+
+```text
+build/bin/
+```
+
+It contains the application executable and the Qt runtime dependencies.
+
+Additional OpenCV and MinGW runtime DLLs may be required depending on the target system.
+
+Before distributing the application, test it on a clean Windows environment without MSYS2 or Qt development tools in the system PATH.
 
 ## Usage
 
@@ -84,14 +162,23 @@ src/
   table/            Datasets, samples, and CSV import/export
 
 include/quappo/     Public C++ headers for Quappo components
-ui/                 Qt Designer `.ui` files
+ui/                 Qt Designer .ui files
 resources/          Icons and embedded Qt styles
 assets/             Media used by project documentation
+
+tests/
+  CMakeLists.txt    Test configuration
+  tracker/          Tracker tests
+  table/            Dataset and CSV tests
+  mask/             Mask tests
+  fixtures/         Test data and shared test helpers
 ```
 
 ## Architecture
 
-The `main()` function creates the central `Gui`, `Mask`, `VideoPlayer`, `Tracker`, and `Table` components and connects them through Qt signals and slots. The GUI handles user input and coordinates the other components. Tracking work is separated from the interface through a worker/thread model.
+The `main()` function creates the central `Gui`, `Mask`, `VideoPlayer`, `Tracker`, and `Table` components and connects them through Qt signals and slots.
+
+The GUI handles user input and coordinates the other components. Tracking work is separated from the interface through a worker/thread model.
 
 The application uses C++17, Qt 6, and OpenCV. CMake builds the executable, while Qt Designer files and Qt resources provide the interface and embedded assets.
 
@@ -100,3 +187,5 @@ The application uses C++17, Qt 6, and OpenCV. CMake builds the executable, while
 - The CMake entry point writes the executable to `build/bin/quappo`.
 - Supported video formats are configured in `src/gui/gui_main.cpp` with the filters `*.mp4`, `*.avi`, `*.mkv`, and `*.mov`.
 - Window size, selected tracker, theme, and similar settings are persisted with `QSettings`.
+- GoogleTest is fetched automatically by CMake when testing is enabled.
+- Build artifacts and generated files should not be committed to the repository.
