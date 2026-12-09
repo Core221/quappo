@@ -41,9 +41,7 @@ void Tracker::on_start_stop_tracker_button_clicked(const std::string& id)
             tracker_request_datasets_changed();
         }else{
             tracker_request_dataset_changed(id);
-        }
-        
-        
+        }        
     }
 
 }
@@ -59,9 +57,6 @@ void Tracker::on_table_datasets_to_tracker_changed(const std::vector<Dataset>& d
         }
         if(worker->is_running()){
             stop_tracker_worker(id);
-            worker->set_dataset(dataset);
-            start_tracker_worker(id);
-            return;
         }
         worker->set_dataset(dataset);
         start_tracker_worker(id);
@@ -161,7 +156,10 @@ void Tracker::on_start_tracking_at_frame_changed(const std::string& id, int inde
         }
     }else{
         TrackerWorker* worker = get_tracker_worker(id);
-        worker->set_current_frame(index);
+        if(worker != nullptr){
+            worker->set_current_frame(index);
+        }
+        
     }
 }
 

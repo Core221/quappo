@@ -674,6 +674,64 @@ TEST(DatasetTest, AddingCoordinateForExistingDuplicateIdDoesNotCreateAmbiguity)
 
     EXPECT_EQ(dataset.get_sample_ids().size(), 1u);
 }
+TEST(DatasetTest, SetSampleIdsIgnoresDuplicateInputIds)
+{
+    Dataset dataset;
 
+    dataset.set_sample_ids({"A", "B", "A", "C", "B"});
 
+    ASSERT_EQ(dataset.get_samples().size(), 3u);
 
+    EXPECT_TRUE(dataset.sample_id_exist("A"));
+    EXPECT_TRUE(dataset.sample_id_exist("B"));
+    EXPECT_TRUE(dataset.sample_id_exist("C"));
+}
+TEST(DatasetTest, AddCoordinateAtNegativeFrameThrows)
+{
+    Dataset dataset;
+    dataset.add_sample("A");
+
+    EXPECT_THROW(
+        dataset.add_coordinate("A", -1, cv::Point2f(10, 20)),
+        std::out_of_range
+    );
+
+    EXPECT_EQ(dataset.get_sample("A")->size(), 0u);
+}
+TEST(DatasetTest, SparseCoordinatesRemainAlignedAcrossSamples)
+{
+    Dataset dataset;
+
+    dataset.add_coordinate("A", 0, cv::Point2f(10, 20));
+    dataset.add_coordinate("A", 4, cv::Point2f(50, 60));
+
+    dataset.add_coordinate("B", 0, cv::Point2f(30, 40));
+    dataset.add_coordinate("B", 4, cv::Point2f(70, 80));
+
+    ASSERT_EQ(dataset.get_sample("A")->size(), 5u);
+    ASSERT_EQ(dataset.get_sample("B")->size(), 5u);
+
+    for (const std::string& id : {"A", "B"})
+    {
+        for (int frame = 1; frame < 4; ++frame)
+        {
+            const auto coordinate =
+                dataset.get_coordinate_from_sample(id, frame);
+
+            EXPECT_TRUE(std::isnan(coordinate.x));
+            EXPECT_TRUE(std::isnan(coordinate.y));
+        }
+    }
+}
+TEST(DatasetTest, MutableSamplesReferenceModifiesDataset)
+{
+    Dataset dataset;
+    dataset.add_sample("A");
+
+    std::vector<Sample>& samples = dataset.get_samples();
+
+    samples.emplace_back("B");
+
+    EXPECT_EQ(dataset.size(), 2u);
+    EXPECT_TRUE(dataset.sample_id_exist("B"));
+}

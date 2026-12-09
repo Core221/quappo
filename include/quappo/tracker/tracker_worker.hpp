@@ -21,6 +21,7 @@ class TrackerWorker : public QObject
 
 public:
     explicit TrackerWorker(const std::string& video_path, QObject* parent = nullptr);
+    ~TrackerWorker() override;
     
     void start();
     void stop();
@@ -28,17 +29,16 @@ public:
     const std::unique_ptr<BaseTracker>& get_tracker() const;
     void set_tracker(std::unique_ptr<BaseTracker> tracker);
 
-    const std::string& get_video_path() const;
+    std::string get_video_path() const;
     void set_video_path(const std::string& video_path);
 
-    const Dataset& get_dataset() const;
-    Dataset& get_dataset();
+    Dataset get_dataset() const;
     void set_dataset(const Dataset& dataset);
 
-    size_t get_current_frame() const;
+    size_t get_current_frame();
     void set_current_frame(size_t index);
 
-    float get_progress() const;
+    float get_progress();
     void set_progress(float index);
 
     bool is_running() const;

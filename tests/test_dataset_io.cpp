@@ -809,3 +809,155 @@ TEST(DatasetIOTest, ExportPreservesAllTimeFramesWithoutCoordinates)
 
     EXPECT_EQ(rows, 3);
 }
+TEST(DatasetIOTest, ImportUnsortedFramesAreAccepted)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "unsorted_frames.csv",
+        "frame,time,A_x,A_y\n"
+        "2,0.2,30,40\n"
+        "0,0.0,10,20\n"
+        "1,0.1,20,30\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    EXPECT_EQ(dataset.get_times().size(), 3u);
+}
+TEST(DatasetIOTest, ImportDuplicateNonAdjacentFramesAreRejected)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "duplicate_non_adjacent.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.0,10,20\n"
+        "1,0.1,20,30\n"
+        "0,0.2,30,40\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
+}
+TEST(DatasetIOTest, ImportZeroTimeIsAccepted)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "zero_time.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.0,10,20\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    EXPECT_DOUBLE_EQ(dataset.get_time(0), 0.0);
+}
+
+TEST(DatasetIOTest, ImportMissingFrameIsFilledWithNan)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "missing_frame.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.0,10,20\n"
+        "2,0.2,30,40\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    ASSERT_EQ(dataset.get_times().size(), 3u);
+
+    EXPECT_DOUBLE_EQ(dataset.get_time(0), 0.0);
+    EXPECT_TRUE(std::isnan(dataset.get_time(1)));
+    EXPECT_DOUBLE_EQ(dataset.get_time(2), 0.2);
+
+    const auto missing =
+        dataset.get_coordinate_from_sample("A", 1);
+
+    EXPECT_TRUE(std::isnan(missing.x));
+    EXPECT_TRUE(std::isnan(missing.y));
+}
+
+TEST(DatasetIOTest, ImportMultipleMissingFramesAreFilledWithNan)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "multiple_missing_frames.csv",
+        "frame,time,A_x,A_y\n"
+        "0,0.0,10,20\n"
+        "5,0.5,50,60\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    ASSERT_EQ(dataset.get_times().size(), 6u);
+
+    for (int frame = 1; frame < 5; ++frame)
+    {
+        EXPECT_TRUE(std::isnan(dataset.get_time(frame)));
+
+        const auto coordinate =
+            dataset.get_coordinate_from_sample("A", frame);
+
+        EXPECT_TRUE(std::isnan(coordinate.x));
+        EXPECT_TRUE(std::isnan(coordinate.y));
+    }
+}
+
+TEST(DatasetIOTest, ImportMissingFramesAreFilledForAllSamples)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path = write_test_csv(
+        dir, "missing_frames_multiple_samples.csv",
+        "frame,time,A_x,A_y,B_x,B_y\n"
+        "0,0.0,10,20,30,40\n"
+        "2,0.2,50,60,70,80\n"
+    );
+    ASSERT_FALSE(path.empty());
+
+    DatasetIO io;
+    Dataset dataset = io.import_csv(path);
+
+    ASSERT_TRUE(dataset.sample_id_exist("A"));
+    ASSERT_TRUE(dataset.sample_id_exist("B"));
+
+    ASSERT_EQ(dataset.get_times().size(), 3u);
+
+    for (const std::string& sample_id : {"A", "B"})
+    {
+        const auto coordinate =
+            dataset.get_coordinate_from_sample(sample_id, 1);
+
+        EXPECT_TRUE(std::isnan(coordinate.x));
+        EXPECT_TRUE(std::isnan(coordinate.y));
+    }
+
+    EXPECT_TRUE(std::isnan(dataset.get_time(1)));
+}

@@ -9,6 +9,7 @@
 #include <QFile>
 #include <QTextStream>
 #include <algorithm>
+#include <limits>
 
 #include "quappo/table/sample.hpp"
 

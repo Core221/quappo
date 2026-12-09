@@ -138,6 +138,7 @@ void VideoPlayer::on_reset_button_clicked()
     playback_timer_->stop();
     load_next_frame(video_reader_->seek_frame(0));
     current_frame_ = 0;
+    current_time_ = 0.0;
     if(!is_playing_){
         emit coordinates_requested(current_frame_, tail_length_);
         emit_status();
@@ -159,6 +160,9 @@ void VideoPlayer::on_skip_frames(int value)
         load_next_frame(video_reader_->seek_frame(value + current_frame_));
         current_frame_ = value + current_frame_;
     }
+    
+    current_time_ = static_cast<double>(current_frame_) / fps_;
+
     if(!is_playing_){
         emit coordinates_requested(current_frame_, tail_length_);
         emit_status();

@@ -289,7 +289,15 @@ void Dataset::add_time(int frame, double time)
     }
     if (static_cast<std::size_t>(frame) >= times_.size())
     {
-        times_.resize(static_cast<std::size_t>(frame) + 1);
+        const std::size_t new_size = static_cast<std::size_t>(frame) + 1;
+        times_.resize(new_size, std::numeric_limits<double>::quiet_NaN());
+        for (Sample& sample : samples_)
+        {
+            if (sample.size() < new_size)
+            {
+                sample.set_size(new_size);
+            }
+        }
     }
     times_[frame] = time;
 }

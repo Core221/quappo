@@ -5,8 +5,82 @@
 
 #include <limits>
 #include <cmath>
+#include <QTemporaryDir>
 #include <map>
 #include <vector>
+
+
+namespace
+{
+
+constexpr int PLAYER_TEST_WIDTH = 64;
+constexpr int PLAYER_TEST_HEIGHT = 48;
+constexpr int PLAYER_TEST_FRAMES = 8;
+constexpr double PLAYER_TEST_FPS = 20.0;
+
+void ensure_qt_application()
+{
+    if (QCoreApplication::instance())
+    {
+        return;
+    }
+
+    static int argc = 1;
+    static char app_name[] = "quappo_tests";
+    static char* argv[] = {app_name, nullptr};
+
+    static std::unique_ptr<QCoreApplication> app =
+        std::make_unique<QCoreApplication>(argc, argv);
+}
+
+bool create_player_test_video(
+    const QString& path,
+    int frame_count = PLAYER_TEST_FRAMES,
+    double fps = PLAYER_TEST_FPS)
+{
+    cv::VideoWriter writer(
+        path.toStdString(),
+        cv::VideoWriter::fourcc('M', 'J', 'P', 'G'),
+        fps,
+        cv::Size(PLAYER_TEST_WIDTH, PLAYER_TEST_HEIGHT)
+    );
+
+    if (!writer.isOpened())
+    {
+        return false;
+    }
+
+    for (int i = 0; i < frame_count; ++i)
+    {
+        cv::Mat frame(
+            PLAYER_TEST_HEIGHT,
+            PLAYER_TEST_WIDTH,
+            CV_8UC3,
+            cv::Scalar(i * 25, i * 25, i * 25)
+        );
+
+        writer.write(frame);
+    }
+
+    writer.release();
+    return true;
+}
+
+void process_events_for(int milliseconds)
+{
+    QEventLoop loop;
+
+    QTimer::singleShot(
+        milliseconds,
+        &loop,
+        &QEventLoop::quit
+    );
+
+    loop.exec();
+}
+
+} // namespace
+
 
 // ==================================================
 // Construction
@@ -445,4 +519,338 @@ TEST(VideoPlayerTest, NegativeFrameIndexIsRejected)
     player.on_seek_frame(-1);
 
     EXPECT_EQ(signal_count, 0);
+}
+
+TEST(VideoPlayerTest, LoadValidVideoUpdatesMetadata)
+{
+    ensure_qt_application();
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path = dir.filePath("player_test.avi");
+    ASSERT_TRUE(create_player_test_video(path));
+
+    VideoPlayer player(MaskConfig{});
+
+    int frame_count = 0;
+    double fps = 0.0;
+    double duration = 0.0;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::total_frames_changed,
+        [&frame_count](int value) {
+            frame_count = value;
+        }
+    );
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::fps_changed,
+        [&fps](double value) {
+            fps = value;
+        }
+    );
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::total_time_changed,
+        [&duration](double value) {
+            duration = value;
+        }
+    );
+
+    player.on_video_path_changed(path.toStdString());
+
+    EXPECT_EQ(frame_count, PLAYER_TEST_FRAMES);
+    EXPECT_NEAR(fps, PLAYER_TEST_FPS, 0.1);
+    EXPECT_NEAR(duration, 0.4, 0.05);
+}
+
+TEST(VideoPlayerTest, LoadingVideoEmitsFirstFrame)
+{
+    ensure_qt_application();
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path = dir.filePath("first_frame.avi");
+    ASSERT_TRUE(create_player_test_video(path));
+
+    VideoPlayer player(MaskConfig{});
+
+    int frame_signal_count = 0;
+    int mask_signal_count = 0;
+    QImage received_frame;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::video_frame_ready,
+        [&frame_signal_count, &received_frame](const QImage& image) {
+            ++frame_signal_count;
+            received_frame = image.copy();
+        }
+    );
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::mask_frame_ready,
+        [&mask_signal_count](const QImage&) {
+            ++mask_signal_count;
+        }
+    );
+
+    player.on_video_path_changed(path.toStdString());
+
+    EXPECT_GT(frame_signal_count, 0);
+    EXPECT_GT(mask_signal_count, 0);
+
+    EXPECT_FALSE(received_frame.isNull());
+    EXPECT_EQ(received_frame.width(), PLAYER_TEST_WIDTH);
+    EXPECT_EQ(received_frame.height(), PLAYER_TEST_HEIGHT);
+}
+
+TEST(VideoPlayerTest, SeekUpdatesFrameAndTimeline)
+{
+    ensure_qt_application();
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path = dir.filePath("seek.avi");
+    ASSERT_TRUE(create_player_test_video(path));
+
+    VideoPlayer player(MaskConfig{});
+    player.on_video_path_changed(path.toStdString());
+
+    int emitted_frame = -1;
+    double emitted_time = -1.0;
+    int requested_frame = -1;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::current_frame_changed,
+        [&emitted_frame](int value) {
+            emitted_frame = value;
+        }
+    );
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::current_time_changed,
+        [&emitted_time](double value) {
+            emitted_time = value;
+        }
+    );
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::coordinates_requested,
+        [&requested_frame](int frame, int) {
+            requested_frame = frame;
+        }
+    );
+
+    player.on_seek_frame(4);
+
+    EXPECT_EQ(player.get_current_frame(), 4);
+    EXPECT_EQ(emitted_frame, 4);
+    EXPECT_NEAR(emitted_time, 0.2, 0.001);
+    EXPECT_EQ(requested_frame, 4);
+}
+
+TEST(VideoPlayerTest, SkipFramesUpdatesTimeline)
+{
+    ensure_qt_application();
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path = dir.filePath("skip.avi");
+    ASSERT_TRUE(create_player_test_video(path));
+
+    VideoPlayer player(MaskConfig{});
+    player.on_video_path_changed(path.toStdString());
+
+    double emitted_time = -1.0;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::current_time_changed,
+        [&emitted_time](double value) {
+            emitted_time = value;
+        }
+    );
+
+    player.on_skip_frames(4);
+
+    EXPECT_EQ(player.get_current_frame(), 4);
+    EXPECT_NEAR(emitted_time, 0.2, 0.001);
+
+    player.on_skip_frames(-2);
+
+    EXPECT_EQ(player.get_current_frame(), 2);
+    EXPECT_NEAR(emitted_time, 0.1, 0.001);
+}
+
+TEST(VideoPlayerTest, SkipFramesClampsToVideoBoundaries)
+{
+    ensure_qt_application();
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path = dir.filePath("skip_boundaries.avi");
+    ASSERT_TRUE(create_player_test_video(path));
+
+    VideoPlayer player(MaskConfig{});
+    player.on_video_path_changed(path.toStdString());
+
+    player.on_skip_frames(1000);
+
+    EXPECT_EQ(
+        player.get_current_frame(),
+        PLAYER_TEST_FRAMES - 1
+    );
+
+    player.on_skip_frames(-1000);
+
+    EXPECT_EQ(player.get_current_frame(), 0);
+}
+TEST(VideoPlayerTest, ResetUpdatesFrameAndTimeline)
+{
+    ensure_qt_application();
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path = dir.filePath("reset.avi");
+    ASSERT_TRUE(create_player_test_video(path));
+
+    VideoPlayer player(MaskConfig{});
+    player.on_video_path_changed(path.toStdString());
+
+    player.on_seek_frame(5);
+
+    double emitted_time = -1.0;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::current_time_changed,
+        [&emitted_time](double value) {
+            emitted_time = value;
+        }
+    );
+
+    player.on_reset_button_clicked();
+
+    EXPECT_EQ(player.get_current_frame(), 0);
+    EXPECT_NEAR(emitted_time, 0.0, 0.001);
+}
+
+TEST(VideoPlayerTest, PlaybackCanBePausedAndResumed)
+{
+    ensure_qt_application();
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path = dir.filePath("play_pause.avi");
+    ASSERT_TRUE(create_player_test_video(path));
+
+    VideoPlayer player(MaskConfig{});
+    player.on_video_path_changed(path.toStdString());
+
+    std::vector<bool> states;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::video_player_state_changed,
+        [&states](bool playing) {
+            states.push_back(playing);
+        }
+    );
+
+    // Start playback
+    player.on_play_pause_button_clicked();
+
+    ASSERT_FALSE(states.empty());
+    EXPECT_TRUE(states.back());
+
+    process_events_for(100);
+
+    const int paused_frame = player.get_current_frame();
+
+    // Pause playback
+    player.on_play_pause_button_clicked();
+
+    ASSERT_FALSE(states.empty());
+    EXPECT_FALSE(states.back());
+
+    // Frame must not change while paused
+    process_events_for(150);
+
+    EXPECT_EQ(player.get_current_frame(), paused_frame);
+
+    // Resume playback
+    player.on_play_pause_button_clicked();
+
+    EXPECT_TRUE(states.back());
+
+    player.on_play_pause_button_clicked();
+
+    EXPECT_FALSE(states.back());
+}
+
+TEST(VideoPlayerTest, PlaybackStopsAtEndOfVideo)
+{
+    ensure_qt_application();
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path = dir.filePath("playback_end.avi");
+
+    ASSERT_TRUE(create_player_test_video(
+        path,
+        5,
+        20.0
+    ));
+
+    VideoPlayer player(MaskConfig{});
+    player.on_video_path_changed(path.toStdString());
+
+    bool stopped = false;
+
+    QEventLoop loop;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::video_player_state_changed,
+        [&stopped, &loop](bool playing) {
+            if (!playing)
+            {
+                stopped = true;
+                loop.quit();
+            }
+        }
+    );
+
+    QTimer::singleShot(
+        1500,
+        &loop,
+        &QEventLoop::quit
+    );
+
+    player.on_play_pause_button_clicked();
+
+    loop.exec();
+
+    EXPECT_TRUE(stopped);
+
+    EXPECT_EQ(
+        player.get_current_frame(),
+        4
+    );
 }
