@@ -517,3 +517,311 @@ TEST(SampleTest, GrowingAutomaticallyPreservesExistingCoordinates)
     EXPECT_EQ(sample.get_coordinate(4), B);
     EXPECT_EQ(sample.get_missing_coordinates(), 3u);
 }
+
+ // ==================================================
+ // Manual flag vector edge cases
+ // ==================================================
+
+TEST(SampleTest, ManualFlagsForEmptyFrameListAreEmpty)
+{
+    Sample sample("A", 3);
+
+    const auto result =
+        sample.get_manually_set(std::vector<int>{});
+
+    EXPECT_TRUE(result.empty());
+}
+
+TEST(SampleTest, ManualFlagsForNegativeFrameThrow)
+{
+    Sample sample("A", 3);
+
+    EXPECT_THROW(
+        sample.get_manually_set(std::vector<int>{-1}),
+        std::out_of_range
+    );
+}
+
+TEST(SampleTest, ManualFlagsForOutOfRangeFrameThrow)
+{
+    Sample sample("A", 3);
+
+    EXPECT_THROW(
+        sample.get_manually_set(std::vector<int>{0, 3}),
+        std::out_of_range
+    );
+}
+
+TEST(SampleTest, ManualFlagsForDuplicateFramesReturnDuplicateValues)
+{
+    Sample sample("A", 2);
+
+    sample.set_manually(0, true);
+
+    const auto result =
+        sample.get_manually_set(std::vector<int>{0, 0, 1});
+
+    ASSERT_EQ(result.size(), 3u);
+
+    EXPECT_TRUE(result[0]);
+    EXPECT_TRUE(result[1]);
+    EXPECT_FALSE(result[2]);
+}
+
+// ==================================================
+// Bulk coordinate edge cases
+// ==================================================
+
+TEST(SampleTest, AddCoordinatesWithRepeatedFramesUsesLastValue)
+{
+    Sample sample("A", 2);
+
+    sample.add_coordinates(
+        {0, 0, 0},
+        {A, B, C}
+    );
+
+    EXPECT_EQ(sample.get_coordinate(0), C);
+    EXPECT_EQ(sample.get_missing_coordinates(), 1u);
+}
+
+TEST(SampleTest, AddCoordinatesWithRepeatedFramesKeepsMissingCountCorrect)
+{
+    Sample sample("A", 1);
+
+    sample.add_coordinates(
+        {0, 0, 0},
+        {A, MISSING, B}
+    );
+
+    EXPECT_EQ(sample.get_coordinate(0), B);
+    EXPECT_EQ(sample.get_missing_coordinates(), 0u);
+}
+
+TEST(SampleTest, AddCoordinatesWithEmptyInputDoesNothing)
+{
+    Sample sample("A", 3);
+
+    sample.add_coordinates(
+        std::vector<int>{},
+        std::vector<cv::Point2f>{}
+    );
+
+    EXPECT_EQ(sample.size(), 3u);
+    EXPECT_EQ(sample.get_missing_coordinates(), 3u);
+}
+
+TEST(SampleTest, AddCoordinatesWithEmptyManualFlagsDoesNothing)
+{
+    Sample sample("A", 3);
+
+    sample.add_coordinates(
+        std::vector<int>{},
+        std::vector<cv::Point2f>{},
+        std::vector<bool>{}
+    );
+
+    EXPECT_EQ(sample.size(), 3u);
+}
+
+// ==================================================
+// Coordinate retrieval edge cases
+// ==================================================
+
+TEST(SampleTest, GetCoordinatesWithDuplicateFrames)
+{
+    Sample sample("A", 2);
+
+    sample.add_coordinate(0, A);
+    sample.add_coordinate(1, B);
+
+    const auto result =
+        sample.get_coordinates({0, 0, 1});
+
+    ASSERT_EQ(result.size(), 3u);
+
+    EXPECT_EQ(result[0], A);
+    EXPECT_EQ(result[1], A);
+    EXPECT_EQ(result[2], B);
+}
+
+TEST(SampleTest, GetCoordinatesWithNegativeFrameThrows)
+{
+    Sample sample("A", 3);
+
+    EXPECT_THROW(
+        sample.get_coordinates(std::vector<int>{-1}),
+        std::out_of_range
+    );
+}
+
+TEST(SampleTest, GetCoordinatesWithMixedValidAndInvalidFramesThrows)
+{
+    Sample sample("A", 3);
+
+    sample.add_coordinate(0, A);
+
+    EXPECT_THROW(
+        sample.get_coordinates({0, 1, 3}),
+        std::out_of_range
+    );
+}
+
+// ==================================================
+// Manual flag state preservation
+// ==================================================
+
+TEST(SampleTest, GrowingPreservesExistingManualFlags)
+{
+    Sample sample("A", 3);
+
+    sample.add_coordinate(0, A, true);
+    sample.add_coordinate(1, B, false);
+    sample.add_coordinate(2, C, true);
+
+    sample.set_size(6);
+
+    EXPECT_TRUE(sample.get_manually_set(0));
+    EXPECT_FALSE(sample.get_manually_set(1));
+    EXPECT_TRUE(sample.get_manually_set(2));
+
+    EXPECT_FALSE(sample.get_manually_set(3));
+    EXPECT_FALSE(sample.get_manually_set(4));
+    EXPECT_FALSE(sample.get_manually_set(5));
+}
+
+TEST(SampleTest, ShrinkingRemovesManualFlagsBeyondNewSize)
+{
+    Sample sample("A", 5);
+
+    sample.add_coordinate(0, A, true);
+    sample.add_coordinate(4, B, true);
+
+    sample.set_size(2);
+
+    EXPECT_TRUE(sample.get_manually_set(0));
+    EXPECT_FALSE(sample.get_manually_set(1));
+    EXPECT_FALSE(sample.get_manually_set(4));
+}
+
+TEST(SampleTest, ChangingManualFlagDoesNotChangeMissingCounter)
+{
+    Sample sample("A", 3);
+
+    EXPECT_EQ(sample.get_missing_coordinates(), 3u);
+
+    sample.set_manually(0, true);
+
+    EXPECT_EQ(sample.get_missing_coordinates(), 3u);
+
+    sample.set_manually(0, false);
+
+    EXPECT_EQ(sample.get_missing_coordinates(), 3u);
+}
+
+// ==================================================
+// Floating point edge cases
+// ==================================================
+
+TEST(SampleTest, PositiveInfinityIsNotCountedAsMissing)
+{
+    Sample sample("A", 1);
+
+    sample.add_coordinate(
+        0,
+        cv::Point2f(
+            std::numeric_limits<float>::infinity(),
+            20.0f
+        )
+    );
+
+    EXPECT_EQ(sample.get_missing_coordinates(), 0u);
+}
+
+TEST(SampleTest, NegativeInfinityIsNotCountedAsMissing)
+{
+    Sample sample("A", 1);
+
+    sample.add_coordinate(
+        0,
+        cv::Point2f(
+            -std::numeric_limits<float>::infinity(),
+            20.0f
+        )
+    );
+
+    EXPECT_EQ(sample.get_missing_coordinates(), 0u);
+}
+
+TEST(SampleTest, NaNInOnlyYComponentIsCountedAsMissing)
+{
+    Sample sample("A", 1);
+
+    sample.add_coordinate(
+        0,
+        cv::Point2f(
+            20.0f,
+            std::numeric_limits<float>::quiet_NaN()
+        )
+    );
+
+    EXPECT_EQ(sample.get_missing_coordinates(), 1u);
+}
+
+// ==================================================
+// Repeated resizing regression tests
+// ==================================================
+
+TEST(SampleTest, RepeatedGrowingAndShrinkingKeepsMissingCounterCorrect)
+{
+    Sample sample("A", 5);
+
+    sample.add_coordinate(0, A);
+    sample.add_coordinate(1, B);
+
+    for (int i = 0; i < 20; ++i)
+    {
+        sample.set_size(10);
+        EXPECT_EQ(sample.get_missing_coordinates(), 8u);
+
+        sample.set_size(3);
+        EXPECT_EQ(sample.get_missing_coordinates(), 1u);
+
+        sample.set_size(5);
+        EXPECT_EQ(sample.get_missing_coordinates(), 3u);
+    }
+}
+
+TEST(SampleTest, AddingCoordinateAfterShrinkingWorks)
+{
+    Sample sample("A", 5);
+
+    sample.add_coordinate(4, C);
+    sample.set_size(2);
+
+    sample.add_coordinate(2, B);
+
+    EXPECT_EQ(sample.size(), 3u);
+    EXPECT_EQ(sample.get_coordinate(2), B);
+    EXPECT_EQ(sample.get_missing_coordinates(), 2u);
+}
+
+TEST(SampleTest, AddCoordinatesWithDifferentVectorSizesThrows)
+{
+    Sample sample("A", 2);
+
+    EXPECT_THROW(
+        sample.add_coordinates({0, 1, 2}, {A, B}),
+        std::invalid_argument
+    );
+}
+
+TEST(SampleTest, AddCoordinatesWithDifferentManualFlagSizesThrows)
+{
+    Sample sample("A", 2);
+
+    EXPECT_THROW(
+        sample.add_coordinates({0, 1}, {A, B}, {true}),
+        std::invalid_argument
+    );
+}

@@ -218,6 +218,11 @@ Sample* Dataset::get_sample(const std::string& id)
 
 void Dataset::add_sample(const std::string& id)
 {
+    if (sample_id_exist(id))
+    {
+        //TODO Add logic to rename id or other handling
+        return;
+    }
     if(times_.size()!=0){
         samples_.emplace_back(id, times_.size());
     }else{
@@ -228,6 +233,11 @@ void Dataset::add_sample(const std::string& id)
 
 void Dataset::add_sample(const std::string& id, int index)
 {
+    if (sample_id_exist(id))
+    {
+        //TODO Add logic to rename id or other handling
+        return;
+    }
     if (index < 0 || index > static_cast<int>(samples_.size())){
         return;
     }
@@ -332,7 +342,7 @@ void Dataset::set_sample_ids(std::vector<std::string> sample_ids)
     samples_.reserve(sample_ids.size());
     for (const std::string& id : sample_ids)
     {
-        samples_.emplace_back(id);
+        add_sample(id);
     }
 }
 

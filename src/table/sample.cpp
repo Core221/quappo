@@ -56,7 +56,19 @@ void Sample::add_coordinate(int frame, const cv::Point2f& coordinate)
 
 void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates)
 {
-    for (size_t i = 0; i < frames.size(); i++)
+    if (frames.size() != coordinates.size())
+    {
+        throw std::invalid_argument( "Frames and coordinates must have equal sizes.");
+    }
+    for (int frame : frames)
+    {
+        if (frame < 0)
+        {
+            throw std::out_of_range("Negative frame index");
+        }
+    }
+
+    for (size_t i = 0; i < frames.size(); ++i)
     {
         add_coordinate(frames[i], coordinates[i]);
     }
@@ -64,7 +76,19 @@ void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<c
 
 void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set)
 {
-    for (size_t i = 0; i < frames.size(); i++)
+    if (frames.size() != coordinates.size() || frames.size() != manually_set.size())
+    {
+        throw std::invalid_argument( "Frames, coordinates and manually_set must have equal sizes.");
+    }
+    for (int frame : frames)
+    {
+        if (frame < 0)
+        {
+            throw std::out_of_range("Negative frame index");
+        }
+    }
+
+    for (size_t i = 0; i < frames.size(); ++i)
     {
         add_coordinate(frames[i], coordinates[i], manually_set[i]);
     }
