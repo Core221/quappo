@@ -1,6 +1,7 @@
 
 add_executable(quappo_tests
     test_sample.cpp
+    test_sample_edge_cases.cpp
     test_dataset.cpp
     test_dataset_io.cpp
     test_mask_creator.cpp
