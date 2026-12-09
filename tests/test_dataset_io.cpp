@@ -593,7 +593,7 @@ TEST(DatasetIOTest, ImportDuplicateFrameIndicesAreRejected)
     EXPECT_TRUE(dataset.get_times().empty());
 }
 
-TEST(DatasetIOTest, ImportNegativeTimeIsHandled)
+TEST(DatasetIOTest, ImportNegativeTimeReturnsEmptyDataset)
 {
     QTemporaryDir dir;
     ASSERT_TRUE(dir.isValid());
@@ -608,8 +608,8 @@ TEST(DatasetIOTest, ImportNegativeTimeIsHandled)
     DatasetIO io;
     Dataset dataset = io.import_csv(path);
 
-    ASSERT_TRUE(dataset.sample_id_exist("A"));
-    EXPECT_DOUBLE_EQ(dataset.get_time(0), -0.5);
+    EXPECT_TRUE(dataset.get_samples().empty());
+    EXPECT_TRUE(dataset.get_times().empty());
 }
 
 TEST(DatasetIOTest, ImportInfiniteTimeReturnsEmptyDataset)

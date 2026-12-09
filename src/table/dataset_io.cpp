@@ -101,10 +101,10 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
             //TODO Namens schema anwenden um Sample trotzdem zu importieren
             return Dataset();
         }
-
         dataset.add_sample(sample_id);
     }
 
+    std::unordered_set<int> imported_frames;
     //Read Content
     while(std::getline(file, line))
     {
@@ -124,13 +124,20 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
         std::size_t parsed = 0;
        try {
             frame = std::stoi(row[0], &parsed);
-            if (parsed != row[0].size()) {
+            if (parsed != row[0].size() || frame < 0) {
                 std::cerr << "Frame is not a valid integer" << std::endl;
                 return Dataset();
             }
             time = std::stod(row[1], &parsed);
-            if (parsed != row[1].size()) {
+            if (parsed != row[1].size() || time < 0) {  
                 std::cerr << "Time is not a valid number" << std::endl;
+                return Dataset();
+            }
+            if (!std::isfinite(time) || !std::isfinite(frame)) {    //Prevent NaN or infinite
+                return Dataset();
+            }
+            if (!imported_frames.insert(frame).second) {    //Prevent double import of same frame
+                std::cerr << "Duplicate frame index: " << frame << std::endl;
                 return Dataset();
             }
 
@@ -170,7 +177,9 @@ Dataset DatasetIO::import_csv(const std::string& file_path)
                         return Dataset();
                     }
                     
-
+                    if (std::isinf(x) || std::isinf(y)) {
+                        return Dataset();
+                    }
                 }
                 catch (const std::invalid_argument&) {
                     std::cerr << "Coordinates are not valid numbers" << std::endl;
