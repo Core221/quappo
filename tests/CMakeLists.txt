@@ -17,7 +17,7 @@ add_executable(quappo_tests
     test_gui_main.cpp
     test_gui_mask.cpp
 
-    # List Q_OBJECT headers explicitly so AUTOMOC generates meta-object code.
+    # Q_OBJECT headers for AUTOMOC
     ../include/quappo/video_player.hpp
     ../include/quappo/video_reader.hpp
     ../include/quappo/mask/mask.hpp
@@ -33,25 +33,30 @@ add_executable(quappo_tests
     ../include/quappo/gui/clickable_slider.hpp
     ../include/quappo/gui/video_label.hpp
 
-    # Forms for AUTOUIC.
+    # Forms for AUTOUIC
     ../ui/gui_main.ui
     ../ui/gui_mask.ui
 
+    # Table sources
     ../src/table/sample.cpp
     ../src/table/dataset.cpp
     ../src/table/dataset_io.cpp
     ../src/table/table.cpp
 
+    # Mask sources
     ../src/mask/mask.cpp
     ../src/mask/mask_creator.cpp
 
+    # Video sources
     ../src/video_reader.cpp
     ../src/video_player.cpp
 
+    # Tracker sources
     ../src/tracker/simple_tracker.cpp
     ../src/tracker/tracker_worker.cpp
     ../src/tracker/tracker.cpp
 
+    # GUI sources
     ../src/gui/gui.cpp
     ../src/gui/gui_main.cpp
     ../src/gui/gui_mask.cpp
@@ -85,9 +90,55 @@ target_link_libraries(quappo_tests
         ${OpenCV_LIBS}
 )
 
+# --------------------------------------------------
+# Dynamically determine Qt installation and plugin path
+# --------------------------------------------------
+
+get_target_property(QT6_QMAKE_EXECUTABLE Qt6::qmake IMPORTED_LOCATION)
+
+if(NOT QT6_QMAKE_EXECUTABLE)
+    find_program(QT6_QMAKE_EXECUTABLE
+        NAMES qmake6 qmake
+        HINTS
+            "$ENV{QTDIR}/bin"
+            "$ENV{MSYSTEM_PREFIX}/bin"
+    )
+endif()
+
+if(QT6_QMAKE_EXECUTABLE)
+    get_filename_component(QT6_BIN_DIR
+        "${QT6_QMAKE_EXECUTABLE}" DIRECTORY
+    )
+
+    get_filename_component(QT6_PREFIX_DIR
+        "${QT6_BIN_DIR}" DIRECTORY
+    )
+
+    set(QT6_PLATFORM_PLUGIN_DIR
+        "${QT6_PREFIX_DIR}/share/qt6/plugins/platforms"
+    )
+
+    if(NOT EXISTS "${QT6_PLATFORM_PLUGIN_DIR}/qoffscreen.dll")
+        message(WARNING
+            "Qt offscreen plugin not found in: ${QT6_PLATFORM_PLUGIN_DIR}"
+        )
+    else()
+        message(STATUS
+            "Qt platform plugins: ${QT6_PLATFORM_PLUGIN_DIR}"
+        )
+    endif()
+else()
+    message(FATAL_ERROR "Could not determine Qt installation path.")
+endif()
+
+# --------------------------------------------------
+# GoogleTest
+# --------------------------------------------------
+
 include(GoogleTest)
 
 gtest_discover_tests(quappo_tests
     PROPERTIES
-        ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+        ENVIRONMENT
+            "QT_QPA_PLATFORM=offscreen;QT_QPA_PLATFORM_PLUGIN_PATH=${QT6_PLATFORM_PLUGIN_DIR}"
 )

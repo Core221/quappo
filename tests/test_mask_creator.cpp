@@ -28,6 +28,7 @@ TEST(MaskCreatorTest, SetAndGetConfig)
     EXPECT_EQ(creator.get_config().hue_max_, 20);
 }
 
+
 TEST(MaskCreatorTest, CreatesBinaryMaskForMatchingRedPixels)
 {
     MaskConfig config;
@@ -39,14 +40,28 @@ TEST(MaskCreatorTest, CreatesBinaryMaskForMatchingRedPixels)
     config.value_max_ = 255;
 
     MaskCreator creator(config);
-    cv::Mat frame(20, 20, CV_8UC3, cv::Scalar(0, 0, 255));
+
+    // Black background
+    cv::Mat frame(20, 20, CV_8UC3, cv::Scalar(0, 0, 0));
+
+    // Red rectangle in the center
+    cv::rectangle(
+        frame,
+        cv::Rect(5, 5, 10, 10),
+        cv::Scalar(0, 0, 255),
+        cv::FILLED
+    );
 
     cv::Mat result = creator.process(frame);
 
-    EXPECT_EQ(cv::countNonZero(result), 400);
+    EXPECT_EQ(cv::countNonZero(result), 100);
+
     double min_value = 0.0;
     double max_value = 0.0;
+
     cv::minMaxLoc(result, &min_value, &max_value);
+
     EXPECT_EQ(min_value, 0.0);
     EXPECT_EQ(max_value, 255.0);
 }
+
