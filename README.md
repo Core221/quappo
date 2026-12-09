@@ -3,7 +3,7 @@
 
 Quappo is an open-source C++ desktop application for tracking multiple objects in video files. It combines Qt 6 for the interface with OpenCV for image processing and object tracking.
 
-![Quappo dashboard](quappo.png)
+![Quappo dashboard](screenshots/quappo.png)
 
 ## Features
 
@@ -19,7 +19,7 @@ Quappo is an open-source C++ desktop application for tracking multiple objects i
 - Choose from multiple Qt interface styles
 - Persist window, folder, tracker, and display settings
 
-![Filter mask](FilterMask.png)
+![Filter mask](screenshots/filter_mask.png)
 
 ## Requirements
 
