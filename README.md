@@ -1,39 +1,41 @@
-# Quappo – gonna track them all!
+# Quappo – Gotta Track Them All
 
-Quappo ist eine Desktop-Anwendung zum Verfolgen beliebig vieler Objekte in Videodateien. Das Projekt entstand aus privatem Interesse und ist nicht für kommerzielle Nutzung vorgesehen.
+Quappo is an open-source C++ desktop application for tracking multiple objects in video files. It combines Qt 6 for the interface with OpenCV for image processing and object tracking.
 
-![Quappo Dashboard](quappo.png)
+![Quappo dashboard](quappo.png)
 
-## Funktionen
+## Features
 
-- Wiedergabe und Navigation durch Videos (`.mp4`, `.avi`, `.mkv`, `.mov`)
-- Tracking mehrerer Objekte mit konfigurierbaren Maskenparametern
-- HSV-Farbfilterung sowie Median-, Gauß-, Opening- und Closing-Filter
-- Zusätzliche Filterung anhand von Objektgröße und Hintergrundmodus
-- Auswahl und Tracking einzelner oder aller Videos in einem Ordner
-- Darstellung und Bearbeitung von Tracking-Koordinaten in einer Tabellenansicht
-- Manuelles Setzen, Schreiben-Schutz und Löschen von Koordinaten
-- Import und Export von Tracking-Daten als CSV
-- Mehrere auswählbare Qt-Oberflächendesigns
-- Speicherung von Fenster-, Ordner-, Tracker- und Darstellungseinstellungen
+- Play and navigate supported videos: `.mp4`, `.avi`, `.mkv`, and `.mov`
+- Track multiple objects with configurable mask parameters
+- HSV color filtering
+- Median, Gaussian, opening, and closing filters
+- Filter objects by size and background mode
+- Process individual videos or all videos in a selected folder
+- View and edit tracking coordinates in a table
+- Manually set, protect, or delete coordinates
+- Import and export tracking data as CSV
+- Choose from multiple Qt interface styles
+- Persist window, folder, tracker, and display settings
 
-## Screenshots
+![Filter mask](FilterMask.png)
 
-![Quappo Dashboard](FilterMask.png)
+## Requirements
 
-## Voraussetzungen
-
-Für einen erfolgreichen Build werden benötigt:
-
-- CMake 3.21 oder neuer
-- Ein C++17-kompatibler Compiler
-- Qt 6 mit den Komponenten `Core`, `Gui`, `Widgets`, `Multimedia` und `MultimediaWidgets`
+- CMake 3.21 or newer
+- A C++17-compatible compiler
+- Qt 6:
+  - Core
+  - Gui
+  - Widgets
+  - Multimedia
+  - MultimediaWidgets
 - OpenCV
-- Unter Windows: eine funktionierende Qt-/OpenCV-Toolchain und die benötigten Laufzeit-DLLs
+- Windows: a working Qt/OpenCV toolchain and the required runtime DLLs
 
-Das CMake-Projekt kopiert auf Windows die von den importierten Zielen benötigten Laufzeit-DLLs automatisch in das Ausgabeverzeichnis.
+On Windows, CMake copies runtime DLLs associated with imported targets into the output directory automatically.
 
-## Build unter Linux
+## Build on Linux
 
 ```bash
 cmake -S . -B build
@@ -41,9 +43,9 @@ cmake --build build --parallel
 ./build/bin/quappo
 ```
 
-## Build unter Windows
+## Build on Windows
 
-Die Ausführung unter Windows kann je nach installierter Toolchain beispielsweise über CMake mit dem Visual-Studio-Generator erfolgen:
+The Visual Studio generator can be used with an appropriate Qt and OpenCV installation:
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
@@ -51,50 +53,50 @@ cmake --build build --config Release
 .\build\bin\Release\quappo.exe
 ```
 
-Eine vorkompilierte Windows-Version befindet sich im Verzeichnis `build/`. Die genaue Programmausgabe hängt von der verwendeten Qt- und OpenCV-Build-Konfiguration ab.
+A prebuilt Windows version may be available in the `build/` directory. The exact executable layout depends on the installed Qt and OpenCV build configuration.
 
-## Verwendung
+## Usage
 
-1. Einen Videoordner auswählen oder den Ordnerpfad in der Oberfläche eingeben.
-2. Ein Video aus der Liste auswählen.
-3. Über die Maskeneinstellungen HSV-Farbgrenzen und optional Filter konfigurieren.
-4. Tracking starten, pausieren oder aus einer bestimmten Tabelle-/Videoposition fortsetzen.
-5. Fehlende oder manuell zu korrigierende Koordinaten in der Tabellenansicht bearbeiten.
-6. Die erfassten Daten mit `Save CSV` exportieren oder über `Load CSV` erneut laden.
+1. Select a video folder or enter its path in the interface.
+2. Choose a video from the list.
+3. Configure HSV color bounds and optional filters in the mask settings.
+4. Start tracking, pause it, or resume it from a selected table or video position.
+5. Correct missing or inaccurate coordinates in the table view.
+6. Export tracking data with `Save CSV`, or reload it with `Load CSV`.
 
-Das Exportformat enthält `frame` und `time` sowie für jede Test-/Objekt-ID jeweils eine `_x`- und `_y`-Spalte:
+The CSV export contains `frame` and `time` columns plus an `_x` and `_y` column for every sample or object ID:
 
 ```csv
 frame,time,sample1_x,sample1_y,sample2_x,sample2_y
 0,0.000000,123.4,87.2,248.1,190.5
 ```
 
-## Projektstruktur
+## Project Structure
 
 ```text
 src/
-  main.cpp          Einstiegspunkt und Verbindung der Qt-Komponenten
-  video_player.cpp  Video-Playback, Frame-Steuerung und Bildausgabe
-  video_reader.cpp  Öffnen und Lesen von Videodateien
-  gui/              Hauptfenster, Maskenfenster und benutzerdefinierte Widgets
-  mask/             HSV-/Morphologie-/Größen- und Hintergrundkonfiguration
-  tracker/          Tracker-Worker und Tracking-Logik
-  table/            Datensätze, Samples und CSV-Import/-Export
+  main.cpp          Application entry point and component wiring
+  video_player.cpp  Video playback, frame control, and image output
+  video_reader.cpp  Video file opening and frame reading
+  gui/              Main window, mask window, and custom widgets
+  mask/             HSV, morphology, size, and background configuration
+  tracker/          Tracker worker and tracking logic
+  table/            Datasets, samples, and CSV import/export
 
-include/quappo/     Öffentliche C++-Header zu den Quappo-Komponenten
-ui/                 Qt Designer `.ui`-Dateien
-resources/          Icons und eingebettete Qt-Stile
-assets/             Medien für die Projekt-Dokumentation
+include/quappo/     Public C++ headers for Quappo components
+ui/                 Qt Designer `.ui` files
+resources/          Icons and embedded Qt styles
+assets/             Media used by project documentation
 ```
 
-## Architektur
+## Architecture
 
-Die `main()`-Funktion erstellt die zentralen Komponenten `Gui`, `Mask`, `VideoPlayer`, `Tracker` und `Table`. Diese werden über Qt-Signale und -Slots verbunden. Der `Gui` steuert Eingaben und Anzeige, `VideoPlayer` liefert Frames, `Mask` bereitet Maskeneinstellungen auf, `Tracker` verarbeitet Frames in Worker-Objekten und `Table` verwaltet Samples sowie Koordinaten und CSV-Daten.
+The `main()` function creates the central `Gui`, `Mask`, `VideoPlayer`, `Tracker`, and `Table` components and connects them through Qt signals and slots. The GUI handles user input and coordinates the other components. Tracking work is separated from the interface through a worker/thread model.
 
-Die Anwendung verwendet C++17, Qt 6 und OpenCV. Das Build-System ist CMake; die Benutzeroberfläche wird mit Qt-Designer-Dateien und Qt-Ressourcen erstellt.
+The application uses C++17, Qt 6, and OpenCV. CMake builds the executable, while Qt Designer files and Qt resources provide the interface and embedded assets.
 
-## Hinweise
+## Notes
 
-- Der aktuelle CMake-Einstiegspunkt erstellt die ausführbare Datei als `build/bin/quappo`.
-- Unterstützte Videoformate werden in `src/gui/gui_main.cpp` über die Dateifilter `*.mp4`, `*.avi`, `*.mkv` und `*.mov` festgelegt.
-- Einstellungen wie Fenstergröße, ausgewählter Tracker und Theme werden über `QSettings` gespeichert.
+- The CMake entry point writes the executable to `build/bin/quappo`.
+- Supported video formats are configured in `src/gui/gui_main.cpp` with the filters `*.mp4`, `*.avi`, `*.mkv`, and `*.mov`.
+- Window size, selected tracker, theme, and similar settings are persisted with `QSettings`.
