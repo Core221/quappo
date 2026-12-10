@@ -1,11 +1,9 @@
 
 #include <gtest/gtest.h>
 
-#include <QApplication>
 #include <QFont>
 #include <QImage>
 #include <QPointF>
-#include <QSize>
 #include <QTemporaryDir>
 
 #include <opencv2/opencv.hpp>
@@ -13,7 +11,6 @@
 #include <algorithm>
 #include <cmath>
 #include <fstream>
-#include <iterator>
 #include <limits>
 #include <map>
 #include <string>
@@ -29,30 +26,6 @@
 
 namespace
 {
-
-class AdditionalQtEnvironment : public ::testing::Environment
-{
-public:
-    void SetUp() override
-    {
-        if (QApplication::instance() == nullptr)
-        {
-            static int argc = 1;
-            static char name[] = "quappo_additional_tests";
-            static char* argv[] = {name, nullptr};
-
-            application_ = new QApplication(argc, argv);
-        }
-    }
-
-private:
-    QApplication* application_ = nullptr;
-};
-
-const auto* additional_qt_environment =
-    ::testing::AddGlobalTestEnvironment(
-        new AdditionalQtEnvironment()
-    );
 
 MaskConfig redConfig()
 {
@@ -123,7 +96,9 @@ bool pointIsNan(const cv::Point2f& point)
     return std::isnan(point.x) || std::isnan(point.y);
 }
 
-bool createTestVideo(const QString& path, int frameCount = 5)
+bool createTestVideo(
+    const QString& path,
+    int frameCount = 5)
 {
     cv::VideoWriter writer(
         path.toStdString(),
@@ -143,23 +118,51 @@ bool createTestVideo(const QString& path, int frameCount = 5)
             48,
             64,
             CV_8UC3,
-            cv::Scalar(frame * 30, frame * 30, frame * 30)
+            cv::Scalar(
+                frame * 30,
+                frame * 30,
+                frame * 30
+            )
         );
 
         writer.write(image);
     }
 
     writer.release();
+
     return true;
+}
+
+bool createBackgroundImage(const QString& path)
+{
+    cv::Mat background(
+        100,
+        160,
+        CV_8UC3,
+        cv::Scalar(0, 0, 0)
+    );
+
+    cv::rectangle(
+        background,
+        cv::Rect(20, 20, 20, 20),
+        cv::Scalar(0, 0, 255),
+        cv::FILLED
+    );
+
+    return cv::imwrite(
+        path.toStdString(),
+        background
+    );
 }
 
 } // namespace
 
 // ==================================================
-// Tracker: unknown workers and progress contract
+// Tracker: unknown workers and progress
 // ==================================================
 
-TEST(AdditionalCoverageTest, TrackerStartingFromUnknownVideoDoesNotCrash)
+TEST(AdditionalCoverageTest,
+     TrackerStartingFromUnknownVideoDoesNotCrash)
 {
     Tracker tracker;
 
@@ -177,14 +180,18 @@ TEST(AdditionalCoverageTest, TrackerStartingFromUnknownVideoDoesNotCrash)
     );
 
     EXPECT_NO_THROW(
-        tracker.on_start_tracking_from_clicked("unknown.mp4", 10)
+        tracker.on_start_tracking_from_clicked(
+            "unknown.mp4",
+            10
+        )
     );
 
     EXPECT_EQ(requested, 1);
     EXPECT_EQ(requestedId, "unknown.mp4");
 }
 
-TEST(AdditionalCoverageTest, TrackerNonFiniteProgressIsIgnored)
+TEST(AdditionalCoverageTest,
+     TrackerNonFiniteProgressIsIgnored)
 {
     Tracker tracker;
 
@@ -212,46 +219,110 @@ TEST(AdditionalCoverageTest, TrackerNonFiniteProgressIsIgnored)
     EXPECT_TRUE(emitted.empty());
 }
 
-TEST(AdditionalCoverageTest, TrackerCurrentOutOfRangeProgressBehaviorIsDocumented)
+TEST(AdditionalCoverageTest,
+     TrackerOutOfRangeProgressIsClamped)
 {
     Tracker tracker;
 
-    int emitted = -100;
+    std::vector<int> emitted;
 
     QObject::connect(
         &tracker,
         &Tracker::tracker_progress_changed,
         [&emitted](int value)
         {
-            emitted = value;
+            emitted.push_back(value);
         }
     );
 
     tracker.on_progress_changed("video.mp4", 1.5f);
-    EXPECT_EQ(emitted, 150);
-
     tracker.on_progress_changed("video.mp4", -0.5f);
-    EXPECT_EQ(emitted, -50);
+
+    ASSERT_EQ(emitted.size(), 2u);
+
+    EXPECT_EQ(emitted[0], 100);
+    EXPECT_EQ(emitted[1], 0);
 }
 
-TEST(AdditionalCoverageTest, TrackerStartAtNegativeFrameUsesConfiguredWorkerContract)
+TEST(AdditionalCoverageTest,
+     TrackerProgressAveragesLatestValuePerVideo)
+{
+    Tracker tracker;
+
+    std::vector<int> emitted;
+
+    QObject::connect(
+        &tracker,
+        &Tracker::tracker_progress_changed,
+        [&emitted](int progress)
+        {
+            emitted.push_back(progress);
+        }
+    );
+
+    tracker.on_progress_changed("first.mp4", 0.2f);
+    tracker.on_progress_changed("second.mp4", 0.8f);
+    tracker.on_progress_changed("first.mp4", 0.6f);
+
+    ASSERT_EQ(emitted.size(), 3u);
+
+    EXPECT_EQ(emitted[0], 20);
+    EXPECT_EQ(emitted[1], 50);
+    EXPECT_EQ(emitted[2], 70);
+}
+
+TEST(AdditionalCoverageTest,
+     TrackerFolderChangeClearsProgressState)
+{
+    Tracker tracker;
+
+    std::vector<int> emitted;
+
+    QObject::connect(
+        &tracker,
+        &Tracker::tracker_progress_changed,
+        [&emitted](int value)
+        {
+            emitted.push_back(value);
+        }
+    );
+
+    tracker.on_progress_changed("old.mp4", 1.0f);
+    tracker.on_video_folder_changed("new-folder");
+    tracker.on_progress_changed("new.mp4", 0.0f);
+
+    ASSERT_GE(emitted.size(), 3u);
+
+    EXPECT_EQ(emitted[emitted.size() - 2], 0);
+    EXPECT_EQ(emitted.back(), 0);
+}
+
+TEST(AdditionalCoverageTest,
+     TrackerStartAtNegativeFrameDoesNotCrash)
 {
     Tracker tracker;
 
     EXPECT_NO_THROW(
-        tracker.on_start_tracking_at_frame_changed("unknown.mp4", -1)
+        tracker.on_start_tracking_at_frame_changed(
+            "unknown.mp4",
+            -1
+        )
     );
 
     EXPECT_NO_THROW(
-        tracker.on_start_tracking_at_frame_changed("", 0)
+        tracker.on_start_tracking_at_frame_changed(
+            "",
+            0
+        )
     );
 }
 
 // ==================================================
-// Table: model, FPS, tail and invalid ranges
+// Table: model, FPS, frames and invalid ranges
 // ==================================================
 
-TEST(AdditionalCoverageTest, TableNegativeFramesAndInvalidFPSDoNotMutateActiveDataset)
+TEST(AdditionalCoverageTest,
+     TableNegativeFramesAndInvalidFPSDoNotMutateActiveDataset)
 {
     Table table;
 
@@ -259,6 +330,7 @@ TEST(AdditionalCoverageTest, TableNegativeFramesAndInvalidFPSDoNotMutateActiveDa
     table.on_total_frames_changed(5);
 
     Dataset* dataset = table.get_dataset("video.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     table.on_total_frames_changed(-1);
@@ -272,7 +344,8 @@ TEST(AdditionalCoverageTest, TableNegativeFramesAndInvalidFPSDoNotMutateActiveDa
     EXPECT_EQ(dataset->get_times().size(), 5u);
 }
 
-TEST(AdditionalCoverageTest, TableHeaderAndDataRolesExposeFrameTimeAndMissingValues)
+TEST(AdditionalCoverageTest,
+     TableHeaderAndDataRolesExposeFrameTimeAndMissingValues)
 {
     Table table;
 
@@ -280,6 +353,7 @@ TEST(AdditionalCoverageTest, TableHeaderAndDataRolesExposeFrameTimeAndMissingVal
     table.on_total_frames_changed(2);
 
     Dataset* dataset = table.get_dataset("video.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_sample("A");
@@ -308,7 +382,7 @@ TEST(AdditionalCoverageTest, TableHeaderAndDataRolesExposeFrameTimeAndMissingVal
 
     QModelIndex coordinate = table.index(0, 2);
 
-    EXPECT_EQ(coordinate.isValid(), true);
+    EXPECT_TRUE(coordinate.isValid());
 
     EXPECT_EQ(
         table.data(coordinate, Qt::DisplayRole).toString(),
@@ -323,7 +397,8 @@ TEST(AdditionalCoverageTest, TableHeaderAndDataRolesExposeFrameTimeAndMissingVal
     );
 }
 
-TEST(AdditionalCoverageTest, TableCoordinatesRequestFiltersInvalidTailAndNaNPoints)
+TEST(AdditionalCoverageTest,
+     TableCoordinatesRequestFiltersInvalidRanges)
 {
     Table table;
 
@@ -331,11 +406,22 @@ TEST(AdditionalCoverageTest, TableCoordinatesRequestFiltersInvalidTailAndNaNPoin
     table.on_total_frames_changed(3);
 
     Dataset* dataset = table.get_dataset("video.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_sample("A");
-    dataset->add_coordinate("A", 0, cv::Point2f(10, 20));
-    dataset->add_coordinate("A", 2, cv::Point2f(30, 40));
+
+    dataset->add_coordinate(
+        "A",
+        0,
+        cv::Point2f(10, 20)
+    );
+
+    dataset->add_coordinate(
+        "A",
+        2,
+        cv::Point2f(30, 40)
+    );
 
     std::map<std::string, std::vector<QPointF>> emitted;
 
@@ -343,8 +429,7 @@ TEST(AdditionalCoverageTest, TableCoordinatesRequestFiltersInvalidTailAndNaNPoin
         &table,
         &Table::coordinates_ready,
         [&emitted](
-            const std::map<std::string, std::vector<QPointF>>& values
-        )
+            const std::map<std::string, std::vector<QPointF>>& values)
         {
             emitted = values;
         }
@@ -365,7 +450,8 @@ TEST(AdditionalCoverageTest, TableCoordinatesRequestFiltersInvalidTailAndNaNPoin
     EXPECT_DOUBLE_EQ(emitted.at("A")[1].x(), 30.0);
 }
 
-TEST(AdditionalCoverageTest, TableClearTableCellsIgnoresUnknownIdsAndInvalidFrames)
+TEST(AdditionalCoverageTest,
+     TableClearTableCellsIgnoresUnknownIdsAndInvalidFrames)
 {
     Table table;
 
@@ -373,10 +459,16 @@ TEST(AdditionalCoverageTest, TableClearTableCellsIgnoresUnknownIdsAndInvalidFram
     table.on_total_frames_changed(2);
 
     Dataset* dataset = table.get_dataset("video.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_sample("A");
-    dataset->add_coordinate("A", 0, cv::Point2f(10, 20));
+
+    dataset->add_coordinate(
+        "A",
+        0,
+        cv::Point2f(10, 20)
+    );
 
     EXPECT_NO_THROW(
         table.on_clear_table_cells_changed({
@@ -392,356 +484,18 @@ TEST(AdditionalCoverageTest, TableClearTableCellsIgnoresUnknownIdsAndInvalidFram
 }
 
 // ==================================================
-// MaskCreator
+// Table: sample management and model notifications
 // ==================================================
 
-TEST(AdditionalCoverageTest, MaskCreatorSizeFilterIsSafelyHandledAsCurrentNoOp)
-{
-    MaskConfig config = redConfig();
-
-    config.size_filter_enabled_ = true;
-    config.size_width_ = 40;
-    config.size_height_ = 40;
-    config.size_tolerance_ = 10;
-
-    MaskCreator creator(config);
-
-    cv::Mat frame = redFrame({
-        cv::Rect(20, 20, 20, 20)
-    });
-
-    cv::Mat withSizeFilter;
-
-    EXPECT_NO_THROW(
-        withSizeFilter = creator.process(frame)
-    );
-
-    cv::Mat hsvOnly;
-
-    config.size_filter_enabled_ = false;
-
-    MaskCreator reference(config);
-
-    EXPECT_NO_THROW(
-        hsvOnly = reference.process(frame)
-    );
-
-    ASSERT_FALSE(withSizeFilter.empty());
-
-    EXPECT_EQ(
-        cv::norm(withSizeFilter, hsvOnly, cv::NORM_INF),
-        0.0
-    );
-}
-
-TEST(AdditionalCoverageTest, MaskCreatorBackgroundModeIsSafelyHandledAsCurrentNoOp)
-{
-    MaskConfig config = redConfig();
-
-    config.background_mode_ = 1;
-    config.background_frame_ = 3;
-    config.background_image_path_ = "missing-background.png";
-
-    MaskCreator creator(config);
-
-    cv::Mat frame = redFrame({
-        cv::Rect(20, 20, 20, 20)
-    });
-
-    cv::Mat result;
-
-    EXPECT_NO_THROW(
-        result = creator.process(frame)
-    );
-
-    ASSERT_FALSE(result.empty());
-
-    config.background_mode_ = 0;
-    config.background_image_path_.clear();
-
-    MaskCreator reference(config);
-
-    cv::Mat referenceResult = reference.process(frame);
-
-    EXPECT_EQ(
-        cv::norm(result, referenceResult, cv::NORM_INF),
-        0.0
-    );
-}
-
-// ==================================================
-// SimpleTracker
-// ==================================================
-
-TEST(AdditionalCoverageTest, SimpleTrackerNegativeOrLargePositionDoesNotCrash)
-{
-    SimpleTracker tracker(redConfig());
-
-    Dataset dataset = makeDataset(
-        std::vector<std::string>{"A"}
-    );
-
-    cv::Mat frame = redFrame({
-        cv::Rect(20, 20, 20, 20)
-    });
-
-    EXPECT_NO_THROW(
-        tracker.track(
-            frame,
-            static_cast<size_t>(
-                std::numeric_limits<int>::max()
-            ),
-            dataset
-        )
-    );
-}
-
-TEST(AdditionalCoverageTest, SimpleTrackerZeroSizeFrameAndRealTrackedFrame)
-{
-    SimpleTracker tracker(redConfig());
-
-    Dataset dataset = makeDataset(
-        std::vector<std::string>{"A"}
-    );
-
-    EXPECT_NO_THROW(
-        tracker.track(cv::Mat(), 0, dataset)
-    );
-
-    cv::Mat frame = redFrame({
-        cv::Rect(20, 20, 20, 20)
-    });
-
-    auto result = tracker.track(frame, 1, dataset);
-
-    ASSERT_EQ(result.size(), 1u);
-    ASSERT_TRUE(result.count("A") == 1u);
-
-    EXPECT_FALSE(pointIsNan(result.at("A")));
-}
-
-TEST(AdditionalCoverageTest, SimpleTrackerCrossingObjectsRemainAssignedToClosestPreviousObject)
-{
-    SimpleTracker tracker(redConfig());
-
-    Dataset dataset = makeDataset(
-        std::vector<std::string>{"A", "B"}
-    );
-
-    tracker.track(
-        redFrame({
-            cv::Rect(20, 20, 20, 20),
-            cv::Rect(100, 20, 20, 20)
-        }),
-        0,
-        dataset
-    );
-
-    auto result = tracker.track(
-        redFrame({
-            cv::Rect(90, 20, 20, 20),
-            cv::Rect(30, 20, 20, 20)
-        }),
-        1,
-        dataset
-    );
-
-    ASSERT_EQ(result.size(), 2u);
-
-    EXPECT_NEAR(result.at("A").x, 40.0f, 1.0f);
-    EXPECT_NEAR(result.at("B").x, 100.0f, 1.0f);
-}
-
-TEST(AdditionalCoverageTest, SimpleTrackerObjectAtImageBorderIsDetected)
-{
-    SimpleTracker tracker(redConfig());
-
-    Dataset dataset = makeDataset(
-        std::vector<std::string>{"A"}
-    );
-
-    auto result = tracker.track(
-        redFrame({
-            cv::Rect(0, 40, 20, 20)
-        }, 160, 100),
-        0,
-        dataset
-    );
-
-    ASSERT_EQ(result.size(), 1u);
-    ASSERT_TRUE(result.count("A") == 1u);
-
-    EXPECT_FALSE(pointIsNan(result.at("A")));
-
-    EXPECT_NEAR(result.at("A").x, 10.0f, 1.0f);
-    EXPECT_NEAR(result.at("A").y, 50.0f, 1.0f);
-}
-
-// ==================================================
-// VideoPlayer: reload/reset and playback metadata
-// ==================================================
-
-TEST(AdditionalCoverageTest, VideoPlayerValidVideoThenInvalidPathResetsNoCrash)
-{
-    QTemporaryDir dir;
-    ASSERT_TRUE(dir.isValid());
-
-    const QString validPath = dir.filePath("valid.avi");
-
-    ASSERT_TRUE(createTestVideo(validPath));
-
-    VideoPlayer player(MaskConfig{});
-
-    EXPECT_NO_THROW(
-        player.on_video_path_changed(validPath.toStdString())
-    );
-
-    int frameSignal = -1;
-    double timeSignal = -1.0;
-
-    QObject::connect(
-        &player,
-        &VideoPlayer::total_frames_changed,
-        [&frameSignal](int value)
-        {
-            frameSignal = value;
-        }
-    );
-
-    QObject::connect(
-        &player,
-        &VideoPlayer::total_time_changed,
-        [&timeSignal](double value)
-        {
-            timeSignal = value;
-        }
-    );
-
-    EXPECT_NO_THROW(
-        player.on_video_path_changed(
-            dir.filePath("missing.avi").toStdString()
-        )
-    );
-
-    EXPECT_EQ(player.get_current_frame(), 0);
-}
-
-TEST(AdditionalCoverageTest, VideoPlayerRepeatedSpeedAndTailChangesHaveStableState)
-{
-    VideoPlayer player(MaskConfig{});
-
-    player.on_playback_speed_changed(2.0);
-    player.on_playback_speed_changed(-1.0);
-
-    EXPECT_DOUBLE_EQ(player.get_playback_speed(), 2.0);
-
-    player.on_tail_changed(25);
-
-    EXPECT_EQ(player.get_tail_length(), 25);
-
-    player.on_tail_changed(-10);
-
-    EXPECT_EQ(player.get_tail_length(), 0);
-}
-
-// ==================================================
-// CSV: Unicode round-trip and complete Dataset state
-// ==================================================
-
-TEST(AdditionalCoverageTest, DatasetIOUnicodeRoundTripPreservesIDsTimesAndCoordinates)
-{
-    QTemporaryDir dir;
-    ASSERT_TRUE(dir.isValid());
-
-    Dataset original("測試-video");
-
-    original.add_time(0, 0.0);
-    original.add_time(1, 0.5);
-
-    original.set_sample_ids({
-        "オブジェクト-A",
-        "объект-B"
-    });
-
-    original.add_coordinate(
-        "オブジェクト-A",
-        0,
-        cv::Point2f(10, 20)
-    );
-
-    original.add_coordinate(
-        "オブジェクト-A",
-        1,
-        cv::Point2f(30, 40)
-    );
-
-    original.add_coordinate(
-        "объект-B",
-        1,
-        cv::Point2f(-15.5f, 42.25f)
-    );
-
-    const std::string path =
-        dir.filePath("unicode.csv").toStdString();
-
-    DatasetIO io;
-
-    ASSERT_TRUE(io.export_csv(original, path));
-
-    Dataset imported = io.import_csv(path);
-
-    imported.set_id("測試-video");
-
-    EXPECT_EQ(imported.get_id(), "測試-video");
-
-    ASSERT_EQ(imported.get_times().size(), 2u);
-
-    EXPECT_DOUBLE_EQ(imported.get_time(0), 0.0);
-    EXPECT_DOUBLE_EQ(imported.get_time(1), 0.5);
-
-    ASSERT_TRUE(imported.sample_id_exist("オブジェクト-A"));
-    ASSERT_TRUE(imported.sample_id_exist("объект-B"));
-
-    EXPECT_FLOAT_EQ(
-        imported.get_coordinate_from_sample(
-            "オブジェクト-A", 1
-        ).x,
-        30.0f
-    );
-
-    EXPECT_FLOAT_EQ(
-        imported.get_coordinate_from_sample(
-            "オブジェクト-A", 1
-        ).y,
-        40.0f
-    );
-
-    EXPECT_FLOAT_EQ(
-        imported.get_coordinate_from_sample(
-            "объект-B", 1
-        ).x,
-        -15.5f
-    );
-
-    EXPECT_FLOAT_EQ(
-        imported.get_coordinate_from_sample(
-            "объект-B", 1
-        ).y,
-        42.25f
-    );
-}
-
-// ==================================================
-// Table: sample management, model notifications, edits
-// ==================================================
-
-TEST(AdditionalCoverageTest, TableRenamingSampleToExistingIdCreatesUniqueId)
+TEST(AdditionalCoverageTest,
+     TableRenamingSampleToExistingIdCreatesUniqueId)
 {
     Table table;
 
     table.on_video_path_changed("clip.mp4");
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_sample("other");
@@ -755,8 +509,7 @@ TEST(AdditionalCoverageTest, TableRenamingSampleToExistingIdCreatesUniqueId)
         &Table::sample_id_table_changed,
         [&emittedIds](
             const std::string&,
-            const std::vector<std::string>& ids
-        )
+            const std::vector<std::string>& ids)
         {
             emittedIds = ids;
         }
@@ -766,7 +519,10 @@ TEST(AdditionalCoverageTest, TableRenamingSampleToExistingIdCreatesUniqueId)
 
     ASSERT_EQ(dataset->get_sample_ids().size(), 2u);
 
-    EXPECT_EQ(dataset->get_sample_ids()[1], "clip (1)");
+    EXPECT_EQ(
+        dataset->get_sample_ids()[1],
+        "clip (1)"
+    );
 
     ASSERT_EQ(emittedIds.size(), 2u);
 
@@ -778,13 +534,15 @@ TEST(AdditionalCoverageTest, TableRenamingSampleToExistingIdCreatesUniqueId)
     );
 }
 
-TEST(AdditionalCoverageTest, TableSampleAddAndRemoveUpdateModelAndSignals)
+TEST(AdditionalCoverageTest,
+     TableSampleAddAndRemoveUpdateModelAndSignals)
 {
     Table table;
 
     table.on_video_path_changed("clip.mp4");
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     const std::size_t initialCount =
@@ -800,8 +558,7 @@ TEST(AdditionalCoverageTest, TableSampleAddAndRemoveUpdateModelAndSignals)
         &Table::sample_id_table_changed,
         [&sampleIdSignals](
             const std::string&,
-            const std::vector<std::string>&
-        )
+            const std::vector<std::string>&)
         {
             ++sampleIdSignals;
         }
@@ -833,19 +590,24 @@ TEST(AdditionalCoverageTest, TableSampleAddAndRemoveUpdateModelAndSignals)
 
     table.on_sample_removed_changed(1);
 
-    EXPECT_EQ(dataset->get_samples().size(), initialCount);
+    EXPECT_EQ(
+        dataset->get_samples().size(),
+        initialCount
+    );
 
     EXPECT_EQ(sampleIdSignals, 2);
     EXPECT_EQ(missingDataSignals, 2);
 }
 
-TEST(AdditionalCoverageTest, TableKeepsOneDefaultSampleAfterRemovingLastSample)
+TEST(AdditionalCoverageTest,
+     TableKeepsOneDefaultSampleAfterRemovingLastSample)
 {
     Table table;
 
     table.on_video_path_changed("clip.mp4");
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     while (!dataset->get_samples().empty())
@@ -861,7 +623,8 @@ TEST(AdditionalCoverageTest, TableKeepsOneDefaultSampleAfterRemovingLastSample)
     );
 }
 
-TEST(AdditionalCoverageTest, TableManualCoordinateUpdatesCellAndFontRole)
+TEST(AdditionalCoverageTest,
+     TableManualCoordinateUpdatesCellAndFontRole)
 {
     Table table;
 
@@ -869,6 +632,7 @@ TEST(AdditionalCoverageTest, TableManualCoordinateUpdatesCellAndFontRole)
     table.on_total_frames_changed(2);
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_sample("A");
@@ -881,8 +645,7 @@ TEST(AdditionalCoverageTest, TableManualCoordinateUpdatesCellAndFontRole)
         [&dataChangedSignals](
             const QModelIndex&,
             const QModelIndex&,
-            const QList<int>&
-        )
+            const QList<int>&)
         {
             ++dataChangedSignals;
         }
@@ -905,17 +668,24 @@ TEST(AdditionalCoverageTest, TableManualCoordinateUpdatesCellAndFontRole)
         cv::Point2f(12.0f, 34.0f)
     );
 
+    const auto sampleIterator = std::find_if(
+        dataset->get_samples().begin(),
+        dataset->get_samples().end(),
+        [](const Sample& value)
+        {
+            return value.get_id() == "A";
+        }
+    );
+
+    ASSERT_NE(
+        sampleIterator,
+        dataset->get_samples().end()
+    );
+
     const int column = 2 + static_cast<int>(
         std::distance(
             dataset->get_samples().begin(),
-            std::find_if(
-                dataset->get_samples().begin(),
-                dataset->get_samples().end(),
-                [](const Sample& value)
-                {
-                    return value.get_id() == "A";
-                }
-            )
+            sampleIterator
         )
     );
 
@@ -928,7 +698,8 @@ TEST(AdditionalCoverageTest, TableManualCoordinateUpdatesCellAndFontRole)
     EXPECT_EQ(dataChangedSignals, 1);
 }
 
-TEST(AdditionalCoverageTest, TableIgnoresSecondManualClickOnAlreadyManualCoordinate)
+TEST(AdditionalCoverageTest,
+     TableIgnoresSecondManualClickOnAlreadyManualCoordinate)
 {
     Table table;
 
@@ -936,16 +707,21 @@ TEST(AdditionalCoverageTest, TableIgnoresSecondManualClickOnAlreadyManualCoordin
     table.on_total_frames_changed(1);
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_sample("A");
 
     table.on_video_display_label_right_clicked(
-        "A", 0, cv::Point2f(5, 6)
+        "A",
+        0,
+        cv::Point2f(5, 6)
     );
 
     table.on_video_display_label_right_clicked(
-        "A", 0, cv::Point2f(90, 90)
+        "A",
+        0,
+        cv::Point2f(90, 90)
     );
 
     ASSERT_NE(dataset->get_sample("A"), nullptr);
@@ -956,7 +732,8 @@ TEST(AdditionalCoverageTest, TableIgnoresSecondManualClickOnAlreadyManualCoordin
     );
 }
 
-TEST(AdditionalCoverageTest, TableCoordinateReadyUpdatesOnlyKnownSamples)
+TEST(AdditionalCoverageTest,
+     TableCoordinateReadyUpdatesOnlyKnownSamples)
 {
     Table table;
 
@@ -964,6 +741,7 @@ TEST(AdditionalCoverageTest, TableCoordinateReadyUpdatesOnlyKnownSamples)
     table.on_total_frames_changed(2);
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_sample("A");
@@ -986,7 +764,8 @@ TEST(AdditionalCoverageTest, TableCoordinateReadyUpdatesOnlyKnownSamples)
     EXPECT_FALSE(dataset->sample_id_exist("unknown"));
 }
 
-TEST(AdditionalCoverageTest, TableSkipToMissingFrameEmitsFirstMissingCoordinate)
+TEST(AdditionalCoverageTest,
+     TableSkipToMissingFrameEmitsFirstMissingCoordinate)
 {
     Table table;
 
@@ -994,10 +773,16 @@ TEST(AdditionalCoverageTest, TableSkipToMissingFrameEmitsFirstMissingCoordinate)
     table.on_total_frames_changed(3);
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_sample("A");
-    dataset->add_coordinate("A", 0, cv::Point2f(10, 20));
+
+    dataset->add_coordinate(
+        "A",
+        0,
+        cv::Point2f(10, 20)
+    );
 
     std::string emittedSample;
     int emittedFrame = -1;
@@ -1007,8 +792,7 @@ TEST(AdditionalCoverageTest, TableSkipToMissingFrameEmitsFirstMissingCoordinate)
         &Table::skip_to_missing_frame,
         [&emittedSample, &emittedFrame](
             const std::string& sample,
-            int frame
-        )
+            int frame)
         {
             emittedSample = sample;
             emittedFrame = frame;
@@ -1022,12 +806,589 @@ TEST(AdditionalCoverageTest, TableSkipToMissingFrameEmitsFirstMissingCoordinate)
 }
 
 // ==================================================
+// MaskCreator: size filter
+// ==================================================
+
+TEST(AdditionalCoverageTest,
+     MaskCreatorSizeFilterKeepsObjectsWithinTolerance)
+{
+    MaskConfig config = redConfig();
+
+    config.size_filter_enabled_ = true;
+    config.size_width_ = 20;
+    config.size_height_ = 20;
+    config.size_tolerance_ = 2;
+
+    MaskCreator creator(config);
+
+    cv::Mat frame = redFrame({
+        cv::Rect(10, 10, 20, 20)
+    });
+
+    cv::Mat result = creator.process(frame);
+
+    ASSERT_FALSE(result.empty());
+
+    EXPECT_GT(
+        cv::countNonZero(result),
+        0
+    );
+
+    EXPECT_GT(
+        cv::countNonZero(result(cv::Rect(10, 10, 20, 20))),
+        0
+    );
+}
+
+TEST(AdditionalCoverageTest,
+     MaskCreatorSizeFilterRemovesObjectsOutsideTolerance)
+{
+    MaskConfig config = redConfig();
+
+    config.size_filter_enabled_ = true;
+    config.size_width_ = 20;
+    config.size_height_ = 20;
+    config.size_tolerance_ = 2;
+
+    MaskCreator creator(config);
+
+    cv::Mat frame = redFrame({
+        cv::Rect(10, 10, 20, 20),
+        cv::Rect(60, 10, 40, 40)
+    });
+
+    cv::Mat result = creator.process(frame);
+
+    ASSERT_FALSE(result.empty());
+
+    EXPECT_GT(
+        cv::countNonZero(result(cv::Rect(10, 10, 20, 20))),
+        0
+    );
+
+    EXPECT_EQ(
+        cv::countNonZero(result(cv::Rect(60, 10, 40, 40))),
+        0
+    );
+}
+
+TEST(AdditionalCoverageTest,
+     MaskCreatorSizeFilterDisabledKeepsAllColorMatches)
+{
+    MaskConfig config = redConfig();
+
+    config.size_filter_enabled_ = false;
+
+    MaskCreator creator(config);
+
+    cv::Mat frame = redFrame({
+        cv::Rect(10, 10, 20, 20),
+        cv::Rect(60, 10, 40, 40)
+    });
+
+    cv::Mat result = creator.process(frame);
+
+    ASSERT_FALSE(result.empty());
+
+    EXPECT_GT(
+        cv::countNonZero(result(cv::Rect(10, 10, 20, 20))),
+        0
+    );
+
+    EXPECT_GT(
+        cv::countNonZero(result(cv::Rect(60, 10, 40, 40))),
+        0
+    );
+}
+
+// ==================================================
+// MaskCreator: background subtraction
+// ==================================================
+
+TEST(AdditionalCoverageTest,
+     MaskCreatorBackgroundModeRemovesExistingBackgroundObjects)
+{
+    QTemporaryDir dir;
+
+    ASSERT_TRUE(dir.isValid());
+
+    const QString backgroundPath =
+        dir.filePath("background.png");
+
+    ASSERT_TRUE(
+        createBackgroundImage(backgroundPath)
+    );
+
+    MaskConfig config = redConfig();
+
+    config.background_mode_ = 1;
+    config.background_frame_ = 0;
+    config.background_image_path_ =
+        backgroundPath.toStdString();
+
+    MaskCreator creator(config);
+
+    cv::Mat frame = redFrame({
+        cv::Rect(20, 20, 20, 20),
+        cv::Rect(80, 20, 20, 20)
+    });
+
+    cv::Mat result = creator.process(frame);
+
+    ASSERT_FALSE(result.empty());
+
+    EXPECT_EQ(
+        cv::countNonZero(result(cv::Rect(20, 20, 20, 20))),
+        0
+    );
+
+    EXPECT_GT(
+        cv::countNonZero(result(cv::Rect(80, 20, 20, 20))),
+        0
+    );
+}
+
+TEST(AdditionalCoverageTest,
+     MaskCreatorBackgroundModeDisabledKeepsExistingObjects)
+{
+    MaskConfig config = redConfig();
+
+    config.background_mode_ = 0;
+    config.background_image_path_.clear();
+
+    MaskCreator creator(config);
+
+    cv::Mat frame = redFrame({
+        cv::Rect(20, 20, 20, 20)
+    });
+
+    cv::Mat result = creator.process(frame);
+
+    ASSERT_FALSE(result.empty());
+
+    EXPECT_GT(
+        cv::countNonZero(result),
+        0
+    );
+}
+
+TEST(AdditionalCoverageTest,
+     MaskCreatorMissingBackgroundDoesNotCrash)
+{
+    MaskConfig config = redConfig();
+
+    config.background_mode_ = 1;
+    config.background_frame_ = 0;
+    config.background_image_path_ =
+        "missing-background.png";
+
+    MaskCreator creator(config);
+
+    cv::Mat frame = redFrame({
+        cv::Rect(20, 20, 20, 20)
+    });
+
+    cv::Mat result;
+
+    EXPECT_NO_THROW(
+        result = creator.process(frame)
+    );
+
+    EXPECT_FALSE(result.empty());
+}
+
+// ==================================================
+// SimpleTracker: frame boundaries and object tracking
+// ==================================================
+
+TEST(AdditionalCoverageTest,
+     SimpleTrackerNegativeOrLargePositionDoesNotCrash)
+{
+    SimpleTracker tracker(redConfig());
+
+    Dataset dataset = makeDataset({"A"});
+
+    cv::Mat frame = redFrame({
+        cv::Rect(20, 20, 20, 20)
+    });
+
+    EXPECT_NO_THROW(
+        tracker.track(
+            frame,
+            static_cast<size_t>(
+                std::numeric_limits<int>::max()
+            ),
+            dataset
+        )
+    );
+}
+
+TEST(AdditionalCoverageTest,
+     SimpleTrackerZeroSizeFrameAndRealTrackedFrame)
+{
+    SimpleTracker tracker(redConfig());
+
+    Dataset dataset = makeDataset({"A"});
+
+    EXPECT_NO_THROW(
+        tracker.track(cv::Mat(), 0, dataset)
+    );
+
+    cv::Mat frame = redFrame({
+        cv::Rect(20, 20, 20, 20)
+    });
+
+    auto result = tracker.track(
+        frame,
+        1,
+        dataset
+    );
+
+    ASSERT_EQ(result.size(), 1u);
+    ASSERT_TRUE(result.count("A") == 1u);
+
+    EXPECT_FALSE(pointIsNan(result.at("A")));
+}
+
+TEST(AdditionalCoverageTest,
+     SimpleTrackerCrossingObjectsRemainAssignedToClosestPreviousObject)
+{
+    SimpleTracker tracker(redConfig());
+
+    Dataset dataset = makeDataset({"A", "B"});
+
+    tracker.track(
+        redFrame({
+            cv::Rect(20, 20, 20, 20),
+            cv::Rect(100, 20, 20, 20)
+        }),
+        0,
+        dataset
+    );
+
+    auto result = tracker.track(
+        redFrame({
+            cv::Rect(90, 20, 20, 20),
+            cv::Rect(30, 20, 20, 20)
+        }),
+        1,
+        dataset
+    );
+
+    ASSERT_EQ(result.size(), 2u);
+
+    EXPECT_NEAR(result.at("A").x, 40.0f, 1.0f);
+    EXPECT_NEAR(result.at("B").x, 100.0f, 1.0f);
+}
+
+TEST(AdditionalCoverageTest,
+     SimpleTrackerObjectAtImageBorderIsDetected)
+{
+    SimpleTracker tracker(redConfig());
+
+    Dataset dataset = makeDataset({"A"});
+
+    auto result = tracker.track(
+        redFrame(
+            {
+                cv::Rect(0, 40, 20, 20)
+            },
+            160,
+            100
+        ),
+        0,
+        dataset
+    );
+
+    ASSERT_EQ(result.size(), 1u);
+    ASSERT_TRUE(result.count("A") == 1u);
+
+    EXPECT_FALSE(pointIsNan(result.at("A")));
+
+    EXPECT_NEAR(result.at("A").x, 10.0f, 1.0f);
+    EXPECT_NEAR(result.at("A").y, 50.0f, 1.0f);
+}
+
+// ==================================================
+// VideoPlayer: reload and reset behavior
+// ==================================================
+
+TEST(AdditionalCoverageTest,
+     VideoPlayerInvalidReloadResetsStateAndSignals)
+{
+    QTemporaryDir dir;
+
+    ASSERT_TRUE(dir.isValid());
+
+    const QString validPath =
+        dir.filePath("valid.avi");
+
+    ASSERT_TRUE(createTestVideo(validPath, 5));
+
+    VideoPlayer player(MaskConfig{});
+
+    player.on_video_path_changed(
+        validPath.toStdString()
+    );
+
+    int frameSignalCount = 0;
+    int timeSignalCount = 0;
+    int videoSignalCount = 0;
+    int maskSignalCount = 0;
+
+    int emittedFrameCount = -1;
+    double emittedTime = -1.0;
+
+    QImage emittedVideoImage;
+    QImage emittedMaskImage;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::total_frames_changed,
+        [&frameSignalCount, &emittedFrameCount](int value)
+        {
+            ++frameSignalCount;
+            emittedFrameCount = value;
+        }
+    );
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::total_time_changed,
+        [&timeSignalCount, &emittedTime](double value)
+        {
+            ++timeSignalCount;
+            emittedTime = value;
+        }
+    );
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::video_frame_ready,
+        [&videoSignalCount, &emittedVideoImage](
+            const QImage& image)
+        {
+            ++videoSignalCount;
+            emittedVideoImage = image.copy();
+        }
+    );
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::mask_frame_ready,
+        [&maskSignalCount, &emittedMaskImage](
+            const QImage& image)
+        {
+            ++maskSignalCount;
+            emittedMaskImage = image.copy();
+        }
+    );
+
+    player.on_video_path_changed(
+        dir.filePath("missing.avi").toStdString()
+    );
+
+    EXPECT_EQ(player.get_current_frame(), 0);
+
+    // Reset metadata must be published.
+    EXPECT_GT(frameSignalCount, 0);
+    EXPECT_GT(timeSignalCount, 0);
+
+    EXPECT_EQ(emittedFrameCount, 0);
+    EXPECT_DOUBLE_EQ(emittedTime, 0.0);
+
+    // The invalid reload must publish cleared images.
+    EXPECT_GT(videoSignalCount, 0);
+    EXPECT_GT(maskSignalCount, 0);
+
+    EXPECT_TRUE(emittedVideoImage.isNull());
+    EXPECT_TRUE(emittedMaskImage.isNull());
+}
+
+TEST(AdditionalCoverageTest,
+     VideoPlayerSuccessfulReloadResetsFrameAndClampsTail)
+{
+    QTemporaryDir dir;
+
+    ASSERT_TRUE(dir.isValid());
+
+    const QString longVideo =
+        dir.filePath("long.avi");
+
+    const QString shortVideo =
+        dir.filePath("short.avi");
+
+    ASSERT_TRUE(createTestVideo(longVideo, 5));
+    ASSERT_TRUE(createTestVideo(shortVideo, 2));
+
+    VideoPlayer player(MaskConfig{});
+
+    player.on_video_path_changed(
+        longVideo.toStdString()
+    );
+
+    player.on_tail_changed(5);
+    player.on_seek_frame(3);
+
+    ASSERT_EQ(player.get_current_frame(), 3);
+
+    player.on_video_path_changed(
+        shortVideo.toStdString()
+    );
+
+    EXPECT_EQ(player.get_current_frame(), 0);
+    EXPECT_EQ(player.get_tail_length(), 2);
+}
+
+TEST(AdditionalCoverageTest,
+     VideoPlayerLoadedVideoIgnoresOutOfRangeSeek)
+{
+    QTemporaryDir dir;
+
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path =
+        dir.filePath("seek_bounds.avi");
+
+    ASSERT_TRUE(createTestVideo(path, 4));
+
+    VideoPlayer player(MaskConfig{});
+
+    player.on_video_path_changed(
+        path.toStdString()
+    );
+
+    player.on_seek_frame(2);
+
+    ASSERT_EQ(player.get_current_frame(), 2);
+
+    player.on_seek_frame(-1);
+
+    EXPECT_EQ(player.get_current_frame(), 2);
+
+    player.on_seek_frame(4);
+
+    EXPECT_EQ(player.get_current_frame(), 2);
+}
+
+TEST(AdditionalCoverageTest,
+     VideoPlayerRepeatedSpeedAndTailChangesHaveStableState)
+{
+    VideoPlayer player(MaskConfig{});
+
+    player.on_playback_speed_changed(2.0);
+    player.on_playback_speed_changed(-1.0);
+
+    EXPECT_DOUBLE_EQ(
+        player.get_playback_speed(),
+        2.0
+    );
+
+    player.on_tail_changed(25);
+
+    EXPECT_EQ(player.get_tail_length(), 25);
+
+    player.on_tail_changed(-10);
+
+    EXPECT_EQ(player.get_tail_length(), 0);
+}
+
+TEST(AdditionalCoverageTest,
+     VideoPlayerMaskSettingsReprocessLoadedFrame)
+{
+    QTemporaryDir dir;
+
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path =
+        dir.filePath("mask_update.avi");
+
+    ASSERT_TRUE(createTestVideo(path));
+
+    VideoPlayer player(MaskConfig{});
+
+    player.on_video_path_changed(
+        path.toStdString()
+    );
+
+    int maskSignals = 0;
+    QSize emittedSize;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::mask_frame_ready,
+        [&maskSignals, &emittedSize](const QImage& image)
+        {
+            ++maskSignals;
+            emittedSize = image.size();
+        }
+    );
+
+    MaskConfig config = redConfig();
+
+    player.on_mask_settings_changed(config);
+
+    EXPECT_EQ(maskSignals, 1);
+    EXPECT_EQ(emittedSize, QSize(64, 48));
+}
+
+TEST(AdditionalCoverageTest,
+     VideoPlayerCoordinatesReadyEmitsUpdatedVideoImage)
+{
+    QTemporaryDir dir;
+
+    ASSERT_TRUE(dir.isValid());
+
+    const QString path =
+        dir.filePath("coordinates.avi");
+
+    ASSERT_TRUE(createTestVideo(path));
+
+    VideoPlayer player(MaskConfig{});
+
+    player.on_video_path_changed(
+        path.toStdString()
+    );
+
+    QImage emittedImage;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::video_frame_ready,
+        [&emittedImage](const QImage& image)
+        {
+            emittedImage = image.copy();
+        }
+    );
+
+    player.on_coordinates_ready({
+        {
+            "A",
+            {
+                QPointF(10, 10),
+                QPointF(20, 20),
+                QPointF(30, 10)
+            }
+        }
+    });
+
+    ASSERT_FALSE(emittedImage.isNull());
+
+    EXPECT_EQ(
+        emittedImage.size(),
+        QSize(64, 48)
+    );
+}
+
+// ==================================================
 // Table: CSV save/load and clear behavior
 // ==================================================
 
-TEST(AdditionalCoverageTest, TableSaveCsvReportsSuccessAndWritesActiveDataset)
+TEST(AdditionalCoverageTest,
+     TableSaveCsvReportsSuccessAndWritesActiveDataset)
 {
     QTemporaryDir dir;
+
     ASSERT_TRUE(dir.isValid());
 
     Table table;
@@ -1036,6 +1397,7 @@ TEST(AdditionalCoverageTest, TableSaveCsvReportsSuccessAndWritesActiveDataset)
     table.on_total_frames_changed(2);
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_coordinate(
@@ -1074,7 +1436,8 @@ TEST(AdditionalCoverageTest, TableSaveCsvReportsSuccessAndWritesActiveDataset)
     );
 }
 
-TEST(AdditionalCoverageTest, TableClearCsvResetsCoordinatesAndEmitsSignals)
+TEST(AdditionalCoverageTest,
+     TableClearCsvResetsCoordinatesAndEmitsSignals)
 {
     Table table;
 
@@ -1082,6 +1445,7 @@ TEST(AdditionalCoverageTest, TableClearCsvResetsCoordinatesAndEmitsSignals)
     table.on_total_frames_changed(2);
 
     Dataset* dataset = table.get_dataset("clip.mp4");
+
     ASSERT_NE(dataset, nullptr);
 
     dataset->add_coordinate(
@@ -1117,7 +1481,10 @@ TEST(AdditionalCoverageTest, TableClearCsvResetsCoordinatesAndEmitsSignals)
 
     EXPECT_TRUE(
         std::isnan(
-            dataset->get_coordinate_from_sample("clip", 0).x
+            dataset->get_coordinate_from_sample(
+                "clip",
+                0
+            ).x
         )
     );
 
@@ -1125,215 +1492,117 @@ TEST(AdditionalCoverageTest, TableClearCsvResetsCoordinatesAndEmitsSignals)
 }
 
 // ==================================================
-// Tracker/Table: dataset request and progress aggregation
+// DatasetIO: Unicode round-trip
 // ==================================================
 
-TEST(AdditionalCoverageTest, TrackerProgressAveragesLatestValuePerVideo)
-{
-    Tracker tracker;
-
-    std::vector<int> emitted;
-
-    QObject::connect(
-        &tracker,
-        &Tracker::tracker_progress_changed,
-        [&emitted](int progress)
-        {
-            emitted.push_back(progress);
-        }
-    );
-
-    tracker.on_progress_changed("first.mp4", 0.2f);
-    tracker.on_progress_changed("second.mp4", 0.8f);
-    tracker.on_progress_changed("first.mp4", 0.6f);
-
-    ASSERT_EQ(emitted.size(), 3u);
-
-    EXPECT_EQ(emitted[0], 20);
-    EXPECT_EQ(emitted[1], 50);
-    EXPECT_EQ(emitted[2], 70);
-}
-
-TEST(AdditionalCoverageTest, TrackerFolderChangeClearsProgressState)
-{
-    Tracker tracker;
-
-    std::vector<int> emitted;
-
-    QObject::connect(
-        &tracker,
-        &Tracker::tracker_progress_changed,
-        [&emitted](int value)
-        {
-            emitted.push_back(value);
-        }
-    );
-
-    tracker.on_progress_changed("old.mp4", 1.0f);
-    tracker.on_video_folder_changed("new-folder");
-    tracker.on_progress_changed("new.mp4", 0.0f);
-
-    ASSERT_GE(emitted.size(), 3u);
-
-    EXPECT_EQ(emitted[emitted.size() - 2], 0);
-    EXPECT_EQ(emitted.back(), 0);
-}
-
-// ==================================================
-// VideoPlayer: reload, boundaries, mask updates, coordinates
-// ==================================================
-
-TEST(AdditionalCoverageTest, VideoPlayerSuccessfulReloadResetsFrameAndClampsTail)
+TEST(AdditionalCoverageTest,
+     DatasetIOUnicodeRoundTripPreservesIDsTimesAndCoordinates)
 {
     QTemporaryDir dir;
+
     ASSERT_TRUE(dir.isValid());
 
-    const QString longVideo = dir.filePath("long.avi");
-    const QString shortVideo = dir.filePath("short.avi");
+    Dataset original("測試-video");
 
-    ASSERT_TRUE(createTestVideo(longVideo, 5));
-    ASSERT_TRUE(createTestVideo(shortVideo, 2));
+    original.add_time(0, 0.0);
+    original.add_time(1, 0.5);
 
-    VideoPlayer player(MaskConfig{});
-
-    player.on_video_path_changed(longVideo.toStdString());
-    player.on_tail_changed(5);
-    player.on_seek_frame(3);
-
-    ASSERT_EQ(player.get_current_frame(), 3);
-
-    player.on_video_path_changed(shortVideo.toStdString());
-
-    EXPECT_EQ(player.get_current_frame(), 0);
-    EXPECT_EQ(player.get_tail_length(), 2);
-}
-
-TEST(AdditionalCoverageTest, VideoPlayerLoadedVideoIgnoresOutOfRangeSeek)
-{
-    QTemporaryDir dir;
-    ASSERT_TRUE(dir.isValid());
-
-    const QString path = dir.filePath("seek_bounds.avi");
-
-    ASSERT_TRUE(createTestVideo(path, 4));
-
-    VideoPlayer player(MaskConfig{});
-
-    player.on_video_path_changed(path.toStdString());
-    player.on_seek_frame(2);
-
-    ASSERT_EQ(player.get_current_frame(), 2);
-
-    player.on_seek_frame(-1);
-
-    EXPECT_EQ(player.get_current_frame(), 2);
-
-    player.on_seek_frame(4);
-
-    EXPECT_EQ(player.get_current_frame(), 2);
-}
-
-TEST(AdditionalCoverageTest, VideoPlayerMaskSettingsReprocessLoadedFrame)
-{
-    QTemporaryDir dir;
-    ASSERT_TRUE(dir.isValid());
-
-    const QString path = dir.filePath("mask_update.avi");
-
-    ASSERT_TRUE(createTestVideo(path));
-
-    VideoPlayer player(MaskConfig{});
-
-    player.on_video_path_changed(path.toStdString());
-
-    int maskSignals = 0;
-    QSize emittedSize;
-
-    QObject::connect(
-        &player,
-        &VideoPlayer::mask_frame_ready,
-        [&maskSignals, &emittedSize](const QImage& image)
-        {
-            ++maskSignals;
-            emittedSize = image.size();
-        }
-    );
-
-    MaskConfig config;
-
-    config.hue_min_ = 0;
-    config.hue_max_ = 10;
-    config.saturation_min_ = 100;
-    config.saturation_max_ = 255;
-    config.value_min_ = 100;
-    config.value_max_ = 255;
-
-    player.on_mask_settings_changed(config);
-
-    EXPECT_EQ(maskSignals, 1);
-    EXPECT_EQ(emittedSize, QSize(64, 48));
-}
-
-TEST(AdditionalCoverageTest, VideoPlayerCoordinatesReadyEmitsUpdatedVideoImage)
-{
-    QTemporaryDir dir;
-    ASSERT_TRUE(dir.isValid());
-
-    const QString path = dir.filePath("coordinates.avi");
-
-    ASSERT_TRUE(createTestVideo(path));
-
-    VideoPlayer player(MaskConfig{});
-
-    player.on_video_path_changed(path.toStdString());
-
-    QImage before;
-    QImage after;
-
-    QObject::connect(
-        &player,
-        &VideoPlayer::video_frame_ready,
-        [&before](const QImage& image)
-        {
-            before = image.copy();
-        }
-    );
-
-    player.on_seek_frame(0);
-    before = QImage();
-
-    QObject::connect(
-        &player,
-        &VideoPlayer::video_frame_ready,
-        [&after](const QImage& image)
-        {
-            after = image.copy();
-        }
-    );
-
-    player.on_coordinates_ready({
-        {
-            "A",
-            {
-                QPointF(10, 10),
-                QPointF(20, 20),
-                QPointF(30, 10)
-            }
-        }
+    original.set_sample_ids({
+        "オブジェクト-A",
+        "объект-B"
     });
 
-    ASSERT_FALSE(after.isNull());
+    original.add_coordinate(
+        "オブジェクト-A",
+        0,
+        cv::Point2f(10, 20)
+    );
 
-    EXPECT_EQ(after.size(), QSize(64, 48));
+    original.add_coordinate(
+        "オブジェクト-A",
+        1,
+        cv::Point2f(30, 40)
+    );
+
+    original.add_coordinate(
+        "объект-B",
+        1,
+        cv::Point2f(-15.5f, 42.25f)
+    );
+
+    const std::string path =
+        dir.filePath("unicode.csv").toStdString();
+
+    DatasetIO io;
+
+    ASSERT_TRUE(
+        io.export_csv(original, path)
+    );
+
+    Dataset imported = io.import_csv(path);
+
+    imported.set_id("測試-video");
+
+    EXPECT_EQ(
+        imported.get_id(),
+        "測試-video"
+    );
+
+    ASSERT_EQ(imported.get_times().size(), 2u);
+
+    EXPECT_DOUBLE_EQ(imported.get_time(0), 0.0);
+    EXPECT_DOUBLE_EQ(imported.get_time(1), 0.5);
+
+    ASSERT_TRUE(
+        imported.sample_id_exist("オブジェクト-A")
+    );
+
+    ASSERT_TRUE(
+        imported.sample_id_exist("объект-B")
+    );
+
+    EXPECT_FLOAT_EQ(
+        imported.get_coordinate_from_sample(
+            "オブジェクト-A",
+            1
+        ).x,
+        30.0f
+    );
+
+    EXPECT_FLOAT_EQ(
+        imported.get_coordinate_from_sample(
+            "オブジェクト-A",
+            1
+        ).y,
+        40.0f
+    );
+
+    EXPECT_FLOAT_EQ(
+        imported.get_coordinate_from_sample(
+            "объект-B",
+            1
+        ).x,
+        -15.5f
+    );
+
+    EXPECT_FLOAT_EQ(
+        imported.get_coordinate_from_sample(
+            "объект-B",
+            1
+        ).y,
+        42.25f
+    );
 }
 
 // ==================================================
-// DatasetIO: malformed later row must not leak partial data
+// DatasetIO: malformed CSV handling
 // ==================================================
 
-TEST(AdditionalCoverageTest, DatasetIORejectsWholeFileWhenLaterRowIsMalformed)
+TEST(AdditionalCoverageTest,
+     DatasetIORejectsWholeFileWhenLaterRowIsMalformed)
 {
     QTemporaryDir dir;
+
     ASSERT_TRUE(dir.isValid());
 
     const std::string path =
@@ -1358,3 +1627,53 @@ TEST(AdditionalCoverageTest, DatasetIORejectsWholeFileWhenLaterRowIsMalformed)
     EXPECT_TRUE(imported.get_samples().empty());
     EXPECT_TRUE(imported.get_times().empty());
 }
+
+// ==================================================
+// DatasetIO: empty and invalid files
+// ==================================================
+
+TEST(AdditionalCoverageTest,
+     DatasetIOEmptyFileReturnsEmptyDataset)
+{
+    QTemporaryDir dir;
+
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path =
+        dir.filePath("empty.csv").toStdString();
+
+    {
+        std::ofstream file(path);
+
+        ASSERT_TRUE(file.is_open());
+    }
+
+    DatasetIO io;
+
+    Dataset imported = io.import_csv(path);
+
+    EXPECT_TRUE(imported.get_samples().empty());
+    EXPECT_TRUE(imported.get_times().empty());
+}
+
+TEST(AdditionalCoverageTest,
+     DatasetIOMissingFileReturnsEmptyDataset)
+{
+    QTemporaryDir dir;
+
+    ASSERT_TRUE(dir.isValid());
+
+    const std::string path =
+        dir.filePath("missing.csv").toStdString();
+
+    DatasetIO io;
+
+    Dataset imported = io.import_csv(path);
+
+    EXPECT_TRUE(imported.get_samples().empty());
+    EXPECT_TRUE(imported.get_times().empty());
+}
+
+// ==================================================
+// End of AdditionalCoverageTest
+// ==================================================
