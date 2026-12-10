@@ -1,6 +1,10 @@
 
 #include <gtest/gtest.h>
 
+#include <QFile>
+#include <QIODevice>
+#include <QEventLoop>
+#include <QTimer>
 #include <QFont>
 #include <QImage>
 #include <QPointF>
@@ -606,13 +610,28 @@ TEST(AdditionalCoverageTest,
 
     table.on_video_path_changed("clip.mp4");
 
-    Dataset* dataset = table.get_dataset("clip.mp4");
+    Dataset* dataset =
+        table.get_dataset("clip.mp4");
 
     ASSERT_NE(dataset, nullptr);
 
-    while (!dataset->get_samples().empty())
+    const std::size_t initialCount =
+        dataset->get_samples().size();
+
+    ASSERT_GT(initialCount, 0u);
+
+    // Remove samples until only one remains.
+    while (dataset->get_samples().size() > 1)
     {
+        const std::size_t previousCount =
+            dataset->get_samples().size();
+
         table.on_sample_removed_changed(0);
+
+        ASSERT_LT(
+            dataset->get_samples().size(),
+            previousCount
+        );
     }
 
     ASSERT_EQ(dataset->get_samples().size(), 1u);
@@ -1006,7 +1025,7 @@ TEST(AdditionalCoverageTest,
 {
     SimpleTracker tracker(redConfig());
 
-    Dataset dataset = makeDataset({"A"});
+    Dataset dataset = makeDataset(std::vector<std::string>{"A"});
 
     cv::Mat frame = redFrame({
         cv::Rect(20, 20, 20, 20)
@@ -1028,7 +1047,7 @@ TEST(AdditionalCoverageTest,
 {
     SimpleTracker tracker(redConfig());
 
-    Dataset dataset = makeDataset({"A"});
+    Dataset dataset = makeDataset(std::vector<std::string>{"A"});
 
     EXPECT_NO_THROW(
         tracker.track(cv::Mat(), 0, dataset)
@@ -1055,7 +1074,7 @@ TEST(AdditionalCoverageTest,
 {
     SimpleTracker tracker(redConfig());
 
-    Dataset dataset = makeDataset({"A", "B"});
+    Dataset dataset = makeDataset(std::vector<std::string>{"A", "B"});
 
     tracker.track(
         redFrame({
@@ -1086,7 +1105,7 @@ TEST(AdditionalCoverageTest,
 {
     SimpleTracker tracker(redConfig());
 
-    Dataset dataset = makeDataset({"A"});
+    Dataset dataset = makeDataset(std::vector<std::string>{"A"});
 
     auto result = tracker.track(
         redFrame(
@@ -1673,6 +1692,429 @@ TEST(AdditionalCoverageTest,
     EXPECT_TRUE(imported.get_samples().empty());
     EXPECT_TRUE(imported.get_times().empty());
 }
+
+
+// ==================================================
+// Table: CSV load and model reset behavior
+// ==================================================
+
+TEST(AdditionalCoverageTest,
+     TableLoadsCsvIntoActiveDatasetAndKeepsVideoId)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+
+    const QString csvPath =
+        directory.filePath("loaded.csv");
+
+    {
+        QFile file(csvPath);
+
+        ASSERT_TRUE(
+            file.open(QIODevice::WriteOnly | QIODevice::Text)
+        );
+
+        file.write(
+            "frame,time,A_x,A_y\n"
+            "0,0.0,12,34\n"
+            "1,0.1,56,78\n"
+        );
+    }
+
+    Table table;
+
+    table.on_video_path_changed("clip.mp4");
+
+    int resetCount = 0;
+
+    QObject::connect(
+        &table,
+        &QAbstractItemModel::modelReset,
+        [&resetCount]()
+        {
+            ++resetCount;
+        }
+    );
+
+    table.on_load_csv_button_changed(
+        csvPath.toStdString()
+    );
+
+    Dataset* dataset =
+        table.get_dataset("clip.mp4");
+
+    ASSERT_NE(dataset, nullptr);
+
+    EXPECT_EQ(dataset->get_id(), "clip.mp4");
+    EXPECT_EQ(table.rowCount(), 2);
+
+    ASSERT_TRUE(dataset->sample_id_exist("A"));
+
+    EXPECT_EQ(
+        dataset->get_coordinate_from_sample("A", 0),
+        cv::Point2f(12, 34)
+    );
+
+    EXPECT_EQ(
+        dataset->get_coordinate_from_sample("A", 1),
+        cv::Point2f(56, 78)
+    );
+
+    EXPECT_EQ(resetCount, 1);
+}
+
+TEST(AdditionalCoverageTest,
+     TableLoadCsvWithoutActiveDatasetDoesNothing)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+
+    const QString csvPath =
+        directory.filePath("unused.csv");
+
+    {
+        QFile file(csvPath);
+
+        ASSERT_TRUE(
+            file.open(QIODevice::WriteOnly | QIODevice::Text)
+        );
+
+        file.write(
+            "frame,time,A_x,A_y\n"
+            "0,0.0,12,34\n"
+        );
+    }
+
+    Table table;
+
+    EXPECT_NO_THROW(
+        table.on_load_csv_button_changed(
+            csvPath.toStdString()
+        )
+    );
+
+    EXPECT_TRUE(table.get_datasets().empty());
+}
+
+TEST(AdditionalCoverageTest,
+     TableMarksRequestedFramesManualWithoutChangingCoordinates)
+{
+    Table table;
+
+    table.on_video_path_changed("clip.mp4");
+    table.on_total_frames_changed(3);
+
+    Dataset* dataset =
+        table.get_dataset("clip.mp4");
+
+    ASSERT_NE(dataset, nullptr);
+
+    dataset->add_sample("A");
+
+    dataset->add_coordinate(
+        "A",
+        1,
+        cv::Point2f(11, 22)
+    );
+
+    table.on_make_coordinates_manually({
+        {"A", {0, 1, -1, 100}},
+        {"unknown", {0, 1}}
+    });
+
+    const Sample* sample =
+        dataset->get_sample("A");
+
+    ASSERT_NE(sample, nullptr);
+
+    EXPECT_TRUE(sample->get_manually_set(0));
+    EXPECT_TRUE(sample->get_manually_set(1));
+    EXPECT_FALSE(sample->get_manually_set(2));
+
+    EXPECT_EQ(
+        sample->get_coordinate(1),
+        cv::Point2f(11, 22)
+    );
+}
+
+TEST(AdditionalCoverageTest,
+     TableCanRequestOneOrAllDatasetsForTracker)
+{
+    Table table;
+
+    table.on_video_path_changed("one.mp4");
+    table.on_video_path_changed("two.mp4");
+
+    std::vector<std::string> receivedIds;
+
+    QObject::connect(
+        &table,
+        &Table::table_datasets_to_tracker_changed,
+        [&receivedIds](
+            const std::vector<Dataset>& datasets)
+        {
+            receivedIds.clear();
+
+            for (const Dataset& dataset : datasets)
+            {
+                receivedIds.push_back(dataset.get_id());
+            }
+        }
+    );
+
+    table.on_tracker_request_dataset_changed("two.mp4");
+
+    ASSERT_EQ(receivedIds.size(), 1u);
+    EXPECT_EQ(receivedIds[0], "two.mp4");
+
+    table.on_tracker_request_datasets_changed();
+
+    ASSERT_EQ(receivedIds.size(), 2u);
+
+    EXPECT_NE(
+        std::find(
+            receivedIds.begin(),
+            receivedIds.end(),
+            "one.mp4"
+        ),
+        receivedIds.end()
+    );
+
+    EXPECT_NE(
+        std::find(
+            receivedIds.begin(),
+            receivedIds.end(),
+            "two.mp4"
+        ),
+        receivedIds.end()
+    );
+}
+
+// ==================================================
+// VideoPlayer: load CSV and coordinate rendering
+// ==================================================
+
+TEST(AdditionalCoverageTest,
+     VideoPlayerLoadCsvRequestsCurrentFrameAndTail)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+
+    const QString videoPath =
+        directory.filePath("player.avi");
+
+    ASSERT_TRUE(createTestVideo(videoPath));
+
+    VideoPlayer player(MaskConfig{});
+
+    player.on_video_path_changed(
+        videoPath.toStdString()
+    );
+
+    player.on_seek_frame(2);
+    player.on_tail_changed(4);
+
+    int requestedFrame = -1;
+    int requestedTail = -1;
+    int requestCount = 0;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::coordinates_requested,
+        [&requestedFrame,
+         &requestedTail,
+         &requestCount](
+            int frame,
+            int tail)
+        {
+            requestedFrame = frame;
+            requestedTail = tail;
+            ++requestCount;
+        }
+    );
+
+    player.on_load_csv_button_changed();
+
+    EXPECT_EQ(requestCount, 1);
+    EXPECT_EQ(requestedFrame, 2);
+    EXPECT_EQ(requestedTail, 4);
+}
+
+TEST(AdditionalCoverageTest,
+     VideoPlayerCoordinateDrawingChangesFramePixels)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+
+    const QString videoPath =
+        directory.filePath("draw_coordinates.avi");
+
+    ASSERT_TRUE(createTestVideo(videoPath));
+
+    VideoPlayer player(MaskConfig{});
+
+    player.on_video_path_changed(
+        videoPath.toStdString()
+    );
+
+    QImage baseline;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::video_frame_ready,
+        [&baseline](const QImage& image)
+        {
+            baseline = image.copy();
+        }
+    );
+
+    player.on_seek_frame(0);
+
+    ASSERT_FALSE(baseline.isNull());
+
+    QImage drawn;
+
+    QObject::connect(
+        &player,
+        &VideoPlayer::video_frame_ready,
+        [&drawn](const QImage& image)
+        {
+            drawn = image.copy();
+        }
+    );
+
+    player.on_coordinates_ready({
+        {
+            "A",
+            {
+                QPointF(10, 10),
+                QPointF(20, 20),
+                QPointF(30, 10)
+            }
+        }
+    });
+
+    ASSERT_FALSE(drawn.isNull());
+    ASSERT_EQ(drawn.size(), baseline.size());
+
+    int changedPixels = 0;
+
+    for (int y = 0; y < drawn.height(); ++y)
+    {
+        for (int x = 0; x < drawn.width(); ++x)
+        {
+            if (
+                drawn.pixelColor(x, y) !=
+                baseline.pixelColor(x, y)
+            )
+            {
+                ++changedPixels;
+            }
+        }
+    }
+
+    EXPECT_GT(changedPixels, 0);
+}
+
+// ==================================================
+// Tracker + Table integration
+// ==================================================
+
+TEST(AdditionalCoverageTest,
+     TrackerWorkerCoordinatesReachTableDataset)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+
+    const QString videoPath =
+        directory.filePath("tracked.avi");
+
+    ASSERT_TRUE(createTestVideo(videoPath, 3));
+
+    Table table;
+
+    const std::string videoId =
+        videoPath.toStdString();
+
+    table.on_video_path_changed(videoId);
+    table.on_total_frames_changed(3);
+
+    Dataset* tableDataset =
+        table.get_dataset(videoId);
+
+    ASSERT_NE(tableDataset, nullptr);
+
+    ASSERT_FALSE(
+        tableDataset->get_sample_ids().empty()
+    );
+
+    const std::string sampleId =
+        tableDataset->get_sample_ids().front();
+
+    Tracker tracker;
+
+    QObject::connect(
+        &tracker,
+        &Tracker::tracker_request_dataset_changed,
+        &table,
+        &Table::on_tracker_request_dataset_changed
+    );
+
+    QObject::connect(
+        &table,
+        &Table::table_datasets_to_tracker_changed,
+        &tracker,
+        &Tracker::on_table_datasets_to_tracker_changed
+    );
+
+    QObject::connect(
+        &tracker,
+        &Tracker::coordinate_ready,
+        &table,
+        &Table::on_coordinate_ready
+    );
+
+    QEventLoop loop;
+
+    bool receivedCoordinate = false;
+
+    QObject::connect(
+        &tracker,
+        &Tracker::coordinate_ready,
+        [&loop, &receivedCoordinate](
+            const std::string&,
+            int,
+            const std::map<std::string, cv::Point2f>&)
+        {
+            receivedCoordinate = true;
+            loop.quit();
+        }
+    );
+
+    QTimer::singleShot(
+        5000,
+        &loop,
+        &QEventLoop::quit
+    );
+
+    tracker.on_start_stop_tracker_button_clicked(
+        videoId
+    );
+
+    loop.exec();
+
+    EXPECT_TRUE(receivedCoordinate);
+
+    EXPECT_FALSE(
+        pointIsNan(
+            tableDataset->get_coordinate_from_sample(
+                sampleId,
+                0
+            )
+        )
+    );
+}
+
 
 // ==================================================
 // End of AdditionalCoverageTest
