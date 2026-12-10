@@ -16,6 +16,7 @@ add_executable(quappo_tests
     test_gui.cpp
     test_gui_main.cpp
     test_gui_mask.cpp
+    test_additional_coverage.cpp
 
     # Q_OBJECT headers for AUTOMOC
     ../include/quappo/video_player.hpp
