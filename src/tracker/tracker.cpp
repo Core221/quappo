@@ -126,7 +126,8 @@ void Tracker::on_progress_changed(const std::string& id, float progress)
     {
         return;
     }
-
+    progress = std::clamp(progress, 0.0f, 1.0f);
+    
     // Insert or update the progress of this video.
     tracker_progress_[id] = progress;
     

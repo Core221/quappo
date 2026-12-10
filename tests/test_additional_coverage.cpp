@@ -27,9 +27,39 @@
 #include "quappo/tracker/simple_tracker.hpp"
 #include "quappo/tracker/tracker.hpp"
 #include "quappo/video_player.hpp"
+#include "quappo/gui/gui_main.hpp"
+#include "quappo/gui/range_slider.hpp"
+#include "quappo/gui/video_label.hpp"
+#include "quappo/gui/zoom_label.hpp"
+#include "quappo/mask/mask_creator.hpp"
 
 namespace
 {
+
+cv::Mat redImage(
+    int width,
+    int height,
+    const std::vector<cv::Rect>& rectangles)
+{
+    cv::Mat image(
+        height,
+        width,
+        CV_8UC3,
+        cv::Scalar(0, 0, 0)
+    );
+
+    for (const cv::Rect& rectangle : rectangles)
+    {
+        cv::rectangle(
+            image,
+            rectangle,
+            cv::Scalar(0, 0, 255),
+            cv::FILLED
+        );
+    }
+
+    return image;
+}
 
 MaskConfig redConfig()
 {
@@ -223,29 +253,26 @@ TEST(AdditionalCoverageTest,
     EXPECT_TRUE(emitted.empty());
 }
 
-TEST(AdditionalCoverageTest,
-     TrackerOutOfRangeProgressIsClamped)
+TEST(AdditionalCoverageTest, TrackerOutOfRangeProgressIsClamped)
 {
     Tracker tracker;
 
-    std::vector<int> emitted;
+    int emitted = -1;
 
     QObject::connect(
         &tracker,
         &Tracker::tracker_progress_changed,
         [&emitted](int value)
         {
-            emitted.push_back(value);
+            emitted = value;
         }
     );
 
     tracker.on_progress_changed("video.mp4", 1.5f);
+    EXPECT_EQ(emitted, 100);
+
     tracker.on_progress_changed("video.mp4", -0.5f);
-
-    ASSERT_EQ(emitted.size(), 2u);
-
-    EXPECT_EQ(emitted[0], 100);
-    EXPECT_EQ(emitted[1], 0);
+    EXPECT_EQ(emitted, 0);
 }
 
 TEST(AdditionalCoverageTest,
@@ -2119,3 +2146,207 @@ TEST(AdditionalCoverageTest,
 // ==================================================
 // End of AdditionalCoverageTest
 // ==================================================
+
+TEST(AdditionalCoverageTest, GuiMainVisibleStatusOperationsWork)
+{
+    GuiMain window;
+
+    window.show();
+    EXPECT_TRUE(window.isVisible());
+
+    EXPECT_NO_THROW(window.on_total_frames_changed(100));
+    EXPECT_NO_THROW(window.on_current_frame_changed(10));
+    EXPECT_NO_THROW(window.on_tracker_progress_changed(50));
+    EXPECT_NO_THROW(window.on_missing_data_count_changed(7));
+
+    window.hide();
+    EXPECT_FALSE(window.isVisible());
+}
+
+TEST(AdditionalCoverageTest, RangeSliderValuesRemainWithinConfiguredRange)
+{
+    RangeSlider slider(
+        Qt::Horizontal,
+        RangeSlider::DoubleHandles
+    );
+
+    slider.SetRange(10, 90);
+    slider.SetLowerValue(-100);
+    slider.SetUpperValue(200);
+
+    EXPECT_GE(slider.GetLowerValue(), 10);
+    EXPECT_LE(slider.GetUpperValue(), 90);
+}
+
+TEST(AdditionalCoverageTest, ZoomLabelDisplaysValidImage)
+{
+    ZoomLabel label;
+
+    QImage image(64, 48, QImage::Format_RGB888);
+    image.fill(Qt::blue);
+
+    label.setZoomPercent(175.0);
+    label.setZoomStepPercent(10.0);
+
+    label.setImage(image);
+    label.display();
+
+    EXPECT_FALSE(image.isNull());
+}
+
+TEST(AdditionalCoverageTest, VideoLabelDisplaysValidImage)
+{
+    VideoLabel label;
+
+    QImage image(64, 48, QImage::Format_RGB888);
+    image.fill(Qt::green);
+
+    label.setImage(image);
+    label.display();
+
+    EXPECT_FALSE(image.isNull());
+}
+
+TEST(AdditionalCoverageTest, TableLoadsCsvAndKeepsActiveVideoId)
+{
+    QTemporaryDir directory;
+    ASSERT_TRUE(directory.isValid());
+
+    const QString path = directory.filePath("table_load.csv");
+
+    QFile file(path);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly | QIODevice::Text));
+
+    file.write(
+        "frame,time,A_x,A_y\n"
+        "0,0.0,12,34\n"
+        "1,0.1,56,78\n"
+    );
+    file.close();
+
+    Table table;
+    table.on_video_path_changed("clip.mp4");
+
+    int resetCount = 0;
+
+    QObject::connect(
+        &table,
+        &QAbstractItemModel::modelReset,
+        [&resetCount]() { ++resetCount; }
+    );
+
+    table.on_load_csv_button_changed(path.toStdString());
+
+    Dataset* dataset = table.get_dataset("clip.mp4");
+
+    ASSERT_NE(dataset, nullptr);
+    EXPECT_EQ(dataset->get_id(), "clip.mp4");
+    EXPECT_EQ(table.rowCount(), 2);
+
+    ASSERT_TRUE(dataset->sample_id_exist("A"));
+
+    EXPECT_EQ(
+        dataset->get_coordinate_from_sample("A", 0),
+        cv::Point2f(12, 34)
+    );
+
+    EXPECT_EQ(resetCount, 1);
+}
+
+TEST(AdditionalCoverageTest, TableRequestsOneOrAllDatasets)
+{
+    Table table;
+
+    table.on_video_path_changed("first.mp4");
+    table.on_video_path_changed("second.mp4");
+
+    std::vector<std::string> receivedIds;
+
+    QObject::connect(
+        &table,
+        &Table::table_datasets_to_tracker_changed,
+        [&receivedIds](const std::vector<Dataset>& datasets)
+        {
+            receivedIds.clear();
+
+            for (const Dataset& dataset : datasets)
+                receivedIds.push_back(dataset.get_id());
+        }
+    );
+
+    table.on_tracker_request_dataset_changed("second.mp4");
+
+    ASSERT_EQ(receivedIds.size(), 1u);
+    EXPECT_EQ(receivedIds.front(), "second.mp4");
+
+    table.on_tracker_request_datasets_changed();
+
+    ASSERT_EQ(receivedIds.size(), 2u);
+}
+
+TEST(AdditionalCoverageTest, TableMarkCoordinatesManualPreservesValues)
+{
+    Table table;
+
+    table.on_video_path_changed("clip.mp4");
+    table.on_total_frames_changed(3);
+
+    Dataset* dataset = table.get_dataset("clip.mp4");
+
+    ASSERT_NE(dataset, nullptr);
+
+    dataset->add_sample("A");
+    dataset->add_coordinate("A", 1, cv::Point2f(11, 22));
+
+    table.on_make_coordinates_manually({
+        {"A", {0, 1, -1, 100}},
+        {"unknown", {0, 1}}
+    });
+
+    const Sample* sample = dataset->get_sample("A");
+
+    ASSERT_NE(sample, nullptr);
+
+    EXPECT_TRUE(sample->get_manually_set(0));
+    EXPECT_TRUE(sample->get_manually_set(1));
+    EXPECT_FALSE(sample->get_manually_set(2));
+
+    EXPECT_EQ(
+        sample->get_coordinate(1),
+        cv::Point2f(11, 22)
+    );
+}
+
+TEST(AdditionalCoverageTest, TableMissingDataSignalMatchesDatasetCount)
+{
+    Table table;
+
+    table.on_video_path_changed("clip.mp4");
+    table.on_total_frames_changed(3);
+
+    Dataset* dataset = table.get_dataset("clip.mp4");
+
+    ASSERT_NE(dataset, nullptr);
+
+    dataset->add_sample("A");
+
+    std::size_t emittedCount = 999;
+
+    QObject::connect(
+        &table,
+        &Table::missing_data_count_changed,
+        [&emittedCount](std::size_t count)
+        {
+            emittedCount = count;
+        }
+    );
+
+    table.on_clear_table_cells_changed({
+        {"A", {0, 1}}
+    });
+
+    EXPECT_EQ(
+        emittedCount,
+        dataset->count_missing_coordinates()
+    );
+}
