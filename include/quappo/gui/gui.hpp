@@ -44,7 +44,7 @@ signals:
     void play_pause_button_clicked();
     void playback_speed_changed(double value);
     void mask_settings_button_clicked();
-    void skip_to_missing_frame_button_clicked();
+    void skip_to_missing_frame_button_clicked(int current_frame);
     void start_stop_tracker_button_clicked(const std::string& text);
     void tracker_changed(int index);
     void tail_changed(int value);
@@ -95,7 +95,7 @@ signals:
     void save_csv_status_changed(bool value);
     void skip_to_missing_frame(const std::string& sample_id, int frame);
     void mask_settings_requested();
-    void tracker_state_changed(bool value);
+    void tracker_state_changed(const std::string& id, bool value);
     void video_player_state_changed(bool state);
 
     void sample_added_changed(int index, bool place_right);

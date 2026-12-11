@@ -14,6 +14,7 @@
 #include <QTextEdit>
 
 #include <opencv2/core.hpp>
+#include "quappo/gui/current_frame_delegate.hpp"
 #include "quappo/gui/editable_header.hpp"
 #include "ui_gui_main.h"
 
@@ -54,7 +55,7 @@ signals:
     void playback_speed_changed(double value);
 
     void mask_settings_button_clicked();
-    void skip_to_missing_frame_button_clicked();
+    void skip_to_missing_frame_button_clicked(int current_frame);
 
     void start_stop_tracker_button_clicked(const std::string& text);
     void tracker_changed(int index);
@@ -85,6 +86,7 @@ private:
     QElapsedTimer slider_clock_;
     int fps_frame_count_;
     std::string theme_;
+    CurrentFrameDelegate* current_frame_delegate_;
 
     void init_zoom_labels();
 
@@ -160,7 +162,7 @@ public slots:
     void on_tracker_progress_changed(int value);
     void on_save_csv_status_changed(bool value);
     void on_skip_to_missing_frame(const std::string& sample_id, int frame);
-    void on_tracker_state_changed(bool value);
+    void on_tracker_state_changed(const std::string& id, bool value);
     void on_tail_changed(int value);
     void on_video_player_state_changed(bool state);
     void on_missing_data_count_changed(std::size_t count);

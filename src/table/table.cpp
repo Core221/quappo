@@ -151,20 +151,27 @@ void Table::on_video_path_changed(const std::string& text)
     endResetModel();
 }
 
-void Table::on_skip_to_missing_frame_button_clicked()
+void Table::on_skip_to_missing_frame_button_clicked(int current_frame)
 {
     if (active_dataset_ == nullptr){
         return;
     }
-    for (int frame = 0; frame < static_cast<int>(active_dataset_->get_times().size()); frame++)
+
+    const int frame_count = static_cast<int>(active_dataset_->get_times().size());
+    if (frame_count == 0){
+        return;
+    }
+
+    current_frame = std::clamp(current_frame, 0, frame_count - 1);
+    for (int i = 0; i < frame_count; i++)
     {
-        const std::map<std::string, cv::Point2f> coordinates = active_dataset_->get_coordinate(frame);
-        for(const std::pair<const std::string, cv::Point2f>& pair: coordinates)
+        const int frame = (current_frame + i) % frame_count;
+        const auto coordinates = active_dataset_->get_coordinate(frame);
+        for (const auto& [sample_id, point] : coordinates)
         {
-            const cv::Point2f& point = pair.second;
             if (std::isnan(point.x) || std::isnan(point.y))
             {
-                emit skip_to_missing_frame(pair.first, frame);
+                emit skip_to_missing_frame(sample_id, frame);
                 return;
             }
         }

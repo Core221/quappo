@@ -42,6 +42,7 @@ set(PROJECT_SOURCES
     src/gui/splash_screen.cpp
     src/gui/clickable_slider.cpp
     src/gui/video_label.cpp
+    src/gui/current_frame_delegate.cpp
 
     src/tracker/tracker.cpp
     src/tracker/tracker_worker.cpp
@@ -69,6 +70,7 @@ set(PROJECT_HEADER
     include/quappo/gui/splash_screen.hpp
     include/quappo/gui/clickable_slider.hpp
     include/quappo/gui/video_label.hpp
+    include/quappo/gui/current_frame_delegate.hpp
 
     include/quappo/tracker/tracker.hpp
     include/quappo/tracker/tracker_worker.hpp

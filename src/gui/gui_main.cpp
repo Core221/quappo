@@ -6,7 +6,8 @@
 GuiMain::GuiMain(QWidget* parent): 
     QMainWindow(parent),
     ui(new Ui::GuiMain),
-    fps_frame_count_(0)
+    fps_frame_count_(0),
+    current_frame_delegate_(nullptr)
 {
     ui->setupUi(this);
     init_zoom_labels();
@@ -43,6 +44,9 @@ void GuiMain::init_table_view(QAbstractItemModel* model)
 {
     ui->table_view->setModel(model);
     ui->table_view->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    current_frame_delegate_ = new CurrentFrameDelegate(this);
+    ui->table_view->setItemDelegate(current_frame_delegate_);
+
     connect(ui->table_view, &QTableView::clicked, this, &GuiMain::on_table_view_clicked);
 }
 
@@ -250,7 +254,9 @@ void GuiMain::on_save_csv_button_clicked()
 
 void GuiMain::on_skip_to_missing_frame_button_clicked()
 {
-    emit skip_to_missing_frame_button_clicked();
+    const QString frame_text = ui->frame_label->text().section('/', 0, 0);
+    const int current_frame = frame_text.section(':', 1, 1).trimmed().toInt();
+    emit skip_to_missing_frame_button_clicked(current_frame);
     ui->skip_to_missing_frame_button->clearFocus();
 }
 
@@ -346,6 +352,11 @@ void GuiMain::on_current_frame_changed(int value)
         }
     }
     
+    if (current_frame_delegate_)
+    {
+        current_frame_delegate_->set_current_frame(value);
+        ui->table_view->viewport()->update();
+    }
 
     //Update GUI View
     QString text = ui->frame_label->text();
@@ -716,8 +727,14 @@ void GuiMain::clear_cells()
     }
 }
 
-void GuiMain::on_tracker_state_changed(bool value)
+void GuiMain::on_tracker_state_changed(const std::string& id, bool value)
 {
+    const int index = ui->video_combo_box->currentIndex();
+
+    if (index < 0 || id != ui->video_combo_box->itemData(index).toString().toStdString()){
+        return;
+    }   
+
     if (value)
     {
         ui->start_stop_tracker_button->setText("Pause Tracking");

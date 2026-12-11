@@ -98,7 +98,7 @@ signals:
     void mask_settings_changed(const MaskConfig& config);
     void mask_settings_requested();
     void sample_id_table_changed(const std::string& video_id, const std::vector<std::string>& sample_id);
-    void tracker_state_changed(bool value);
+    void tracker_state_changed(const std::string& id, bool value);
     
     void tracker_request_datasets_changed();
     void tracker_request_dataset_changed(const std::string& id);

@@ -43,7 +43,7 @@ public:
 public slots:
     void on_video_folder_changed(const std::string& text);
     void on_video_path_changed(const std::string& text);
-    void on_skip_to_missing_frame_button_clicked();
+    void on_skip_to_missing_frame_button_clicked(int current_frame);
     void on_video_display_label_right_clicked(const std::string& sample_id, const int current_frame, const cv::Point2f& point);
     void on_coordinates_requested(int current_frame, int tail_length);
     void on_coordinate_ready(const std::string& video_id, int frame, const std::map<std::string, cv::Point2f>& coordinates);

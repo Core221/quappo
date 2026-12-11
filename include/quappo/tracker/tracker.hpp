@@ -22,7 +22,7 @@ public:
 signals:
     void coordinate_ready(const std::string& video_id, int frame, const std::map<std::string, cv::Point2f>& coordinates);
     void tracker_progress_changed(int value);
-    void tracker_state_changed(bool value);
+    void tracker_state_changed(const std::string& id, bool value);
     void tracker_request_datasets_changed();
     void tracker_request_dataset_changed(const std::string& id);
 

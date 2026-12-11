@@ -82,7 +82,7 @@ void Tracker::on_video_folder_changed(const std::string& text)
     tracker_progress_.clear();
 
     emit tracker_progress_changed(0);
-    emit tracker_state_changed(false);
+    emit tracker_state_changed(text, false);
 }
 
 void Tracker::on_video_path_changed(const std::string& id)
@@ -90,10 +90,10 @@ void Tracker::on_video_path_changed(const std::string& id)
     TrackerWorker* worker = get_tracker_worker(id);
     if(worker != nullptr){
         on_progress_changed(id ,worker->get_progress());
-        emit tracker_state_changed(worker->is_running());
+        emit tracker_state_changed(id, worker->is_running());
     }else{
         on_progress_changed(id ,0);
-        emit tracker_state_changed(false);
+        emit tracker_state_changed(id, false);
     }
 }
 
@@ -127,7 +127,13 @@ void Tracker::on_progress_changed(const std::string& id, float progress)
         return;
     }
     progress = std::clamp(progress, 0.0f, 1.0f);
-    
+
+    TrackerWorker* worker = get_tracker_worker(id);
+    if(worker != nullptr && progress == 1.0f){
+        worker->stop();
+        worker->set_current_frame(0);
+        emit tracker_state_changed(id, false);
+    }
     // Insert or update the progress of this video.
     tracker_progress_[id] = progress;
     
@@ -176,7 +182,7 @@ void Tracker::start_tracker_worker(const std::string& id)
         }
         worker->start();
     }
-    tracker_state_changed(worker->is_running());
+    emit tracker_state_changed(id, worker->is_running());
 }
 
 void Tracker::stop_tracker_worker(const std::string& id)
@@ -184,7 +190,7 @@ void Tracker::stop_tracker_worker(const std::string& id)
     TrackerWorker* worker = get_tracker_worker(id);
     if(worker->is_running()){
         worker->stop();
-        tracker_state_changed(worker->is_running());
+        emit tracker_state_changed(id, worker->is_running());
     }
 }
 
@@ -193,7 +199,7 @@ void Tracker::stop_tracker_workers()
     for (const std::unique_ptr<TrackerWorker>& worker: tracker_workers_) {
         if(worker->is_running()){
             worker->stop();
-            tracker_state_changed(worker->is_running());
+            emit tracker_state_changed(worker->get_video_path(), worker->is_running());
         }
     }
 }
