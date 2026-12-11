@@ -37,7 +37,7 @@ public:
     void init_video_path();
     void init_tail_length();
     void init_all_videos_checkbox();
-    void init_theme();
+    void set_current_frame_color(const QColor& color);
 
 protected:
     void closeEvent(QCloseEvent *event) override;

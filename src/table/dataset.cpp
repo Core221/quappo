@@ -204,6 +204,47 @@ void Dataset::add_coordinate(const std::map<std::string, std::vector<cv::Point2f
     }
 }
 
+void Dataset::remove_coordinate(const std::string& id, int frame)
+{
+    for (Sample& sample : samples_)
+    {
+        if (sample.get_id() == id)
+        {
+            sample.remove_coordinate(frame);
+            return;
+        }
+    }
+}
+
+void Dataset::remove_coordinates(const std::string& id, const std::vector<int>& frames)
+{
+    for (Sample& sample : samples_)
+    {
+        if (sample.get_id() == id)
+        {
+            sample.remove_coordinates(frames);
+            return;
+        }
+    }
+}
+
+void Dataset::remove_coordinate(int frame)
+{
+    for (Sample& sample : samples_)
+    {
+        sample.remove_coordinate(frame);
+    }
+}
+
+void Dataset::remove_coordinates(const std::vector<int>& frames)
+{
+    for (Sample& sample : samples_)
+    {
+        sample.remove_coordinates(frames);
+    }
+}
+
+
 Sample* Dataset::get_sample(const std::string& id)
 {
     for (Sample& sample : samples_)

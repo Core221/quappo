@@ -25,8 +25,8 @@ void Sample::add_coordinate(int frame, const cv::Point2f& coordinate, bool manua
     if (frame < 0) {
         throw std::out_of_range("Frame index cannot be negative");
     }
-
-    if (frame >= static_cast<int>(coordinates_.size())) {
+    
+    if (frame >= static_cast<int>(coordinates_.size())) {   //resize if necessary
         set_size(static_cast<std::size_t>(frame + 1));
     }
 
@@ -44,13 +44,16 @@ void Sample::add_coordinate(int frame, const cv::Point2f& coordinate, bool manua
         missing_coordinates_++;
     }
 
+    if(manually_set_[frame]){
+        return;
+    }
     coordinates_[frame] = coordinate;
     manually_set_[frame] = manually_set;
 }
 
 void Sample::add_coordinate(int frame, const cv::Point2f& coordinate)
 {
-    add_coordinate(frame, coordinate, false);
+    add_coordinate(frame, coordinate, false);   
 }
 
 
@@ -93,6 +96,43 @@ void Sample::add_coordinates(const std::vector<int>& frames, const std::vector<c
         add_coordinate(frames[i], coordinates[i], manually_set[i]);
     }
 }
+
+void Sample::remove_coordinate(int frame)
+{
+    if (frame < 0 || static_cast<std::size_t>(frame) >= coordinates_.size())
+    {
+        throw std::out_of_range("Frame index out of range");
+    }
+
+    const bool was_missing = std::isnan(coordinates_[frame].x) || std::isnan(coordinates_[frame].y);
+
+    if (!was_missing)
+    {
+        missing_coordinates_++;
+    }
+
+    coordinates_[frame] = cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN());
+
+    manually_set_[frame] = false;
+}
+
+
+void Sample::remove_coordinates(const std::vector<int>& frames)
+{
+    for (int frame : frames)
+    {
+        if (frame < 0 || static_cast<std::size_t>(frame) >= coordinates_.size())
+        {
+            throw std::out_of_range("Frame index out of range");
+        }
+    }
+
+    for (int frame : frames)
+    {
+        remove_coordinate(frame);
+    }
+}
+
 
 std::vector<cv::Point2f> Sample::get_coordinates() const
 {

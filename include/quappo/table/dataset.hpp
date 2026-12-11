@@ -46,6 +46,12 @@ public:
     void add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames);
     void add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames, const std::vector<bool>& manually_set);
 
+    void remove_coordinate(const std::string& id, int frame);
+    void remove_coordinates(const std::string& id, const std::vector<int>& frames);
+
+    void remove_coordinate(int frame);
+    void remove_coordinates(const std::vector<int>& frames);
+
     Sample* get_sample(const std::string& id);
     const std::vector<Sample>& get_samples() const;
     std::vector<Sample>& get_samples();

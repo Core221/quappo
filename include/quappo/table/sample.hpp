@@ -17,6 +17,9 @@ public:
     void add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates);
     void add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set);
 
+    void remove_coordinate(int frame);
+    void remove_coordinates(const std::vector<int>& frames);
+
     std::vector<cv::Point2f> get_coordinates() const;
     const cv::Point2f& get_coordinate(int frame) const;
     std::vector<cv::Point2f> get_coordinates(const std::vector<int>& frames) const;

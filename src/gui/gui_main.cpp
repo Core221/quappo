@@ -36,9 +36,6 @@ void GuiMain::closeEvent(QCloseEvent *event)
     event->accept();
 }
 
-void GuiMain::init_theme(){
-    emit window_appearance_style_changed(theme_);
-}
 
 void GuiMain::init_table_view(QAbstractItemModel* model)
 {
@@ -46,8 +43,17 @@ void GuiMain::init_table_view(QAbstractItemModel* model)
     ui->table_view->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     current_frame_delegate_ = new CurrentFrameDelegate(this);
     ui->table_view->setItemDelegate(current_frame_delegate_);
-
+    emit window_appearance_style_changed(theme_);
     connect(ui->table_view, &QTableView::clicked, this, &GuiMain::on_table_view_clicked);
+}
+
+void GuiMain::set_current_frame_color(const QColor& color)
+{
+    if (!current_frame_delegate_){
+        return;
+    }
+    current_frame_delegate_->set_current_frame_color(color);
+    ui->table_view->viewport()->update();
 }
 
 void GuiMain::init_editable_header(){
@@ -216,36 +222,68 @@ void GuiMain::on_clear_csv_button_clicked()
 
 void GuiMain::on_load_csv_button_clicked()
 {
-    QString default_path = "";
-    if(ui->video_folder_edit->text() != ""){
+    QSettings settings("Quappo", "quappo");
+
+    QString last_save_path = settings.value("csv/last_save_path", "").toString();
+    QString default_path = last_save_path;
+
+    if (default_path.isEmpty())
+    {
         default_path = ui->video_folder_edit->text();
     }
-    QString file_name = QFileDialog::getOpenFileName(this, "Load CSV",default_path,"CSV-Dateien (*.csv)");
+
+    QString file_name = QFileDialog::getOpenFileName(this, "Load CSV", default_path, "CSV-Dateien (*.csv)");
     if (!file_name.isEmpty())
     {
+        QFileInfo file_info(file_name);
+        settings.setValue("csv/last_save_path", file_info.absolutePath());
         emit load_csv_button_changed(file_name.toStdString());
     }
+
     ui->load_csv_button->clearFocus();
 }
 
 void GuiMain::on_save_csv_button_clicked()
 {
+    QSettings settings("Quappo", "quappo");
+    QString last_save_path = settings.value("csv/last_save_path", "").toString();
+
+    QString default_filename;
     int index = ui->video_combo_box->currentIndex();
-    QString default_path;
     if (index >= 0)
     {
         QString video_path = ui->video_combo_box->itemData(index).toString();
         QFileInfo video_info(video_path);
-        default_path = video_info.absolutePath() + "/" + video_info.completeBaseName() + ".csv";
+        default_filename = video_info.completeBaseName() + ".csv";
+    }
+    else{
+        default_filename = "export.csv";
+    }
+
+    QString default_path;
+    if (!last_save_path.isEmpty())
+    {
+        default_path = last_save_path + "/" + default_filename;
+    }
+    else if (index >= 0){
+        QString video_path = ui->video_combo_box->itemData(index).toString();
+        QFileInfo video_info(video_path);
+        default_path = video_info.absolutePath() + "/" + default_filename;
+    }
+    else{
+        default_path = default_filename;
     }
 
     QString file_name = QFileDialog::getSaveFileName(this, "Save CSV", default_path, "CSV-Dateien (*.csv)");
+
     if (!file_name.isEmpty())
     {
         QFile file(file_name);
         if (file.open(QIODevice::WriteOnly | QIODevice::Text))
         {
             file.close();
+            QFileInfo saved_file_info(file_name);
+            settings.setValue("csv/last_save_path", saved_file_info.absolutePath());
             emit save_csv_button_changed(file_name.toStdString());
         }
     }

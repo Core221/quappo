@@ -12,8 +12,6 @@ Gui::Gui(QObject* parent):
 
     connect_to_gui_mask();
     connect_to_gui_main();
-
-    guiMain_->init_theme();
 }
 
 void Gui::show(){
@@ -83,6 +81,7 @@ void Gui::on_window_appearance_style_changed(const std::string& style)
         return;
     }
     qApp->setStyleSheet(stylesheet);
+    guiMain_->set_current_frame_color(QColor(colors.value("SELECTION_BG")));
 }
 
 

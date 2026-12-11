@@ -350,15 +350,14 @@ void Table::on_clear_csv_button_changed()
     if (active_dataset_ == nullptr){
         return;
     }
-    
+
     beginResetModel();
-    std::vector<Sample>& samples = active_dataset_->get_samples();
-    for (Sample& sample : samples)
-    {
-        for (int frame = 0; frame < static_cast<int>(sample.size()); frame++){
-            sample.add_coordinate(frame, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()), false);
-        }
-    }
+
+    const int frame_count = static_cast<int>(active_dataset_->get_times().size());
+    std::vector<int> frames(frame_count);
+    std::iota(frames.begin(), frames.end(), 0);
+    active_dataset_->remove_coordinates(frames);
+
     endResetModel();
     emit dataset_cleared_changed(active_dataset_->get_id());
     emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
@@ -421,23 +420,19 @@ void Table::on_fps_changed(const double fps)
 
 void Table::on_clear_table_cells_changed(const std::map<std::string, std::vector<int>>& frames)
 {
-    if (active_dataset_ == nullptr)
+    if (active_dataset_ == nullptr){
         return;
-
-    for(const std::pair<const std::string, std::vector<int>>& pair: frames)
-    {
-        Sample* sample = active_dataset_->get_sample(pair.first);
-        if (sample == nullptr){
-            continue;
-        }
-        for(const int frame : pair.second)
-        {
-            if (frame >= 0 && frame < static_cast<int>(sample->size())){
-                sample->add_coordinate(frame, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()), false);
-            }
-        }
     }
-    emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1));
+
+    for (const auto& pair : frames)
+    {
+        active_dataset_->remove_coordinates(pair.first, pair.second);
+    }
+
+    if (rowCount() > 0 && columnCount() > 2)
+    {
+        emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1), {Qt::DisplayRole, Qt::FontRole});
+    }
     emit missing_data_count_changed(active_dataset_->count_missing_coordinates());
 }
 
