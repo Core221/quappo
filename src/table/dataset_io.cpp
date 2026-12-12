@@ -26,8 +26,7 @@ bool DatasetIO::export_csv(const Dataset &dataset, const std::string &file_path)
     file << "frame,time";
 
     for (const Sample &sample : dataset.samples()) {
-        file << "," << sample.id() << "_x"
-             << "," << sample.id() << "_y";
+        file << "," << sample.id() << "_x" << "," << sample.id() << "_y";
     }
 
     file << '\n';
@@ -59,6 +58,7 @@ bool DatasetIO::export_csv(const Dataset &dataset, const std::string &file_path)
 // ============================================================
 
 Dataset DatasetIO::import_csv(const std::string &file_path) {
+
     std::ifstream file(file_path);
 
     if (!file.is_open()) {
@@ -104,8 +104,7 @@ Dataset DatasetIO::import_csv(const std::string &file_path) {
         const char x_suffix = x_column.back();
         const char y_suffix = y_column.back();
 
-        if (x_column[x_column.size() - 2] != '_' || y_column[y_column.size() - 2] != '_' ||
-            (x_suffix != 'x' && x_suffix != 'X') || (y_suffix != 'y' && y_suffix != 'Y')) {
+        if (x_column[x_column.size() - 2] != '_' || y_column[y_column.size() - 2] != '_' || (x_suffix != 'x' && x_suffix != 'X') || (y_suffix != 'y' && y_suffix != 'Y')) {
             return Dataset();
         }
 
@@ -188,7 +187,7 @@ Dataset DatasetIO::import_csv(const std::string &file_path) {
                 if (!row[x_index].empty()) {
                     x = std::stof(row[x_index], &parsed);
 
-                    if (parsed != row[x_index].size() || !std::isfinite(x)) {
+                    if (parsed != row[x_index].size() || std::isinf(x)) {
                         return Dataset();
                     }
                 }
@@ -196,7 +195,7 @@ Dataset DatasetIO::import_csv(const std::string &file_path) {
                 if (!row[y_index].empty()) {
                     y = std::stof(row[y_index], &parsed);
 
-                    if (parsed != row[y_index].size() || !std::isfinite(y)) {
+                    if (parsed != row[y_index].size() || std::isinf(y)) {
                         return Dataset();
                     }
                 }
@@ -205,7 +204,7 @@ Dataset DatasetIO::import_csv(const std::string &file_path) {
             }
 
             // A coordinate must have both components.
-            if (row[x_index].empty() || row[y_index].empty()) {
+            if (std::isnan(x) || std::isnan(y)) {
                 x = std::numeric_limits<float>::quiet_NaN();
                 y = std::numeric_limits<float>::quiet_NaN();
             }

@@ -121,6 +121,7 @@ target_link_libraries(quappo PRIVATE
 
 # MSVC: benötigte Laufzeit-DLLs von importierten Targets kopieren.
 # Das erfasst u.a. DLLs, die CMake über die Targets kennt.
+
 if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
     add_custom_command(TARGET quappo POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy
@@ -132,9 +133,15 @@ if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
     target_sources(quappo PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon.rc"
     )
-    set_target_properties(quappo PROPERTIES
-        WIN32_EXECUTABLE TRUE
-    )
+    if(QUAPPO_CONSOLE)
+        set_target_properties(quappo PROPERTIES
+            WIN32_EXECUTABLE FALSE
+        )
+    else()
+        set_target_properties(quappo PROPERTIES
+            WIN32_EXECUTABLE TRUE
+        )
+    endif()
 endif()
 
 
@@ -145,6 +152,11 @@ endif()
 
 option(QUAPPO_DEPLOY
     "Deploy Quappo runtime dependencies"
+    OFF
+)
+
+option(QUAPPO_CONSOLE 
+    "Enable console window on Windows" 
     OFF
 )
 
