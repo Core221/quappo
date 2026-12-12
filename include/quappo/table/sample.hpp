@@ -57,12 +57,9 @@ class Sample {
     void remove_coordinate(int frame);
 
     // Multiple coordinate modification
-    void set_coordinates(const std::vector<int> &frames,
-                         const std::vector<cv::Point2f> &coordinates);
+    void set_coordinates(const std::vector<int> &frames, const std::vector<cv::Point2f> &coordinates);
 
-    void set_coordinates(const std::vector<int> &frames,
-                         const std::vector<cv::Point2f> &coordinates,
-                         const std::vector<bool> &write_protected);
+    void set_coordinates(const std::vector<int> &frames, const std::vector<cv::Point2f> &coordinates, const std::vector<bool> &write_protected);
 
     void remove_coordinates(const std::vector<int> &frames);
     void clear_coordinates();

@@ -18,7 +18,6 @@
 #include <QSettings>
 #include <QStandardPaths>
 
-
 #include "quappo/table/dataset.hpp"
 #include "quappo/table/dataset_io.hpp"
 
@@ -32,8 +31,7 @@ class Table : public QAbstractTableModel {
     int rowCount(const QModelIndex &parent = {}) const override;
     int columnCount(const QModelIndex &parent = {}) const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
-    QVariant headerData(int section, Qt::Orientation orientation,
-                        int role = Qt::DisplayRole) const override;
+    QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
 
     Dataset *get_dataset(std::size_t index);
     Dataset *get_dataset(const std::string &id);
@@ -44,11 +42,9 @@ class Table : public QAbstractTableModel {
     void on_video_folder_changed(const std::string &text);
     void on_video_path_changed(const std::string &text);
     void on_skip_to_missing_frame_button_clicked(int current_frame);
-    void on_video_display_label_right_clicked(const std::string &sample_id, const int current_frame,
-                                              const cv::Point2f &point);
+    void on_video_display_label_right_clicked(const std::string &sample_id, const int current_frame, const cv::Point2f &point);
     void on_coordinates_requested(int current_frame, int tail_length);
-    void on_coordinate_ready(const std::string &video_id, int frame,
-                             const std::map<std::string, cv::Point2f> &coordinates);
+    void on_coordinate_ready(const std::string &video_id, int frame, const std::map<std::string, cv::Point2f> &coordinates);
     void on_sample_id_changed(int index, const std::string &id);
     void on_sample_added_changed(int index, bool place_right);
     void on_sample_removed_changed(int index);
@@ -67,8 +63,7 @@ class Table : public QAbstractTableModel {
     void seek_frame(int value);
     void save_csv_status_changed(bool value);
     void skip_to_missing_frame(const std::string &sample_id, int frame);
-    void sample_id_table_changed(const std::string &video_id,
-                                 const std::vector<std::string> &sample_id);
+    void sample_id_table_changed(const std::string &video_id, const std::vector<std::string> &sample_id);
     void table_datasets_to_tracker_changed(const std::vector<Dataset> &datasets);
     void dataset_cleared_changed(const std::string &id);
     void missing_data_count_changed(std::size_t count);

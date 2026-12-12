@@ -76,33 +76,24 @@ class Dataset {
     // ========================================================
 
     std::map<std::string, cv::Point2f> coordinate(int frame) const;
-    std::map<std::string, std::vector<cv::Point2f>>
-    coordinates(const std::vector<int> &frames) const;
+    std::map<std::string, std::vector<cv::Point2f>> coordinates(const std::vector<int> &frames) const;
 
     std::vector<cv::Point2f> coordinate_points(const std::vector<int> &frames) const;
     cv::Point2f coordinate(const std::string &sample_id, int frame) const;
-    std::vector<cv::Point2f> coordinates(const std::string &sample_id,
-                                         const std::vector<int> &frames) const;
+    std::vector<cv::Point2f> coordinates(const std::string &sample_id, const std::vector<int> &frames) const;
 
     // ========================================================
     // Coordinate modification
     // ========================================================
 
-    bool set_coordinate(const std::string &sample_id, int frame, const cv::Point2f &coordinate,
-                        bool write_protected = false);
-    void set_coordinates(const std::string &sample_id, const std::vector<int> &frames,
-                         const std::vector<cv::Point2f> &coordinates);
-    void set_coordinates(const std::string &sample_id, const std::vector<int> &frames,
-                         const std::vector<cv::Point2f> &coordinates,
-                         const std::vector<bool> &write_protected);
+    bool set_coordinate(const std::string &sample_id, int frame, const cv::Point2f &coordinate, bool write_protected = false);
+    void set_coordinates(const std::string &sample_id, const std::vector<int> &frames, const std::vector<cv::Point2f> &coordinates);
+    void set_coordinates(const std::string &sample_id, const std::vector<int> &frames, const std::vector<cv::Point2f> &coordinates, const std::vector<bool> &write_protected);
 
     // Set coordinates for multiple samples
-    void set_coordinate(const std::map<std::string, cv::Point2f> &coordinates, int frame,
-                        bool write_protected = false);
-    void set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates,
-                         const std::vector<int> &frames);
-    void set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates,
-                         const std::vector<int> &frames, const std::vector<bool> &write_protected);
+    void set_coordinate(const std::map<std::string, cv::Point2f> &coordinates, int frame, bool write_protected = false);
+    void set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates, const std::vector<int> &frames);
+    void set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates, const std::vector<int> &frames, const std::vector<bool> &write_protected);
 
     // ========================================================
     // Coordinate removal
@@ -128,7 +119,8 @@ class Dataset {
     void set_times(const std::vector<double> &times);
 
   private:
+    std::string id_;
+    std::string video_path_;
     std::vector<Sample> samples_;
     std::vector<double> times_;
-    std::string id_;
 };

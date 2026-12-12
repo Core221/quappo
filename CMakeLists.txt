@@ -32,6 +32,7 @@ set(PROJECT_SOURCES
     src/table/table.cpp
     src/table/sample.cpp
     src/table/dataset_io.cpp
+    src/table/dataset_manager.cpp
 
     src/gui/gui.cpp
     src/gui/gui_main.cpp
@@ -60,6 +61,7 @@ set(PROJECT_HEADER
     include/quappo/table/table.hpp
     include/quappo/table/sample.hpp
     include/quappo/table/dataset_io.hpp
+    include/quappo/table/dataset_manager.hpp
 
     include/quappo/gui/gui.hpp
     include/quappo/gui/gui_main.hpp

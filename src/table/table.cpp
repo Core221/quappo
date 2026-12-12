@@ -1,8 +1,6 @@
 #include "quappo/table/table.hpp"
 
-Table::Table(QObject *parent)
-    : QAbstractTableModel(parent), active_dataset_(nullptr), dataset_io_(new DatasetIO()),
-      auto_id_(true) {}
+Table::Table(QObject *parent) : QAbstractTableModel(parent), active_dataset_(nullptr), dataset_io_(new DatasetIO()), auto_id_(true) {}
 
 // Abstract table view
 int Table::rowCount(const QModelIndex &parent) const {
@@ -106,8 +104,7 @@ void Table::on_video_folder_changed(const std::string &text) {
 
     QDir dir(QString::fromStdString(text));
 
-    const QFileInfoList video_files =
-        dir.entryInfoList(QStringList() << "*.mp4", QDir::Files | QDir::Readable, QDir::Name);
+    const QFileInfoList video_files = dir.entryInfoList(QStringList() << "*.mp4", QDir::Files | QDir::Readable, QDir::Name);
 
     for (const QFileInfo &file_info : video_files) {
         create_dataset(file_info.absoluteFilePath().toStdString());
@@ -150,8 +147,7 @@ void Table::on_skip_to_missing_frame_button_clicked(int current_frame) {
     }
 }
 
-void Table::on_video_display_label_right_clicked(const std::string &sample_id, int current_frame,
-                                                 const cv::Point2f &point) {
+void Table::on_video_display_label_right_clicked(const std::string &sample_id, int current_frame, const cv::Point2f &point) {
     if (active_dataset_ == nullptr) {
         return;
     }
@@ -186,8 +182,7 @@ void Table::on_coordinates_requested(int current_frame, int tail_length) {
     std::vector<int> frames(count);
     std::iota(frames.begin(), frames.end(), start);
 
-    const std::map<std::string, std::vector<cv::Point2f>> coordinates =
-        active_dataset_->coordinates(frames);
+    const std::map<std::string, std::vector<cv::Point2f>> coordinates = active_dataset_->coordinates(frames);
 
     std::map<std::string, std::vector<QPointF>> result;
 
@@ -205,8 +200,7 @@ void Table::on_coordinates_requested(int current_frame, int tail_length) {
     emit coordinates_ready(result);
 }
 
-void Table::on_coordinate_ready(const std::string &video_id, int frame,
-                                const std::map<std::string, cv::Point2f> &coordinates) {
+void Table::on_coordinate_ready(const std::string &video_id, int frame, const std::map<std::string, cv::Point2f> &coordinates) {
     Dataset *dataset = get_dataset(video_id);
 
     if (dataset == nullptr || frame < 0) {
@@ -220,16 +214,14 @@ void Table::on_coordinate_ready(const std::string &video_id, int frame,
     }
 
     if (dataset == active_dataset_ && !coordinates.empty()) {
-        emit dataChanged(index(frame, 2), index(frame, columnCount() - 1),
-                         {Qt::DisplayRole, Qt::FontRole});
+        emit dataChanged(index(frame, 2), index(frame, columnCount() - 1), {Qt::DisplayRole, Qt::FontRole});
 
         emit missing_data_count_changed(dataset->missing_count());
     }
 }
 
 void Table::on_sample_id_changed(int index, const std::string &id) {
-    if (active_dataset_ == nullptr || index < 0 ||
-        index >= static_cast<int>(active_dataset_->sample_count())) {
+    if (active_dataset_ == nullptr || index < 0 || index >= static_cast<int>(active_dataset_->sample_count())) {
         return;
     }
 
@@ -299,8 +291,7 @@ void Table::on_sample_added_changed(int index, bool place_right) {
 }
 
 void Table::on_sample_removed_changed(int index) {
-    if (active_dataset_ == nullptr || index < 0 ||
-        index >= static_cast<int>(active_dataset_->sample_count())) {
+    if (active_dataset_ == nullptr || index < 0 || index >= static_cast<int>(active_dataset_->sample_count())) {
         return;
     }
 
@@ -396,8 +387,7 @@ void Table::on_clear_table_cells_changed(const std::map<std::string, std::vector
     }
 
     if (rowCount() > 0 && columnCount() > 2) {
-        emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1),
-                         {Qt::DisplayRole, Qt::FontRole});
+        emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1), {Qt::DisplayRole, Qt::FontRole});
     }
 
     emit missing_data_count_changed(active_dataset_->missing_count());
@@ -437,8 +427,7 @@ void Table::on_make_coordinates_manually(const std::map<std::string, std::vector
     }
 
     if (rowCount() > 0 && columnCount() > 2) {
-        emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1),
-                         {Qt::DisplayRole, Qt::FontRole});
+        emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1), {Qt::DisplayRole, Qt::FontRole});
     }
 
     emit missing_data_count_changed(active_dataset_->missing_count());
