@@ -1,7 +1,6 @@
 #include "quappo/tracker/tracker.hpp"
 
-Tracker::Tracker(QObject *parent)
-    : QObject(parent), tracker_workers_(), tracker_type_(0), all_videos_selected_(false) {}
+Tracker::Tracker(QObject *parent) : QObject(parent), tracker_workers_(), tracker_type_(0), all_videos_selected_(false) {}
 
 // Start Stop Tracker
 
@@ -93,8 +92,7 @@ void Tracker::on_tracker_changed(int index) {
     tracker_type_ = index;
 }
 
-void Tracker::on_sample_id_table_changed(const std::string &video_id,
-                                         const std::vector<std::string> &sample_ids) {
+void Tracker::on_sample_id_table_changed(const std::string &video_id, const std::vector<std::string> &sample_ids) {
     TrackerWorker *worker = get_tracker_worker(video_id);
     if (worker != nullptr) {
         worker->get_dataset().set_sample_ids(sample_ids);
@@ -105,7 +103,6 @@ void Tracker::on_progress_changed(const std::string &id, float progress) {
     if (!std::isfinite(progress)) {
         return;
     }
-    progress = std::clamp(progress, 0.0f, 1.0f);
 
     TrackerWorker *worker = get_tracker_worker(id);
     if (worker != nullptr && progress == 1.0f) {
@@ -123,12 +120,24 @@ void Tracker::on_progress_changed(const std::string &id, float progress) {
     }
 
     float total_progress = 0.0f;
+    int active_trackers = 0;
 
-    for (const std::pair<const std::string, float> &progress : tracker_progress_) {
-        total_progress += progress.second;
+    for (const auto &[tracker_id, tracker_progress] : tracker_progress_) {
+        if (tracker_progress <= 0.0f) {
+            continue;
+        }
+
+        total_progress += tracker_progress;
+        ++active_trackers;
     }
 
-    const float average_progress = total_progress / static_cast<float>(tracker_progress_.size());
+    if (active_trackers == 0) {
+        emit tracker_progress_changed(0);
+        return;
+    }
+
+    const float average_progress = total_progress / static_cast<float>(active_trackers);
+
     emit tracker_progress_changed(static_cast<int>(std::round(average_progress * 100.0f)));
 }
 
@@ -150,8 +159,7 @@ void Tracker::on_start_tracking_at_frame_changed(const std::string &id, int inde
 void Tracker::start_tracker_worker(const std::string &id) {
     TrackerWorker *worker = get_tracker_worker(id);
     if (!worker->is_running()) {
-        if (SimpleTracker *simple_tracker =
-                dynamic_cast<SimpleTracker *>(worker->get_tracker().get())) {
+        if (SimpleTracker *simple_tracker = dynamic_cast<SimpleTracker *>(worker->get_tracker().get())) {
             simple_tracker->set_config(config_);
             simple_tracker->set_first_frame(true);
         }

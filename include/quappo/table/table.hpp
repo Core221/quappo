@@ -18,8 +18,7 @@
 #include <QSettings>
 #include <QStandardPaths>
 
-#include "quappo/table/dataset.hpp"
-#include "quappo/table/dataset_io.hpp"
+#include "quappo/table/dataset_manager.hpp"
 
 class Table : public QAbstractTableModel {
     Q_OBJECT
@@ -32,11 +31,6 @@ class Table : public QAbstractTableModel {
     int columnCount(const QModelIndex &parent = {}) const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
     QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
-
-    Dataset *get_dataset(std::size_t index);
-    Dataset *get_dataset(const std::string &id);
-    std::vector<Dataset> &get_datasets();
-    const std::vector<Dataset> &get_datasets() const;
 
   public slots:
     void on_video_folder_changed(const std::string &text);
@@ -69,11 +63,5 @@ class Table : public QAbstractTableModel {
     void missing_data_count_changed(std::size_t count);
 
   private:
-    std::vector<Dataset> datasets_;
-    Dataset *active_dataset_;
-    DatasetIO *dataset_io_;
-    bool auto_id_;
-
-    bool create_dataset(const std::string &id);
-    std::string get_next_default_sample_id() const;
+    DatasetManager *dataset_manager_;
 };

@@ -2,11 +2,9 @@
 
 SimpleTracker::SimpleTracker() : SimpleTracker(MaskConfig{}) {}
 
-SimpleTracker::SimpleTracker(const MaskConfig &config)
-    : BaseTracker(), mask_creator_(config), first_frame_(true) {}
+SimpleTracker::SimpleTracker(const MaskConfig &config) : BaseTracker(), mask_creator_(config), first_frame_(true) {}
 
-std::map<std::string, cv::Point2f>
-SimpleTracker::track(const cv::Mat &video_frame, size_t current_position, const Dataset &dataset) {
+std::map<std::string, cv::Point2f> SimpleTracker::track(const cv::Mat &video_frame, size_t current_position, const Dataset &dataset) {
     // Get tracking object count
     const std::vector<Sample> &samples = dataset.samples();
 
@@ -54,12 +52,9 @@ SimpleTracker::track(const cv::Mat &video_frame, size_t current_position, const 
     return result;
 }
 
-std::vector<cv::Point2f>
-SimpleTracker::get_initial_object_position(size_t N,
-                                           const std::vector<std::vector<cv::Point>> &contours) {
+std::vector<cv::Point2f> SimpleTracker::get_initial_object_position(size_t N, const std::vector<std::vector<cv::Point>> &contours) {
     // init coordinates with NaN as default
-    std::vector<cv::Point2f> coordinates(N, cv::Point2f(std::numeric_limits<float>::quiet_NaN(),
-                                                        std::numeric_limits<float>::quiet_NaN()));
+    std::vector<cv::Point2f> coordinates(N, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()));
 
     if (contours.empty()) {
         return coordinates;
@@ -68,39 +63,32 @@ SimpleTracker::get_initial_object_position(size_t N,
     // Get N biggest contours
     std::vector<std::vector<cv::Point>> sorted = contours;
 
-    std::sort(sorted.begin(), sorted.end(),
-              [](const auto &a, const auto &b) { return cv::contourArea(a) > cv::contourArea(b); });
+    std::sort(sorted.begin(), sorted.end(), [](const auto &a, const auto &b) { return cv::contourArea(a) > cv::contourArea(b); });
 
     if (sorted.size() > N) {
         sorted.resize(N);
     }
-    std::sort(sorted.begin(), sorted.end(), [](const auto &a, const auto &b) {
-        return cv::boundingRect(a).x < cv::boundingRect(b).x;
-    });
+    std::sort(sorted.begin(), sorted.end(), [](const auto &a, const auto &b) { return cv::boundingRect(a).x < cv::boundingRect(b).x; });
 
     // Assign contours from left to right to sample_ids
     for (size_t i = 0; i < sorted.size(); i++) {
         const cv::Moments m = cv::moments(sorted[i]);
         if (m.m00 != 0) {
-            coordinates[i] =
-                cv::Point2f(static_cast<float>(m.m10 / m.m00), static_cast<float>(m.m01 / m.m00));
+            coordinates[i] = cv::Point2f(static_cast<float>(m.m10 / m.m00), static_cast<float>(m.m01 / m.m00));
         }
     }
     return coordinates;
 }
 
-std::vector<cv::Point2f>
-SimpleTracker::closest_proximity(size_t N, const std::vector<std::vector<cv::Point>> &contours) {
+std::vector<cv::Point2f> SimpleTracker::closest_proximity(size_t N, const std::vector<std::vector<cv::Point>> &contours) {
     bool recovery_needed = false;
-    std::vector<cv::Point2f> coordinates(N, cv::Point2f(std::numeric_limits<float>::quiet_NaN(),
-                                                        std::numeric_limits<float>::quiet_NaN()));
+    std::vector<cv::Point2f> coordinates(N, cv::Point2f(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN()));
 
     if (contours.empty()) { // Case no contours found -> all NaN
         return coordinates;
     }
 
-    if (contours.size() <
-        N) { // Case less contours than objects -> map contour to closest object, rest = NaN
+    if (contours.size() < N) { // Case less contours than objects -> map contour to closest object, rest = NaN
         for (const std::vector<cv::Point> &contour : contours) {
             const cv::Moments m = cv::moments(contour);
             if (m.m00 == 0) {
@@ -110,12 +98,10 @@ SimpleTracker::closest_proximity(size_t N, const std::vector<std::vector<cv::Poi
             float smallest_distance = std::numeric_limits<float>::infinity();
             size_t index = last_positions_.size();
             for (size_t i = 0; i < last_positions_.size(); i++) {
-                if (!(std::isnan(coordinates[i].x) ||
-                      std::isnan(coordinates[i].y))) { // skip already assigned objects
+                if (!(std::isnan(coordinates[i].x) || std::isnan(coordinates[i].y))) { // skip already assigned objects
                     continue;
                 }
-                if ((std::isnan(last_positions_[i].x) ||
-                     std::isnan(last_positions_[i].y))) { // skip objects that were not found before
+                if ((std::isnan(last_positions_[i].x) || std::isnan(last_positions_[i].y))) { // skip objects that were not found before
                     continue;
                 }
 
@@ -140,19 +126,16 @@ SimpleTracker::closest_proximity(size_t N, const std::vector<std::vector<cv::Poi
     for (const auto &contour : contours) {
         const cv::Moments m = cv::moments(contour);
         if (m.m00 != 0) {
-            centers.emplace_back(static_cast<float>(m.m10 / m.m00),
-                                 static_cast<float>(m.m01 / m.m00));
+            centers.emplace_back(static_cast<float>(m.m10 / m.m00), static_cast<float>(m.m01 / m.m00));
         }
     }
 
     // Map object to its closest contour -> double mapping possible
     for (size_t i = 0; i < N; i++) {
         float smallest_distance = std::numeric_limits<float>::infinity();
-        cv::Point2f closest_position(std::numeric_limits<float>::quiet_NaN(),
-                                     std::numeric_limits<float>::quiet_NaN());
+        cv::Point2f closest_position(std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::quiet_NaN());
 
-        if (std::isnan(last_positions_[i].x) ||
-            std::isnan(last_positions_[i].y)) { // skip objects that were not found before
+        if (std::isnan(last_positions_[i].x) || std::isnan(last_positions_[i].y)) { // skip objects that were not found before
             recovery_needed = true;
             continue; // for the smart tracker check dict and look for last found position
         }

@@ -6,7 +6,6 @@
 #include <string>
 #include <vector>
 
-
 #include <QObject>
 #include <QThread>
 
@@ -15,7 +14,6 @@
 #include "quappo/tracker/base_tracker.hpp"
 #include "quappo/tracker/simple_tracker.hpp"
 #include "quappo/video_reader.hpp"
-
 
 class TrackerWorker : public QObject {
     Q_OBJECT
@@ -57,7 +55,6 @@ class TrackerWorker : public QObject {
     void run();
 
   signals:
-    void coordinate_ready(const std::string &video_id, int frame,
-                          const std::map<std::string, cv::Point2f> &coordinates);
+    void coordinate_ready(const std::string &video_id, int frame, const std::map<std::string, cv::Point2f> &coordinates);
     void progress_changed(const std::string &video_id, float progress);
 };

@@ -1,30 +1,37 @@
 #include "quappo/table/table.hpp"
 
-Table::Table(QObject *parent) : QAbstractTableModel(parent), active_dataset_(nullptr), dataset_io_(new DatasetIO()), auto_id_(true) {}
+Table::Table(QObject *parent) : QAbstractTableModel(parent), dataset_manager_(new DatasetManager) {
+
+    dataset_manager_->set_auto_id(true);
+}
 
 // Abstract table view
 int Table::rowCount(const QModelIndex &parent) const {
     Q_UNUSED(parent);
 
-    if (active_dataset_ == nullptr) {
+    const Dataset *dataset = dataset_manager_->get_active_dataset();
+
+    if (dataset == nullptr) {
         return 0;
     }
 
-    return static_cast<int>(active_dataset_->frame_count());
+    return static_cast<int>(dataset->frame_count());
 }
 
 int Table::columnCount(const QModelIndex &parent) const {
     Q_UNUSED(parent);
 
-    if (active_dataset_ == nullptr) {
+    const Dataset *dataset = dataset_manager_->get_active_dataset();
+
+    if (dataset == nullptr) {
         return 0;
     }
 
-    return 2 + static_cast<int>(active_dataset_->sample_count());
+    return static_cast<int>(dataset->sample_count()) + 2;
 }
 
 QVariant Table::data(const QModelIndex &index, int role) const {
-    if (!index.isValid() || active_dataset_ == nullptr) {
+    if (!index.isValid() || dataset_manager_->get_active_dataset() == nullptr) {
         return {};
     }
 
@@ -36,7 +43,7 @@ QVariant Table::data(const QModelIndex &index, int role) const {
     }
 
     if (column >= 2) {
-        const Sample &current = active_dataset_->sample(static_cast<std::size_t>(column - 2));
+        const Sample &current = dataset_manager_->get_active_dataset()->sample(static_cast<std::size_t>(column - 2));
 
         if (role == Qt::FontRole && current.is_write_protected(row)) {
             QFont font;
@@ -61,7 +68,7 @@ QVariant Table::data(const QModelIndex &index, int role) const {
         }
 
         if (column == 1) {
-            return active_dataset_->time(row);
+            return dataset_manager_->get_active_dataset()->time(row);
         }
     }
 
@@ -82,17 +89,17 @@ QVariant Table::headerData(int section, Qt::Orientation orientation, int role) c
             return "Time";
         }
 
-        if (active_dataset_ == nullptr) {
+        if (dataset_manager_->get_active_dataset() == nullptr) {
             return {};
         }
 
         const int sample_index = section - 2;
 
-        if (sample_index < 0 || sample_index >= static_cast<int>(active_dataset_->sample_count())) {
+        if (sample_index < 0 || sample_index >= static_cast<int>(dataset_manager_->get_active_dataset()->sample_count())) {
             return {};
         }
 
-        return QString::fromStdString(active_dataset_->sample(sample_index).id());
+        return QString::fromStdString(dataset_manager_->get_active_dataset()->sample(sample_index).id());
     }
 
     return section;
@@ -107,7 +114,7 @@ void Table::on_video_folder_changed(const std::string &text) {
     const QFileInfoList video_files = dir.entryInfoList(QStringList() << "*.mp4", QDir::Files | QDir::Readable, QDir::Name);
 
     for (const QFileInfo &file_info : video_files) {
-        create_dataset(file_info.absoluteFilePath().toStdString());
+        dataset_manager_->create_dataset(file_info.absoluteFilePath().toStdString());
     }
 
     endResetModel();
@@ -116,77 +123,47 @@ void Table::on_video_folder_changed(const std::string &text) {
 void Table::on_video_path_changed(const std::string &text) {
     beginResetModel();
 
-    if (create_dataset(text)) {
-        active_dataset_ = &datasets_.back();
-    } else {
-        active_dataset_ = get_dataset(text);
-    }
+    dataset_manager_->create_dataset(text);
+    dataset_manager_->set_active_dataset(text);
+
     endResetModel();
 }
 
 void Table::on_skip_to_missing_frame_button_clicked(int current_frame) {
-    if (active_dataset_ == nullptr) {
+    std::string sample_id;
+    int frame;
+
+    if (!dataset_manager_->find_next_missing_frame(current_frame, sample_id, frame)) {
         return;
     }
 
-    const int frame_count = static_cast<int>(active_dataset_->frame_count());
-    if (frame_count == 0) {
-        return;
-    }
-
-    current_frame = std::clamp(current_frame, 0, frame_count - 1);
-    for (int i = 0; i < frame_count; i++) {
-        const int frame = (current_frame + i) % frame_count;
-        const auto coordinates = active_dataset_->coordinate(frame);
-        for (const auto &[sample_id, point] : coordinates) {
-            if (std::isnan(point.x) || std::isnan(point.y)) {
-                emit skip_to_missing_frame(sample_id, frame);
-                return;
-            }
-        }
-    }
+    emit skip_to_missing_frame(sample_id, frame);
 }
 
 void Table::on_video_display_label_right_clicked(const std::string &sample_id, int current_frame, const cv::Point2f &point) {
-    if (active_dataset_ == nullptr) {
+    const int sample_index = dataset_manager_->get_sample_index(sample_id);
+
+    if (sample_index < 0) {
         return;
     }
 
-    const std::size_t sample_idx = active_dataset_->sample_index(sample_id);
-
-    if (sample_idx == std::numeric_limits<std::size_t>::max()) {
+    if (!dataset_manager_->set_coordinate(sample_id, current_frame, point)) {
         return;
     }
 
-    Sample &current = active_dataset_->sample(sample_idx);
-
-    if (!current.set_coordinate(current_frame, point, true)) {
-        return;
-    }
-
-    const QModelIndex cell = index(current_frame, static_cast<int>(sample_idx) + 2);
+    const QModelIndex cell = index(current_frame, sample_index + 2);
 
     emit dataChanged(cell, cell, {Qt::DisplayRole, Qt::FontRole});
 
-    emit missing_data_count_changed(active_dataset_->missing_count());
+    emit missing_data_count_changed(dataset_manager_->get_missing_count());
 }
 
 void Table::on_coordinates_requested(int current_frame, int tail_length) {
-    if (active_dataset_ == nullptr || current_frame < 0 || tail_length <= 0) {
-        return;
-    }
-
-    const int start = std::max(0, current_frame - tail_length);
-    const int count = current_frame - start + 1;
-
-    std::vector<int> frames(count);
-    std::iota(frames.begin(), frames.end(), start);
-
-    const std::map<std::string, std::vector<cv::Point2f>> coordinates = active_dataset_->coordinates(frames);
+    const auto coordinates = dataset_manager_->get_coordinates(current_frame, tail_length);
 
     std::map<std::string, std::vector<QPointF>> result;
 
-    for (const std::pair<const std::string, std::vector<cv::Point2f>> &entry : coordinates) {
+    for (const auto &entry : coordinates) {
         std::vector<QPointF> &converted_points = result[entry.first];
         converted_points.reserve(entry.second.size());
 
@@ -201,284 +178,169 @@ void Table::on_coordinates_requested(int current_frame, int tail_length) {
 }
 
 void Table::on_coordinate_ready(const std::string &video_id, int frame, const std::map<std::string, cv::Point2f> &coordinates) {
-    Dataset *dataset = get_dataset(video_id);
-
-    if (dataset == nullptr || frame < 0) {
+    if (!dataset_manager_->set_coordinates(video_id, frame, coordinates)) {
         return;
     }
 
-    for (const auto &pair : coordinates) {
-        if (dataset->contains_sample(pair.first)) {
-            dataset->set_coordinate(pair.first, frame, pair.second);
-        }
-    }
-
-    if (dataset == active_dataset_ && !coordinates.empty()) {
+    if (dataset_manager_->is_active_dataset(video_id) && !coordinates.empty()) {
         emit dataChanged(index(frame, 2), index(frame, columnCount() - 1), {Qt::DisplayRole, Qt::FontRole});
 
-        emit missing_data_count_changed(dataset->missing_count());
+        emit missing_data_count_changed(dataset_manager_->get_missing_count(video_id));
     }
 }
 
 void Table::on_sample_id_changed(int index, const std::string &id) {
-    if (active_dataset_ == nullptr || index < 0 || index >= static_cast<int>(active_dataset_->sample_count())) {
+    if (!dataset_manager_->change_sample_id(index, id)) {
         return;
     }
 
-    std::unordered_set<std::string> existing_ids;
-
-    for (const Sample &current : active_dataset_->samples()) {
-        if (current.id() != active_dataset_->sample(index).id()) {
-            existing_ids.insert(current.id());
-        }
-    }
-
-    std::string unique_id = id;
-
-    for (int counter = 1; existing_ids.count(unique_id); ++counter) {
-        unique_id = id + " (" + std::to_string(counter) + ")";
-    }
-
-    active_dataset_->sample(index).set_id(unique_id);
+    const Dataset *dataset = dataset_manager_->get_active_dataset();
 
     emit headerDataChanged(Qt::Horizontal, index + 2, index + 2);
 
-    emit sample_id_table_changed(active_dataset_->id(), active_dataset_->sample_ids());
-}
-
-std::string Table::get_next_default_sample_id() const {
-    if (active_dataset_ == nullptr) {
-        return "Default_Sample1";
-    }
-
-    const std::vector<std::string> ids = active_dataset_->sample_ids();
-
-    int counter = 1;
-
-    while (true) {
-        const std::string id = "Default_Sample" + std::to_string(counter);
-
-        if (std::find(ids.begin(), ids.end(), id) == ids.end()) {
-            return id;
-        }
-
-        ++counter;
-    }
+    emit sample_id_table_changed(dataset->id(), dataset->sample_ids());
 }
 
 void Table::on_sample_added_changed(int index, bool place_right) {
-    if (active_dataset_ == nullptr) {
+    if (!dataset_manager_->add_sample(index, place_right)) {
         return;
     }
 
-    if (place_right) {
-        ++index;
-    }
-
-    if (index < 0 || index > static_cast<int>(active_dataset_->sample_count())) {
-        return;
-    }
-
-    const std::string id = get_next_default_sample_id();
-
-    active_dataset_->insert_sample(id, static_cast<std::size_t>(index));
+    const Dataset *dataset = dataset_manager_->get_active_dataset();
 
     emit headerDataChanged(Qt::Horizontal, index + 2, columnCount() - 1);
 
-    emit sample_id_table_changed(active_dataset_->id(), active_dataset_->sample_ids());
+    emit sample_id_table_changed(dataset->id(), dataset->sample_ids());
 
-    emit missing_data_count_changed(active_dataset_->missing_count());
+    emit missing_data_count_changed(dataset->missing_count());
 }
 
 void Table::on_sample_removed_changed(int index) {
-    if (active_dataset_ == nullptr || index < 0 || index >= static_cast<int>(active_dataset_->sample_count())) {
+    if (!dataset_manager_->remove_sample(index)) {
         return;
     }
 
-    active_dataset_->remove_sample(static_cast<std::size_t>(index));
-
-    if (active_dataset_->sample_count() == 0) {
-        active_dataset_->add_sample("Default_Sample1");
-    }
+    const Dataset *dataset = dataset_manager_->get_active_dataset();
 
     emit headerDataChanged(Qt::Horizontal, index + 2, columnCount() - 1);
 
-    emit sample_id_table_changed(active_dataset_->id(), active_dataset_->sample_ids());
+    emit sample_id_table_changed(dataset->id(), dataset->sample_ids());
 
-    emit missing_data_count_changed(active_dataset_->missing_count());
+    emit missing_data_count_changed(dataset->missing_count());
 }
 
 void Table::on_clear_csv_button_changed() {
-    if (active_dataset_ == nullptr) {
+    if (dataset_manager_->get_active_dataset() == nullptr) {
         return;
     }
 
+    const std::string dataset_id = dataset_manager_->get_active_dataset()->id();
+
     beginResetModel();
 
-    active_dataset_->clear_coordinates();
+    dataset_manager_->clear_coordinates();
 
     endResetModel();
 
-    emit dataset_cleared_changed(active_dataset_->id());
-    emit missing_data_count_changed(active_dataset_->missing_count());
+    emit dataset_cleared_changed(dataset_id);
+
+    emit missing_data_count_changed(dataset_manager_->get_missing_count());
 }
 
 void Table::on_load_csv_button_changed(const std::string &text) {
-    if (active_dataset_ == nullptr) {
+    if (dataset_manager_->get_active_dataset() == nullptr) {
         return;
     }
 
-    const std::string dataset_id = active_dataset_->id();
-
-    Dataset loaded_dataset = dataset_io_->import_csv(text);
-    loaded_dataset.set_id(dataset_id);
-
     beginResetModel();
-    *active_dataset_ = std::move(loaded_dataset);
+
+    const bool success = dataset_manager_->load_csv(text);
+
     endResetModel();
 
-    emit missing_data_count_changed(active_dataset_->missing_count());
+    if (!success) {
+        return;
+    }
+
+    emit missing_data_count_changed(dataset_manager_->get_missing_count());
 }
 
 void Table::on_save_csv_button_changed(const std::string &text) {
-    if (active_dataset_ == nullptr) {
-        return;
-    }
-    emit save_csv_status_changed(dataset_io_->export_csv(*active_dataset_, text));
+    emit save_csv_status_changed(dataset_manager_->save_csv(text));
 }
 
-void Table::on_total_frames_changed(const int total_frames) {
-    if (active_dataset_ == nullptr || total_frames < 0) {
+void Table::on_total_frames_changed(int total_frames) {
+    const Dataset *dataset = dataset_manager_->get_active_dataset();
+
+    if (dataset == nullptr || total_frames < 0) {
         return;
     }
 
-    if (active_dataset_->frame_count() < static_cast<std::size_t>(total_frames)) {
+    const bool needs_reset = dataset->frame_count() < total_frames;
+
+    if (needs_reset) {
         beginResetModel();
-        active_dataset_->resize(total_frames);
+    }
+
+    dataset_manager_->set_total_frames(total_frames);
+
+    if (needs_reset) {
         endResetModel();
     }
 
-    emit missing_data_count_changed(active_dataset_->missing_count());
+    emit missing_data_count_changed(dataset_manager_->get_missing_count());
 }
 
 void Table::on_fps_changed(double fps) {
-    if (active_dataset_ == nullptr || fps <= 0.0) {
+    if (dataset_manager_->get_active_dataset() == nullptr || fps <= 0.0) {
         return;
     }
 
-    std::vector<double> times(active_dataset_->frame_count());
-
-    for (std::size_t i = 0; i < times.size(); ++i) {
-        times[i] = static_cast<double>(i) / fps;
-    }
-
     beginResetModel();
-    active_dataset_->set_times(times);
+
+    dataset_manager_->set_fps(fps);
+
     endResetModel();
 }
 
 void Table::on_clear_table_cells_changed(const std::map<std::string, std::vector<int>> &frames) {
-    if (active_dataset_ == nullptr) {
+    if (dataset_manager_->get_active_dataset() == nullptr) {
         return;
     }
 
-    for (const auto &pair : frames) {
-        active_dataset_->remove_coordinates(pair.first, pair.second);
-    }
+    dataset_manager_->clear_table_cells(frames);
 
     if (rowCount() > 0 && columnCount() > 2) {
         emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1), {Qt::DisplayRole, Qt::FontRole});
     }
 
-    emit missing_data_count_changed(active_dataset_->missing_count());
+    emit missing_data_count_changed(dataset_manager_->get_missing_count());
 }
 
 void Table::on_tracker_request_datasets_changed() {
-    emit table_datasets_to_tracker_changed(get_datasets());
+    emit table_datasets_to_tracker_changed(dataset_manager_->get_datasets());
 }
 
 void Table::on_tracker_request_dataset_changed(const std::string &id) {
-    Dataset *current = get_dataset(id);
+    const Dataset *dataset = dataset_manager_->get_dataset(id);
 
-    if (current == nullptr) {
+    if (dataset == nullptr) {
         return;
     }
 
-    emit table_datasets_to_tracker_changed({*current});
+    emit table_datasets_to_tracker_changed({*dataset});
 }
 
 void Table::on_make_coordinates_manually(const std::map<std::string, std::vector<int>> &frames) {
-    if (active_dataset_ == nullptr) {
+    if (dataset_manager_->get_active_dataset() == nullptr) {
         return;
     }
 
-    for (const auto &pair : frames) {
-        Sample *current = active_dataset_->sample(pair.first);
-
-        if (current == nullptr) {
-            continue;
-        }
-
-        for (int frame : pair.second) {
-            if (frame >= 0 && static_cast<std::size_t>(frame) < current->size()) {
-                current->set_write_protected(frame, true);
-            }
-        }
-    }
+    dataset_manager_->make_coordinates_manually(frames);
 
     if (rowCount() > 0 && columnCount() > 2) {
         emit dataChanged(index(0, 2), index(rowCount() - 1, columnCount() - 1), {Qt::DisplayRole, Qt::FontRole});
     }
 
-    emit missing_data_count_changed(active_dataset_->missing_count());
-}
-
-// GETTER UND SETTER
-
-Dataset *Table::get_dataset(const std::string &id) {
-    for (Dataset &dataset : datasets_) {
-        if (dataset.id() == id) {
-            return &dataset;
-        }
-    }
-
-    return nullptr;
-}
-
-Dataset *Table::get_dataset(std::size_t index) {
-    if (index >= datasets_.size()) {
-        return nullptr;
-    }
-
-    return &datasets_[index];
-}
-
-std::vector<Dataset> &Table::get_datasets() {
-    return datasets_;
-}
-
-const std::vector<Dataset> &Table::get_datasets() const {
-    return datasets_;
-}
-
-bool Table::create_dataset(const std::string &id) {
-    if (get_dataset(id) != nullptr) {
-        return false;
-    }
-
-    datasets_.emplace_back(id);
-
-    if (auto_id_) {
-        QFileInfo file_info(QString::fromStdString(id));
-
-        const QStringList sample_ids = file_info.completeBaseName().split('_');
-
-        for (const QString &sample_id : sample_ids) {
-            datasets_.back().add_sample(sample_id.toStdString());
-        }
-
-        emit sample_id_table_changed(id, datasets_.back().sample_ids());
-    }
-
-    return true;
+    emit missing_data_count_changed(dataset_manager_->get_missing_count());
 }

@@ -6,10 +6,8 @@
 #include <string>
 #include <utility>
 
-
 #include <QDir>
 #include <QObject>
-
 
 #include "quappo/table/dataset.hpp"
 #include "quappo/tracker/tracker_worker.hpp"
@@ -21,8 +19,7 @@ class Tracker : public QObject {
     explicit Tracker(QObject *parent = nullptr);
 
   signals:
-    void coordinate_ready(const std::string &video_id, int frame,
-                          const std::map<std::string, cv::Point2f> &coordinates);
+    void coordinate_ready(const std::string &video_id, int frame, const std::map<std::string, cv::Point2f> &coordinates);
     void tracker_progress_changed(int value);
     void tracker_state_changed(const std::string &id, bool value);
     void tracker_request_datasets_changed();
@@ -34,8 +31,7 @@ class Tracker : public QObject {
     void on_all_videos_selected_changed(bool value);
     void on_start_stop_tracker_button_clicked(const std::string &text);
     void on_tracker_changed(int index);
-    void on_sample_id_table_changed(const std::string &video_id,
-                                    const std::vector<std::string> &sample_id);
+    void on_sample_id_table_changed(const std::string &video_id, const std::vector<std::string> &sample_id);
     void on_progress_changed(const std::string &video_id, float progress);
     void on_table_datasets_to_tracker_changed(const std::vector<Dataset> &datasets);
     void on_start_tracking_at_frame_changed(const std::string &video_id, int starting_frame);

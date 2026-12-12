@@ -154,8 +154,7 @@ void Dataset::insert_sample(const std::string &id, std::size_t index) {
 }
 
 void Dataset::remove_sample(const std::string &id) {
-    auto it = std::find_if(samples_.begin(), samples_.end(),
-                           [&id](const Sample &current) { return current.id() == id; });
+    auto it = std::find_if(samples_.begin(), samples_.end(), [&id](const Sample &current) { return current.id() == id; });
 
     if (it != samples_.end()) {
         samples_.erase(it);
@@ -175,9 +174,7 @@ void Dataset::set_sample_ids(const std::vector<std::string> &ids) {
     new_samples.reserve(ids.size());
 
     for (const std::string &id : ids) {
-        const auto duplicate =
-            std::find_if(new_samples.begin(), new_samples.end(),
-                         [&id](const Sample &current) { return current.id() == id; });
+        const auto duplicate = std::find_if(new_samples.begin(), new_samples.end(), [&id](const Sample &current) { return current.id() == id; });
 
         if (duplicate != new_samples.end()) {
             continue;
@@ -203,8 +200,7 @@ std::map<std::string, cv::Point2f> Dataset::coordinate(int frame) const {
     return result;
 }
 
-std::map<std::string, std::vector<cv::Point2f>>
-Dataset::coordinates(const std::vector<int> &frames) const {
+std::map<std::string, std::vector<cv::Point2f>> Dataset::coordinates(const std::vector<int> &frames) const {
     std::map<std::string, std::vector<cv::Point2f>> result;
 
     for (const Sample &current : samples_) {
@@ -245,8 +241,7 @@ cv::Point2f Dataset::coordinate(const std::string &sample_id, int frame) const {
     return current->coordinate(frame);
 }
 
-std::vector<cv::Point2f> Dataset::coordinates(const std::string &sample_id,
-                                              const std::vector<int> &frames) const {
+std::vector<cv::Point2f> Dataset::coordinates(const std::string &sample_id, const std::vector<int> &frames) const {
     const Sample *current = sample(sample_id);
 
     if (current == nullptr) {
@@ -260,8 +255,7 @@ std::vector<cv::Point2f> Dataset::coordinates(const std::string &sample_id,
 // Coordinate modification
 // ============================================================
 
-bool Dataset::set_coordinate(const std::string &sample_id, int frame, const cv::Point2f &coordinate,
-                             bool write_protected) {
+bool Dataset::set_coordinate(const std::string &sample_id, int frame, const cv::Point2f &coordinate, bool write_protected) {
     Sample *current = sample(sample_id);
 
     if (current == nullptr) {
@@ -276,8 +270,7 @@ bool Dataset::set_coordinate(const std::string &sample_id, int frame, const cv::
     return current->set_coordinate(frame, coordinate, write_protected);
 }
 
-void Dataset::set_coordinates(const std::string &sample_id, const std::vector<int> &frames,
-                              const std::vector<cv::Point2f> &coordinates) {
+void Dataset::set_coordinates(const std::string &sample_id, const std::vector<int> &frames, const std::vector<cv::Point2f> &coordinates) {
     Sample *current = sample(sample_id);
 
     if (current == nullptr) {
@@ -288,9 +281,7 @@ void Dataset::set_coordinates(const std::string &sample_id, const std::vector<in
     current->set_coordinates(frames, coordinates);
 }
 
-void Dataset::set_coordinates(const std::string &sample_id, const std::vector<int> &frames,
-                              const std::vector<cv::Point2f> &coordinates,
-                              const std::vector<bool> &write_protected) {
+void Dataset::set_coordinates(const std::string &sample_id, const std::vector<int> &frames, const std::vector<cv::Point2f> &coordinates, const std::vector<bool> &write_protected) {
     Sample *current = sample(sample_id);
 
     if (current == nullptr) {
@@ -303,23 +294,19 @@ void Dataset::set_coordinates(const std::string &sample_id, const std::vector<in
 
 // Set coordinates for multiple samples
 
-void Dataset::set_coordinate(const std::map<std::string, cv::Point2f> &coordinates, int frame,
-                             bool write_protected) {
+void Dataset::set_coordinate(const std::map<std::string, cv::Point2f> &coordinates, int frame, bool write_protected) {
     for (const auto &pair : coordinates) {
         set_coordinate(pair.first, frame, pair.second, write_protected);
     }
 }
 
-void Dataset::set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates,
-                              const std::vector<int> &frames) {
+void Dataset::set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates, const std::vector<int> &frames) {
     for (const auto &pair : coordinates) {
         set_coordinates(pair.first, frames, pair.second);
     }
 }
 
-void Dataset::set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates,
-                              const std::vector<int> &frames,
-                              const std::vector<bool> &write_protected) {
+void Dataset::set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates, const std::vector<int> &frames, const std::vector<bool> &write_protected) {
     for (const auto &pair : coordinates) {
         set_coordinates(pair.first, frames, pair.second, write_protected);
     }

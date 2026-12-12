@@ -1,9 +1,6 @@
 #include "quappo/tracker/tracker_worker.hpp"
 
-TrackerWorker::TrackerWorker(const std::string &video_path, QObject *parent)
-    : QObject(parent), video_path_(video_path), tracker_(nullptr),
-      video_reader_(std::make_unique<VideoReader>()), is_running_(false), thread_(nullptr),
-      progress_(0.0), current_frame_(0) {}
+TrackerWorker::TrackerWorker(const std::string &video_path, QObject *parent) : QObject(parent), video_path_(video_path), tracker_(nullptr), video_reader_(std::make_unique<VideoReader>()), is_running_(false), thread_(nullptr), progress_(0.0), current_frame_(0) {}
 TrackerWorker::~TrackerWorker() {
     stop();
 }
@@ -30,14 +27,12 @@ void TrackerWorker::run() {
 
     cv::Mat frame = video_reader_->seek_frame(current_frame_);
 
-    for (size_t frame_index = current_frame_; frame_index < total_frames && is_running_;
-         frame_index++) {
+    for (size_t frame_index = current_frame_; frame_index < total_frames && is_running_; frame_index++) {
         if (frame.empty()) {
             break;
         }
 
-        const std::map<std::string, cv::Point2f> coordinates =
-            tracker_->track(frame, frame_index, dataset_);
+        const std::map<std::string, cv::Point2f> coordinates = tracker_->track(frame, frame_index, dataset_);
         current_frame_ = frame_index + 1;
         progress_ = static_cast<float>(current_frame_) / static_cast<float>(total_frames);
 
