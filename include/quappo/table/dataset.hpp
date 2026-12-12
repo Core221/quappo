@@ -1,78 +1,133 @@
+
 #pragma once
 
-#include <iostream>
-#include <vector>
-#include <string>
-#include <map>
-#include <opencv2/opencv.hpp>
-
-#include <QFile>
-#include <QTextStream>
 #include <algorithm>
 #include <limits>
+#include <map>
+#include <opencv2/opencv.hpp>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
 #include "quappo/table/sample.hpp"
 
-class Dataset
-{
-public:
+class Dataset {
+  public:
+    // ========================================================
+    // Constructors
+    // ========================================================
+
     Dataset();
-    Dataset(const std::string& id);
-    Dataset(std::size_t size);
-    Dataset(const std::string& id, std::size_t size);
+    explicit Dataset(const std::string &id);
+    explicit Dataset(std::size_t size);
+    Dataset(const std::string &id, std::size_t size);
 
-    void set_id(const std::string& id);
-    const std::string& get_id() const;
+    // ========================================================
+    // Identification
+    // ========================================================
 
-    void set_size(std::size_t size);
-    std::size_t size() const;
+    const std::string &id() const;
+    void set_id(const std::string &id);
 
-    std::size_t count_missing_coordinates() const;
+    // ========================================================
+    // Size and status
+    // ========================================================
 
-    std::map<std::string, cv::Point2f> get_coordinate(int frame) const;
-    std::map<std::string, std::vector<cv::Point2f>> get_coordinates(const std::vector<int>& frames) const;
-    std::vector<cv::Point2f> get_coordinate_points(const std::vector<int>& frames) const;
+    std::size_t frame_count() const;
+    std::size_t sample_count() const;
+    bool empty() const;
 
-    cv::Point2f get_coordinate_from_sample(const std::string& id, int frame) const;
-    std::vector<cv::Point2f> get_coordinates_from_sample(const std::string& id, const std::vector<int>& frames) const;
+    void resize(std::size_t size);
+    void clear();
 
-    void add_coordinate(const std::string& id, int frame, const cv::Point2f& coordinates);
-    void add_coordinate(const std::string& id, int frame, const cv::Point2f& coordinates, bool manually_set);
-    void add_coordinates(const std::string& id, const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates);
-    void add_coordinates(const std::string& id, const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set);
-    
-    void add_coordinate(const std::map<std::string, cv::Point2f>& coordinates, int frame);
-    void add_coordinate(const std::map<std::string, cv::Point2f>& coordinates, int frame, bool manually_set);
-    void add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames);
-    void add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames, const std::vector<bool>& manually_set);
+    std::size_t missing_count() const;
 
-    void remove_coordinate(const std::string& id, int frame);
-    void remove_coordinates(const std::string& id, const std::vector<int>& frames);
+    // ========================================================
+    // Sample access
+    // ========================================================
+
+    Sample *sample(const std::string &id);
+    const Sample *sample(const std::string &id) const;
+
+    Sample &sample(std::size_t index);
+    const Sample &sample(std::size_t index) const;
+
+    const std::vector<Sample> &samples() const;
+
+    std::vector<std::string> sample_ids() const;
+    bool contains_sample(const std::string &id) const;
+
+    std::size_t sample_index(const std::string &id) const;
+
+    // ========================================================
+    // Sample modification
+    // ========================================================
+
+    void add_sample(const std::string &id);
+    void insert_sample(const std::string &id, std::size_t index);
+
+    void remove_sample(const std::string &id);
+    void remove_sample(std::size_t index);
+
+    void set_sample_ids(const std::vector<std::string> &ids);
+
+    // ========================================================
+    // Coordinate access
+    // ========================================================
+
+    std::map<std::string, cv::Point2f> coordinate(int frame) const;
+    std::map<std::string, std::vector<cv::Point2f>>
+    coordinates(const std::vector<int> &frames) const;
+
+    std::vector<cv::Point2f> coordinate_points(const std::vector<int> &frames) const;
+    cv::Point2f coordinate(const std::string &sample_id, int frame) const;
+    std::vector<cv::Point2f> coordinates(const std::string &sample_id,
+                                         const std::vector<int> &frames) const;
+
+    // ========================================================
+    // Coordinate modification
+    // ========================================================
+
+    bool set_coordinate(const std::string &sample_id, int frame, const cv::Point2f &coordinate,
+                        bool write_protected = false);
+    void set_coordinates(const std::string &sample_id, const std::vector<int> &frames,
+                         const std::vector<cv::Point2f> &coordinates);
+    void set_coordinates(const std::string &sample_id, const std::vector<int> &frames,
+                         const std::vector<cv::Point2f> &coordinates,
+                         const std::vector<bool> &write_protected);
+
+    // Set coordinates for multiple samples
+    void set_coordinate(const std::map<std::string, cv::Point2f> &coordinates, int frame,
+                        bool write_protected = false);
+    void set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates,
+                         const std::vector<int> &frames);
+    void set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates,
+                         const std::vector<int> &frames, const std::vector<bool> &write_protected);
+
+    // ========================================================
+    // Coordinate removal
+    // ========================================================
+
+    void remove_coordinate(const std::string &sample_id, int frame);
+    void remove_coordinates(const std::string &sample_id, const std::vector<int> &frames);
 
     void remove_coordinate(int frame);
-    void remove_coordinates(const std::vector<int>& frames);
+    void remove_coordinates(const std::vector<int> &frames);
 
-    Sample* get_sample(const std::string& id);
-    const std::vector<Sample>& get_samples() const;
-    std::vector<Sample>& get_samples();
-    void add_sample(const std::string& id);
-    void add_sample(const std::string& id, int index);
+    void clear_coordinates();
+    void clear_coordinates(const std::string &sample_id);
 
-    void remove_sample(const std::string& id);
-    void remove_sample(int index);
+    // ========================================================
+    // Time access
+    // ========================================================
 
-    bool sample_id_exist(const std::string& id) const;
-    std::vector<std::string> get_sample_ids();
-    const std::vector<std::string> get_sample_ids() const;
-    void set_sample_ids(std::vector<std::string> sample_ids);
+    double time(int frame) const;
+    const std::vector<double> &times() const;
 
-    void add_time(int frame, double time);
-    double get_time(int frame) const;
+    void set_time(int frame, double time);
+    void set_times(const std::vector<double> &times);
 
-    const std::vector<double>& get_times() const;
-    std::vector<double>& get_times();
-    
-private:
+  private:
     std::vector<Sample> samples_;
     std::vector<double> times_;
     std::string id_;

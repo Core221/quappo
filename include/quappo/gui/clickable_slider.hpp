@@ -1,18 +1,18 @@
 #pragma once
 
-#include <iostream>
-#include <QSlider>
 #include <QMouseEvent>
+#include <QSlider>
 #include <QStyle>
 #include <QStyleOptionSlider>
+#include <iostream>
 
-class ClickableSlider : public QSlider
-{
+
+class ClickableSlider : public QSlider {
     Q_OBJECT
 
-public:
+  public:
     using QSlider::QSlider;
 
-protected:
-    void mousePressEvent(QMouseEvent* event) override;
+  protected:
+    void mousePressEvent(QMouseEvent *event) override;
 };

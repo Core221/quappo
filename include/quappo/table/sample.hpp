@@ -1,47 +1,88 @@
+
 #pragma once
 
-#include <iostream>
-#include <vector>
-#include <string>
+#include <cmath>
+#include <limits>
 #include <opencv2/opencv.hpp>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
-class Sample
-{
-public:
+struct Coordinate {
+    cv::Point2f position;
+    bool write_protected = false;
+
+    bool is_missing() const {
+        return std::isnan(position.x) || std::isnan(position.y);
+    }
+
+    void reset() {
+        const float nan = std::numeric_limits<float>::quiet_NaN();
+        position = cv::Point2f(nan, nan);
+        write_protected = false;
+    }
+};
+
+class Sample {
+  public:
+    // Constructors
     Sample();
-    Sample(const std::string& id);
-    Sample(const std::string& id, std::size_t size);
+    explicit Sample(const std::string &id);
+    Sample(const std::string &id, std::size_t size);
 
-    void add_coordinate(int frame, const cv::Point2f& coordinate);
-    void add_coordinate(int frame, const cv::Point2f& coordinate, bool manually_set);
-    void add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates);
-    void add_coordinates(const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set);
+    // Identification
+    const std::string &id() const;
+    void set_id(const std::string &id);
+
+    // Size
+    std::size_t size() const;
+    bool empty() const;
+    void resize(std::size_t size);
+    void clear();
+
+    // Single coordinate access
+    const cv::Point2f &coordinate(int frame) const;
+    const Coordinate &data(int frame) const;
+
+    // Multiple coordinate access
+    std::vector<cv::Point2f> coordinates() const;
+    std::vector<cv::Point2f> coordinates(const std::vector<int> &frames) const;
+
+    // Direct read-only access
+    const std::vector<Coordinate> &data() const;
+
+    // Single coordinate modification
+    bool set_coordinate(int frame, const cv::Point2f &coordinate, bool write_protected = false);
 
     void remove_coordinate(int frame);
-    void remove_coordinates(const std::vector<int>& frames);
 
-    std::vector<cv::Point2f> get_coordinates() const;
-    const cv::Point2f& get_coordinate(int frame) const;
-    std::vector<cv::Point2f> get_coordinates(const std::vector<int>& frames) const;
+    // Multiple coordinate modification
+    void set_coordinates(const std::vector<int> &frames,
+                         const std::vector<cv::Point2f> &coordinates);
 
-    void set_manually(int frame, bool state);
-    bool get_manually_set(int frame) const;
-    std::vector<bool> get_manually_set(const std::vector<int>& frames) const;
+    void set_coordinates(const std::vector<int> &frames,
+                         const std::vector<cv::Point2f> &coordinates,
+                         const std::vector<bool> &write_protected);
 
-    void set_id(const std::string& id);
-    const std::string& get_id() const;
+    void remove_coordinates(const std::vector<int> &frames);
+    void clear_coordinates();
 
-    void set_size(std::size_t size);
-    std::size_t size() const;
+    // Write protection
+    bool is_write_protected(int frame) const;
+    void set_write_protected(int frame, bool state);
 
-    std::size_t get_missing_coordinates() const;
+    void set_write_protected(const std::vector<int> &frames, bool state);
 
-        
+    // Missing coordinates
+    bool is_missing(int frame) const;
+    std::size_t missing_count() const;
 
-
-private:
+  private:
     std::string id_;
-    std::vector<cv::Point2f> coordinates_;
-    std::vector<bool> manually_set_;
-    size_t missing_coordinates_;
+    std::vector<Coordinate> coordinates_;
+
+    std::size_t missing_coordinates_ = 0;
+
+    // Internal helpers
+    void check_frame(int frame) const;
 };

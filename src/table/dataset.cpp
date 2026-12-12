@@ -1,409 +1,407 @@
+
 #include "quappo/table/dataset.hpp"
 
-Dataset::Dataset()
-{
+// ============================================================
+// Constructors
+// ============================================================
+
+Dataset::Dataset() = default;
+
+Dataset::Dataset(const std::string &id) : id_(id) {}
+
+Dataset::Dataset(std::size_t size) {
+    resize(size);
 }
 
-Dataset::Dataset(const std::string& id): 
-    id_(id)
-{
+Dataset::Dataset(const std::string &id, std::size_t size) : id_(id) {
+    resize(size);
 }
 
-Dataset::Dataset(std::size_t size): 
-    samples_(size),
-    times_(size)
-{
-}
+// ============================================================
+// Identification
+// ============================================================
 
-Dataset::Dataset(const std::string& id, std::size_t size): 
-    samples_(size),
-    times_(size),
-    id_(id)
-{
-}
-
-std::size_t Dataset::size() const
-{
-    return samples_.size();
-}
-
-const std::string& Dataset::get_id() const
-{
+const std::string &Dataset::id() const {
     return id_;
 }
 
-void Dataset::set_id(const std::string& id)
-{
+void Dataset::set_id(const std::string &id) {
     id_ = id;
 }
 
-void Dataset::set_size(std::size_t size)
-{
-    times_.resize(size);
+// ============================================================
+// Size and status
+// ============================================================
 
-    for (Sample& sample : samples_)
-    {
-        sample.set_size(size);
+std::size_t Dataset::sample_count() const {
+    return samples_.size();
+}
+
+std::size_t Dataset::frame_count() const {
+    return times_.size();
+}
+
+bool Dataset::empty() const {
+    return samples_.empty();
+}
+
+void Dataset::resize(std::size_t frame_count) {
+    times_.resize(frame_count, std::numeric_limits<double>::quiet_NaN());
+
+    for (Sample &sample : samples_) {
+        sample.resize(frame_count);
     }
 }
 
-std::map<std::string, cv::Point2f> Dataset::get_coordinate(int frame) const
-{
-    std::map<std::string, cv::Point2f> result;
-    for (const Sample& sample : samples_)
-    {
-        result[sample.get_id()] = sample.get_coordinate(frame);
+void Dataset::clear() {
+    samples_.clear();
+    times_.clear();
+}
+
+std::size_t Dataset::missing_count() const {
+    std::size_t count = 0;
+
+    for (const Sample &sample : samples_) {
+        count += sample.missing_count();
     }
+
+    return count;
+}
+
+// ============================================================
+// Sample access
+// ============================================================
+
+Sample *Dataset::sample(const std::string &id) {
+    const std::size_t index = sample_index(id);
+
+    if (index == std::numeric_limits<std::size_t>::max()) {
+        return nullptr;
+    }
+
+    return &samples_[index];
+}
+
+const Sample *Dataset::sample(const std::string &id) const {
+    const std::size_t index = sample_index(id);
+
+    if (index == std::numeric_limits<std::size_t>::max()) {
+        return nullptr;
+    }
+
+    return &samples_[index];
+}
+
+Sample &Dataset::sample(std::size_t index) {
+    return samples_.at(index);
+}
+
+const Sample &Dataset::sample(std::size_t index) const {
+    return samples_.at(index);
+}
+
+const std::vector<Sample> &Dataset::samples() const {
+    return samples_;
+}
+
+std::vector<std::string> Dataset::sample_ids() const {
+    std::vector<std::string> result;
+    result.reserve(samples_.size());
+
+    for (const Sample &sample : samples_) {
+        result.push_back(sample.id());
+    }
+
     return result;
 }
 
-std::map<std::string, std::vector<cv::Point2f>> Dataset::get_coordinates(const std::vector<int>& frames) const
-{
-    std::map<std::string, std::vector<cv::Point2f>> result;
-    for (const Sample& sample : samples_)
-    {
-        result[sample.get_id()] = sample.get_coordinates(frames);
-    }
-    return result;
+bool Dataset::contains_sample(const std::string &id) const {
+    return sample_index(id) != std::numeric_limits<std::size_t>::max();
 }
 
-std::vector<cv::Point2f> Dataset::get_coordinate_points(const std::vector<int>& frames) const
-{
-    std::vector<cv::Point2f> result;
-    for (const Sample& sample : samples_)
-    {
-        std::vector<cv::Point2f> coordinates = sample.get_coordinates(frames);
-        result.insert(result.end(), std::make_move_iterator(coordinates.begin()), std::make_move_iterator(coordinates.end()));
-    }
-    return result;
-}
-
-
-
-cv::Point2f Dataset::get_coordinate_from_sample(const std::string& id, int frame) const
-{
-    for (const Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            return sample.get_coordinate(frame);
-        }
-    }
-    return cv::Point2f();
-}
-
-std::vector<cv::Point2f> Dataset::get_coordinates_from_sample(const std::string& id, const std::vector<int>& frames) const
-{
-    for (const Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            return sample.get_coordinates(frames);
-        }
-    }
-    return {};
-}
-
-void Dataset::add_coordinate(const std::string& id, int frame, const cv::Point2f& coordinates)
-{
-    for (Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            sample.add_coordinate(frame, coordinates);
-            return;
+std::size_t Dataset::sample_index(const std::string &id) const {
+    for (std::size_t i = 0; i < samples_.size(); ++i) {
+        if (samples_[i].id() == id) {
+            return i;
         }
     }
 
-    // Sample does not exist
-    Sample sample(id);
-    sample.add_coordinate(frame, coordinates);
-    samples_.push_back(sample);
+    return std::numeric_limits<std::size_t>::max();
 }
 
-void Dataset::add_coordinate(const std::string& id, int frame, const cv::Point2f& coordinates, bool manually_set)
-{
-    for (Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            sample.add_coordinate(frame, coordinates, manually_set);
-            return;
-        }
-    }
+// ============================================================
+// Sample modification
+// ============================================================
 
-    // Sample does not exist
-    Sample sample(id);
-    sample.add_coordinate(frame, coordinates, manually_set);
-    samples_.push_back(sample);
-}
-
-void Dataset::add_coordinates(const std::string& id, const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates)
-{
-    for (Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            sample.add_coordinates(frames, coordinates);
-            return;
-        }
-    }
-
-    // Sample does not exist
-    Sample sample(id);
-    sample.add_coordinates(frames, coordinates);
-    samples_.push_back(sample);
-}
-
-void Dataset::add_coordinates(const std::string& id, const std::vector<int>& frames, const std::vector<cv::Point2f>& coordinates, const std::vector<bool>& manually_set)
-{
-    for (Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            sample.add_coordinates(frames, coordinates, manually_set);
-            return;
-        }
-    }
-
-    // Sample does not exist
-    Sample sample(id);
-    sample.add_coordinates(frames, coordinates, manually_set);
-    samples_.push_back(sample);
-}
-
-void Dataset::add_coordinate(const std::map<std::string, cv::Point2f>& coordinates, int frame)
-{
-    for(const std::pair<const std::string, cv::Point2f>& pair: coordinates)
-    {
-        add_coordinate(pair.first, frame, pair.second);
-    }
-}
-
-void Dataset::add_coordinate(const std::map<std::string, cv::Point2f>& coordinates, int frame, bool manually_set)
-{
-    for(const std::pair<const std::string, cv::Point2f>& pair: coordinates)
-    {
-        add_coordinate(pair.first, frame, pair.second, manually_set);
-    }
-}
-
-void Dataset::add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames)
-{
-    for(const std::pair<const std::string, std::vector<cv::Point2f>>& pair: coordinates)
-    {
-        add_coordinates(pair.first, frames, pair.second);
-    }
-}
-
-void Dataset::add_coordinate(const std::map<std::string, std::vector<cv::Point2f>>& coordinates, const std::vector<int>& frames, const std::vector<bool>& manually_set)
-{
-    for(const std::pair<const std::string, std::vector<cv::Point2f>>& pair: coordinates)
-    {
-        add_coordinates(pair.first, frames, pair.second, manually_set);
-    }
-}
-
-void Dataset::remove_coordinate(const std::string& id, int frame)
-{
-    for (Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            sample.remove_coordinate(frame);
-            return;
-        }
-    }
-}
-
-void Dataset::remove_coordinates(const std::string& id, const std::vector<int>& frames)
-{
-    for (Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            sample.remove_coordinates(frames);
-            return;
-        }
-    }
-}
-
-void Dataset::remove_coordinate(int frame)
-{
-    for (Sample& sample : samples_)
-    {
-        sample.remove_coordinate(frame);
-    }
-}
-
-void Dataset::remove_coordinates(const std::vector<int>& frames)
-{
-    for (Sample& sample : samples_)
-    {
-        sample.remove_coordinates(frames);
-    }
-}
-
-
-Sample* Dataset::get_sample(const std::string& id)
-{
-    for (Sample& sample : samples_)
-    {
-        if (sample.get_id() == id)
-        {
-            return &sample;
-        }
-    }
-    return nullptr;
-}
-
-void Dataset::add_sample(const std::string& id)
-{
-    if (sample_id_exist(id))
-    {
-        //TODO Add logic to rename id or other handling
+void Dataset::add_sample(const std::string &id) {
+    if (contains_sample(id)) {
         return;
     }
-    if(times_.size()!=0){
-        samples_.emplace_back(id, times_.size());
-    }else{
-        samples_.emplace_back(id);
-    }
-    
+
+    samples_.emplace_back(id, frame_count());
 }
 
-void Dataset::add_sample(const std::string& id, int index)
-{
-    if (sample_id_exist(id))
-    {
-        //TODO Add logic to rename id or other handling
+void Dataset::insert_sample(const std::string &id, std::size_t index) {
+    if (contains_sample(id)) {
         return;
     }
-    if (index < 0 || index > static_cast<int>(samples_.size())){
-        return;
+
+    if (index > samples_.size()) {
+        throw std::out_of_range("Sample index out of range");
     }
-    if(times_.size()!=0){
-        samples_.insert(samples_.begin() + index, Sample{id, times_.size()});
-    }else{
-        samples_.insert(samples_.begin() + index, Sample{id});
-    }
+
+    samples_.emplace(samples_.begin() + static_cast<std::ptrdiff_t>(index), id, frame_count());
 }
 
-void Dataset::remove_sample(const std::string& id)
-{
-    std::vector<Sample>::iterator it = std::find_if(samples_.begin(), samples_.end(), [&id](const Sample& sample){return sample.get_id() == id;});
+void Dataset::remove_sample(const std::string &id) {
+    auto it = std::find_if(samples_.begin(), samples_.end(),
+                           [&id](const Sample &current) { return current.id() == id; });
 
-    if (it != samples_.end()){
+    if (it != samples_.end()) {
         samples_.erase(it);
     }
 }
 
-void Dataset::remove_sample(int index)
-{
-    if (index < 0 || index >= static_cast<int>(samples_.size()))
-    {
-        return;
+void Dataset::remove_sample(std::size_t index) {
+    if (index >= samples_.size()) {
+        throw std::out_of_range("Sample index out of range");
     }
+
     samples_.erase(samples_.begin() + index);
 }
 
-bool Dataset::sample_id_exist(const std::string& id) const
-{
-    return std::find_if(samples_.begin(), samples_.end(), [&id](const Sample& sample){return sample.get_id() == id;}) != samples_.end();
-}
+void Dataset::set_sample_ids(const std::vector<std::string> &ids) {
+    std::vector<Sample> new_samples;
+    new_samples.reserve(ids.size());
 
-const std::vector<Sample>& Dataset::get_samples() const
-{
-    return samples_;
-}
+    for (const std::string &id : ids) {
+        const auto duplicate =
+            std::find_if(new_samples.begin(), new_samples.end(),
+                         [&id](const Sample &current) { return current.id() == id; });
 
-std::vector<Sample>& Dataset::get_samples()
-{
-    return samples_;
-}
+        if (duplicate != new_samples.end()) {
+            continue;
+        }
 
-void Dataset::add_time(int frame, double time)
-{
-    if (frame < 0)
-    {
-        return;
+        new_samples.emplace_back(id, frame_count());
     }
-    if (static_cast<std::size_t>(frame) >= times_.size())
-    {
-        const std::size_t new_size = static_cast<std::size_t>(frame) + 1;
-        times_.resize(new_size, std::numeric_limits<double>::quiet_NaN());
-        for (Sample& sample : samples_)
-        {
-            if (sample.size() < new_size)
-            {
-                sample.set_size(new_size);
-            }
+
+    samples_ = std::move(new_samples);
+}
+
+// ============================================================
+// Coordinate access
+// ============================================================
+
+std::map<std::string, cv::Point2f> Dataset::coordinate(int frame) const {
+    std::map<std::string, cv::Point2f> result;
+
+    for (const Sample &current : samples_) {
+        result.emplace(current.id(), current.coordinate(frame));
+    }
+
+    return result;
+}
+
+std::map<std::string, std::vector<cv::Point2f>>
+Dataset::coordinates(const std::vector<int> &frames) const {
+    std::map<std::string, std::vector<cv::Point2f>> result;
+
+    for (const Sample &current : samples_) {
+        result.emplace(current.id(), current.coordinates(frames));
+    }
+
+    return result;
+}
+
+std::vector<cv::Point2f> Dataset::coordinate_points(const std::vector<int> &frames) const {
+    std::vector<cv::Point2f> result;
+    result.reserve(samples_.size() * frames.size());
+
+    for (int frame : frames) {
+        if (frame < 0 || static_cast<std::size_t>(frame) >= frame_count()) {
+            throw std::out_of_range("Frame index out of range");
         }
     }
-    times_[frame] = time;
-}
 
-double Dataset::get_time(int frame) const
-{
-    if (frame < 0 || static_cast<std::size_t>(frame) >= times_.size())
-    {
-        return 0.0;
+    for (const Sample &current : samples_) {
+        const auto &data = current.data();
+
+        for (int frame : frames) {
+            result.push_back(data[static_cast<std::size_t>(frame)].position);
+        }
     }
-    return times_[frame];
+
+    return result;
 }
 
-const std::vector<double>& Dataset::get_times() const
-{
+cv::Point2f Dataset::coordinate(const std::string &sample_id, int frame) const {
+    const Sample *current = sample(sample_id);
+
+    if (current == nullptr) {
+        throw std::out_of_range("Sample does not exist");
+    }
+
+    return current->coordinate(frame);
+}
+
+std::vector<cv::Point2f> Dataset::coordinates(const std::string &sample_id,
+                                              const std::vector<int> &frames) const {
+    const Sample *current = sample(sample_id);
+
+    if (current == nullptr) {
+        throw std::out_of_range("Sample does not exist");
+    }
+
+    return current->coordinates(frames);
+}
+
+// ============================================================
+// Coordinate modification
+// ============================================================
+
+bool Dataset::set_coordinate(const std::string &sample_id, int frame, const cv::Point2f &coordinate,
+                             bool write_protected) {
+    Sample *current = sample(sample_id);
+
+    if (current == nullptr) {
+        samples_.emplace_back(sample_id, frame_count());
+        current = &samples_.back();
+    }
+
+    if (frame >= 0 && static_cast<std::size_t>(frame) >= frame_count()) {
+        resize(static_cast<std::size_t>(frame) + 1);
+    }
+
+    return current->set_coordinate(frame, coordinate, write_protected);
+}
+
+void Dataset::set_coordinates(const std::string &sample_id, const std::vector<int> &frames,
+                              const std::vector<cv::Point2f> &coordinates) {
+    Sample *current = sample(sample_id);
+
+    if (current == nullptr) {
+        add_sample(sample_id);
+        current = &samples_.back();
+    }
+
+    current->set_coordinates(frames, coordinates);
+}
+
+void Dataset::set_coordinates(const std::string &sample_id, const std::vector<int> &frames,
+                              const std::vector<cv::Point2f> &coordinates,
+                              const std::vector<bool> &write_protected) {
+    Sample *current = sample(sample_id);
+
+    if (current == nullptr) {
+        add_sample(sample_id);
+        current = &samples_.back();
+    }
+
+    current->set_coordinates(frames, coordinates, write_protected);
+}
+
+// Set coordinates for multiple samples
+
+void Dataset::set_coordinate(const std::map<std::string, cv::Point2f> &coordinates, int frame,
+                             bool write_protected) {
+    for (const auto &pair : coordinates) {
+        set_coordinate(pair.first, frame, pair.second, write_protected);
+    }
+}
+
+void Dataset::set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates,
+                              const std::vector<int> &frames) {
+    for (const auto &pair : coordinates) {
+        set_coordinates(pair.first, frames, pair.second);
+    }
+}
+
+void Dataset::set_coordinates(const std::map<std::string, std::vector<cv::Point2f>> &coordinates,
+                              const std::vector<int> &frames,
+                              const std::vector<bool> &write_protected) {
+    for (const auto &pair : coordinates) {
+        set_coordinates(pair.first, frames, pair.second, write_protected);
+    }
+}
+
+// ============================================================
+// Coordinate removal
+// ============================================================
+
+void Dataset::remove_coordinate(const std::string &sample_id, int frame) {
+    Sample *current = sample(sample_id);
+
+    if (current != nullptr) {
+        current->remove_coordinate(frame);
+    }
+}
+
+void Dataset::remove_coordinates(const std::string &sample_id, const std::vector<int> &frames) {
+    Sample *current = sample(sample_id);
+
+    if (current != nullptr) {
+        current->remove_coordinates(frames);
+    }
+}
+
+void Dataset::remove_coordinate(int frame) {
+    for (Sample &current : samples_) {
+        current.remove_coordinate(frame);
+    }
+}
+
+void Dataset::remove_coordinates(const std::vector<int> &frames) {
+    for (Sample &current : samples_) {
+        current.remove_coordinates(frames);
+    }
+}
+
+void Dataset::clear_coordinates() {
+    for (Sample &current : samples_) {
+        current.clear_coordinates();
+    }
+}
+
+void Dataset::clear_coordinates(const std::string &sample_id) {
+    Sample *current = sample(sample_id);
+
+    if (current != nullptr) {
+        current->clear_coordinates();
+    }
+}
+
+// ============================================================
+// Time access
+// ============================================================
+
+double Dataset::time(int frame) const {
+    if (frame < 0 || static_cast<std::size_t>(frame) >= times_.size()) {
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+
+    return times_[static_cast<std::size_t>(frame)];
+}
+
+const std::vector<double> &Dataset::times() const {
     return times_;
 }
 
-std::vector<double>& Dataset::get_times()
-{
-    return times_;
+void Dataset::set_time(int frame, double time) {
+    if (frame < 0) {
+        throw std::out_of_range("Frame index cannot be negative");
+    }
+
+    const std::size_t index = static_cast<std::size_t>(frame);
+
+    if (index >= frame_count()) {
+        resize(index + 1);
+    }
+
+    times_[index] = time;
 }
 
-std::vector<std::string> Dataset::get_sample_ids()
-{
-    std::vector<std::string> sample_ids;
-    sample_ids.reserve(samples_.size());
-    for (const Sample& sample : samples_)
-    {
-        sample_ids.push_back(sample.get_id());
-    }
-    return sample_ids;
-}
-
-const std::vector<std::string> Dataset::get_sample_ids() const
-{
-    std::vector<std::string> sample_ids;
-    sample_ids.reserve(samples_.size());
-    for (const Sample& sample : samples_)
-    {
-        sample_ids.push_back(sample.get_id());
-    }
-    return sample_ids;
-}
-
-
-void Dataset::set_sample_ids(std::vector<std::string> sample_ids)
-{
-    samples_.clear();
-    samples_.reserve(sample_ids.size());
-    for (const std::string& id : sample_ids)
-    {
-        add_sample(id);
-    }
-}
-
-std::size_t Dataset::count_missing_coordinates() const
-{
-    if(samples_.empty()){
-        return 0;
-    }
-    std::size_t count = 0;
-    for (const Sample& sample : samples_)
-    {
-        count += sample.get_missing_coordinates();
-    }
-    return count;
+void Dataset::set_times(const std::vector<double> &times) {
+    resize(times.size());
+    times_ = times;
 }

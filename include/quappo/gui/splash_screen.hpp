@@ -1,24 +1,24 @@
 #pragma once
 
-#include <QWidget>
+#include <QFile>
+#include <QImageReader>
 #include <QLabel>
 #include <QMovie>
 #include <QString>
-#include <QFile>
-#include <QImageReader>
 #include <QTimer>
+#include <QWidget>
 
-class SplashScreen : public QWidget
-{
+
+class SplashScreen : public QWidget {
     Q_OBJECT
 
-public:
-    explicit SplashScreen(QWidget* parent = nullptr);
+  public:
+    explicit SplashScreen(QWidget *parent = nullptr);
 
-signals:
+  signals:
     void finished();
 
-private:
-    QLabel* label_;
-    QMovie* movie_;
+  private:
+    QLabel *label_;
+    QMovie *movie_;
 };

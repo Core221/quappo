@@ -2,24 +2,19 @@
 
 #include <iostream>
 
-GuiMask::GuiMask(QWidget* parent): 
-    QDialog(parent),
-    ui(new Ui::GuiMask)
-{
-    ui->setupUi(this); 
+GuiMask::GuiMask(QWidget *parent) : QDialog(parent), ui(new Ui::GuiMask) {
+    ui->setupUi(this);
     init_hsv_sliders();
     connect_range_sliders();
     loadSettings();
 }
 
-GuiMask::~GuiMask()
-{
+GuiMask::~GuiMask() {
     delete ui;
 }
 
-
-void GuiMask::init_hsv_sliders(){
-    //Range slider limits
+void GuiMask::init_hsv_sliders() {
+    // Range slider limits
     ui->hue_slider->setMinimum(0);
     ui->hue_slider->setMaximum(180);
     ui->saturation_slider->setMinimum(0);
@@ -37,23 +32,28 @@ void GuiMask::init_hsv_sliders(){
     ui->closing_slider->setMinimum(1);
     ui->closing_slider->setMaximum(100);
     ui->size_tolerance_slider->setMinimum(0);
-    ui->size_tolerance_slider->setMaximum(100);    
+    ui->size_tolerance_slider->setMaximum(100);
 }
 
-void GuiMask::connect_range_sliders(){
-    connect(ui->hue_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::hue_min_slider_changed);
-    connect(ui->hue_slider, &RangeSlider::upperValueChanged, this, &GuiMask::hue_max_slider_changed);
+void GuiMask::connect_range_sliders() {
+    connect(ui->hue_slider, &RangeSlider::lowerValueChanged, this,
+            &GuiMask::hue_min_slider_changed);
+    connect(ui->hue_slider, &RangeSlider::upperValueChanged, this,
+            &GuiMask::hue_max_slider_changed);
 
-    connect(ui->saturation_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::saturation_min_slider_changed);
-    connect(ui->saturation_slider, &RangeSlider::upperValueChanged, this, &GuiMask::saturation_max_slider_changed);
+    connect(ui->saturation_slider, &RangeSlider::lowerValueChanged, this,
+            &GuiMask::saturation_min_slider_changed);
+    connect(ui->saturation_slider, &RangeSlider::upperValueChanged, this,
+            &GuiMask::saturation_max_slider_changed);
 
-    connect(ui->value_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::value_min_slider_changed);
-    connect(ui->value_slider, &RangeSlider::upperValueChanged, this, &GuiMask::value_max_slider_changed);
+    connect(ui->value_slider, &RangeSlider::lowerValueChanged, this,
+            &GuiMask::value_min_slider_changed);
+    connect(ui->value_slider, &RangeSlider::upperValueChanged, this,
+            &GuiMask::value_max_slider_changed);
 }
 
 // HSV HANDLER
-void GuiMask::show_mask_settings()
-{
+void GuiMask::show_mask_settings() {
     if (isVisible()) {
         raise();
         activateWindow();
@@ -65,262 +65,214 @@ void GuiMask::show_mask_settings()
     activateWindow();
 }
 
-void GuiMask::on_hue_min_edit_editingFinished()
-{
+void GuiMask::on_hue_min_edit_editingFinished() {
     int value = ui->hue_min_edit->text().toInt();
-    if (value > ui->hue_slider->GetUpperValue())
-    {
+    if (value > ui->hue_slider->GetUpperValue()) {
         value = ui->hue_slider->GetUpperValue();
     }
     ui->hue_slider->setLowerValue(value);
 }
 
-void GuiMask::on_hue_max_edit_editingFinished()
-{
+void GuiMask::on_hue_max_edit_editingFinished() {
     int value = ui->hue_max_edit->text().toInt();
-    if (value < ui->hue_slider->GetLowerValue())
-    {
+    if (value < ui->hue_slider->GetLowerValue()) {
         value = ui->hue_slider->GetLowerValue();
     }
     ui->hue_slider->setUpperValue(value);
 }
 
-void GuiMask::on_saturation_min_edit_editingFinished()
-{
+void GuiMask::on_saturation_min_edit_editingFinished() {
     int value = ui->saturation_min_edit->text().toInt();
-    if (value > ui->saturation_slider->GetUpperValue())
-    {
+    if (value > ui->saturation_slider->GetUpperValue()) {
         value = ui->saturation_slider->GetUpperValue();
     }
     ui->saturation_slider->setLowerValue(value);
 }
 
-void GuiMask::on_saturation_max_edit_editingFinished()
-{
+void GuiMask::on_saturation_max_edit_editingFinished() {
     int value = ui->saturation_max_edit->text().toInt();
-    if (value < ui->saturation_slider->GetLowerValue())
-    {
+    if (value < ui->saturation_slider->GetLowerValue()) {
         value = ui->saturation_slider->GetLowerValue();
     }
     ui->saturation_slider->setUpperValue(value);
 }
 
-void GuiMask::on_value_min_edit_editingFinished()
-{
+void GuiMask::on_value_min_edit_editingFinished() {
     int value = ui->value_min_edit->text().toInt();
-    if (value > ui->value_slider->GetUpperValue())
-    {
+    if (value > ui->value_slider->GetUpperValue()) {
         value = ui->value_slider->GetUpperValue();
     }
     ui->value_slider->setLowerValue(value);
 }
 
-void GuiMask::on_value_max_edit_editingFinished()
-{
+void GuiMask::on_value_max_edit_editingFinished() {
     int value = ui->value_max_edit->text().toInt();
-    if (value < ui->value_slider->GetLowerValue())
-    {
+    if (value < ui->value_slider->GetLowerValue()) {
         value = ui->value_slider->GetLowerValue();
     }
     ui->value_slider->setUpperValue(value);
 }
 
-void GuiMask::hue_min_slider_changed(int value)
-{
+void GuiMask::hue_min_slider_changed(int value) {
     ui->hue_min_edit->setText(QString::number(value));
     emit hue_min_changed(value);
 }
 
-void GuiMask::hue_max_slider_changed(int value)
-{
+void GuiMask::hue_max_slider_changed(int value) {
     ui->hue_max_edit->setText(QString::number(value));
     emit hue_max_changed(value);
 }
 
-void GuiMask::saturation_min_slider_changed(int value)
-{
+void GuiMask::saturation_min_slider_changed(int value) {
     ui->saturation_min_edit->setText(QString::number(value));
     emit saturation_min_changed(value);
 }
 
-void GuiMask::saturation_max_slider_changed(int value)
-{
+void GuiMask::saturation_max_slider_changed(int value) {
     ui->saturation_max_edit->setText(QString::number(value));
     emit saturation_max_changed(value);
 }
 
-void GuiMask::value_min_slider_changed(int value)
-{
+void GuiMask::value_min_slider_changed(int value) {
     ui->value_min_edit->setText(QString::number(value));
     emit value_min_changed(value);
 }
 
-void GuiMask::value_max_slider_changed(int value)
-{
+void GuiMask::value_max_slider_changed(int value) {
     ui->value_max_edit->setText(QString::number(value));
     emit value_max_changed(value);
 }
 
-//FILTER HANDLER
+// FILTER HANDLER
 
-void GuiMask::on_median_filter_checkbox_stateChanged(int state)
-{
+void GuiMask::on_median_filter_checkbox_stateChanged(int state) {
     emit median_filter_selected_changed(state != 0);
 }
 
-void GuiMask::on_median_filter_slider_valueChanged(int value)
-{
+void GuiMask::on_median_filter_slider_valueChanged(int value) {
     ui->median_filter_size_edit->setText(QString::number(value));
     emit median_filter_value_changed(value);
 }
 
-void GuiMask::on_median_filter_size_edit_editingFinished()
-{
+void GuiMask::on_median_filter_size_edit_editingFinished() {
     int value = ui->median_filter_size_edit->text().toInt();
-    if (value < ui->median_filter_slider->minimum())
-    {
+    if (value < ui->median_filter_slider->minimum()) {
         value = ui->median_filter_slider->minimum();
     }
-    if (value > ui->median_filter_slider->maximum())
-    {
+    if (value > ui->median_filter_slider->maximum()) {
         value = ui->median_filter_slider->maximum();
     }
     ui->median_filter_slider->setValue(value);
 }
 
-void GuiMask::on_gaussian_filter_checkbox_stateChanged(int state)
-{
+void GuiMask::on_gaussian_filter_checkbox_stateChanged(int state) {
     emit gaussian_filter_selected_changed(state != 0);
 }
 
-void GuiMask::on_gaussian_filter_slider_valueChanged(int value)
-{
+void GuiMask::on_gaussian_filter_slider_valueChanged(int value) {
     ui->gaussian_filter_size_edit->setText(QString::number(value));
     emit gaussian_filter_value_changed(value);
 }
 
-void GuiMask::on_gaussian_filter_size_edit_editingFinished()
-{
+void GuiMask::on_gaussian_filter_size_edit_editingFinished() {
     int value = ui->gaussian_filter_size_edit->text().toInt();
-    if (value < ui->gaussian_filter_slider->minimum())
-    {
+    if (value < ui->gaussian_filter_slider->minimum()) {
         value = ui->gaussian_filter_slider->minimum();
     }
-    if (value > ui->gaussian_filter_slider->maximum())
-    {
+    if (value > ui->gaussian_filter_slider->maximum()) {
         value = ui->gaussian_filter_slider->maximum();
     }
     ui->gaussian_filter_slider->setValue(value);
 }
 
-void GuiMask::on_opening_checkbox_stateChanged(int state)
-{
+void GuiMask::on_opening_checkbox_stateChanged(int state) {
     emit opening_selected_changed(state != 0);
 }
 
-void GuiMask::on_opening_slider_valueChanged(int value)
-{
+void GuiMask::on_opening_slider_valueChanged(int value) {
     ui->opening_size_edit->setText(QString::number(value));
     emit opening_value_changed(value);
 }
 
-void GuiMask::on_opening_size_edit_editingFinished()
-{
+void GuiMask::on_opening_size_edit_editingFinished() {
     int value = ui->opening_size_edit->text().toInt();
-    if (value < ui->opening_slider->minimum())
-    {
+    if (value < ui->opening_slider->minimum()) {
         value = ui->opening_slider->minimum();
     }
-    if (value > ui->opening_slider->maximum())
-    {
+    if (value > ui->opening_slider->maximum()) {
         value = ui->opening_slider->maximum();
     }
     ui->opening_slider->setValue(value);
 }
 
-void GuiMask::on_closing_checkbox_stateChanged(int state)
-{
+void GuiMask::on_closing_checkbox_stateChanged(int state) {
     emit closing_selected_changed(state != 0);
 }
 
-void GuiMask::on_closing_slider_valueChanged(int value)
-{
+void GuiMask::on_closing_slider_valueChanged(int value) {
     ui->closing_size_edit->setText(QString::number(value));
     emit closing_value_changed(value);
 }
 
-void GuiMask::on_closing_size_edit_editingFinished()
-{
+void GuiMask::on_closing_size_edit_editingFinished() {
     int value = ui->closing_size_edit->text().toInt();
-    if (value < ui->closing_slider->minimum())
-    {
+    if (value < ui->closing_slider->minimum()) {
         value = ui->closing_slider->minimum();
     }
-    if (value > ui->closing_slider->maximum())
-    {
+    if (value > ui->closing_slider->maximum()) {
         value = ui->closing_slider->maximum();
     }
     ui->closing_slider->setValue(value);
 }
 
-void GuiMask::on_size_checkbox_stateChanged(int state)
-{
+void GuiMask::on_size_checkbox_stateChanged(int state) {
     emit size_selected_changed(state != 0);
 }
 
-void GuiMask::on_size_height_edit_editingFinished()
-{
+void GuiMask::on_size_height_edit_editingFinished() {
     int value = ui->size_height_edit->text().toInt();
     emit size_height_value_changed(value);
 }
 
-void GuiMask::on_size_width_edit_editingFinished()
-{
+void GuiMask::on_size_width_edit_editingFinished() {
     int value = ui->size_width_edit->text().toInt();
     emit size_width_value_changed(value);
 }
 
-void GuiMask::on_size_tolerance_slider_valueChanged(int value)
-{
+void GuiMask::on_size_tolerance_slider_valueChanged(int value) {
     ui->size_tolerance_edit->setText(QString::number(value));
     emit size_tolerance_value_changed(value);
 }
 
-void GuiMask::on_size_tolerance_edit_editingFinished()
-{
+void GuiMask::on_size_tolerance_edit_editingFinished() {
     int value = ui->size_tolerance_edit->text().toInt();
-    if (value < ui->size_tolerance_slider->minimum()){
+    if (value < ui->size_tolerance_slider->minimum()) {
         value = ui->size_tolerance_slider->minimum();
     }
-    if (value > ui->size_tolerance_slider->maximum()){
+    if (value > ui->size_tolerance_slider->maximum()) {
         value = ui->size_tolerance_slider->maximum();
     }
     ui->size_tolerance_edit->setText(QString::number(value));
     ui->size_tolerance_slider->setValue(value);
 }
 
-void GuiMask::on_video_slider_sliderReleased()
-{
+void GuiMask::on_video_slider_sliderReleased() {
     emit seek_frame(ui->video_slider->value());
 }
 
-void GuiMask::on_background_image_edit_editingFinished()
-{
+void GuiMask::on_background_image_edit_editingFinished() {
     emit background_image_value_changed(ui->background_image_edit->text().toStdString());
 }
 
-void GuiMask::on_background_frame_edit_editingFinished()
-{
+void GuiMask::on_background_frame_edit_editingFinished() {
     emit background_frame_value_changed(ui->background_frame_edit->text().toInt());
 }
 
-void GuiMask::on_pipette_button_clicked()
-{
+void GuiMask::on_pipette_button_clicked() {
     emit pipette_button_clicked();
 }
 
-void GuiMask::on_hsv_reset_button_clicked()
-{
+void GuiMask::on_hsv_reset_button_clicked() {
     ui->hue_min_edit->setText("0");
     ui->hue_max_edit->setText("180");
     ui->saturation_min_edit->setText("0");
@@ -334,61 +286,51 @@ void GuiMask::on_hsv_reset_button_clicked()
     on_saturation_max_edit_editingFinished();
     on_value_min_edit_editingFinished();
     on_value_max_edit_editingFinished();
-
 }
 
-void GuiMask::on_rectangle_button_clicked()
-{
+void GuiMask::on_rectangle_button_clicked() {
     emit rectangle_button_clicked();
 }
 
-void GuiMask::on_background_browse_button_clicked()
-{
-    QString file_name = QFileDialog::getOpenFileName(this, "Choose background file", "", "Bilder (*.png *.jpg *.jpeg *.bmp);;Alle Dateien (*)");
-    if (!file_name.isEmpty())
-    {
+void GuiMask::on_background_browse_button_clicked() {
+    QString file_name = QFileDialog::getOpenFileName(
+        this, "Choose background file", "", "Bilder (*.png *.jpg *.jpeg *.bmp);;Alle Dateien (*)");
+    if (!file_name.isEmpty()) {
         ui->background_image_edit->setText(file_name);
     }
-
 }
 
-void GuiMask::on_no_background_radio_button_clicked()
-{
+void GuiMask::on_no_background_radio_button_clicked() {
     ui->background_image_edit->setEnabled(false);
     ui->background_browse_button->setEnabled(false);
     ui->background_frame_edit->setEnabled(false);
     emit background_mode_changed(0);
 }
 
-void GuiMask::on_image_background_radio_button_clicked()
-{
+void GuiMask::on_image_background_radio_button_clicked() {
     ui->background_image_edit->setEnabled(true);
     ui->background_browse_button->setEnabled(true);
     ui->background_frame_edit->setEnabled(false);
     emit background_mode_changed(1);
 }
 
-void GuiMask::on_frame_background_radio_button_clicked()
-{
+void GuiMask::on_frame_background_radio_button_clicked() {
     ui->background_image_edit->setEnabled(false);
     ui->background_browse_button->setEnabled(false);
     ui->background_frame_edit->setEnabled(true);
     emit background_mode_changed(2);
 }
 
-void GuiMask::on_ok_button_clicked()
-{
+void GuiMask::on_ok_button_clicked() {
     saveSettings();
     close();
 }
 
-void GuiMask::on_reset_settings_button_clicked()
-{
+void GuiMask::on_reset_settings_button_clicked() {
     resetSettings();
 }
 
-void GuiMask::saveSettings()
-{
+void GuiMask::saveSettings() {
     QSettings settings("Quappo", "quappo");
 
     // HSV
@@ -431,7 +373,7 @@ void GuiMask::saveSettings()
     settings.setValue("background/image", ui->image_background_radio_button->isChecked());
     settings.setValue("background/frame", ui->frame_background_radio_button->isChecked());
 
-    settings.setValue("background/image_path",ui->background_image_edit->text());
+    settings.setValue("background/image_path", ui->background_image_edit->text());
     settings.setValue("background/frame_number", ui->background_frame_edit->text());
 
     settings.sync();
@@ -439,8 +381,7 @@ void GuiMask::saveSettings()
     close();
 }
 
-void GuiMask::loadSettings()
-{
+void GuiMask::loadSettings() {
     QSettings settings("Quappo", "quappo");
 
     // HSV
@@ -450,7 +391,6 @@ void GuiMask::loadSettings()
     ui->saturation_slider->setUpperValue(settings.value("saturation/max", 255).toInt());
     ui->value_slider->setLowerValue(settings.value("value/min", 0).toInt());
     ui->value_slider->setUpperValue(settings.value("value/max", 255).toInt());
-
 
     // Median Filter
     ui->median_filter_checkbox->setChecked(settings.value("median/enabled", false).toBool());
@@ -481,31 +421,27 @@ void GuiMask::loadSettings()
 
     // Background RadioButtons
     ui->no_background_radio_button->setChecked(settings.value("background/none", true).toBool());
-    ui->image_background_radio_button->setChecked(settings.value("background/image", false).toBool());
-    ui->frame_background_radio_button->setChecked(settings.value("background/frame", false).toBool());
+    ui->image_background_radio_button->setChecked(
+        settings.value("background/image", false).toBool());
+    ui->frame_background_radio_button->setChecked(
+        settings.value("background/frame", false).toBool());
 
     // Background Dateien
     ui->background_image_edit->setText(settings.value("background/image_path", "").toString());
     ui->background_frame_edit->setText(settings.value("background/frame_number", "").toString());
 
-
-    if(ui->no_background_radio_button->isChecked())
-    {
+    if (ui->no_background_radio_button->isChecked()) {
         on_no_background_radio_button_clicked();
-    }else if(ui->image_background_radio_button->isChecked())
-    {
+    } else if (ui->image_background_radio_button->isChecked()) {
         on_image_background_radio_button_clicked();
-    }else
-    {
+    } else {
         on_frame_background_radio_button_clicked();
     }
-    
-    emit_current_settings();
 
+    emit_current_settings();
 }
 
-void GuiMask::resetSettings()
-{
+void GuiMask::resetSettings() {
     QSettings settings("Quappo", "quappo");
 
     ui->hue_min_edit->setText("0");
@@ -547,8 +483,7 @@ void GuiMask::resetSettings()
     emit_current_settings();
 }
 
-void GuiMask::emit_current_settings()
-{
+void GuiMask::emit_current_settings() {
     emit hue_min_changed(ui->hue_min_edit->text().toInt());
     emit hue_max_changed(ui->hue_max_edit->text().toInt());
     emit saturation_min_changed(ui->saturation_min_edit->text().toInt());
@@ -584,20 +519,16 @@ void GuiMask::emit_current_settings()
         emit background_mode_changed(2);
 }
 
-void GuiMask::on_current_frame_changed(int value)
-{
-    if (!ui->video_slider->isSliderDown())
-    {
+void GuiMask::on_current_frame_changed(int value) {
+    if (!ui->video_slider->isSliderDown()) {
         ui->video_slider->setValue(value);
     }
 }
 
-void GuiMask::on_total_frames_changed(int value)
-{
+void GuiMask::on_total_frames_changed(int value) {
     ui->video_slider->setRange(0, value - 1);
 }
 
-void GuiMask::on_mask_settings_requested()
-{
+void GuiMask::on_mask_settings_requested() {
     emit_current_settings();
 }

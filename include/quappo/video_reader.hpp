@@ -1,21 +1,20 @@
 #pragma once
 
 #include <iostream>
-#include <string>
 #include <opencv2/opencv.hpp>
+#include <string>
+
 
 #include <QObject>
 #include <QTimer>
 
-
-class VideoReader : public QObject
-{
+class VideoReader : public QObject {
     Q_OBJECT
 
-public:
-    explicit VideoReader(QObject* parent = nullptr);
+  public:
+    explicit VideoReader(QObject *parent = nullptr);
 
-    bool load_video(const std::string& video_path);
+    bool load_video(const std::string &video_path);
     cv::Mat get_next_frame();
     void skip_frame();
     cv::Mat seek_frame(int value);
@@ -27,7 +26,7 @@ public:
     int get_video_height() const;
     bool is_loaded() const;
 
-private:
+  private:
     cv::VideoCapture cap_;
     bool video_loaded_;
 };

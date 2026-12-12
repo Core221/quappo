@@ -1,11 +1,13 @@
 #pragma once
 
-#include <iostream>
 #include <fstream>
+#include <iostream>
 
-#include <vector>
+
 #include <string>
 #include <string_view>
+#include <vector>
+
 
 #include <QFile>
 #include <QFileInfo>
@@ -13,14 +15,13 @@
 
 #include "quappo/table/dataset.hpp"
 
-class DatasetIO
-{
-public:
+class DatasetIO {
+  public:
     DatasetIO();
 
-    bool export_csv(const Dataset& dataset, const std::string& file_path) const;
-    Dataset import_csv(const std::string& file_path);
-private:
-    std::vector<std::string> split(const std::string& str, char delimiter);
+    bool export_csv(const Dataset &dataset, const std::string &file_path) const;
+    Dataset import_csv(const std::string &file_path);
 
+  private:
+    std::vector<std::string> split(const std::string &str, char delimiter);
 };

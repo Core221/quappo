@@ -1,66 +1,46 @@
 
 #include "quappo/gui/range_slider.hpp"
 
-
-namespace
-{
+namespace {
 const int scHandleSideLength = 11;
 const int scSliderBarHeight = 5;
 const int scLeftRightMargin = 1;
 
-}
+} // namespace
 
-RangeSlider::RangeSlider(QWidget* aParent): 
-    QWidget(aParent),
-    mMinimum(0),
-    mMaximum(100),
-    mLowerValue(0),
-    mUpperValue(100),
-    mFirstHandlePressed(false),
-    mSecondHandlePressed(false),
-    mInterval(mMaximum - mMinimum),
-    mBackgroudColorEnabled(palette().color(QPalette::Highlight)),
-    mBackgroudColorDisabled(palette().color(QPalette::Disabled, QPalette::Highlight)),
-    mBackgroudColor(mBackgroudColorEnabled),
-    orientation(Qt::Horizontal),
-    type(DoubleHandles)
-{
+RangeSlider::RangeSlider(QWidget *aParent)
+    : QWidget(aParent), mMinimum(0), mMaximum(100), mLowerValue(0), mUpperValue(100),
+      mFirstHandlePressed(false), mSecondHandlePressed(false), mInterval(mMaximum - mMinimum),
+      mBackgroudColorEnabled(palette().color(QPalette::Highlight)),
+      mBackgroudColorDisabled(palette().color(QPalette::Disabled, QPalette::Highlight)),
+      mBackgroudColor(mBackgroudColorEnabled), orientation(Qt::Horizontal), type(DoubleHandles) {
     setMouseTracking(true);
 }
 
-RangeSlider::RangeSlider(Qt::Orientation ori, Options t, QWidget* aParent)
-    : QWidget(aParent),
-      mMinimum(0),
-      mMaximum(100),
-      mLowerValue(0),
-      mUpperValue(100),
-      mFirstHandlePressed(false),
-      mSecondHandlePressed(false),
-      mInterval(mMaximum - mMinimum),
-      mBackgroudColorEnabled(QColor(0x1E, 0x90, 0xFF)),
-      mBackgroudColorDisabled(Qt::darkGray),
-      mBackgroudColor(mBackgroudColorEnabled),
-      orientation(ori),
-      type(t)
-{
+RangeSlider::RangeSlider(Qt::Orientation ori, Options t, QWidget *aParent)
+    : QWidget(aParent), mMinimum(0), mMaximum(100), mLowerValue(0), mUpperValue(100),
+      mFirstHandlePressed(false), mSecondHandlePressed(false), mInterval(mMaximum - mMinimum),
+      mBackgroudColorEnabled(QColor(0x1E, 0x90, 0xFF)), mBackgroudColorDisabled(Qt::darkGray),
+      mBackgroudColor(mBackgroudColorEnabled), orientation(ori), type(t) {
     setMouseTracking(true);
 }
 
-void RangeSlider::paintEvent(QPaintEvent* aEvent)
-{
+void RangeSlider::paintEvent(QPaintEvent *aEvent) {
     Q_UNUSED(aEvent);
     QPainter painter(this);
 
     // Background
     QRectF backgroundRect;
-    if(orientation == Qt::Horizontal)
-        backgroundRect = QRectF(scLeftRightMargin, (height() - scSliderBarHeight) / 2, width() - scLeftRightMargin * 2, scSliderBarHeight);
+    if (orientation == Qt::Horizontal)
+        backgroundRect = QRectF(scLeftRightMargin, (height() - scSliderBarHeight) / 2,
+                                width() - scLeftRightMargin * 2, scSliderBarHeight);
     else
-        backgroundRect = QRectF((width() - scSliderBarHeight) / 2, scLeftRightMargin, scSliderBarHeight, height() - scLeftRightMargin*2);
+        backgroundRect = QRectF((width() - scSliderBarHeight) / 2, scLeftRightMargin,
+                                scSliderBarHeight, height() - scLeftRightMargin * 2);
 
     QPen pen(Qt::gray, 0.8);
     painter.setPen(pen);
-    //painter.setRenderHint(QPainter::Qt4CompatiblePainting);
+    // painter.setRenderHint(QPainter::Qt4CompatiblePainting);
     painter.setRenderHint(QPainter::Antialiasing);
     QBrush backgroundBrush(QColor(0xD0, 0xD0, 0xD0));
     painter.setBrush(backgroundBrush);
@@ -74,209 +54,193 @@ void RangeSlider::paintEvent(QPaintEvent* aEvent)
     QBrush handleBrush(QColor(0xFA, 0xFA, 0xFA));
     painter.setBrush(handleBrush);
     QRectF leftHandleRect = firstHandleRect();
-    if(type.testFlag(LeftHandle))
+    if (type.testFlag(LeftHandle))
         painter.drawRoundedRect(leftHandleRect, 2, 2);
 
     // Second value handle rect
     QRectF rightHandleRect = secondHandleRect();
-    if(type.testFlag(RightHandle))
+    if (type.testFlag(RightHandle))
         painter.drawRoundedRect(rightHandleRect, 2, 2);
 
     // Handles
     painter.setRenderHint(QPainter::Antialiasing, false);
     QRectF selectedRect(backgroundRect);
-    if(orientation == Qt::Horizontal) {
-        selectedRect.setLeft((type.testFlag(LeftHandle) ? leftHandleRect.right() : leftHandleRect.left()) + 0.5);
-        selectedRect.setRight((type.testFlag(RightHandle) ? rightHandleRect.left() : rightHandleRect.right()) - 0.5);
+    if (orientation == Qt::Horizontal) {
+        selectedRect.setLeft(
+            (type.testFlag(LeftHandle) ? leftHandleRect.right() : leftHandleRect.left()) + 0.5);
+        selectedRect.setRight(
+            (type.testFlag(RightHandle) ? rightHandleRect.left() : rightHandleRect.right()) - 0.5);
     } else {
-        selectedRect.setTop((type.testFlag(LeftHandle) ? leftHandleRect.bottom() : leftHandleRect.top()) + 0.5);
-        selectedRect.setBottom((type.testFlag(RightHandle) ? rightHandleRect.top() : rightHandleRect.bottom()) - 0.5);
+        selectedRect.setTop(
+            (type.testFlag(LeftHandle) ? leftHandleRect.bottom() : leftHandleRect.top()) + 0.5);
+        selectedRect.setBottom(
+            (type.testFlag(RightHandle) ? rightHandleRect.top() : rightHandleRect.bottom()) - 0.5);
     }
     QBrush selectedBrush(mBackgroudColor);
     painter.setBrush(selectedBrush);
     painter.drawRect(selectedRect);
 }
 
-QRectF RangeSlider::firstHandleRect() const
-{
+QRectF RangeSlider::firstHandleRect() const {
     float percentage = (mLowerValue - mMinimum) * 1.0 / mInterval;
     return handleRect(percentage * validLength() + scLeftRightMargin);
 }
 
-QRectF RangeSlider::secondHandleRect() const
-{
+QRectF RangeSlider::secondHandleRect() const {
     float percentage = (mUpperValue - mMinimum) * 1.0 / mInterval;
-    return handleRect(percentage * validLength() + scLeftRightMargin + (type.testFlag(LeftHandle) ? scHandleSideLength : 0));
+    return handleRect(percentage * validLength() + scLeftRightMargin +
+                      (type.testFlag(LeftHandle) ? scHandleSideLength : 0));
 }
 
-QRectF RangeSlider::handleRect(int aValue) const
-{
-    if(orientation == Qt::Horizontal)
-        return QRect(aValue, (height()-scHandleSideLength) / 2, scHandleSideLength, scHandleSideLength);
+QRectF RangeSlider::handleRect(int aValue) const {
+    if (orientation == Qt::Horizontal)
+        return QRect(aValue, (height() - scHandleSideLength) / 2, scHandleSideLength,
+                     scHandleSideLength);
     else
-        return QRect((width()-scHandleSideLength) / 2, aValue, scHandleSideLength, scHandleSideLength);
+        return QRect((width() - scHandleSideLength) / 2, aValue, scHandleSideLength,
+                     scHandleSideLength);
 }
 
-void RangeSlider::mousePressEvent(QMouseEvent* aEvent)
-{
-    if(aEvent->buttons() & Qt::LeftButton)
-    {
+void RangeSlider::mousePressEvent(QMouseEvent *aEvent) {
+    if (aEvent->buttons() & Qt::LeftButton) {
         int posCheck, posMax, posValue, firstHandleRectPosValue, secondHandleRectPosValue;
         posCheck = (orientation == Qt::Horizontal) ? aEvent->pos().y() : aEvent->pos().x();
         posMax = (orientation == Qt::Horizontal) ? height() : width();
         posValue = (orientation == Qt::Horizontal) ? aEvent->pos().x() : aEvent->pos().y();
-        firstHandleRectPosValue = (orientation == Qt::Horizontal) ? firstHandleRect().x() : firstHandleRect().y();
-        secondHandleRectPosValue = (orientation == Qt::Horizontal) ? secondHandleRect().x() : secondHandleRect().y();
+        firstHandleRectPosValue =
+            (orientation == Qt::Horizontal) ? firstHandleRect().x() : firstHandleRect().y();
+        secondHandleRectPosValue =
+            (orientation == Qt::Horizontal) ? secondHandleRect().x() : secondHandleRect().y();
 
         mSecondHandlePressed = secondHandleRect().contains(aEvent->pos());
         mFirstHandlePressed = !mSecondHandlePressed && firstHandleRect().contains(aEvent->pos());
-        if(mFirstHandlePressed)
-        {
+        if (mFirstHandlePressed) {
             mDelta = posValue - (firstHandleRectPosValue + scHandleSideLength / 2);
-        }
-        else if(mSecondHandlePressed)
-        {
+        } else if (mSecondHandlePressed) {
             mDelta = posValue - (secondHandleRectPosValue + scHandleSideLength / 2);
         }
 
-        if(posCheck >= 2
-           && posCheck <= posMax - 2)
-        {
+        if (posCheck >= 2 && posCheck <= posMax - 2) {
             int step = mInterval / 10 < 1 ? 1 : mInterval / 10;
-            if(posValue < firstHandleRectPosValue)
+            if (posValue < firstHandleRectPosValue)
                 setLowerValue(mLowerValue - step);
-            else if(((posValue > firstHandleRectPosValue + scHandleSideLength) || !type.testFlag(LeftHandle))
-                    && ((posValue < secondHandleRectPosValue) || !type.testFlag(RightHandle)))
-            {
-                if(type.testFlag(DoubleHandles))
-                    if(posValue - (firstHandleRectPosValue + scHandleSideLength) <
-                            (secondHandleRectPosValue - (firstHandleRectPosValue + scHandleSideLength)) / 2)
-                        setLowerValue((mLowerValue + step < mUpperValue) ? mLowerValue + step : mUpperValue);
+            else if (((posValue > firstHandleRectPosValue + scHandleSideLength) ||
+                      !type.testFlag(LeftHandle)) &&
+                     ((posValue < secondHandleRectPosValue) || !type.testFlag(RightHandle))) {
+                if (type.testFlag(DoubleHandles))
+                    if (posValue - (firstHandleRectPosValue + scHandleSideLength) <
+                        (secondHandleRectPosValue -
+                         (firstHandleRectPosValue + scHandleSideLength)) /
+                            2)
+                        setLowerValue((mLowerValue + step < mUpperValue) ? mLowerValue + step
+                                                                         : mUpperValue);
                     else
-                        setUpperValue((mUpperValue - step > mLowerValue) ? mUpperValue - step : mLowerValue);
-                else if(type.testFlag(LeftHandle))
-                    setLowerValue((mLowerValue + step < mUpperValue) ? mLowerValue + step : mUpperValue);
-                else if(type.testFlag(RightHandle))
-                    setUpperValue((mUpperValue - step > mLowerValue) ? mUpperValue - step : mLowerValue);
-            }
-            else if(posValue > secondHandleRectPosValue + scHandleSideLength)
+                        setUpperValue((mUpperValue - step > mLowerValue) ? mUpperValue - step
+                                                                         : mLowerValue);
+                else if (type.testFlag(LeftHandle))
+                    setLowerValue((mLowerValue + step < mUpperValue) ? mLowerValue + step
+                                                                     : mUpperValue);
+                else if (type.testFlag(RightHandle))
+                    setUpperValue((mUpperValue - step > mLowerValue) ? mUpperValue - step
+                                                                     : mLowerValue);
+            } else if (posValue > secondHandleRectPosValue + scHandleSideLength)
                 setUpperValue(mUpperValue + step);
         }
     }
 }
 
-void RangeSlider::mouseMoveEvent(QMouseEvent* aEvent)
-{
-    if(aEvent->buttons() & Qt::LeftButton)
-    {
+void RangeSlider::mouseMoveEvent(QMouseEvent *aEvent) {
+    if (aEvent->buttons() & Qt::LeftButton) {
         int posValue, firstHandleRectPosValue, secondHandleRectPosValue;
         posValue = (orientation == Qt::Horizontal) ? aEvent->pos().x() : aEvent->pos().y();
-        firstHandleRectPosValue = (orientation == Qt::Horizontal) ? firstHandleRect().x() : firstHandleRect().y();
-        secondHandleRectPosValue = (orientation == Qt::Horizontal) ? secondHandleRect().x() : secondHandleRect().y();
+        firstHandleRectPosValue =
+            (orientation == Qt::Horizontal) ? firstHandleRect().x() : firstHandleRect().y();
+        secondHandleRectPosValue =
+            (orientation == Qt::Horizontal) ? secondHandleRect().x() : secondHandleRect().y();
 
-        if(mFirstHandlePressed && type.testFlag(LeftHandle))
-        {
-            if(posValue - mDelta + scHandleSideLength / 2 <= secondHandleRectPosValue)
-            {
-                setLowerValue((posValue - mDelta - scLeftRightMargin - scHandleSideLength / 2) * 1.0 / validLength() * mInterval + mMinimum);
-            }
-            else
-            {
+        if (mFirstHandlePressed && type.testFlag(LeftHandle)) {
+            if (posValue - mDelta + scHandleSideLength / 2 <= secondHandleRectPosValue) {
+                setLowerValue((posValue - mDelta - scLeftRightMargin - scHandleSideLength / 2) *
+                                  1.0 / validLength() * mInterval +
+                              mMinimum);
+            } else {
                 setLowerValue(mUpperValue);
             }
-        }
-        else if(mSecondHandlePressed && type.testFlag(RightHandle))
-        {
-            if(firstHandleRectPosValue + scHandleSideLength * (type.testFlag(DoubleHandles) ? 1.5 : 0.5) <= posValue - mDelta)
-            {
-                setUpperValue((posValue - mDelta - scLeftRightMargin - scHandleSideLength / 2 - (type.testFlag(DoubleHandles) ? scHandleSideLength : 0)) * 1.0 / validLength() * mInterval + mMinimum);
-            }
-            else
-            {
+        } else if (mSecondHandlePressed && type.testFlag(RightHandle)) {
+            if (firstHandleRectPosValue +
+                    scHandleSideLength * (type.testFlag(DoubleHandles) ? 1.5 : 0.5) <=
+                posValue - mDelta) {
+                setUpperValue((posValue - mDelta - scLeftRightMargin - scHandleSideLength / 2 -
+                               (type.testFlag(DoubleHandles) ? scHandleSideLength : 0)) *
+                                  1.0 / validLength() * mInterval +
+                              mMinimum);
+            } else {
                 setUpperValue(mLowerValue);
             }
         }
     }
 }
 
-void RangeSlider::mouseReleaseEvent(QMouseEvent* aEvent)
-{
+void RangeSlider::mouseReleaseEvent(QMouseEvent *aEvent) {
     Q_UNUSED(aEvent);
 
     mFirstHandlePressed = false;
     mSecondHandlePressed = false;
 }
 
-void RangeSlider::changeEvent(QEvent* aEvent)
-{
-    if(aEvent->type() == QEvent::EnabledChange)
-    {
-        if(isEnabled())
-        {
+void RangeSlider::changeEvent(QEvent *aEvent) {
+    if (aEvent->type() == QEvent::EnabledChange) {
+        if (isEnabled()) {
             mBackgroudColor = mBackgroudColorEnabled;
-        }
-        else
-        {
+        } else {
             mBackgroudColor = mBackgroudColorDisabled;
         }
         update();
     }
 }
 
-QSize RangeSlider::minimumSizeHint() const
-{
+QSize RangeSlider::minimumSizeHint() const {
     return QSize(scHandleSideLength * 2 + scLeftRightMargin * 2, scHandleSideLength);
 }
 
-int RangeSlider::GetMinimun() const
-{
+int RangeSlider::GetMinimun() const {
     return mMinimum;
 }
 
-void RangeSlider::SetMinimum(int aMinimum)
-{
+void RangeSlider::SetMinimum(int aMinimum) {
     setMinimum(aMinimum);
 }
 
-int RangeSlider::GetMaximun() const
-{
+int RangeSlider::GetMaximun() const {
     return mMaximum;
 }
 
-void RangeSlider::SetMaximum(int aMaximum)
-{
+void RangeSlider::SetMaximum(int aMaximum) {
     setMaximum(aMaximum);
 }
 
-int RangeSlider::GetLowerValue() const
-{
+int RangeSlider::GetLowerValue() const {
     return mLowerValue;
 }
 
-void RangeSlider::SetLowerValue(int aLowerValue)
-{
+void RangeSlider::SetLowerValue(int aLowerValue) {
     setLowerValue(aLowerValue);
 }
 
-int RangeSlider::GetUpperValue() const
-{
+int RangeSlider::GetUpperValue() const {
     return mUpperValue;
 }
 
-void RangeSlider::SetUpperValue(int aUpperValue)
-{
+void RangeSlider::SetUpperValue(int aUpperValue) {
     setUpperValue(aUpperValue);
 }
 
-void RangeSlider::setLowerValue(int aLowerValue)
-{
-    if(aLowerValue > mMaximum)
-    {
+void RangeSlider::setLowerValue(int aLowerValue) {
+    if (aLowerValue > mMaximum) {
         aLowerValue = mMaximum;
     }
 
-    if(aLowerValue < mMinimum)
-    {
+    if (aLowerValue < mMinimum) {
         aLowerValue = mMinimum;
     }
 
@@ -286,15 +250,12 @@ void RangeSlider::setLowerValue(int aLowerValue)
     update();
 }
 
-void RangeSlider::setUpperValue(int aUpperValue)
-{
-    if(aUpperValue > mMaximum)
-    {
+void RangeSlider::setUpperValue(int aUpperValue) {
+    if (aUpperValue > mMaximum) {
         aUpperValue = mMaximum;
     }
 
-    if(aUpperValue < mMinimum)
-    {
+    if (aUpperValue < mMinimum) {
         aUpperValue = mMinimum;
     }
 
@@ -304,14 +265,10 @@ void RangeSlider::setUpperValue(int aUpperValue)
     update();
 }
 
-void RangeSlider::setMinimum(int aMinimum)
-{
-    if(aMinimum <= mMaximum)
-    {
+void RangeSlider::setMinimum(int aMinimum) {
+    if (aMinimum <= mMaximum) {
         mMinimum = aMinimum;
-    }
-    else
-    {
+    } else {
         int oldMax = mMaximum;
         mMinimum = oldMax;
         mMaximum = aMinimum;
@@ -325,14 +282,10 @@ void RangeSlider::setMinimum(int aMinimum)
     emit rangeChanged(mMinimum, mMaximum);
 }
 
-void RangeSlider::setMaximum(int aMaximum)
-{
-    if(aMaximum >= mMinimum)
-    {
+void RangeSlider::setMaximum(int aMaximum) {
+    if (aMaximum >= mMinimum) {
         mMaximum = aMaximum;
-    }
-    else
-    {
+    } else {
         int oldMin = mMinimum;
         mMaximum = oldMin;
         mMinimum = aMaximum;
@@ -346,37 +299,31 @@ void RangeSlider::setMaximum(int aMaximum)
     emit rangeChanged(mMinimum, mMaximum);
 }
 
-int RangeSlider::validLength() const
-{
+int RangeSlider::validLength() const {
     int len = (orientation == Qt::Horizontal) ? width() : height();
-    return len - scLeftRightMargin * 2 - scHandleSideLength * (type.testFlag(DoubleHandles) ? 2 : 1);
+    return len - scLeftRightMargin * 2 -
+           scHandleSideLength * (type.testFlag(DoubleHandles) ? 2 : 1);
 }
 
-void RangeSlider::SetRange(int aMinimum, int mMaximum)
-{
+void RangeSlider::SetRange(int aMinimum, int mMaximum) {
     setMinimum(aMinimum);
     setMaximum(mMaximum);
 }
 
-void RangeSlider::setOrientation(Qt::Orientation orientation)
-{
+void RangeSlider::setOrientation(Qt::Orientation orientation) {
     this->orientation = orientation;
     update();
 }
 
-Qt::Orientation RangeSlider::getOrientation() const
-{
+Qt::Orientation RangeSlider::getOrientation() const {
     return orientation;
 }
 
-
-QColor RangeSlider::backgroundColorEnabled() const
-{
+QColor RangeSlider::backgroundColorEnabled() const {
     return mBackgroudColorEnabled;
 }
 
-void RangeSlider::setBackgroundColorEnabled(const QColor& color)
-{
+void RangeSlider::setBackgroundColorEnabled(const QColor &color) {
     mBackgroudColorEnabled = color;
 
     if (isEnabled()) {
@@ -386,13 +333,11 @@ void RangeSlider::setBackgroundColorEnabled(const QColor& color)
     update();
 }
 
-QColor RangeSlider::backgroundColorDisabled() const
-{
+QColor RangeSlider::backgroundColorDisabled() const {
     return mBackgroudColorDisabled;
 }
 
-void RangeSlider::setBackgroundColorDisabled(const QColor& color)
-{
+void RangeSlider::setBackgroundColorDisabled(const QColor &color) {
     mBackgroudColorDisabled = color;
 
     if (!isEnabled()) {
@@ -402,134 +347,110 @@ void RangeSlider::setBackgroundColorDisabled(const QColor& color)
     update();
 }
 
-QColor RangeSlider::trackColor() const
-{
+QColor RangeSlider::trackColor() const {
     return mTrackColor;
 }
 
-void RangeSlider::setTrackColor(const QColor& color)
-{
+void RangeSlider::setTrackColor(const QColor &color) {
     mTrackColor = color;
     update();
 }
 
-QColor RangeSlider::remainderColor() const
-{
+QColor RangeSlider::remainderColor() const {
     return mRemainderColor;
 }
 
-void RangeSlider::setRemainderColor(const QColor& color)
-{
+void RangeSlider::setRemainderColor(const QColor &color) {
     mRemainderColor = color;
     update();
 }
 
-QColor RangeSlider::handleColor() const
-{
+QColor RangeSlider::handleColor() const {
     return mHandleColor;
 }
 
-void RangeSlider::setHandleColor(const QColor& color)
-{
+void RangeSlider::setHandleColor(const QColor &color) {
     mHandleColor = color;
     update();
 }
 
-QColor RangeSlider::handleBorderColor() const
-{
+QColor RangeSlider::handleBorderColor() const {
     return mHandleBorderColor;
 }
 
-void RangeSlider::setHandleBorderColor(const QColor& color)
-{
+void RangeSlider::setHandleBorderColor(const QColor &color) {
     mHandleBorderColor = color;
     update();
 }
 
-QColor RangeSlider::handleHoverColor() const
-{
+QColor RangeSlider::handleHoverColor() const {
     return mHandleHoverColor;
 }
 
-void RangeSlider::setHandleHoverColor(const QColor& color)
-{
+void RangeSlider::setHandleHoverColor(const QColor &color) {
     mHandleHoverColor = color;
     update();
 }
 
-QColor RangeSlider::handleHoverBorderColor() const
-{
+QColor RangeSlider::handleHoverBorderColor() const {
     return mHandleHoverBorderColor;
 }
 
-void RangeSlider::setHandleHoverBorderColor(const QColor& color)
-{
+void RangeSlider::setHandleHoverBorderColor(const QColor &color) {
     mHandleHoverBorderColor = color;
     update();
 }
 
-QColor RangeSlider::handlePressedColor() const
-{
+QColor RangeSlider::handlePressedColor() const {
     return mHandlePressedColor;
 }
 
-void RangeSlider::setHandlePressedColor(const QColor& color)
-{
+void RangeSlider::setHandlePressedColor(const QColor &color) {
     mHandlePressedColor = color;
     update();
 }
 
-QColor RangeSlider::handlePressedBorderColor() const
-{
+QColor RangeSlider::handlePressedBorderColor() const {
     return mHandlePressedBorderColor;
 }
 
-void RangeSlider::setHandlePressedBorderColor(const QColor& color)
-{
+void RangeSlider::setHandlePressedBorderColor(const QColor &color) {
     mHandlePressedBorderColor = color;
     update();
 }
 
-int RangeSlider::trackHeight() const
-{
+int RangeSlider::trackHeight() const {
     return mTrackHeight;
 }
 
-void RangeSlider::setTrackHeight(int height)
-{
+void RangeSlider::setTrackHeight(int height) {
     mTrackHeight = qMax(1, height);
     update();
 }
 
-int RangeSlider::trackRadius() const
-{
+int RangeSlider::trackRadius() const {
     return mTrackRadius;
 }
 
-void RangeSlider::setTrackRadius(int radius)
-{
+void RangeSlider::setTrackRadius(int radius) {
     mTrackRadius = qMax(0, radius);
     update();
 }
 
-int RangeSlider::handleSize() const
-{
+int RangeSlider::handleSize() const {
     return mHandleSize;
 }
 
-void RangeSlider::setHandleSize(int size)
-{
+void RangeSlider::setHandleSize(int size) {
     mHandleSize = qMax(1, size);
     update();
 }
 
-int RangeSlider::handleRadius() const
-{
+int RangeSlider::handleRadius() const {
     return mHandleRadius;
 }
 
-void RangeSlider::setHandleRadius(int radius)
-{
+void RangeSlider::setHandleRadius(int radius) {
     mHandleRadius = qMax(0, radius);
     update();
 }

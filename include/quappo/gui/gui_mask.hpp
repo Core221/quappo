@@ -1,9 +1,10 @@
 #pragma once
 
-#include <QFileDialog>
-#include <QDialog>
 #include <QDebug>
+#include <QDialog>
+#include <QFileDialog>
 #include <QSettings>
+
 
 #include "ui_gui_mask.h"
 
@@ -15,24 +16,22 @@ class GuiMask;
 
 QT_END_NAMESPACE
 
-class GuiMask : public QDialog
-{
+class GuiMask : public QDialog {
     Q_OBJECT
 
-public:
-    explicit GuiMask(QWidget* parent = nullptr);
+  public:
+    explicit GuiMask(QWidget *parent = nullptr);
     ~GuiMask();
     void show_mask_settings();
 
-
-private:
-    Ui::GuiMask* ui;
+  private:
+    Ui::GuiMask *ui;
 
     void init_hsv_sliders();
     void connect_range_sliders();
     void emit_current_settings();
 
-signals:
+  signals:
     void hue_min_changed(int value);
     void hue_max_changed(int value);
     void saturation_min_changed(int value);
@@ -54,20 +53,19 @@ signals:
     void size_tolerance_value_changed(int value);
 
     void background_mode_changed(int mode);
-    void background_image_value_changed(const std::string& value);
+    void background_image_value_changed(const std::string &value);
     void background_frame_value_changed(int value);
-    
+
     void pipette_button_clicked();
     void rectangle_button_clicked();
     void seek_frame(int value);
 
-private:
+  private:
     void saveSettings();
     void loadSettings();
     void resetSettings();
 
-
-private slots:
+  private slots:
     void on_hue_min_edit_editingFinished();
     void on_hue_max_edit_editingFinished();
     void hue_min_slider_changed(int value);
@@ -110,10 +108,8 @@ private slots:
     void on_ok_button_clicked();
     void on_reset_settings_button_clicked();
 
-
-public slots:
+  public slots:
     void on_current_frame_changed(int value);
     void on_total_frames_changed(int value);
     void on_mask_settings_requested();
-
 };

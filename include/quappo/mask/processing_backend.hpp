@@ -1,5 +1,1 @@
-enum class ProcessingBackend
-{
-    CPU,
-    CUDA
-};
+enum class ProcessingBackend { CPU, CUDA };

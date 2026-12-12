@@ -1,30 +1,25 @@
 #include "quappo/gui/editable_header.hpp"
 
+#include <QKeyEvent>
 #include <QLineEdit>
 #include <QMouseEvent>
-#include <QKeyEvent>
 
-EditableHeader::EditableHeader(Qt::Orientation orientation, QWidget* parent): 
-    QHeaderView(orientation, parent)
-{
-}
 
-void EditableHeader::mouseDoubleClickEvent(QMouseEvent* event)
-{
+EditableHeader::EditableHeader(Qt::Orientation orientation, QWidget *parent)
+    : QHeaderView(orientation, parent) {}
+
+void EditableHeader::mouseDoubleClickEvent(QMouseEvent *event) {
     const int section = logicalIndexAt(event->pos());
 
-    if (section >= 2){
+    if (section >= 2) {
         start_editing(section);
     }
-        
 }
 
-void EditableHeader::start_editing(int section)
-{
-    if (editor_){
+void EditableHeader::start_editing(int section) {
+    if (editor_) {
         finish_editing();
     }
-        
 
     editing_section_ = section;
 
@@ -42,12 +37,10 @@ void EditableHeader::start_editing(int section)
     connect(editor_, &QLineEdit::returnPressed, this, &EditableHeader::finish_editing);
 }
 
-void EditableHeader::finish_editing()
-{
-    if (!editor_){
+void EditableHeader::finish_editing() {
+    if (!editor_) {
         return;
     }
-        
 
     const QString id = editor_->text();
 
@@ -59,9 +52,8 @@ void EditableHeader::finish_editing()
     editing_section_ = -1;
 }
 
-void EditableHeader::cancel_editing()
-{
-    if (!editor_){
+void EditableHeader::cancel_editing() {
+    if (!editor_) {
         return;
     }
 
@@ -70,10 +62,8 @@ void EditableHeader::cancel_editing()
     editing_section_ = -1;
 }
 
-void EditableHeader::keyPressEvent(QKeyEvent* event)
-{
-    if (event->key() == Qt::Key_Escape && editor_)
-    {
+void EditableHeader::keyPressEvent(QKeyEvent *event) {
+    if (event->key() == Qt::Key_Escape && editor_) {
         cancel_editing();
         event->accept();
         return;
@@ -81,37 +71,29 @@ void EditableHeader::keyPressEvent(QKeyEvent* event)
     QHeaderView::keyPressEvent(event);
 }
 
-void EditableHeader::contextMenuEvent(QContextMenuEvent* event)
-{
+void EditableHeader::contextMenuEvent(QContextMenuEvent *event) {
     const int section = logicalIndexAt(event->pos());
 
-    if (section < 2){
+    if (section < 2) {
         return;
     }
 
     QMenu menu(this);
 
-    QAction* add_right_action = menu.addAction("Add Sample After");
-    QAction* add_left_action = menu.addAction("Add Sample Before");
-    QAction* edit_action = menu.addAction("Edit Sample ID");
-    QAction* remove_action = menu.addAction("Remove Sample");
+    QAction *add_right_action = menu.addAction("Add Sample After");
+    QAction *add_left_action = menu.addAction("Add Sample Before");
+    QAction *edit_action = menu.addAction("Edit Sample ID");
+    QAction *remove_action = menu.addAction("Remove Sample");
 
-    QAction* selected = menu.exec(event->globalPos());
+    QAction *selected = menu.exec(event->globalPos());
 
-    if (selected == edit_action)
-    {
+    if (selected == edit_action) {
         start_editing(section);
-    }
-    else if (selected == add_left_action)
-    {
+    } else if (selected == add_left_action) {
         emit sample_added_changed(section - 2, false);
-    }
-    else if (selected == add_right_action)
-    {
+    } else if (selected == add_right_action) {
         emit sample_added_changed(section - 2, true);
-    }
-    else if (selected == remove_action)
-    {
+    } else if (selected == remove_action) {
         emit sample_removed_changed(section - 2);
     }
 }

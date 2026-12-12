@@ -1,25 +1,25 @@
 #pragma once
 
-#include <QLabel>
 #include <QImage>
-#include <QPainter>
+#include <QLabel>
 #include <QPaintEvent>
+#include <QPainter>
+
 
 class QPaintEvent;
 
-class VideoLabel final : public QLabel
-{
+class VideoLabel final : public QLabel {
     Q_OBJECT
 
-public:
-    explicit VideoLabel(QWidget* parent = nullptr);
+  public:
+    explicit VideoLabel(QWidget *parent = nullptr);
 
-    void setImage(const QImage& image);
+    void setImage(const QImage &image);
     void display();
 
-protected:
-    void paintEvent(QPaintEvent* event) override;
+  protected:
+    void paintEvent(QPaintEvent *event) override;
 
-private:
+  private:
     QImage image_;
 };

@@ -1,48 +1,49 @@
 #pragma once
 
 #include <iostream>
-#include <string>
 #include <opencv2/opencv.hpp>
+#include <string>
 
-#include <QObject>
-#include <QTimer>
+
+#include <QApplication>
+#include <QBrush>
 #include <QElapsedTimer>
+#include <QImage>
+#include <QObject>
 #include <QPainter>
 #include <QPen>
-#include <QBrush>
-#include <QImage>
 #include <QPointF>
-#include <QApplication>
+#include <QTimer>
 
-#include "quappo/video_reader.hpp"
+
 #include "quappo/mask/mask_config.hpp"
 #include "quappo/mask/mask_creator.hpp"
+#include "quappo/video_reader.hpp"
 
-class VideoPlayer: public QObject
-{
+
+class VideoPlayer : public QObject {
     Q_OBJECT
 
-public:
-    explicit VideoPlayer(const MaskConfig& config, QObject* parent = nullptr);  
+  public:
+    explicit VideoPlayer(const MaskConfig &config, QObject *parent = nullptr);
     double get_playback_speed() const;
     int get_tail_length() const;
     int get_current_frame() const;
     void set_tail_length(int length);
 
-signals:
+  signals:
     void coordinates_requested(int current_frame, int tail_length);
     void current_frame_changed(int value);
     void current_time_changed(double value);
     void fps_changed(double value);
     void total_time_changed(double value);
     void total_frames_changed(int value);
-    void video_frame_ready(const QImage& image);
-    void mask_frame_ready(const QImage& image);
+    void video_frame_ready(const QImage &image);
+    void mask_frame_ready(const QImage &image);
     void tail_changed(int value);
     void video_player_state_changed(bool state);
 
-
-public slots:
+  public slots:
     void on_seek_frame(int value);
     void on_reset_button_clicked();
     void on_skip_frames(int value);
@@ -52,15 +53,15 @@ public slots:
     void on_rectangle_button_clicked();
     void on_tail_changed(int value);
     void on_show_all_button_clicked();
-    void on_coordinates_ready(const std::map<std::string, std::vector<QPointF>>& coordinates);
-    void on_video_path_changed(const std::string& text);
-    void on_mask_settings_changed(const MaskConfig& config);
+    void on_coordinates_ready(const std::map<std::string, std::vector<QPointF>> &coordinates);
+    void on_video_path_changed(const std::string &text);
+    void on_mask_settings_changed(const MaskConfig &config);
     void on_load_csv_button_changed();
-    
-private:
-    QTimer* playback_timer_;
+
+  private:
+    QTimer *playback_timer_;
     QElapsedTimer playback_clock_;
-    VideoReader* video_reader_;
+    VideoReader *video_reader_;
     MaskCreator mask_creator_;
 
     std::vector<cv::Point2f> tail_;

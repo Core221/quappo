@@ -234,3 +234,8 @@ if(WIN32 AND QUAPPO_DEPLOY AND TARGET quappo)
     message(STATUS "Quappo deployment enabled")
 
 endif()
+
+
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()

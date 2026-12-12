@@ -1,22 +1,22 @@
 #pragma once
 #include <algorithm>
 
-#include <QLabel>
 #include <QImage>
+#include <QKeyEvent>
+#include <QLabel>
+#include <QMouseEvent>
+#include <QPainter>
 #include <QPointF>
 #include <QRectF>
 #include <QResizeEvent>
 #include <QWheelEvent>
-#include <QMouseEvent>
-#include <QKeyEvent>
-#include <QPainter>
 
-class ZoomLabel : public QLabel
-{
+
+class ZoomLabel : public QLabel {
     Q_OBJECT
-public:
+  public:
     explicit ZoomLabel(QWidget *parent = nullptr);
-    void setImage(const QImage& image);
+    void setImage(const QImage &image);
     void display();
 
     void setAlignment(Qt::Alignment alignment);
@@ -24,22 +24,22 @@ public:
     void setZoomPercent(double zoom_percent);
     void setZoomStepPercent(double zoom_step_percent);
 
-protected:
+  protected:
     void wheelEvent(QWheelEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
-    void paintEvent(QPaintEvent* event) override;
+    void paintEvent(QPaintEvent *event) override;
 
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
 
-    void keyPressEvent(QKeyEvent* event) override;
-    void keyReleaseEvent(QKeyEvent* event) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void keyReleaseEvent(QKeyEvent *event) override;
 
-signals:
-    void zoom_label_right_clicked(const int index, const QPointF& position);
+  signals:
+    void zoom_label_right_clicked(const int index, const QPointF &position);
 
-private:
+  private:
     Qt::KeyboardModifiers keyboard_modifier_;
     Qt::Alignment alignment_;
     Qt::TransformationMode transformation_mode_;
@@ -55,13 +55,11 @@ private:
     double zoom_step_;
     int selected_sample_index_;
 
-
-    QPointF mouse_to_viewport(const QPointF& mouse_position) const;
-    QPointF mouse_to_image(const QPointF& mouse_position) const;
+    QPointF mouse_to_viewport(const QPointF &mouse_position) const;
+    QPointF mouse_to_image(const QPointF &mouse_position) const;
 
     void update_image_rect();
     void update_viewport_();
     void clamp_viewport();
-    void drawViewport(QPainter& painter);
-
+    void drawViewport(QPainter &painter);
 };

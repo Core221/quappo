@@ -1,8 +1,7 @@
 #pragma once
 #include <string>
 
-struct MaskConfig
-{
+struct MaskConfig {
     int hue_min_ = 0;
     int hue_max_ = 179;
 
