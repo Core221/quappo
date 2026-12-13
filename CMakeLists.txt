@@ -133,15 +133,10 @@ if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
     target_sources(quappo PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon.rc"
     )
-    if(QUAPPO_CONSOLE)
-        set_target_properties(quappo PROPERTIES
-            WIN32_EXECUTABLE FALSE
-        )
-    else()
-        set_target_properties(quappo PROPERTIES
-            WIN32_EXECUTABLE TRUE
-        )
-    endif()
+
+    set_target_properties(quappo PROPERTIES
+        WIN32_EXECUTABLE TRUE
+    )
 endif()
 
 
@@ -152,11 +147,6 @@ endif()
 
 option(QUAPPO_DEPLOY
     "Deploy Quappo runtime dependencies"
-    OFF
-)
-
-option(QUAPPO_CONSOLE 
-    "Enable console window on Windows" 
     OFF
 )
 

@@ -72,35 +72,34 @@ bool DatasetManager::create_dataset(const std::string &id) {
     return true;
 }
 
-bool DatasetManager::find_next_missing_frame(int current_frame, std::string &sample_id, int frame) {
+std::pair<std::string, int> DatasetManager::find_next_missing_frame(int current_frame) {
     const Dataset *dataset = get_active_dataset();
 
     if (dataset == nullptr) {
-        return false;
+        return {"", -1};
     }
 
     const int frame_count = dataset->frame_count();
 
     if (frame_count == 0) {
-        return false;
+        return {"", -1};
     }
 
     current_frame = std::clamp(current_frame, 0, frame_count - 1);
 
-    for (int i = 0; i < frame_count - 1; ++i) {
-        frame = (current_frame + 1 + i) % frame_count;
+    for (int i = 0; i < frame_count; ++i) {
+        const int frame = (current_frame + 1 + i) % frame_count;
 
-        const auto coordinates = dataset->coordinate(frame);
+        const std::map<std::string, cv::Point2f> coordinates = dataset->coordinate(frame);
 
-        for (const auto &[id, point] : coordinates) {
-            if (std::isnan(point.x) || std::isnan(point.y)) {
-                sample_id = id;
-                return true;
+        for (const std::pair<const std::string, cv::Point2f> &coordinate : coordinates) {
+            if (std::isnan(coordinate.second.x) || std::isnan(coordinate.second.y)) {
+                return {coordinate.first, frame};
             }
         }
     }
 
-    return false;
+    return {"", -1};
 }
 
 bool DatasetManager::set_coordinate(const std::string &sample_id, int frame, const cv::Point2f &point) {

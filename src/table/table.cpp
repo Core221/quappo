@@ -130,14 +130,13 @@ void Table::on_video_path_changed(const std::string &text) {
 }
 
 void Table::on_skip_to_missing_frame_button_clicked(int current_frame) {
-    std::string sample_id;
-    int frame;
+    std::pair<std::string, int> result = dataset_manager_->find_next_missing_frame(current_frame);
 
-    if (!dataset_manager_->find_next_missing_frame(current_frame, sample_id, frame)) {
+    if (result.second < 0) {
         return;
     }
 
-    emit skip_to_missing_frame(sample_id, frame);
+    emit skip_to_missing_frame(result.first, result.second);
 }
 
 void Table::on_video_display_label_right_clicked(const std::string &sample_id, int current_frame, const cv::Point2f &point) {

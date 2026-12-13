@@ -23,7 +23,7 @@ class DatasetManager {
 
     bool create_dataset(const std::string &id);
 
-    bool find_next_missing_frame(int current_frame, std::string &sample_id, int frame);
+    std::pair<std::string, int> find_next_missing_frame(int current_frame);
 
     bool set_coordinate(const std::string &sample_id, int frame, const cv::Point2f &point);
 

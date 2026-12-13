@@ -303,8 +303,7 @@ TEST_F(DatasetTest, SetMultipleCoordinatesForMultipleSamples) {
     dataset.add_sample("A");
     dataset.add_sample("B");
 
-    std::map<std::string, std::vector<cv::Point2f>> coordinates{{"A", {point, another_point}},
-                                                                {"B", {another_point, point}}};
+    std::map<std::string, std::vector<cv::Point2f>> coordinates{{"A", {point, another_point}}, {"B", {another_point, point}}};
 
     dataset.set_coordinates(coordinates, {0, 1});
 
@@ -459,4 +458,16 @@ TEST_F(DatasetTest, MissingCountAfterRemovingSample) {
     dataset.remove_sample("A");
 
     EXPECT_EQ(dataset.missing_count(), 5);
+}
+
+TEST_F(DatasetTest, AddMultipleDuplicateSamples) {
+    dataset.add_sample("A");
+    dataset.add_sample("A");
+    dataset.add_sample("A");
+
+    ASSERT_EQ(dataset.sample_count(), 3);
+
+    EXPECT_EQ(dataset.sample(0).id(), "A");
+    EXPECT_EQ(dataset.sample(1).id(), "A (1)");
+    EXPECT_EQ(dataset.sample(2).id(), "A (2)");
 }
