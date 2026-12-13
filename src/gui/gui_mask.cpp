@@ -36,20 +36,14 @@ void GuiMask::init_hsv_sliders() {
 }
 
 void GuiMask::connect_range_sliders() {
-    connect(ui->hue_slider, &RangeSlider::lowerValueChanged, this,
-            &GuiMask::hue_min_slider_changed);
-    connect(ui->hue_slider, &RangeSlider::upperValueChanged, this,
-            &GuiMask::hue_max_slider_changed);
+    connect(ui->hue_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::hue_min_slider_changed);
+    connect(ui->hue_slider, &RangeSlider::upperValueChanged, this, &GuiMask::hue_max_slider_changed);
 
-    connect(ui->saturation_slider, &RangeSlider::lowerValueChanged, this,
-            &GuiMask::saturation_min_slider_changed);
-    connect(ui->saturation_slider, &RangeSlider::upperValueChanged, this,
-            &GuiMask::saturation_max_slider_changed);
+    connect(ui->saturation_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::saturation_min_slider_changed);
+    connect(ui->saturation_slider, &RangeSlider::upperValueChanged, this, &GuiMask::saturation_max_slider_changed);
 
-    connect(ui->value_slider, &RangeSlider::lowerValueChanged, this,
-            &GuiMask::value_min_slider_changed);
-    connect(ui->value_slider, &RangeSlider::upperValueChanged, this,
-            &GuiMask::value_max_slider_changed);
+    connect(ui->value_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::value_min_slider_changed);
+    connect(ui->value_slider, &RangeSlider::upperValueChanged, this, &GuiMask::value_max_slider_changed);
 }
 
 // HSV HANDLER
@@ -293,8 +287,7 @@ void GuiMask::on_rectangle_button_clicked() {
 }
 
 void GuiMask::on_background_browse_button_clicked() {
-    QString file_name = QFileDialog::getOpenFileName(
-        this, "Choose background file", "", "Bilder (*.png *.jpg *.jpeg *.bmp);;Alle Dateien (*)");
+    QString file_name = QFileDialog::getOpenFileName(this, "Choose background file", "", "Bilder (*.png *.jpg *.jpeg *.bmp);;Alle Dateien (*)");
     if (!file_name.isEmpty()) {
         ui->background_image_edit->setText(file_name);
     }
@@ -421,10 +414,8 @@ void GuiMask::loadSettings() {
 
     // Background RadioButtons
     ui->no_background_radio_button->setChecked(settings.value("background/none", true).toBool());
-    ui->image_background_radio_button->setChecked(
-        settings.value("background/image", false).toBool());
-    ui->frame_background_radio_button->setChecked(
-        settings.value("background/frame", false).toBool());
+    ui->image_background_radio_button->setChecked(settings.value("background/image", false).toBool());
+    ui->frame_background_radio_button->setChecked(settings.value("background/frame", false).toBool());
 
     // Background Dateien
     ui->background_image_edit->setText(settings.value("background/image_path", "").toString());

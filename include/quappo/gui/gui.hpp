@@ -4,16 +4,15 @@
 #include <opencv2/opencv.hpp>
 #include <string>
 
-
 #include <QApplication>
 #include <QDebug>
 #include <QFile>
 #include <QObject>
 #include <QRegularExpression>
 
-
 #include "quappo/gui/gui_main.hpp"
 #include "quappo/gui/gui_mask.hpp"
+#include "quappo/gui/gui_tracker.hpp"
 
 class Gui : public QObject {
     Q_OBJECT
@@ -24,8 +23,9 @@ class Gui : public QObject {
     void show();
 
   private:
-    GuiMain *guiMain_;
-    GuiMask *guiMask_;
+    GuiMain *gui_main_;
+    GuiMask *gui_mask_;
+    GuiTracker *gui_tracker_;
 
     void connect_to_gui_mask();
     void connect_to_gui_main();
@@ -41,14 +41,12 @@ class Gui : public QObject {
     void seek_frame(int value);
     void play_pause_button_clicked();
     void playback_speed_changed(double value);
-    void mask_settings_button_clicked();
     void skip_to_missing_frame_button_clicked(int current_frame);
     void start_stop_tracker_button_clicked(const std::string &text);
     void tracker_changed(int index);
     void tail_changed(int value);
     void show_all_button_clicked();
-    void video_display_label_right_clicked(const std::string &sample_id, const int current_frame,
-                                           const cv::Point2f &point);
+    void video_display_label_right_clicked(const std::string &sample_id, const int current_frame, const cv::Point2f &point);
     void sample_id_changed(int index, const std::string &id);
     void clear_csv_button_changed();
     void load_csv_button_changed(const std::string &text);
@@ -103,6 +101,7 @@ class Gui : public QObject {
 
   private slots:
     void on_mask_settings_button_clicked();
+    void on_tracker_settings_button_clicked();
 
   public slots:
     void on_window_appearance_style_changed(const std::string &style);

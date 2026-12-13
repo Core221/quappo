@@ -54,6 +54,7 @@ class GuiMain : public QMainWindow {
     void playback_speed_changed(double value);
 
     void mask_settings_button_clicked();
+    void tracker_settings_button_clicked();
     void skip_to_missing_frame_button_clicked(int current_frame);
 
     void start_stop_tracker_button_clicked(const std::string &text);
@@ -61,8 +62,7 @@ class GuiMain : public QMainWindow {
     void tail_changed(int value);
     void show_all_button_clicked();
 
-    void video_display_label_right_clicked(const std::string &sample_id, const int current_frame,
-                                           const cv::Point2f &point);
+    void video_display_label_right_clicked(const std::string &sample_id, const int current_frame, const cv::Point2f &point);
 
     void sample_id_changed(int index, const std::string &id);
     void clear_csv_button_changed();
@@ -110,6 +110,7 @@ class GuiMain : public QMainWindow {
     void on_position_slider_valueChanged(int value);
     void on_position_slider_sliderReleased();
     void on_mask_settings_button_clicked();
+    void on_tracker_settings_button_clicked();
     void on_clear_csv_button_clicked();
     void on_load_csv_button_clicked();
     void on_save_csv_button_clicked();

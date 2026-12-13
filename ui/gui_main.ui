@@ -20,21 +20,21 @@
   <widget class="QWidget" name="central_widget">
    <layout class="QGridLayout" name="main_layout" columnstretch="8,4">
     <item row="1" column="0" colspan="2">
-     <layout class="QGridLayout" name="tracker_layout" columnstretch="1,4,1,3,1,6,1,3,1">
-      <item row="1" column="7">
-       <widget class="QLineEdit" name="tail_edit"/>
-      </item>
-      <item row="1" column="6">
-       <widget class="QLabel" name="tail_label">
+     <layout class="QGridLayout" name="tracker_layout" columnstretch="1,5,1,1,2,3,7,1,2,1">
+      <item row="1" column="9">
+       <widget class="QPushButton" name="show_all_button">
         <property name="text">
-         <string>Tail:</string>
+         <string>Show all</string>
         </property>
        </widget>
       </item>
+      <item row="1" column="4">
+       <widget class="QLineEdit" name="start_tracking_at_frame_edit"/>
+      </item>
       <item row="1" column="5">
-       <widget class="QProgressBar" name="tracker_progress_bar">
-        <property name="value">
-         <number>0</number>
+       <widget class="QPushButton" name="start_stop_tracker_button">
+        <property name="text">
+         <string>Start Tracking</string>
         </property>
        </widget>
       </item>
@@ -59,27 +59,34 @@
         </item>
        </widget>
       </item>
-      <item row="1" column="8">
-       <widget class="QPushButton" name="show_all_button">
+      <item row="1" column="7">
+       <widget class="QLabel" name="tail_label">
         <property name="text">
-         <string>Show all</string>
+         <string>Tail:</string>
         </property>
        </widget>
       </item>
-      <item row="1" column="4">
-       <widget class="QPushButton" name="start_stop_tracker_button">
-        <property name="text">
-         <string>Start Tracking</string>
+      <item row="1" column="6">
+       <widget class="QProgressBar" name="tracker_progress_bar">
+        <property name="value">
+         <number>0</number>
         </property>
        </widget>
       </item>
       <item row="1" column="3">
-       <widget class="QLineEdit" name="start_tracking_at_frame_edit"/>
-      </item>
-      <item row="1" column="2">
        <widget class="QLabel" name="start_tracking_at_frame_label">
         <property name="text">
          <string>Start tracking at frame: </string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="8">
+       <widget class="QLineEdit" name="tail_edit"/>
+      </item>
+      <item row="1" column="2">
+       <widget class="QPushButton" name="tracker_settings_button">
+        <property name="text">
+         <string>⚙</string>
         </property>
        </widget>
       </item>
@@ -357,7 +364,6 @@
     <property name="title">
      <string>File</string>
     </property>
-    <addaction name="actionNew"/>
    </widget>
    <widget class="QMenu" name="edit_menu">
     <property name="title">
@@ -417,7 +423,6 @@
     <property name="title">
      <string>Help</string>
     </property>
-    <addaction name="actionPlay_Intro_again"/>
    </widget>
    <addaction name="file_menu"/>
    <addaction name="edit_menu"/>

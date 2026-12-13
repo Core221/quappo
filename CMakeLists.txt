@@ -37,6 +37,7 @@ set(PROJECT_SOURCES
     src/gui/gui.cpp
     src/gui/gui_main.cpp
     src/gui/gui_mask.cpp
+    src/gui/gui_tracker.cpp
     src/gui/range_slider.cpp
     src/gui/zoom_label.cpp
     src/gui/editable_header.cpp
@@ -66,6 +67,7 @@ set(PROJECT_HEADER
     include/quappo/gui/gui.hpp
     include/quappo/gui/gui_main.hpp
     include/quappo/gui/gui_mask.hpp
+    include/quappo/gui/gui_tracker.hpp
     include/quappo/gui/range_slider.hpp
     include/quappo/gui/zoom_label.hpp
     include/quappo/gui/editable_header.hpp
@@ -82,6 +84,7 @@ set(PROJECT_HEADER
 set(PROJECT_UI
     ui/gui_main.ui
     ui/gui_mask.ui
+    ui/gui_tracker.ui
 )
 
 

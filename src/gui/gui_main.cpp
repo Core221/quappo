@@ -2,9 +2,7 @@
 
 #include <iostream>
 
-GuiMain::GuiMain(QWidget *parent)
-    : QMainWindow(parent), ui(new Ui::GuiMain), fps_frame_count_(0),
-      current_frame_delegate_(nullptr) {
+GuiMain::GuiMain(QWidget *parent) : QMainWindow(parent), ui(new Ui::GuiMain), fps_frame_count_(0), current_frame_delegate_(nullptr) {
     ui->setupUi(this);
     init_zoom_labels();
     init_editable_header();
@@ -13,8 +11,7 @@ GuiMain::GuiMain(QWidget *parent)
     find_videos();
 
     ui->table_view->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(ui->table_view, &QTableView::customContextMenuRequested, this,
-            &GuiMain::show_table_context_menu);
+    connect(ui->table_view, &QTableView::customContextMenuRequested, this, &GuiMain::show_table_context_menu);
     fps_clock_.start();
     slider_clock_.start();
 }
@@ -50,13 +47,11 @@ void GuiMain::init_editable_header() {
     ui->table_view->setHorizontalHeader(header);
     connect(header, &EditableHeader::sample_id_changed, this, &GuiMain::on_sample_id_changed);
     connect(header, &EditableHeader::sample_added_changed, this, &GuiMain::sample_added_changed);
-    connect(header, &EditableHeader::sample_removed_changed, this,
-            &GuiMain::sample_removed_changed);
+    connect(header, &EditableHeader::sample_removed_changed, this, &GuiMain::sample_removed_changed);
 }
 
 void GuiMain::init_zoom_labels() {
-    connect(ui->video_display_label, &ZoomLabel::zoom_label_right_clicked, this,
-            &GuiMain::on_video_display_label_right_clicked);
+    connect(ui->video_display_label, &ZoomLabel::zoom_label_right_clicked, this, &GuiMain::on_video_display_label_right_clicked);
 }
 
 void GuiMain::init_tail_length() {
@@ -98,9 +93,7 @@ void GuiMain::on_video_folder_edit_editingFinished() {
 }
 
 void GuiMain::on_browse_button_clicked() {
-    QString folder = QFileDialog::getExistingDirectory(this, tr("Video-Ordner auswählen"), "",
-                                                       QFileDialog::ShowDirsOnly |
-                                                           QFileDialog::DontResolveSymlinks);
+    QString folder = QFileDialog::getExistingDirectory(this, tr("Video-Ordner auswählen"), "", QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks);
     if (!folder.isEmpty()) {
         ui->video_folder_edit->setText(folder);
         find_videos();
@@ -177,12 +170,16 @@ void GuiMain::on_mask_settings_button_clicked() {
     ui->mask_settings_button->clearFocus();
 }
 
+// Tracker Settings
+void GuiMain::on_tracker_settings_button_clicked() {
+    emit tracker_settings_button_clicked();
+    ui->tracker_settings_button->clearFocus();
+}
+
 // CSV / table controls
 
 void GuiMain::on_clear_csv_button_clicked() {
-    QMessageBox::StandardButton reply =
-        QMessageBox::question(this, "Delete CSV", "Really want to delete current Table?",
-                              QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    QMessageBox::StandardButton reply = QMessageBox::question(this, "Delete CSV", "Really want to delete current Table?", QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (reply == QMessageBox::Yes) {
         emit clear_csv_button_changed();
     }
@@ -199,8 +196,7 @@ void GuiMain::on_load_csv_button_clicked() {
         default_path = ui->video_folder_edit->text();
     }
 
-    QString file_name =
-        QFileDialog::getOpenFileName(this, "Load CSV", default_path, "CSV-Dateien (*.csv)");
+    QString file_name = QFileDialog::getOpenFileName(this, "Load CSV", default_path, "CSV-Dateien (*.csv)");
     if (!file_name.isEmpty()) {
         QFileInfo file_info(file_name);
         settings.setValue("csv/last_save_path", file_info.absolutePath());
@@ -235,8 +231,7 @@ void GuiMain::on_save_csv_button_clicked() {
         default_path = default_filename;
     }
 
-    QString file_name =
-        QFileDialog::getSaveFileName(this, "Save CSV", default_path, "CSV-Dateien (*.csv)");
+    QString file_name = QFileDialog::getSaveFileName(this, "Save CSV", default_path, "CSV-Dateien (*.csv)");
 
     if (!file_name.isEmpty()) {
         QFile file(file_name);
@@ -261,8 +256,7 @@ void GuiMain::on_skip_to_missing_frame_button_clicked() {
 
 void GuiMain::on_start_stop_tracker_button_clicked() {
     int index = ui->video_combo_box->currentIndex();
-    emit start_stop_tracker_button_clicked(
-        ui->video_combo_box->itemData(index).toString().toStdString());
+    emit start_stop_tracker_button_clicked(ui->video_combo_box->itemData(index).toString().toStdString());
     ui->start_stop_tracker_button->clearFocus();
 }
 
@@ -281,8 +275,7 @@ void GuiMain::on_show_all_button_clicked() {
 }
 
 void GuiMain::on_start_tracking_at_frame_edit_textChanged(const QString &text) {
-    emit start_tracking_at_frame_changed(
-        ui->video_combo_box->currentData().toString().toStdString(), text.toInt());
+    emit start_tracking_at_frame_changed(ui->video_combo_box->currentData().toString().toStdString(), text.toInt());
 }
 
 void GuiMain::save_settings() {
@@ -309,8 +302,7 @@ void GuiMain::load_settings() {
     ui->tracker_combo_box->setCurrentIndex(settings.value("tracker/index", 0).toInt());
     ui->tail_edit->setText(settings.value("tracker/tail", "10").toString());
     ui->start_tracking_at_frame_edit->setText("0");
-    theme_ =
-        (settings.value("appearance/theme", ":/styles/arctic_silver.qss").toString()).toStdString();
+    theme_ = (settings.value("appearance/theme", ":/styles/arctic_silver.qss").toString()).toStdString();
 
     restoreGeometry(settings.value("geometry").toByteArray());
     restoreState(settings.value("windowState").toByteArray());
@@ -359,8 +351,7 @@ void GuiMain::on_current_time_changed(double value) {
     const int minutes = total_seconds / 60;
     const int seconds = total_seconds % 60;
 
-    const QString current_time =
-        QString("%1:%2").arg(minutes, 2, 10, QChar('0')).arg(seconds, 2, 10, QChar('0'));
+    const QString current_time = QString("%1:%2").arg(minutes, 2, 10, QChar('0')).arg(seconds, 2, 10, QChar('0'));
     QString text = ui->time_label->text();
     const int slash = text.indexOf('/');
     if (slash != -1) {
@@ -496,8 +487,7 @@ void GuiMain::on_total_time_changed(double value) {
     const int minutes = total_seconds / 60;
     const int seconds = total_seconds % 60;
 
-    const QString total_time =
-        QString("%1:%2").arg(minutes, 2, 10, QChar('0')).arg(seconds, 2, 10, QChar('0'));
+    const QString total_time = QString("%1:%2").arg(minutes, 2, 10, QChar('0')).arg(seconds, 2, 10, QChar('0'));
     QString text = ui->time_label->text();
     const int slash = text.indexOf('/');
     if (slash == -1) {
@@ -578,16 +568,14 @@ void GuiMain::on_video_display_label_right_clicked(const int index_id, const QPo
 
     if (index_id == -1) {
         const QModelIndex index = ui->table_view->selectionModel()->currentIndex();
-        if (ui->table_view->selectionModel()
-                ->hasSelection()) // Cell is selected -> take the sample id of the choosen cell
+        if (ui->table_view->selectionModel()->hasSelection()) // Cell is selected -> take the sample id of the choosen cell
         {
             if (index.column() >= 2) {
                 sample_index = index.column();
             }
         } else { // Cell is not selected -> check for Nan or default 1
             for (int column = 2; column < model->columnCount(); ++column) {
-                const QString value =
-                    model->index(index.row(), column).data(Qt::DisplayRole).toString();
+                const QString value = model->index(index.row(), column).data(Qt::DisplayRole).toString();
                 if (value == "(0, 0)" || value.contains("NaN", Qt::CaseInsensitive)) {
                     sample_index = column; // Cell is Nan or (0,0)
                     break;
@@ -606,9 +594,7 @@ void GuiMain::on_video_display_label_right_clicked(const int index_id, const QPo
     if (current_frame + 1 < model->rowCount()) {
         ui->table_view->setCurrentIndex(model->index(current_frame + 1, sample_index));
     }
-    emit video_display_label_right_clicked(
-        sample_id.toStdString(), current_frame,
-        cv::Point2f(static_cast<float>(point.x()), static_cast<float>(point.y())));
+    emit video_display_label_right_clicked(sample_id.toStdString(), current_frame, cv::Point2f(static_cast<float>(point.x()), static_cast<float>(point.y())));
     emit seek_frame(current_frame + 1);
 }
 
@@ -618,8 +604,7 @@ void GuiMain::on_skip_to_missing_frame(const std::string &sample_id, int frame) 
         return;
 
     for (int column = 2; column < model->columnCount(); ++column) {
-        if (model->headerData(column, Qt::Horizontal, Qt::DisplayRole).toString().toStdString() ==
-            sample_id) {
+        if (model->headerData(column, Qt::Horizontal, Qt::DisplayRole).toString().toStdString() == sample_id) {
             const QModelIndex index = model->index(frame, column);
             // ui->table_view->setCurrentIndex(index);
             // ui->table_view->scrollTo(index, QAbstractItemView::EnsureVisible);
@@ -646,8 +631,7 @@ void GuiMain::keyPressEvent(QKeyEvent *event) {
 }
 
 void GuiMain::clear_cells() {
-    if (ui->table_view == nullptr || ui->table_view->model() == nullptr ||
-        ui->table_view->selectionModel() == nullptr) {
+    if (ui->table_view == nullptr || ui->table_view->model() == nullptr || ui->table_view->selectionModel() == nullptr) {
         return;
     }
 
@@ -657,11 +641,7 @@ void GuiMain::clear_cells() {
         if (index.column() < 2) {
             continue;
         }
-        const std::string sample_id =
-            ui->table_view->model()
-                ->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole)
-                .toString()
-                .toStdString();
+        const std::string sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString().toStdString();
         selected_frames[sample_id].emplace_back(index.row());
     }
     if (!selected_frames.empty()) {
@@ -710,9 +690,7 @@ void GuiMain::show_table_context_menu(const QPoint &pos) {
 
     if (selected_action == start_tracking_action) {
         int index_video_combo_box = ui->video_combo_box->currentIndex();
-        emit start_tracking_from_clicked(
-            ui->video_combo_box->itemData(index_video_combo_box).toString().toStdString(),
-            index.row());
+        emit start_tracking_from_clicked(ui->video_combo_box->itemData(index_video_combo_box).toString().toStdString(), index.row());
         ui->video_combo_box->clearFocus();
     } else if (selected_action == write_protected_action) {
         const QModelIndexList indexes = ui->table_view->selectionModel()->selectedIndexes();
@@ -721,11 +699,7 @@ void GuiMain::show_table_context_menu(const QPoint &pos) {
             if (index.column() < 2) {
                 continue;
             }
-            const std::string sample_id =
-                ui->table_view->model()
-                    ->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole)
-                    .toString()
-                    .toStdString();
+            const std::string sample_id = ui->table_view->model()->headerData(index.column(), Qt::Horizontal, Qt::DisplayRole).toString().toStdString();
             selected_frames[sample_id].push_back(index.row());
         }
         if (!selected_frames.empty()) {
