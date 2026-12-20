@@ -8,7 +8,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <iostream>
 
 #include "quappo/gui/range_slider_style.hpp"
 

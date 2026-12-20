@@ -566,7 +566,7 @@ void RangeSlider::mouseReleaseEvent(QMouseEvent *event) {
         return;
     }
 
-    if (first_.pressed || second_.pressed) {
+    if (first_.pressed || second_.pressed || overlapping_press_) {
         if (snap_mode_ == SnapMode::SnapOnRelease && step_size_ > 0.0) {
             if (first_.pressed) {
                 const double snapped = from_ + std::round((first_.value - from_) / step_size_) * step_size_;
