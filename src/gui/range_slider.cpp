@@ -280,40 +280,7 @@ If from is larger than to and secondValue is larger than firstValue, secondValue
 This function may be necessary to set the first and second values after the control has been completed, as there is a circular dependency between firstValue and secondValue which can cause assigned values to be clamped to each other.
 */
 void RangeSlider::set_values(double first_value, double second_value) {
-    /*
-    const double minimum = std::min(from_, to_);
-    const double maximum = std::max(from_, to_);
-
-    first_value = std::clamp(first_value, minimum, maximum);
-    second_value = std::clamp(second_value, minimum, maximum);
-
-    // Crossing deaktiviert: Handles dürfen sich nicht überholen
-    if (!crossing_enabled_) {
-        if (from_ <= to_ && first_value > second_value) {
-            first_value = second_value;
-        } else if (from_ > to_ && second_value > first_value) {
-            second_value = first_value;
-        }
-
-        set_handles_crossed(false);
-    } else {
-        // Crossing anhand der Werte und der Range bestimmen
-        bool crossed = from_ <= to_ ? first_value > second_value : first_value < second_value;
-
-        set_handles_crossed(crossed);
-    }
-
-    // Werte übernehmen
-    first_.value = first_value;
-    second_.value = second_value;
-
-    // Positionen aktualisieren
-    first_.position = position_at(first_.value);
-    second_.position = position_at(second_.value);
-
-    first_.visual_position = mirrored_ ? 1.0 - first_.position : first_.position;
-    second_.visual_position = mirrored_ ? 1.0 - second_.position : second_.position;
-*/
+    // TODO logik
     first_.value = first_value;
     second_.value = second_value;
 
@@ -397,11 +364,39 @@ void RangeSlider::mousePressEvent(QMouseEvent *event) {
     const QPoint pos = event->position().toPoint();
     const auto hit = style()->hitTestComplexControl(RangeSliderStyle::CC_RangeSlider, &opt, pos, this);
 
-    first_.pressed = (hit == QStyleOptionRangeSlider::SC_FirstHandle);
-    second_.pressed = (hit == QStyleOptionRangeSlider::SC_SecondHandle);
+    first_.pressed = false;
+    second_.pressed = false;
 
-    if (first_.pressed || second_.pressed) {
+    if (hit == QStyleOptionRangeSlider::SC_FirstHandle) {
+        first_.pressed = true;
         update();
+    } else if (hit == QStyleOptionRangeSlider::SC_SecondHandle) {
+        second_.pressed = true;
+        update();
+    } else if (hit == QStyleOptionRangeSlider::SC_Groove) {
+        const QRect groove = style()->subControlRect(RangeSliderStyle::CC_RangeSlider, &opt, QStyleOptionRangeSlider::SC_Groove, this);
+
+        double visualPos = 0.0;
+        if (orientation_ == Qt::Horizontal && groove.width() > 0) {
+            visualPos = static_cast<double>(pos.x() - groove.left()) / groove.width();
+        } else if (orientation_ == Qt::Vertical && groove.height() > 0) {
+            visualPos = static_cast<double>(groove.bottom() - pos.y()) / groove.height();
+        }
+        visualPos = std::clamp(visualPos, 0.0, 1.0);
+
+        const double logicalPos = mirrored_ ? (1.0 - visualPos) : visualPos;
+        const double clickedVal = value_at(logicalPos);
+
+        // Näheres Handle bestimmen, dorthin springen und direkt als gedrückt markieren
+        if (std::abs(clickedVal - first_.value) <= std::abs(clickedVal - second_.value)) {
+            first_.pressed = true;
+            set_values(clickedVal, second_.value);
+            emit first_moved();
+        } else {
+            second_.pressed = true;
+            set_values(first_.value, clickedVal);
+            emit second_moved();
+        }
     }
 }
 
@@ -410,7 +405,6 @@ void RangeSlider::mouseMoveEvent(QMouseEvent *event) {
     initRangeStyleOption(&opt);
     const QPoint pos = event->position().toPoint();
 
-    // 1. Hover-Status aktualisieren, solange nichts gezogen wird
     if (!first_.pressed && !second_.pressed) {
         const auto hit = style()->hitTestComplexControl(RangeSliderStyle::CC_RangeSlider, &opt, pos, this);
         const bool h1 = (hit == QStyleOptionRangeSlider::SC_FirstHandle);
@@ -424,7 +418,6 @@ void RangeSlider::mouseMoveEvent(QMouseEvent *event) {
         return;
     }
 
-    // 2. Gezogenes Handle verschieben
     const QRect groove = style()->subControlRect(RangeSliderStyle::CC_RangeSlider, &opt, QStyleOptionRangeSlider::SC_Groove, this);
 
     double visualPos = 0.0;
