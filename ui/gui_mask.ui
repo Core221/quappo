@@ -32,8 +32,34 @@
      <property name="title">
       <string>HSV Settings</string>
      </property>
-     <layout class="QGridLayout" name="hsv_settings_layout" columnstretch="1,1,5,1,1" columnminimumwidth="0,0,0,0,0">
-      <item row="0" column="4" rowspan="3">
+     <layout class="QGridLayout" name="hsv_settings_layout" columnstretch="1,1,5,1,1,0" columnminimumwidth="0,0,0,0,0,0">
+      <item row="1" column="4">
+       <widget class="QLineEdit" name="saturation_max_edit"/>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="hue_min_edit"/>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLineEdit" name="value_min_edit"/>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="saturation_min_edit"/>
+      </item>
+      <item row="0" column="0">
+       <widget class="QLabel" name="hue_label">
+        <property name="text">
+         <string>Hue</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="value_label">
+        <property name="text">
+         <string>Value</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="5" rowspan="3">
        <layout class="QVBoxLayout" name="hsv_button_layout">
         <item>
          <widget class="QPushButton" name="pipette_button">
@@ -51,36 +77,8 @@
         </item>
        </layout>
       </item>
-      <item row="1" column="2">
-       <widget class="RangeSlider" name="saturation_slider">
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="0">
-       <widget class="QLabel" name="hue_label">
-        <property name="text">
-         <string>Hue</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="2">
-       <widget class="RangeSlider" name="hue_slider">
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="2">
-       <widget class="RangeSlider" name="value_slider">
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QLineEdit" name="saturation_min_edit"/>
+      <item row="2" column="4">
+       <widget class="QLineEdit" name="value_max_edit"/>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="saturation_label">
@@ -89,27 +87,17 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="0">
-       <widget class="QLabel" name="value_label">
-        <property name="text">
-         <string>Value</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QLineEdit" name="value_min_edit"/>
-      </item>
-      <item row="0" column="1">
-       <widget class="QLineEdit" name="hue_min_edit"/>
-      </item>
-      <item row="0" column="3">
+      <item row="0" column="4">
        <widget class="QLineEdit" name="hue_max_edit"/>
       </item>
-      <item row="1" column="3">
-       <widget class="QLineEdit" name="saturation_max_edit"/>
+      <item row="0" column="2" colspan="2">
+       <widget class="RangeSlider" name="hue_slider" native="true"/>
       </item>
-      <item row="2" column="3">
-       <widget class="QLineEdit" name="value_max_edit"/>
+      <item row="1" column="2" colspan="2">
+       <widget class="RangeSlider" name="saturation_slider" native="true"/>
+      </item>
+      <item row="2" column="2" colspan="2">
+       <widget class="RangeSlider" name="value_slider" native="true"/>
       </item>
      </layout>
     </widget>
@@ -279,8 +267,9 @@
  <customwidgets>
   <customwidget>
    <class>RangeSlider</class>
-   <extends>QSlider</extends>
-   <header>quappo/gui/range_slider.hpp</header>
+   <extends>QWidget</extends>
+   <header location="global">quappo/gui/range_slider.hpp</header>
+   <container>1</container>
   </customwidget>
  </customwidgets>
  <resources/>

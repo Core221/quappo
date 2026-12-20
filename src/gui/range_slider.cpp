@@ -1,9 +1,39 @@
-
 #include "quappo/gui/range_slider.hpp"
 
-RangeSlider::RangeSlider(QWidget *parent) : QSlider(parent), crossing_enabled_(false), handles_crossed_(false), mirrored_(false), from_(0.0), to_(1.0), live_(true), snap_mode_(SnapMode::NoSnap), step_size_(0.0), touch_drag_threshold_(QApplication::styleHints()->startDragDistance()) {}
+RangeSlider::RangeSlider(QWidget *parent) : RangeSlider(Qt::Horizontal, parent) {}
 
-RangeSlider::RangeSlider(Qt::Orientation orientation, QWidget *parent) : QSlider(orientation, parent), crossing_enabled_(false), handles_crossed_(false), mirrored_(false), from_(0.0), to_(1.0), live_(true), snap_mode_(SnapMode::NoSnap), step_size_(0.0), touch_drag_threshold_(QApplication::styleHints()->startDragDistance()) {}
+RangeSlider::RangeSlider(Qt::Orientation orientation, QWidget *parent)
+    : QWidget(parent), orientation_(orientation), crossing_enabled_(false), handles_crossed_(false), mirrored_(false), from_(0.0), to_(1.0), live_(true), snap_mode_(SnapMode::NoSnap), step_size_(0.0), touch_drag_threshold_(QApplication::styleHints()->startDragDistance()), track_color_(), remainder_color_(), background_color_enabled_(), background_color_disabled_(), handle_color_(),
+      handle_border_color_(), handle_hover_color_(), handle_hover_border_color_(), handle_pressed_color_(), handle_pressed_border_color_(), track_height_(-1), track_radius_(-1), handle_size_(-1), handle_radius_(-1) {
+    set_values(0.0, 1.0);
+}
+
+void RangeSlider::initRangeStyleOption(QStyleOptionRangeSlider *opt) const {
+    opt->initFrom(this);
+    opt->subControls = QStyleOptionRangeSlider::SC_All;
+    opt->orientation = orientation_;
+    opt->first_visual_position = first_.visual_position;
+    opt->second_visual_position = second_.visual_position;
+    opt->first_hovered = first_.hovered;
+    opt->first_pressed = first_.pressed;
+    opt->second_hovered = second_.hovered;
+    opt->second_pressed = second_.pressed;
+
+    opt->track_color = track_color_;
+    opt->remainder_color = remainder_color_;
+    opt->background_color_enabled = background_color_enabled_;
+    opt->background_color_disabled = background_color_disabled_;
+    opt->handle_color = handle_color_;
+    opt->handle_border_color = handle_border_color_;
+    opt->handle_hover_color = handle_hover_color_;
+    opt->handle_hover_border_color = handle_hover_border_color_;
+    opt->handle_pressed_color = handle_pressed_color_;
+    opt->handle_pressed_border_color = handle_pressed_border_color_;
+    opt->track_height = track_height_;
+    opt->track_radius = track_radius_;
+    opt->handle_size = handle_size_;
+    opt->handle_radius = handle_radius_;
+}
 
 /*
 This property determines whether the slider handles can cross each other.
@@ -18,17 +48,23 @@ bool RangeSlider::crossing_enabled() const {
     return crossing_enabled_;
 }
 
-void RangeSlider::set_crossing_enabled(bool value) {
-    if (crossing_enabled_ == value) {
+void RangeSlider::set_crossing_enabled(bool enabled) {
+    if (crossing_enabled_ == enabled) {
         return;
     }
 
-    crossing_enabled_ = value;
+    double first_value = first_.value;
+    double second_value = second_.value;
 
-    // TODO check functionality
-    if (!crossing_enabled_ && handles_crossed()) {
-        std::swap(first_.value, second_.value);
+    if (!enabled && handles_crossed_) {
+        std::swap(first_value, second_value);
     }
+
+    crossing_enabled_ = enabled;
+
+    set_values(first_value, second_value);
+
+    emit crossing_enabled_changed(enabled);
 }
 
 bool RangeSlider::handles_crossed() const {
@@ -51,9 +87,9 @@ When crossingEnabled is false or handles haven't crossed, this is equal to first
 */
 double RangeSlider::effective_first_value() const {
     if (!handles_crossed_) {
-        first_.value;
+        return first_.value;
     } else {
-        second_.value;
+        return second_.value;
     }
 }
 
@@ -63,9 +99,9 @@ When crossingEnabled is false or handles haven't crossed, this is equal to secon
 */
 double RangeSlider::effective_second_value() const {
     if (!handles_crossed_) {
-        second_.value;
+        return second_.value;
     } else {
-        first_.value;
+        return first_.value;
     }
 }
 
@@ -132,15 +168,17 @@ void RangeSlider::set_live(bool value) {
 }
 
 Qt::Orientation RangeSlider::orientation() const {
-    return QSlider::orientation();
+    return orientation_;
 }
 
 void RangeSlider::set_orientation(Qt::Orientation orientation) {
-    if (QSlider::orientation() == orientation) {
+    if (orientation_ == orientation) {
         return;
     }
 
-    QSlider::setOrientation(orientation);
+    orientation_ = orientation;
+    updateGeometry();
+    update();
     emit orientation_changed(orientation);
 }
 
@@ -196,4 +234,367 @@ void RangeSlider::set_touch_drag_threshold(double threshold) {
 
     touch_drag_threshold_ = threshold;
     emit touch_drag_threshold_changed(threshold);
+}
+
+// Methods
+
+/*
+Decreases the value of the handle by stepSize, or 0.1 if stepSize is not defined.
+*/
+void RangeSlider::first_decrease() {
+    double step = step_size_ > 0.0 ? step_size_ : 0.1;
+    set_values(first_.value - step, second_.value);
+}
+
+/*
+Increases the value of the handle by stepSize, or 0.1 if stepSize is not defined.
+*/
+void RangeSlider::first_increase() {
+    double step = step_size_ > 0.0 ? step_size_ : 0.1;
+    set_values(first_.value + step, second_.value);
+}
+
+/*
+Decreases the value of the handle by stepSize, or 0.1 if stepSize is not defined.
+*/
+void RangeSlider::second_decrease() {
+    double step = step_size_ > 0.0 ? step_size_ : 0.1;
+    set_values(first_.value, second_.value - step);
+}
+
+/*
+Increases the value of the handle by stepSize, or 0.1 if stepSize is not defined.
+*/
+void RangeSlider::second_increase() {
+    double step = step_size_ > 0.0 ? step_size_ : 0.1;
+    set_values(first_.value, second_.value + step);
+}
+
+/*
+Sets first.value and second.value with the given arguments.
+
+If to is larger than from and firstValue is larger than secondValue, firstValue will be clamped to secondValue.
+
+If from is larger than to and secondValue is larger than firstValue, secondValue will be clamped to firstValue.
+
+This function may be necessary to set the first and second values after the control has been completed, as there is a circular dependency between firstValue and secondValue which can cause assigned values to be clamped to each other.
+*/
+void RangeSlider::set_values(double first_value, double second_value) {
+    /*
+    const double minimum = std::min(from_, to_);
+    const double maximum = std::max(from_, to_);
+
+    first_value = std::clamp(first_value, minimum, maximum);
+    second_value = std::clamp(second_value, minimum, maximum);
+
+    // Crossing deaktiviert: Handles dürfen sich nicht überholen
+    if (!crossing_enabled_) {
+        if (from_ <= to_ && first_value > second_value) {
+            first_value = second_value;
+        } else if (from_ > to_ && second_value > first_value) {
+            second_value = first_value;
+        }
+
+        set_handles_crossed(false);
+    } else {
+        // Crossing anhand der Werte und der Range bestimmen
+        bool crossed = from_ <= to_ ? first_value > second_value : first_value < second_value;
+
+        set_handles_crossed(crossed);
+    }
+
+    // Werte übernehmen
+    first_.value = first_value;
+    second_.value = second_value;
+
+    // Positionen aktualisieren
+    first_.position = position_at(first_.value);
+    second_.position = position_at(second_.value);
+
+    first_.visual_position = mirrored_ ? 1.0 - first_.position : first_.position;
+    second_.visual_position = mirrored_ ? 1.0 - second_.position : second_.position;
+*/
+    first_.value = first_value;
+    second_.value = second_value;
+
+    first_.position = position_at(first_.value);
+    second_.position = position_at(second_.value);
+
+    first_.visual_position = mirrored_ ? 1.0 - first_.position : first_.position;
+    second_.visual_position = mirrored_ ? 1.0 - second_.position : second_.position;
+    update();
+}
+
+/*
+Returns the value for the given position. (transformation from normed slider position to actual value)
+*/
+double RangeSlider::value_at(double position) const {
+    position = std::clamp(position, 0.0, 1.0);
+
+    return from_ + position * (to_ - from_);
+}
+
+double RangeSlider::position_at(double value) const {
+    if (qFuzzyCompare(from_, to_)) {
+        return 0.0;
+    }
+
+    return (value - from_) / (to_ - from_);
+}
+
+void RangeSlider::paintEvent(QPaintEvent *) {
+    QPainter p(this);
+    QStyleOptionRangeSlider opt;
+    initRangeStyleOption(&opt);
+    style()->drawComplexControl(RangeSliderStyle::CC_RangeSlider, &opt, &p, this);
+}
+
+QSize RangeSlider::sizeHint() const {
+    ensurePolished();
+    const int SliderLength = 84; // Originalwert aus Qt's qslider.cpp
+
+    QStyleOptionSlider opt;
+    opt.initFrom(this);
+    opt.orientation = orientation_;
+
+    int length = style()->pixelMetric(QStyle::PM_SliderLength, &opt, this);
+    int thick = style()->pixelMetric(QStyle::PM_SliderThickness, &opt, this);
+
+    int w = SliderLength;
+    int h = std::max(thick, length);
+    if (orientation_ == Qt::Vertical) {
+        std::swap(w, h);
+    }
+    return style()->sizeFromContents(QStyle::CT_Slider, &opt, QSize(w, h), this);
+}
+
+QSize RangeSlider::minimumSizeHint() const {
+    QSize s = sizeHint();
+    QStyleOptionSlider opt;
+    opt.initFrom(this);
+    opt.orientation = orientation_;
+
+    const int length = style()->pixelMetric(QStyle::PM_SliderLength, &opt, this);
+    if (orientation_ == Qt::Horizontal) {
+        s.setWidth(length * 2);
+    } else {
+        s.setHeight(length * 2);
+    }
+    return s;
+}
+
+// MOUSE EVENTS========================================================================
+
+void RangeSlider::mousePressEvent(QMouseEvent *event) {
+    if (event->button() != Qt::LeftButton) {
+        QWidget::mousePressEvent(event);
+        return;
+    }
+
+    QStyleOptionRangeSlider opt;
+    initRangeStyleOption(&opt);
+
+    const QPoint pos = event->position().toPoint();
+    const auto hit = style()->hitTestComplexControl(RangeSliderStyle::CC_RangeSlider, &opt, pos, this);
+
+    first_.pressed = (hit == QStyleOptionRangeSlider::SC_FirstHandle);
+    second_.pressed = (hit == QStyleOptionRangeSlider::SC_SecondHandle);
+
+    if (first_.pressed || second_.pressed) {
+        update();
+    }
+}
+
+void RangeSlider::mouseMoveEvent(QMouseEvent *event) {
+    QStyleOptionRangeSlider opt;
+    initRangeStyleOption(&opt);
+    const QPoint pos = event->position().toPoint();
+
+    // 1. Hover-Status aktualisieren, solange nichts gezogen wird
+    if (!first_.pressed && !second_.pressed) {
+        const auto hit = style()->hitTestComplexControl(RangeSliderStyle::CC_RangeSlider, &opt, pos, this);
+        const bool h1 = (hit == QStyleOptionRangeSlider::SC_FirstHandle);
+        const bool h2 = (hit == QStyleOptionRangeSlider::SC_SecondHandle);
+
+        if (first_.hovered != h1 || second_.hovered != h2) {
+            first_.hovered = h1;
+            second_.hovered = h2;
+            update();
+        }
+        return;
+    }
+
+    // 2. Gezogenes Handle verschieben
+    const QRect groove = style()->subControlRect(RangeSliderStyle::CC_RangeSlider, &opt, QStyleOptionRangeSlider::SC_Groove, this);
+
+    double visualPos = 0.0;
+    if (orientation_ == Qt::Horizontal && groove.width() > 0) {
+        visualPos = static_cast<double>(pos.x() - groove.left()) / groove.width();
+    } else if (orientation_ == Qt::Vertical && groove.height() > 0) {
+        visualPos = static_cast<double>(groove.bottom() - pos.y()) / groove.height();
+    }
+    visualPos = std::clamp(visualPos, 0.0, 1.0);
+
+    const double logicalPos = mirrored_ ? (1.0 - visualPos) : visualPos;
+    const double newVal = value_at(logicalPos);
+
+    if (first_.pressed) {
+        set_values(newVal, second_.value);
+        emit first_moved();
+    } else if (second_.pressed) {
+        set_values(first_.value, newVal);
+        emit second_moved();
+    }
+}
+
+void RangeSlider::mouseReleaseEvent(QMouseEvent *event) {
+    if (event->button() != Qt::LeftButton) {
+        QWidget::mouseReleaseEvent(event);
+        return;
+    }
+
+    if (first_.pressed || second_.pressed) {
+        first_.pressed = false;
+        second_.pressed = false;
+        update();
+    }
+}
+
+void RangeSlider::leaveEvent(QEvent *event) {
+    if (first_.hovered || second_.hovered) {
+        first_.hovered = false;
+        second_.hovered = false;
+        update();
+    }
+    QWidget::leaveEvent(event);
+}
+
+// COLOR==============================================================================================================
+
+QColor RangeSlider::track_color() const {
+    return track_color_;
+}
+
+void RangeSlider::set_track_color(const QColor &c) {
+    track_color_ = c;
+    update();
+}
+
+QColor RangeSlider::remainder_color() const {
+    return remainder_color_;
+}
+
+void RangeSlider::set_remainder_color(const QColor &c) {
+    remainder_color_ = c;
+    update();
+}
+
+QColor RangeSlider::background_color_enabled() const {
+    return background_color_enabled_;
+}
+
+void RangeSlider::set_background_color_enabled(const QColor &c) {
+    background_color_enabled_ = c;
+    update();
+}
+
+QColor RangeSlider::background_color_disabled() const {
+    return background_color_disabled_;
+}
+
+void RangeSlider::set_background_color_disabled(const QColor &c) {
+    background_color_disabled_ = c;
+    update();
+}
+
+QColor RangeSlider::handle_color() const {
+    return handle_color_;
+}
+
+void RangeSlider::set_handle_color(const QColor &c) {
+    handle_color_ = c;
+    update();
+}
+
+QColor RangeSlider::handle_border_color() const {
+    return handle_border_color_;
+}
+
+void RangeSlider::set_handle_border_color(const QColor &c) {
+    handle_border_color_ = c;
+    update();
+}
+
+QColor RangeSlider::handle_hover_color() const {
+    return handle_hover_color_;
+}
+
+void RangeSlider::set_handle_hover_color(const QColor &c) {
+    handle_hover_color_ = c;
+    update();
+}
+
+QColor RangeSlider::handle_hover_border_color() const {
+    return handle_hover_border_color_;
+}
+
+void RangeSlider::set_handle_hover_border_color(const QColor &c) {
+    handle_hover_border_color_ = c;
+    update();
+}
+
+QColor RangeSlider::handle_pressed_color() const {
+    return handle_pressed_color_;
+}
+
+void RangeSlider::set_handle_pressed_color(const QColor &c) {
+    handle_pressed_color_ = c;
+    update();
+}
+
+QColor RangeSlider::handle_pressed_border_color() const {
+    return handle_pressed_border_color_;
+}
+
+void RangeSlider::set_handle_pressed_border_color(const QColor &c) {
+    handle_pressed_border_color_ = c;
+    update();
+}
+
+int RangeSlider::track_height() const {
+    return track_height_;
+}
+
+void RangeSlider::set_track_height(int h) {
+    track_height_ = h;
+    updateGeometry();
+    update();
+}
+
+int RangeSlider::track_radius() const {
+    return track_radius_;
+}
+
+void RangeSlider::set_track_radius(int r) {
+    track_radius_ = r;
+    update();
+}
+
+int RangeSlider::handle_size() const {
+    return handle_size_;
+}
+
+void RangeSlider::set_handle_size(int s) {
+    handle_size_ = s;
+    updateGeometry();
+    update();
+}
+
+int RangeSlider::handle_radius() const {
+    return handle_radius_;
+}
+
+void RangeSlider::set_handle_radius(int r) {
+    handle_radius_ = r;
+    update();
 }

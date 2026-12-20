@@ -1,7 +1,16 @@
 #pragma once
+#include <iostream>
+
 #include <QApplication>
+#include <QMouseEvent>
+#include <QPainter>
 #include <QSlider>
 #include <QStyleHints>
+#include <QStyleOptionSlider>
+#include <algorithm>
+
+
+#include "quappo/gui/range_slider_style.hpp"
 
 /*
 value - This property holds the value of the first handle in the range from - to.
@@ -36,7 +45,7 @@ struct Handle {
     double visual_position = 0.0;
 };
 
-class RangeSlider : public QSlider {
+class RangeSlider : public QWidget {
     Q_OBJECT
     Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE set_orientation NOTIFY orientation_changed)
     Q_PROPERTY(bool vertical READ vertical)
@@ -50,6 +59,31 @@ class RangeSlider : public QSlider {
     Q_PROPERTY(bool live READ live WRITE set_live NOTIFY live_changed)
     Q_PROPERTY(SnapMode snap_mode READ snap_mode WRITE set_snap_mode NOTIFY snap_mode_changed)
     Q_PROPERTY(double step_size READ step_size WRITE set_step_size NOTIFY step_size_changed)
+
+    Q_PROPERTY(QColor trackColor READ track_color WRITE set_track_color)
+    Q_PROPERTY(QColor remainderColor READ remainder_color WRITE set_remainder_color)
+    Q_PROPERTY(QColor backgroundColorEnabled READ background_color_enabled WRITE set_background_color_enabled)
+    Q_PROPERTY(QColor backgroundColorDisabled READ background_color_disabled WRITE set_background_color_disabled)
+
+    Q_PROPERTY(QColor handleColor READ handle_color WRITE set_handle_color)
+    Q_PROPERTY(QColor handleBorderColor READ handle_border_color WRITE set_handle_border_color)
+    Q_PROPERTY(QColor handleHoverColor READ handle_hover_color WRITE set_handle_hover_color)
+    Q_PROPERTY(QColor handleHoverBorderColor READ handle_hover_border_color WRITE set_handle_hover_border_color)
+    Q_PROPERTY(QColor handlePressedColor READ handle_pressed_color WRITE set_handle_pressed_color)
+    Q_PROPERTY(QColor handlePressedBorderColor READ handle_pressed_border_color WRITE set_handle_pressed_border_color)
+
+    Q_PROPERTY(int trackHeight READ track_height WRITE set_track_height)
+    Q_PROPERTY(int trackRadius READ track_radius WRITE set_track_radius)
+    Q_PROPERTY(int handleSize READ handle_size WRITE set_handle_size)
+    Q_PROPERTY(int handleRadius READ handle_radius WRITE set_handle_radius)
+
+  protected:
+    void paintEvent(QPaintEvent *event) override;
+    void initRangeStyleOption(QStyleOptionRangeSlider *opt) const;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void leaveEvent(QEvent *event) override;
 
   public:
     enum class SnapMode { NoSnap, SnapAlways, SnapOnRelease };
@@ -93,9 +127,65 @@ class RangeSlider : public QSlider {
     double touch_drag_threshold() const;
     void set_touch_drag_threshold(double threshold);
 
+    // methods
+    void first_decrease();
+    void first_increase();
+
+    void second_decrease();
+    void second_increase();
+
+    void set_values(double first_value, double second_value);
+    double value_at(double position) const;
+    double position_at(double position) const;
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+
+    QColor track_color() const;
+    void set_track_color(const QColor &c);
+
+    QColor remainder_color() const;
+    void set_remainder_color(const QColor &c);
+
+    QColor background_color_enabled() const;
+    void set_background_color_enabled(const QColor &c);
+
+    QColor background_color_disabled() const;
+    void set_background_color_disabled(const QColor &c);
+
+    QColor handle_color() const;
+    void set_handle_color(const QColor &c);
+
+    QColor handle_border_color() const;
+    void set_handle_border_color(const QColor &c);
+
+    QColor handle_hover_color() const;
+    void set_handle_hover_color(const QColor &c);
+
+    QColor handle_hover_border_color() const;
+    void set_handle_hover_border_color(const QColor &c);
+
+    QColor handle_pressed_color() const;
+    void set_handle_pressed_color(const QColor &c);
+
+    QColor handle_pressed_border_color() const;
+    void set_handle_pressed_border_color(const QColor &c);
+
+    int track_height() const;
+    void set_track_height(int h);
+
+    int track_radius() const;
+    void set_track_radius(int r);
+
+    int handle_size() const;
+    void set_handle_size(int s);
+
+    int handle_radius() const;
+    void set_handle_radius(int r);
+
   private:
     Handle first_;
     Handle second_;
+    Qt::Orientation orientation_;
 
     bool crossing_enabled_;
     bool handles_crossed_;
@@ -110,6 +200,22 @@ class RangeSlider : public QSlider {
 
     double step_size_;
     double touch_drag_threshold_;
+
+    QColor track_color_;
+    QColor remainder_color_;
+    QColor background_color_enabled_;
+    QColor background_color_disabled_;
+    QColor handle_color_;
+    QColor handle_border_color_;
+    QColor handle_hover_color_;
+    QColor handle_hover_border_color_;
+    QColor handle_pressed_color_;
+    QColor handle_pressed_border_color_;
+
+    int track_height_;
+    int track_radius_;
+    int handle_size_;
+    int handle_radius_;
 
     void set_handles_crossed(bool crossed);
 

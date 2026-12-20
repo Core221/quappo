@@ -76,6 +76,9 @@ void Gui::on_window_appearance_style_changed(const std::string &style) {
         return;
     }
     qApp->setStyleSheet(stylesheet);
+    if (!qobject_cast<RangeSliderStyle *>(qApp->style())) {
+        qApp->setStyle(new RangeSliderStyle(qApp->style()));
+    }
     gui_main_->set_current_frame_color(QColor(colors.value("SELECTION_BG")));
 }
 

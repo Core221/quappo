@@ -39,6 +39,7 @@ set(PROJECT_SOURCES
     src/gui/gui_mask.cpp
     src/gui/gui_tracker.cpp
     src/gui/range_slider.cpp
+    src/gui/range_slider_style.cpp
     src/gui/zoom_label.cpp
     src/gui/editable_header.cpp
     src/gui/splash_screen.cpp
@@ -69,6 +70,7 @@ set(PROJECT_HEADER
     include/quappo/gui/gui_mask.hpp
     include/quappo/gui/gui_tracker.hpp
     include/quappo/gui/range_slider.hpp
+    include/quappo/gui/range_slider_style.hpp
     include/quappo/gui/zoom_label.hpp
     include/quappo/gui/editable_header.hpp
     include/quappo/gui/splash_screen.hpp
@@ -138,7 +140,7 @@ if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
     )
 
     set_target_properties(quappo PROPERTIES
-        WIN32_EXECUTABLE TRUE
+        WIN32_EXECUTABLE FALSE
     )
 endif()
 
