@@ -1,13 +1,14 @@
 #pragma once
-#include <iostream>
-
 #include <QApplication>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QSlider>
 #include <QStyleHints>
 #include <QStyleOptionSlider>
+
 #include <algorithm>
+#include <cmath>
+#include <iostream>
 
 #include "quappo/gui/range_slider_style.hpp"
 
@@ -84,6 +85,7 @@ class RangeSlider : public QWidget {
     void mouseReleaseEvent(QMouseEvent *event) override;
     void leaveEvent(QEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
+    void wheelEvent(QWheelEvent *event) override;
 
   public:
     enum class SnapMode { NoSnap, SnapAlways, SnapOnRelease };
@@ -218,6 +220,7 @@ class RangeSlider : public QWidget {
     int handle_radius_;
 
     bool first_handle_active_; // remebers the last handle which was focused
+    bool overlapping_press_;   // case for when handles are over each other
 
     void set_handles_crossed(bool crossed);
 

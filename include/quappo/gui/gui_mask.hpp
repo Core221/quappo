@@ -26,8 +26,7 @@ class GuiMask : public QDialog {
   private:
     Ui::GuiMask *ui;
 
-    void init_hsv_sliders();
-    void connect_range_sliders();
+    void init_range_sliders();
     void emit_current_settings();
 
   signals:

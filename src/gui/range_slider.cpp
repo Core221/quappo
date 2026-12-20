@@ -4,7 +4,7 @@ RangeSlider::RangeSlider(QWidget *parent) : RangeSlider(Qt::Horizontal, parent) 
 
 RangeSlider::RangeSlider(Qt::Orientation orientation, QWidget *parent)
     : QWidget(parent), orientation_(orientation), crossing_enabled_(false), handles_crossed_(false), mirrored_(false), from_(0.0), to_(1.0), live_(true), snap_mode_(SnapMode::NoSnap), step_size_(0.0), touch_drag_threshold_(QApplication::styleHints()->startDragDistance()), track_color_(), remainder_color_(), background_color_enabled_(), background_color_disabled_(), handle_color_(),
-      handle_border_color_(), handle_hover_color_(), handle_hover_border_color_(), handle_pressed_color_(), handle_pressed_border_color_(), track_height_(-1), track_radius_(-1), handle_size_(-1), handle_radius_(-1), first_handle_active_(true) {
+      handle_border_color_(), handle_hover_color_(), handle_hover_border_color_(), handle_pressed_color_(), handle_pressed_border_color_(), track_height_(-1), track_radius_(-1), handle_size_(-1), handle_radius_(-1), first_handle_active_(true), overlapping_press_(false) {
     set_values(0.0, 1.0);
     setFocusPolicy(Qt::StrongFocus);
     setMouseTracking(true);
@@ -116,9 +116,15 @@ See also LayoutMirroring and Right-to-left User Interfaces.
 bool RangeSlider::mirrored() const {
     return mirrored_;
 }
+
 void RangeSlider::set_mirrored_enabled(bool enable) {
+    if (mirrored_ == enable) {
+        return;
+    }
+
     mirrored_ = enable;
-    // TODO send signal and handle visualisation swap
+    set_values(first_.value, second_.value);
+    emit mirrored_changed(enable);
 }
 
 /*
@@ -131,7 +137,13 @@ double RangeSlider::from() const {
 }
 
 void RangeSlider::set_from(double value) {
+    if (qFuzzyCompare(from_, value)) {
+        return;
+    }
+
     from_ = value;
+    set_values(first_.value, second_.value);
+    emit from_changed(value);
 }
 
 /*
@@ -144,7 +156,13 @@ double RangeSlider::to() const {
 }
 
 void RangeSlider::set_to(double value) {
+    if (qFuzzyCompare(to_, value)) {
+        return;
+    }
+
     to_ = value;
+    set_values(first_.value, second_.value);
+    emit to_changed(value);
 }
 
 bool RangeSlider::horizontal() const {
@@ -165,8 +183,12 @@ bool RangeSlider::live() const {
 }
 
 void RangeSlider::set_live(bool value) {
+    if (live_ == value) {
+        return;
+    }
+
     live_ = value;
-    // TODO Change the update behavior
+    emit live_changed(value);
 }
 
 Qt::Orientation RangeSlider::orientation() const {
@@ -207,7 +229,6 @@ void RangeSlider::set_snap_mode(SnapMode mode) {
     if (snap_mode_ == mode) {
         return;
     }
-    // TODO change something if enabled
     snap_mode_ = mode;
     emit snap_mode_changed(snap_mode_);
 }
@@ -221,8 +242,12 @@ double RangeSlider::step_size() const {
 }
 
 void RangeSlider::set_step_size(double value) {
-    // TODOcheck for valid values
+    if (value < 0.0 || qFuzzyCompare(step_size_, value)) {
+        return;
+    }
+
     step_size_ = value;
+    emit step_size_changed(value);
 }
 
 double RangeSlider::touch_drag_threshold() const {
@@ -282,7 +307,35 @@ If from is larger than to and secondValue is larger than firstValue, secondValue
 This function may be necessary to set the first and second values after the control has been completed, as there is a circular dependency between firstValue and secondValue which can cause assigned values to be clamped to each other.
 */
 void RangeSlider::set_values(double first_value, double second_value) {
-    // TODO logik
+    const double minimum = std::min(from_, to_);
+    const double maximum = std::max(from_, to_);
+
+    first_value = std::clamp(first_value, minimum, maximum);
+    second_value = std::clamp(second_value, minimum, maximum);
+
+    if (!crossing_enabled_) {
+        const bool firstChanged = !qFuzzyCompare(first_value, first_.value);
+        const bool secondChanged = !qFuzzyCompare(second_value, second_.value);
+
+        if (from_ <= to_ && first_value > second_value) {
+            if (firstChanged && !secondChanged) {
+                first_value = second_value; // first_ wurde bewegt -> stoppt an second_
+            } else {
+                second_value = first_value; // second_ wurde bewegt -> stoppt an first_
+            }
+        } else if (from_ > to_ && first_value < second_value) {
+            if (firstChanged && !secondChanged) {
+                first_value = second_value;
+            } else {
+                second_value = first_value;
+            }
+        }
+        set_handles_crossed(false);
+    } else {
+        const bool crossed = (from_ <= to_) ? (first_value > second_value) : (first_value < second_value);
+        set_handles_crossed(crossed);
+    }
+
     first_.value = first_value;
     second_.value = second_value;
 
@@ -291,6 +344,7 @@ void RangeSlider::set_values(double first_value, double second_value) {
 
     first_.visual_position = mirrored_ ? 1.0 - first_.position : first_.position;
     second_.visual_position = mirrored_ ? 1.0 - second_.position : second_.position;
+
     update();
 }
 
@@ -368,14 +422,21 @@ void RangeSlider::mousePressEvent(QMouseEvent *event) {
 
     first_.pressed = false;
     second_.pressed = false;
+    overlapping_press_ = false;
 
-    if (hit == QStyleOptionRangeSlider::SC_FirstHandle) {
-        first_.pressed = true;
-        first_handle_active_ = true;
-        update();
-    } else if (hit == QStyleOptionRangeSlider::SC_SecondHandle) {
-        second_.pressed = true;
-        first_handle_active_ = false;
+    const bool overlapped = !crossing_enabled_ && qFuzzyIsNull(first_.value - second_.value);
+
+    if (hit == QStyleOptionRangeSlider::SC_FirstHandle || hit == QStyleOptionRangeSlider::SC_SecondHandle) {
+        if (overlapped) {
+            // Beide Handles liegen aufeinander -> Richtung beim ersten Ziehen entscheiden
+            overlapping_press_ = true;
+        } else if (hit == QStyleOptionRangeSlider::SC_FirstHandle) {
+            first_.pressed = true;
+            first_handle_active_ = true;
+        } else {
+            second_.pressed = true;
+            first_handle_active_ = false;
+        }
         update();
     } else if (hit == QStyleOptionRangeSlider::SC_Groove) {
         const QRect groove = style()->subControlRect(RangeSliderStyle::CC_RangeSlider, &opt, QStyleOptionRangeSlider::SC_Groove, this);
@@ -398,10 +459,21 @@ void RangeSlider::mousePressEvent(QMouseEvent *event) {
         visualPos = std::clamp(visualPos, 0.0, 1.0);
 
         const double logicalPos = mirrored_ ? (1.0 - visualPos) : visualPos;
-        const double clickedVal = value_at(logicalPos);
+        double clickedVal = value_at(logicalPos);
 
-        // Näheres Handle bestimmen, dorthin springen und direkt als gedrückt markieren
-        if (std::abs(clickedVal - first_.value) <= std::abs(clickedVal - second_.value)) {
+        if (snap_mode_ != SnapMode::NoSnap && step_size_ > 0.0) {
+            clickedVal = from_ + std::round((clickedVal - from_) / step_size_) * step_size_;
+        }
+
+        // Logisches Handle wählen (inkl. Sonderfall: beide Handles liegen übereinander)
+        bool moveFirst = false;
+        if (overlapped) {
+            moveFirst = (from_ <= to_) ? (clickedVal < first_.value) : (clickedVal > first_.value);
+        } else {
+            moveFirst = (std::abs(clickedVal - first_.value) <= std::abs(clickedVal - second_.value));
+        }
+
+        if (moveFirst) {
             first_.pressed = true;
             first_handle_active_ = true;
             set_values(clickedVal, second_.value);
@@ -420,7 +492,7 @@ void RangeSlider::mouseMoveEvent(QMouseEvent *event) {
     initRangeStyleOption(&opt);
     const QPoint pos = event->position().toPoint();
 
-    if (!first_.pressed && !second_.pressed) {
+    if (!first_.pressed && !second_.pressed && !overlapping_press_) {
         const auto hit = style()->hitTestComplexControl(RangeSliderStyle::CC_RangeSlider, &opt, pos, this);
         const bool h1 = (hit == QStyleOptionRangeSlider::SC_FirstHandle);
         const bool h2 = (hit == QStyleOptionRangeSlider::SC_SecondHandle);
@@ -453,14 +525,38 @@ void RangeSlider::mouseMoveEvent(QMouseEvent *event) {
     visualPos = std::clamp(visualPos, 0.0, 1.0);
 
     const double logicalPos = mirrored_ ? (1.0 - visualPos) : visualPos;
-    const double newVal = value_at(logicalPos);
+    double newVal = value_at(logicalPos);
+
+    if (snap_mode_ == SnapMode::SnapAlways && step_size_ > 0.0) {
+        newVal = from_ + std::round((newVal - from_) / step_size_) * step_size_;
+    }
+
+    // Bei übereinanderliegenden Handles jetzt anhand der Bewegungsrichtung entscheiden
+    if (overlapping_press_) {
+        if (qFuzzyCompare(newVal, first_.value)) {
+            return; // Maus hat sich noch keinen Schritt bewegt
+        }
+        const bool dragTowardFirst = (from_ <= to_) ? (newVal < first_.value) : (newVal > first_.value);
+        if (dragTowardFirst) {
+            first_.pressed = true;
+            first_handle_active_ = true;
+        } else {
+            second_.pressed = true;
+            first_handle_active_ = false;
+        }
+        overlapping_press_ = false;
+    }
 
     if (first_.pressed) {
         set_values(newVal, second_.value);
-        emit first_moved();
+        if (live_) {
+            emit first_moved();
+        }
     } else if (second_.pressed) {
         set_values(first_.value, newVal);
-        emit second_moved();
+        if (live_) {
+            emit second_moved();
+        }
     }
 }
 
@@ -471,8 +567,28 @@ void RangeSlider::mouseReleaseEvent(QMouseEvent *event) {
     }
 
     if (first_.pressed || second_.pressed) {
+        if (snap_mode_ == SnapMode::SnapOnRelease && step_size_ > 0.0) {
+            if (first_.pressed) {
+                const double snapped = from_ + std::round((first_.value - from_) / step_size_) * step_size_;
+                set_values(snapped, second_.value);
+            } else {
+                const double snapped = from_ + std::round((second_.value - from_) / step_size_) * step_size_;
+                set_values(first_.value, snapped);
+            }
+        }
+
+        if (!live_) {
+            if (first_.pressed) {
+                emit first_moved();
+            }
+            if (second_.pressed) {
+                emit second_moved();
+            }
+        }
+
         first_.pressed = false;
         second_.pressed = false;
+        overlapping_press_ = false;
         update();
     }
 }
@@ -488,6 +604,9 @@ void RangeSlider::leaveEvent(QEvent *event) {
 
 void RangeSlider::keyPressEvent(QKeyEvent *event) {
     auto increase = [&]() {
+        if (!crossing_enabled_ && qFuzzyIsNull(first_.value - second_.value)) {
+            first_handle_active_ = (from_ > to_);
+        }
         if (first_handle_active_) {
             first_increase();
             emit first_moved();
@@ -498,6 +617,9 @@ void RangeSlider::keyPressEvent(QKeyEvent *event) {
     };
 
     auto decrease = [&]() {
+        if (!crossing_enabled_ && qFuzzyIsNull(first_.value - second_.value)) {
+            first_handle_active_ = (from_ <= to_);
+        }
         if (first_handle_active_) {
             first_decrease();
             emit first_moved();
@@ -546,6 +668,41 @@ void RangeSlider::keyPressEvent(QKeyEvent *event) {
         QWidget::keyPressEvent(event);
         break;
     }
+}
+
+void RangeSlider::wheelEvent(QWheelEvent *event) {
+    const int delta = event->angleDelta().y();
+    if (delta == 0) {
+        QWidget::wheelEvent(event);
+        return;
+    }
+
+    // Wenn die Maus direkt über einem Handle schwebt, dieses wählen – sonst das zuletzt aktive
+    const bool stepUp = mirrored_ ? (delta < 0) : (delta > 0);
+    const bool overlapped = !crossing_enabled_ && qFuzzyIsNull(first_.value - second_.value);
+
+    bool targetFirst = first_handle_active_;
+    if (overlapped) {
+        // Liegen beide Handles aufeinander, bestimmt die Scroll-Richtung das bewegliche Handle
+        targetFirst = (from_ <= to_) ? !stepUp : stepUp;
+        first_handle_active_ = targetFirst;
+    } else if (first_.hovered) {
+        targetFirst = true;
+        first_handle_active_ = true;
+    } else if (second_.hovered) {
+        targetFirst = false;
+        first_handle_active_ = false;
+    }
+
+    if (targetFirst) {
+        stepUp ? first_increase() : first_decrease();
+        emit first_moved();
+    } else {
+        stepUp ? second_increase() : second_decrease();
+        emit second_moved();
+    }
+
+    event->accept();
 }
 
 // COLOR==============================================================================================================

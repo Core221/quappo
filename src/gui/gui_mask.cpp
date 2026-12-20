@@ -4,8 +4,7 @@
 
 GuiMask::GuiMask(QWidget *parent) : QDialog(parent), ui(new Ui::GuiMask) {
     ui->setupUi(this);
-    init_hsv_sliders();
-    connect_range_sliders();
+    init_range_sliders();
     loadSettings();
 }
 
@@ -13,19 +12,35 @@ GuiMask::~GuiMask() {
     delete ui;
 }
 
-void GuiMask::init_hsv_sliders() {
-    // Range slider limits
-}
+void GuiMask::init_range_sliders() {
+    // HSV-Bereiche & Schrittweite setzen (0..179 für Hue in OpenCV, 0..255 für Sat/Val)
+    ui->hue_slider->set_from(0.0);
+    ui->hue_slider->set_to(179.0);
+    ui->hue_slider->set_step_size(1.0);
+    ui->hue_slider->set_snap_mode(RangeSlider::SnapMode::SnapAlways);
+    ui->hue_slider->set_values(0.0, 179.0);
 
-void GuiMask::connect_range_sliders() {
-    /*connect(ui->hue_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::hue_min_slider_changed);
-    connect(ui->hue_slider, &RangeSlider::upperValueChanged, this, &GuiMask::hue_max_slider_changed);
+    ui->saturation_slider->set_from(0.0);
+    ui->saturation_slider->set_to(255.0);
+    ui->saturation_slider->set_step_size(1.0);
+    ui->saturation_slider->set_snap_mode(RangeSlider::SnapMode::SnapAlways);
+    ui->saturation_slider->set_values(0.0, 255.0);
 
-    connect(ui->saturation_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::saturation_min_slider_changed);
-    connect(ui->saturation_slider, &RangeSlider::upperValueChanged, this, &GuiMask::saturation_max_slider_changed);
+    ui->value_slider->set_from(0.0);
+    ui->value_slider->set_to(255.0);
+    ui->value_slider->set_step_size(1.0);
+    ui->value_slider->set_snap_mode(RangeSlider::SnapMode::SnapAlways);
+    ui->value_slider->set_values(0.0, 255.0);
 
-    connect(ui->value_slider, &RangeSlider::lowerValueChanged, this, &GuiMask::value_min_slider_changed);
-    connect(ui->value_slider, &RangeSlider::upperValueChanged, this, &GuiMask::value_max_slider_changed);*/
+    // Signale verbinden
+    connect(ui->hue_slider, &RangeSlider::first_moved, this, [this]() { hue_min_slider_changed(qRound(ui->hue_slider->effective_first_value())); });
+    connect(ui->hue_slider, &RangeSlider::second_moved, this, [this]() { hue_max_slider_changed(qRound(ui->hue_slider->effective_second_value())); });
+
+    connect(ui->saturation_slider, &RangeSlider::first_moved, this, [this]() { saturation_min_slider_changed(qRound(ui->saturation_slider->effective_first_value())); });
+    connect(ui->saturation_slider, &RangeSlider::second_moved, this, [this]() { saturation_max_slider_changed(qRound(ui->saturation_slider->effective_second_value())); });
+
+    connect(ui->value_slider, &RangeSlider::first_moved, this, [this]() { value_min_slider_changed(qRound(ui->value_slider->effective_first_value())); });
+    connect(ui->value_slider, &RangeSlider::second_moved, this, [this]() { value_max_slider_changed(qRound(ui->value_slider->effective_second_value())); });
 }
 
 // HSV HANDLER
@@ -41,17 +56,47 @@ void GuiMask::show_mask_settings() {
     activateWindow();
 }
 
-void GuiMask::on_hue_min_edit_editingFinished() {}
+void GuiMask::on_hue_min_edit_editingFinished() {
+    const int val = std::clamp(ui->hue_min_edit->text().toInt(), 0, qRound(ui->hue_slider->effective_second_value()));
+    ui->hue_min_edit->setText(QString::number(val));
+    ui->hue_slider->set_values(val, ui->hue_slider->effective_second_value());
+    emit hue_min_changed(val);
+}
 
-void GuiMask::on_hue_max_edit_editingFinished() {}
+void GuiMask::on_hue_max_edit_editingFinished() {
+    const int val = std::clamp(ui->hue_max_edit->text().toInt(), qRound(ui->hue_slider->effective_first_value()), 179);
+    ui->hue_max_edit->setText(QString::number(val));
+    ui->hue_slider->set_values(ui->hue_slider->effective_first_value(), val);
+    emit hue_max_changed(val);
+}
 
-void GuiMask::on_saturation_min_edit_editingFinished() {}
+void GuiMask::on_saturation_min_edit_editingFinished() {
+    const int val = std::clamp(ui->saturation_min_edit->text().toInt(), 0, qRound(ui->saturation_slider->effective_second_value()));
+    ui->saturation_min_edit->setText(QString::number(val));
+    ui->saturation_slider->set_values(val, ui->saturation_slider->effective_second_value());
+    emit saturation_min_changed(val);
+}
 
-void GuiMask::on_saturation_max_edit_editingFinished() {}
+void GuiMask::on_saturation_max_edit_editingFinished() {
+    const int val = std::clamp(ui->saturation_max_edit->text().toInt(), qRound(ui->saturation_slider->effective_first_value()), 255);
+    ui->saturation_max_edit->setText(QString::number(val));
+    ui->saturation_slider->set_values(ui->saturation_slider->effective_first_value(), val);
+    emit saturation_max_changed(val);
+}
 
-void GuiMask::on_value_min_edit_editingFinished() {}
+void GuiMask::on_value_min_edit_editingFinished() {
+    const int val = std::clamp(ui->value_min_edit->text().toInt(), 0, qRound(ui->value_slider->effective_second_value()));
+    ui->value_min_edit->setText(QString::number(val));
+    ui->value_slider->set_values(val, ui->value_slider->effective_second_value());
+    emit value_min_changed(val);
+}
 
-void GuiMask::on_value_max_edit_editingFinished() {}
+void GuiMask::on_value_max_edit_editingFinished() {
+    const int val = std::clamp(ui->value_max_edit->text().toInt(), qRound(ui->value_slider->effective_first_value()), 255);
+    ui->value_max_edit->setText(QString::number(val));
+    ui->value_slider->set_values(ui->value_slider->effective_first_value(), val);
+    emit value_max_changed(val);
+}
 
 void GuiMask::hue_min_slider_changed(int value) {
     ui->hue_min_edit->setText(QString::number(value));
@@ -242,6 +287,12 @@ void GuiMask::saveSettings() {
     QSettings settings("Quappo", "quappo");
 
     // HSV
+    settings.setValue("hsv/hue_min", qRound(ui->hue_slider->effective_first_value()));
+    settings.setValue("hsv/hue_max", qRound(ui->hue_slider->effective_second_value()));
+    settings.setValue("hsv/sat_min", qRound(ui->saturation_slider->effective_first_value()));
+    settings.setValue("hsv/sat_max", qRound(ui->saturation_slider->effective_second_value()));
+    settings.setValue("hsv/val_min", qRound(ui->value_slider->effective_first_value()));
+    settings.setValue("hsv/val_max", qRound(ui->value_slider->effective_second_value()));
 
     // Median Filter
     settings.setValue("median/enabled", ui->median_filter_checkbox->isChecked());
@@ -280,6 +331,23 @@ void GuiMask::loadSettings() {
     QSettings settings("Quappo", "quappo");
 
     // HSV
+    const int hMin = settings.value("hsv/hue_min", 0).toInt();
+    const int hMax = settings.value("hsv/hue_max", 179).toInt();
+    ui->hue_min_edit->setText(QString::number(hMin));
+    ui->hue_max_edit->setText(QString::number(hMax));
+    ui->hue_slider->set_values(hMin, hMax);
+
+    const int sMin = settings.value("hsv/sat_min", 0).toInt();
+    const int sMax = settings.value("hsv/sat_max", 255).toInt();
+    ui->saturation_min_edit->setText(QString::number(sMin));
+    ui->saturation_max_edit->setText(QString::number(sMax));
+    ui->saturation_slider->set_values(sMin, sMax);
+
+    const int vMin = settings.value("hsv/val_min", 0).toInt();
+    const int vMax = settings.value("hsv/val_max", 255).toInt();
+    ui->value_min_edit->setText(QString::number(vMin));
+    ui->value_max_edit->setText(QString::number(vMax));
+    ui->value_slider->set_values(vMin, vMax);
 
     // Median Filter
     ui->median_filter_checkbox->setChecked(settings.value("median/enabled", false).toBool());
@@ -324,8 +392,12 @@ void GuiMask::loadSettings() {
 void GuiMask::resetSettings() {
     QSettings settings("Quappo", "quappo");
 
+    ui->hue_slider->set_values(0, 179);
+    ui->saturation_slider->set_values(0, 255);
+    ui->value_slider->set_values(0, 255);
+
     ui->hue_min_edit->setText("0");
-    ui->hue_max_edit->setText("180");
+    ui->hue_max_edit->setText("179");
     ui->saturation_min_edit->setText("0");
     ui->saturation_max_edit->setText("255");
     ui->value_min_edit->setText("0");
