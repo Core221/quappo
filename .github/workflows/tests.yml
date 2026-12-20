@@ -1,0 +1,30 @@
+name: RangeSlider Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Qt6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.*'
+          modules: ''
+
+      - name: Configure CMake (Tests only)
+        run: cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build test_range_slider
+        run: cmake --build build-tests --parallel
+
+      - name: Run CTest (headless via Xvfb)
+        run: xvfb-run -a ctest --test-dir build-tests --output-on-failure

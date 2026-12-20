@@ -1,11 +1,20 @@
-find_package(Qt6 REQUIRED COMPONENTS Test)
+cmake_minimum_required(VERSION 3.21)
+project(quappo_tests LANGUAGES CXX)
+enable_testing()
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Test)
+
+
 
 add_executable(test_range_slider
     test_range_slider.cpp
-    ${CMAKE_SOURCE_DIR}/src/gui/range_slider.cpp
-    ${CMAKE_SOURCE_DIR}/src/gui/range_slider_style.cpp
-    ${CMAKE_SOURCE_DIR}/include/quappo/gui/range_slider.hpp
-    ${CMAKE_SOURCE_DIR}/include/quappo/gui/range_slider_style.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/gui/range_slider.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src/gui/range_slider_style.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include/quappo/gui/range_slider.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include/quappo/gui/range_slider_style.hpp
 )
 
 set_target_properties(test_range_slider PROPERTIES
@@ -13,8 +22,9 @@ set_target_properties(test_range_slider PROPERTIES
 )
 
 target_include_directories(test_range_slider PRIVATE
-    ${CMAKE_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
 )
+
 
 target_link_libraries(test_range_slider PRIVATE
     Qt6::Core
