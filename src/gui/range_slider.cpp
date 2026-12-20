@@ -318,18 +318,19 @@ void RangeSlider::set_values(double first_value, double second_value) {
         const bool secondChanged = !qFuzzyCompare(second_value, second_.value);
 
         if (from_ <= to_ && first_value > second_value) {
-            if (firstChanged && !secondChanged) {
-                first_value = second_value; // first_ wurde bewegt -> stoppt an second_
+            if (firstChanged || !secondChanged) {
+                first_value = second_value; // first_ wurde bewegt ODER beide gleichzeitig gesetzt -> first_ stoppt an second_
             } else {
-                second_value = first_value; // second_ wurde bewegt -> stoppt an first_
+                second_value = first_value; // nur second_ wurde bewegt -> second_ stoppt an first_
             }
         } else if (from_ > to_ && first_value < second_value) {
-            if (firstChanged && !secondChanged) {
+            if (firstChanged || !secondChanged) {
                 first_value = second_value;
             } else {
                 second_value = first_value;
             }
         }
+
         set_handles_crossed(false);
     } else {
         const bool crossed = (from_ <= to_) ? (first_value > second_value) : (first_value < second_value);

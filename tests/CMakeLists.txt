@@ -1,33 +1,37 @@
+find_package(Qt6 REQUIRED COMPONENTS Test)
 
-include(FetchContent)
-
-FetchContent_Declare(
-    googletest
-    URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.zip
+add_executable(test_range_slider
+    test_range_slider.cpp
+    ${CMAKE_SOURCE_DIR}/src/gui/range_slider.cpp
+    ${CMAKE_SOURCE_DIR}/src/gui/range_slider_style.cpp
+    ${CMAKE_SOURCE_DIR}/include/quappo/gui/range_slider.hpp
+    ${CMAKE_SOURCE_DIR}/include/quappo/gui/range_slider_style.hpp
 )
 
-FetchContent_MakeAvailable(googletest)
-
-add_executable(quappo_tests
-    test_main.cpp
-    sample_tests.cpp
-    dataset_tests.cpp
-
-    ${PROJECT_SOURCE_DIR}/src/table/sample.cpp
-    ${PROJECT_SOURCE_DIR}/src/table/dataset.cpp
+set_target_properties(test_range_slider PROPERTIES
+    AUTOMOC ON
 )
 
-target_include_directories(quappo_tests PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
-    ${OpenCV_INCLUDE_DIRS}
+target_include_directories(test_range_slider PRIVATE
+    ${CMAKE_SOURCE_DIR}/include
 )
 
-target_link_libraries(quappo_tests PRIVATE
-    GTest::gtest
+target_link_libraries(test_range_slider PRIVATE
+    Qt6::Core
+    Qt6::Gui
     Qt6::Widgets
-    ${OpenCV_LIBS}
+    Qt6::Test
 )
 
-include(GoogleTest)
+# Unter Windows die Qt-Test-DLLs ebenfalls neben die Test-Exe kopieren
+if(WIN32)
+    add_custom_command(TARGET test_range_slider POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_RUNTIME_DLLS:test_range_slider>
+            "$<TARGET_FILE_DIR:test_range_slider>"
+        COMMAND_EXPAND_LISTS
+        VERBATIM
+    )
+endif()
 
-gtest_discover_tests(quappo_tests)
+add_test(NAME RangeSliderTests COMMAND test_range_slider)
