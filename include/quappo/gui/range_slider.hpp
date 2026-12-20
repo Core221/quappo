@@ -1,154 +1,132 @@
 #pragma once
+#include <QApplication>
+#include <QSlider>
+#include <QStyleHints>
 
-#include <QColor>
-#include <QMouseEvent>
-#include <QPainter>
-#include <QWidget>
+/*
+value - This property holds the value of the first handle in the range from - to.
+If from is greater than to, the value of the first handle must be greater than the second, and vice versa.
+The default value is 0.0.
 
-class RangeSlider : public QWidget {
-    Q_OBJECT
-    Q_ENUMS(RangeSliderTypes)
+handle	- This property holds the first handle item.
 
-  public:
-    enum Option { NoHandle = 0x0, LeftHandle = 0x1, RightHandle = 0x2, DoubleHandles = LeftHandle | RightHandle };
-    Q_DECLARE_FLAGS(Options, Option)
+visualPosition - This property holds the visual position of the first handle.
+The position is expressed as a fraction of the control's size, in the range 0.0 - 1.0. When the control is mirrored, the value is equal to 1.0 - position. This makes the value suitable for visualizing the slider, taking right-to-left support into account.
 
-    Q_PROPERTY(QColor backgroundColorEnabled READ backgroundColorEnabled WRITE setBackgroundColorEnabled)
-    Q_PROPERTY(QColor backgroundColorDisabled READ backgroundColorDisabled WRITE setBackgroundColorDisabled)
-    Q_PROPERTY(QColor trackColor READ trackColor WRITE setTrackColor)
-    Q_PROPERTY(QColor remainderColor READ remainderColor WRITE setRemainderColor)
-    Q_PROPERTY(QColor handleColor READ handleColor WRITE setHandleColor)
-    Q_PROPERTY(QColor handleBorderColor READ handleBorderColor WRITE setHandleBorderColor)
-    Q_PROPERTY(QColor handleHoverColor READ handleHoverColor WRITE setHandleHoverColor)
-    Q_PROPERTY(QColor handleHoverBorderColor READ handleHoverBorderColor WRITE setHandleHoverBorderColor)
-    Q_PROPERTY(QColor handlePressedColor READ handlePressedColor WRITE setHandlePressedColor)
-    Q_PROPERTY(QColor handlePressedBorderColor READ handlePressedBorderColor WRITE setHandlePressedBorderColor)
+position - This property holds the logical position of the first handle.
+The position is expressed as a fraction of the control's size, in the range 0.0 - 1.0. For visualizing a slider, the right-to-left aware visualPosition should be used instead.
 
-    Q_PROPERTY(int trackHeight READ trackHeight WRITE setTrackHeight)
-    Q_PROPERTY(int trackRadius READ trackRadius WRITE setTrackRadius)
-    Q_PROPERTY(int handleSize READ handleSize WRITE setHandleSize)
-    Q_PROPERTY(int handleRadius READ handleRadius WRITE setHandleRadius)
+pressed - This property holds whether the first handle is pressed by either touch, mouse, or keys.
 
-    RangeSlider(QWidget *aParent = Q_NULLPTR);
-    RangeSlider(Qt::Orientation ori, Options t = DoubleHandles, QWidget *aParent = Q_NULLPTR);
+hovered - This property holds whether the first handle is hovered. This property was introduced in QtQuick.Controls 2.1.
 
-    QSize minimumSizeHint() const override;
+implicitHandleWidth - This property holds the implicit width of the first handle. This property was introduced in QtQuick.Controls 2.5.
 
-    int GetMinimun() const;
-    void SetMinimum(int aMinimum);
+implicitHandleHeight - This property holds the implicit height of the first handle. This property was introduced in QtQuick.Controls 2.5.
 
-    int GetMaximun() const;
-    void SetMaximum(int aMaximum);
-
-    int GetLowerValue() const;
-    void SetLowerValue(int aLowerValue);
-
-    int GetUpperValue() const;
-    void SetUpperValue(int aUpperValue);
-
-    void SetRange(int aMinimum, int aMaximum);
-
-    void setOrientation(Qt::Orientation orientation);
-    Qt::Orientation getOrientation() const;
-
-    QColor backgroundColorEnabled() const;
-    void setBackgroundColorEnabled(const QColor &color);
-
-    QColor backgroundColorDisabled() const;
-    void setBackgroundColorDisabled(const QColor &color);
-
-    QColor trackColor() const;
-    void setTrackColor(const QColor &color);
-
-    QColor remainderColor() const;
-    void setRemainderColor(const QColor &color);
-
-    QColor handleColor() const;
-    void setHandleColor(const QColor &color);
-
-    QColor handleBorderColor() const;
-    void setHandleBorderColor(const QColor &color);
-
-    QColor handleHoverColor() const;
-    void setHandleHoverColor(const QColor &color);
-
-    QColor handleHoverBorderColor() const;
-    void setHandleHoverBorderColor(const QColor &color);
-
-    QColor handlePressedColor() const;
-    void setHandlePressedColor(const QColor &color);
-
-    QColor handlePressedBorderColor() const;
-    void setHandlePressedBorderColor(const QColor &color);
-
-    int trackHeight() const;
-    void setTrackHeight(int height);
-
-    int trackRadius() const;
-    void setTrackRadius(int radius);
-
-    int handleSize() const;
-    void setHandleSize(int size);
-
-    int handleRadius() const;
-    void setHandleRadius(int radius);
-
-  protected:
-    void paintEvent(QPaintEvent *aEvent) override;
-    void mousePressEvent(QMouseEvent *aEvent) override;
-    void mouseMoveEvent(QMouseEvent *aEvent) override;
-    void mouseReleaseEvent(QMouseEvent *aEvent) override;
-    void changeEvent(QEvent *aEvent) override;
-
-    QRectF firstHandleRect() const;
-    QRectF secondHandleRect() const;
-    QRectF handleRect(int aValue) const;
-
-  signals:
-    void lowerValueChanged(int aLowerValue);
-    void upperValueChanged(int aUpperValue);
-    void rangeChanged(int aMin, int aMax);
-
-  public slots:
-    void setLowerValue(int aLowerValue);
-    void setUpperValue(int aUpperValue);
-    void setMinimum(int aMinimum);
-    void setMaximum(int aMaximum);
-
-  private:
-    Q_DISABLE_COPY(RangeSlider)
-    float currentPercentage();
-    int validLength() const;
-
-    int mMinimum;
-    int mMaximum;
-    int mLowerValue;
-    int mUpperValue;
-    bool mFirstHandlePressed;
-    bool mSecondHandlePressed;
-    int mInterval;
-    int mDelta;
-    QColor mBackgroudColorEnabled;
-    QColor mBackgroudColorDisabled;
-    QColor mBackgroudColor;
-    Qt::Orientation orientation;
-    Options type;
-    QColor mTrackColor;
-    QColor mRemainderColor;
-
-    QColor mHandleColor;
-    QColor mHandleBorderColor;
-
-    QColor mHandleHoverColor;
-    QColor mHandleHoverBorderColor;
-
-    QColor mHandlePressedColor;
-    QColor mHandlePressedBorderColor;
-
-    int mTrackHeight;
-    int mTrackRadius;
-    int mHandleSize;
-    int mHandleRadius;
+*/
+struct Handle {
+    // handle = item;
+    bool hovered = false;
+    double implicit_handle_height = 0.0;
+    double implicit_handle_width = 0.0;
+    double position = 0.0;
+    bool pressed = false;
+    double value = 0.0;
+    double visual_position = 0.0;
 };
 
-Q_DECLARE_OPERATORS_FOR_FLAGS(RangeSlider::Options)
+class RangeSlider : public QSlider {
+    Q_OBJECT
+    Q_PROPERTY(Qt::Orientation orientation READ orientation WRITE set_orientation NOTIFY orientation_changed)
+    Q_PROPERTY(bool vertical READ vertical)
+    Q_PROPERTY(bool horizontal READ horizontal)
+    Q_PROPERTY(double touch_drag_threshold READ touch_drag_threshold WRITE set_touch_drag_threshold NOTIFY touch_drag_threshold_changed)
+    Q_PROPERTY(bool crossing_enabled READ crossing_enabled WRITE set_crossing_enabled NOTIFY crossing_enabled_changed)
+    Q_PROPERTY(bool handles_crossed READ handles_crossed NOTIFY handles_crossed_changed)
+    Q_PROPERTY(bool mirrored READ mirrored WRITE set_mirrored_enabled NOTIFY mirrored_changed)
+    Q_PROPERTY(double from READ from WRITE set_from NOTIFY from_changed)
+    Q_PROPERTY(double to READ to WRITE set_to NOTIFY to_changed)
+    Q_PROPERTY(bool live READ live WRITE set_live NOTIFY live_changed)
+    Q_PROPERTY(SnapMode snap_mode READ snap_mode WRITE set_snap_mode NOTIFY snap_mode_changed)
+    Q_PROPERTY(double step_size READ step_size WRITE set_step_size NOTIFY step_size_changed)
+
+  public:
+    enum class SnapMode { NoSnap, SnapAlways, SnapOnRelease };
+    Q_ENUM(SnapMode)
+
+    explicit RangeSlider(QWidget *parent = nullptr);
+    explicit RangeSlider(Qt::Orientation orientation, QWidget *parent = nullptr);
+
+    bool crossing_enabled() const;
+    void set_crossing_enabled(bool enabled);
+
+    bool handles_crossed() const;
+
+    double effective_first_value() const;
+    double effective_second_value() const;
+
+    bool mirrored() const;
+    void set_mirrored_enabled(bool enable);
+
+    double from() const;
+    void set_from(double value);
+
+    double to() const;
+    void set_to(double value);
+
+    bool horizontal() const;
+    bool vertical() const;
+
+    bool live() const;
+    void set_live(bool value);
+
+    Qt::Orientation orientation() const;
+    void set_orientation(Qt::Orientation orientation);
+
+    SnapMode snap_mode() const;
+    void set_snap_mode(SnapMode mode);
+
+    double step_size() const;
+    void set_step_size(double value);
+
+    double touch_drag_threshold() const;
+    void set_touch_drag_threshold(double threshold);
+
+  private:
+    Handle first_;
+    Handle second_;
+
+    bool crossing_enabled_;
+    bool handles_crossed_;
+    bool mirrored_;
+
+    double from_;
+    double to_;
+
+    bool live_;
+
+    SnapMode snap_mode_;
+
+    double step_size_;
+    double touch_drag_threshold_;
+
+    void set_handles_crossed(bool crossed);
+
+  signals:
+    void first_moved();
+    void second_moved();
+
+    void crossing_enabled_changed(bool enabled);
+    void handles_crossed_changed(bool crossed);
+    void mirrored_changed(bool mirrored);
+
+    void from_changed(double from);
+    void to_changed(double to);
+    void live_changed(bool live);
+
+    void orientation_changed(Qt::Orientation orientation);
+    void snap_mode_changed(SnapMode mode);
+    void step_size_changed(double step_size);
+    void touch_drag_threshold_changed(double threshold);
+};

@@ -24,6 +24,7 @@ target_include_directories(quappo_tests PRIVATE
 
 target_link_libraries(quappo_tests PRIVATE
     GTest::gtest
+    Qt6::Widgets
     ${OpenCV_LIBS}
 )
 
