@@ -10,6 +10,7 @@ Gui::Gui(QObject *parent) : QObject(parent) {
 
     connect_to_gui_mask();
     connect_to_gui_main();
+    connect_to_gui_tracker();
 }
 
 void Gui::show() {
@@ -167,3 +168,5 @@ void Gui::connect_to_gui_mask() {
     connect(this, &Gui::current_frame_changed, gui_mask_, &GuiMask::on_current_frame_changed);
     connect(this, &Gui::total_frames_changed, gui_mask_, &GuiMask::on_total_frames_changed);
 }
+
+void Gui::connect_to_gui_tracker() {}

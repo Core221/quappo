@@ -5,49 +5,28 @@
 #include <QPainter>
 #include <QWidget>
 
-
 class RangeSlider : public QWidget {
     Q_OBJECT
     Q_ENUMS(RangeSliderTypes)
 
   public:
-    enum Option {
-        NoHandle = 0x0,
-        LeftHandle = 0x1,
-        RightHandle = 0x2,
-        DoubleHandles = LeftHandle | RightHandle
-    };
+    enum Option { NoHandle = 0x0, LeftHandle = 0x1, RightHandle = 0x2, DoubleHandles = LeftHandle | RightHandle };
     Q_DECLARE_FLAGS(Options, Option)
-    Q_PROPERTY(
-        QColor backgroundColorEnabled READ backgroundColorEnabled WRITE setBackgroundColorEnabled)
 
-    Q_PROPERTY(QColor backgroundColorDisabled READ backgroundColorDisabled WRITE
-                   setBackgroundColorDisabled)
-
+    Q_PROPERTY(QColor backgroundColorEnabled READ backgroundColorEnabled WRITE setBackgroundColorEnabled)
+    Q_PROPERTY(QColor backgroundColorDisabled READ backgroundColorDisabled WRITE setBackgroundColorDisabled)
     Q_PROPERTY(QColor trackColor READ trackColor WRITE setTrackColor)
-
     Q_PROPERTY(QColor remainderColor READ remainderColor WRITE setRemainderColor)
-
     Q_PROPERTY(QColor handleColor READ handleColor WRITE setHandleColor)
-
     Q_PROPERTY(QColor handleBorderColor READ handleBorderColor WRITE setHandleBorderColor)
-
     Q_PROPERTY(QColor handleHoverColor READ handleHoverColor WRITE setHandleHoverColor)
-
-    Q_PROPERTY(
-        QColor handleHoverBorderColor READ handleHoverBorderColor WRITE setHandleHoverBorderColor)
-
+    Q_PROPERTY(QColor handleHoverBorderColor READ handleHoverBorderColor WRITE setHandleHoverBorderColor)
     Q_PROPERTY(QColor handlePressedColor READ handlePressedColor WRITE setHandlePressedColor)
-
-    Q_PROPERTY(QColor handlePressedBorderColor READ handlePressedBorderColor WRITE
-                   setHandlePressedBorderColor)
+    Q_PROPERTY(QColor handlePressedBorderColor READ handlePressedBorderColor WRITE setHandlePressedBorderColor)
 
     Q_PROPERTY(int trackHeight READ trackHeight WRITE setTrackHeight)
-
     Q_PROPERTY(int trackRadius READ trackRadius WRITE setTrackRadius)
-
     Q_PROPERTY(int handleSize READ handleSize WRITE setHandleSize)
-
     Q_PROPERTY(int handleRadius READ handleRadius WRITE setHandleRadius)
 
     RangeSlider(QWidget *aParent = Q_NULLPTR);

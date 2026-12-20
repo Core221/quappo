@@ -5,7 +5,6 @@
 #include <QFileDialog>
 #include <QSettings>
 
-
 #include "ui_gui_mask.h"
 
 QT_BEGIN_NAMESPACE
@@ -90,11 +89,6 @@ class GuiMask : public QDialog {
     void on_closing_checkbox_stateChanged(int state);
     void on_closing_slider_valueChanged(int value);
     void on_closing_size_edit_editingFinished();
-    void on_size_checkbox_stateChanged(int state);
-    void on_size_height_edit_editingFinished();
-    void on_size_width_edit_editingFinished();
-    void on_size_tolerance_slider_valueChanged(int value);
-    void on_size_tolerance_edit_editingFinished();
     void on_video_slider_sliderReleased();
     void on_background_image_edit_editingFinished();
     void on_background_frame_edit_editingFinished();

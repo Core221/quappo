@@ -29,6 +29,7 @@ class Gui : public QObject {
 
     void connect_to_gui_mask();
     void connect_to_gui_main();
+    void connect_to_gui_tracker();
 
   signals:
 

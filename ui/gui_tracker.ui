@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>480</width>
-    <height>340</height>
+    <width>394</width>
+    <height>565</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -29,22 +29,20 @@
    <property name="bottomMargin">
     <number>15</number>
    </property>
-
    <item>
     <widget class="QLabel" name="tracker_settings_label">
-     <property name="text">
-      <string>Tracker Settings</string>
-     </property>
      <property name="styleSheet">
       <string>font-weight: bold; font-size: 14px;</string>
      </property>
+     <property name="text">
+      <string>Tracker Settings</string>
+     </property>
     </widget>
    </item>
-
    <item>
     <widget class="QGroupBox" name="assignment_group">
      <property name="title">
-      <string>Assignment</string>
+      <string>Assignment Method</string>
      </property>
      <layout class="QGridLayout" name="assignment_settings_layout">
       <property name="horizontalSpacing">
@@ -53,16 +51,7 @@
       <property name="verticalSpacing">
        <number>8</number>
       </property>
-
-      <item row="0" column="0" colspan="3">
-       <widget class="QLabel" name="assignment_method_label">
-        <property name="text">
-         <string>Assignment Method</string>
-        </property>
-       </widget>
-      </item>
-
-      <item row="1" column="0" colspan="3">
+      <item row="0" column="0">
        <widget class="QComboBox" name="assignment_method_combo">
         <item>
          <property name="text">
@@ -76,49 +65,144 @@
         </item>
        </widget>
       </item>
-
-      <item row="2" column="0" colspan="3">
-       <widget class="QLabel" name="assignment_distance_label">
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="calibration_group">
+     <property name="title">
+      <string>Distance Calibration</string>
+     </property>
+     <layout class="QGridLayout" name="calibration_settings_layout">
+      <property name="horizontalSpacing">
+       <number>10</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>8</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="calibration_status_label">
         <property name="text">
-         <string>Maximum Assignment Distance</string>
+         <string>Status: Not calibrated</string>
         </property>
        </widget>
       </item>
-
-      <item row="3" column="0">
-       <widget class="QSlider" name="assignment_distance_slider">
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
+      <item row="1" column="0">
+       <widget class="QLabel" name="calibration_reference_distance_label">
+        <property name="text">
+         <string>Reference Distance</string>
         </property>
        </widget>
       </item>
-
-      <item row="3" column="1">
-       <widget class="QLineEdit" name="assignment_distance_edit">
-        <property name="maximumWidth">
-         <number>65</number>
+      <item row="2" column="0">
+       <widget class="QLineEdit" name="calibration_reference_distance_edit">
+        <property name="text">
+         <string>10</string>
         </property>
        </widget>
       </item>
-
-      <item row="3" column="2">
+      <item row="2" column="1">
+       <widget class="QComboBox" name="calibration_reference_unit_combo">
+        <item>
+         <property name="text">
+          <string>mm</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>cm</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>m</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>km</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="3" column="0" colspan="2">
+       <widget class="QPushButton" name="calibration_draw_line_button">
+        <property name="text">
+         <string>Draw Calibration Line</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="calibration_measured_distance_label">
+        <property name="text">
+         <string>Measured Distance</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QLabel" name="calibration_measured_distance_value_label">
+        <property name="text">
+         <string>Not available</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="0">
+       <widget class="QLabel" name="calibration_scale_label">
+        <property name="text">
+         <string>Calibration Scale</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="QLabel" name="calibration_scale_value_label">
+        <property name="text">
+         <string>Not available</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="max_assignment_distance_group">
+     <property name="title">
+      <string>Maximum Assignment Distance</string>
+     </property>
+     <layout class="QGridLayout" name="assignment_distance_settings_layout" columnstretch="1,1,1,1">
+      <property name="horizontalSpacing">
+       <number>10</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>8</number>
+      </property>
+      <item row="0" column="3">
        <widget class="QComboBox" name="assignment_distance_unit_combo">
         <item>
-         <property name="text"><string>px</string></property>
+         <property name="text">
+          <string>px</string>
+         </property>
         </item>
         <item>
-         <property name="text"><string>pt</string></property>
+         <property name="text">
+          <string>mm</string>
+         </property>
         </item>
         <item>
-         <property name="text"><string>cm</string></property>
+         <property name="text">
+          <string>cm</string>
+         </property>
         </item>
         <item>
-         <property name="text"><string>mm</string></property>
+         <property name="text">
+          <string>m</string>
+         </property>
         </item>
        </widget>
       </item>
-
-      <item row="4" column="0" colspan="3">
+      <item row="0" column="2">
+       <widget class="QLineEdit" name="assignment_distance_edit"/>
+      </item>
+      <item row="0" column="0" colspan="2">
        <widget class="QPushButton" name="line_tool_button">
         <property name="text">
          <string>Line Tool</string>
@@ -128,36 +212,15 @@
      </layout>
     </widget>
    </item>
-
    <item>
     <widget class="QGroupBox" name="recovery_group">
      <property name="title">
       <string>Recovery Management</string>
      </property>
      <layout class="QGridLayout" name="recovery_settings_layout">
-      <property name="horizontalSpacing">
+      <property name="spacing">
        <number>10</number>
       </property>
-      <property name="verticalSpacing">
-       <number>10</number>
-      </property>
-
-      <item row="0" column="0" colspan="3">
-       <widget class="QCheckBox" name="lost_object_recovery_checkbox">
-        <property name="text">
-         <string>Enable Lost Object Recovery</string>
-        </property>
-       </widget>
-      </item>
-
-      <item row="1" column="0">
-       <widget class="QLabel" name="lost_object_timeout_label">
-        <property name="text">
-         <string>Lost Object Timeout</string>
-        </property>
-       </widget>
-      </item>
-
       <item row="2" column="0">
        <widget class="QSlider" name="lost_object_timeout_slider">
         <property name="orientation">
@@ -165,15 +228,13 @@
         </property>
        </widget>
       </item>
-
-      <item row="2" column="1">
-       <widget class="QLineEdit" name="lost_object_timeout_edit">
-        <property name="maximumWidth">
-         <number>65</number>
+      <item row="0" column="0" colspan="3">
+       <widget class="QCheckBox" name="lost_object_recovery_checkbox">
+        <property name="text">
+         <string>Enable Lost Object Recovery</string>
         </property>
        </widget>
       </item>
-
       <item row="2" column="2">
        <widget class="QLabel" name="lost_object_timeout_unit_label">
         <property name="text">
@@ -181,10 +242,19 @@
         </property>
        </widget>
       </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lost_object_timeout_label">
+        <property name="text">
+         <string>Lost Object Timeout</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLineEdit" name="lost_object_timeout_edit"/>
+      </item>
      </layout>
     </widget>
    </item>
-
    <item>
     <spacer name="vertical_spacer">
      <property name="orientation">
@@ -198,7 +268,6 @@
      </property>
     </spacer>
    </item>
-
    <item>
     <layout class="QHBoxLayout" name="end_settings_layout">
      <property name="spacing">
@@ -218,13 +287,6 @@
       </spacer>
      </item>
      <item>
-      <widget class="QPushButton" name="reset_settings_button">
-       <property name="text">
-        <string>Reset Settings</string>
-       </property>
-      </widget>
-     </item>
-     <item>
       <widget class="QPushButton" name="ok_button">
        <property name="text">
         <string>OK</string>
@@ -234,9 +296,15 @@
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QPushButton" name="reset_settings_button">
+       <property name="text">
+        <string>Reset Settings</string>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
-
   </layout>
  </widget>
  <resources/>

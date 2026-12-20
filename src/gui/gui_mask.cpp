@@ -31,8 +31,6 @@ void GuiMask::init_hsv_sliders() {
     ui->opening_slider->setMaximum(100);
     ui->closing_slider->setMinimum(1);
     ui->closing_slider->setMaximum(100);
-    ui->size_tolerance_slider->setMinimum(0);
-    ui->size_tolerance_slider->setMaximum(100);
 }
 
 void GuiMask::connect_range_sliders() {
@@ -219,37 +217,6 @@ void GuiMask::on_closing_size_edit_editingFinished() {
     ui->closing_slider->setValue(value);
 }
 
-void GuiMask::on_size_checkbox_stateChanged(int state) {
-    emit size_selected_changed(state != 0);
-}
-
-void GuiMask::on_size_height_edit_editingFinished() {
-    int value = ui->size_height_edit->text().toInt();
-    emit size_height_value_changed(value);
-}
-
-void GuiMask::on_size_width_edit_editingFinished() {
-    int value = ui->size_width_edit->text().toInt();
-    emit size_width_value_changed(value);
-}
-
-void GuiMask::on_size_tolerance_slider_valueChanged(int value) {
-    ui->size_tolerance_edit->setText(QString::number(value));
-    emit size_tolerance_value_changed(value);
-}
-
-void GuiMask::on_size_tolerance_edit_editingFinished() {
-    int value = ui->size_tolerance_edit->text().toInt();
-    if (value < ui->size_tolerance_slider->minimum()) {
-        value = ui->size_tolerance_slider->minimum();
-    }
-    if (value > ui->size_tolerance_slider->maximum()) {
-        value = ui->size_tolerance_slider->maximum();
-    }
-    ui->size_tolerance_edit->setText(QString::number(value));
-    ui->size_tolerance_slider->setValue(value);
-}
-
 void GuiMask::on_video_slider_sliderReleased() {
     emit seek_frame(ui->video_slider->value());
 }
@@ -354,13 +321,6 @@ void GuiMask::saveSettings() {
     settings.setValue("closing/size", ui->closing_size_edit->text());
     settings.setValue("closing/slider_value", ui->closing_slider->value());
 
-    // Size
-    settings.setValue("size/enabled", ui->size_checkbox->isChecked());
-    settings.setValue("size/height", ui->size_height_edit->text());
-    settings.setValue("size/width", ui->size_width_edit->text());
-    settings.setValue("size/tolerance", ui->size_tolerance_edit->text());
-    settings.setValue("size/tolerance_slider_value", ui->size_tolerance_slider->value());
-
     // Background
     settings.setValue("background/none", ui->no_background_radio_button->isChecked());
     settings.setValue("background/image", ui->image_background_radio_button->isChecked());
@@ -404,13 +364,6 @@ void GuiMask::loadSettings() {
     ui->closing_checkbox->setChecked(settings.value("closing/enabled", false).toBool());
     ui->closing_size_edit->setText(settings.value("closing/size", "0").toString());
     ui->closing_slider->setValue(settings.value("closing/slider_value", 1).toInt());
-
-    // Size
-    ui->size_checkbox->setChecked(settings.value("size/enabled", false).toBool());
-    ui->size_height_edit->setText(settings.value("size/height", "0").toString());
-    ui->size_width_edit->setText(settings.value("size/width", "0").toString());
-    ui->size_tolerance_edit->setText(settings.value("size/tolerance", "100").toString());
-    ui->size_tolerance_slider->setValue(settings.value("size/tolerance_slider_value", 100).toInt());
 
     // Background RadioButtons
     ui->no_background_radio_button->setChecked(settings.value("background/none", true).toBool());
@@ -461,11 +414,6 @@ void GuiMask::resetSettings() {
     ui->closing_checkbox->setChecked(false);
     ui->closing_size_edit->setText("1");
     ui->closing_slider->setValue(1);
-    ui->size_checkbox->setChecked(false);
-    ui->size_height_edit->setText("0");
-    ui->size_width_edit->setText("0");
-    ui->size_tolerance_edit->setText("100");
-    ui->size_tolerance_slider->setValue(100);
 
     ui->no_background_radio_button->setChecked(true);
     ui->background_image_edit->setText("");
@@ -493,11 +441,6 @@ void GuiMask::emit_current_settings() {
 
     emit closing_selected_changed(ui->closing_checkbox->isChecked());
     emit closing_value_changed(ui->closing_slider->value());
-
-    emit size_selected_changed(ui->size_checkbox->isChecked());
-    emit size_height_value_changed(ui->size_height_edit->text().toInt());
-    emit size_width_value_changed(ui->size_width_edit->text().toInt());
-    emit size_tolerance_value_changed(ui->size_tolerance_slider->value());
 
     emit background_image_value_changed(ui->background_image_edit->text().toStdString());
     emit background_frame_value_changed(ui->background_frame_edit->text().toInt());

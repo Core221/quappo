@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>379</width>
-    <height>582</height>
+    <width>355</width>
+    <height>522</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -119,68 +119,11 @@
      <property name="title">
       <string>Filter Settings</string>
      </property>
-     <layout class="QGridLayout" name="filter_settings_layout" columnstretch="1,1,1,1,1,20">
-      <item row="1" column="4" colspan="2">
-       <widget class="QSlider" name="gaussian_filter_slider">
+     <layout class="QGridLayout" name="filter_settings_layout" columnstretch="1,0,0,0,0">
+      <item row="0" column="3" colspan="2">
+       <widget class="QSlider" name="median_filter_slider">
         <property name="orientation">
          <enum>Qt::Orientation::Horizontal</enum>
-        </property>
-       </widget>
-      </item>
-      <item row="7" column="4" colspan="2">
-       <widget class="QSlider" name="size_tolerance_slider">
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1" colspan="3">
-       <widget class="QLineEdit" name="opening_size_edit"/>
-      </item>
-      <item row="1" column="0">
-       <widget class="QCheckBox" name="gaussian_filter_checkbox">
-        <property name="text">
-         <string>Gaußfilter</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1" colspan="3">
-       <widget class="QLineEdit" name="gaussian_filter_size_edit"/>
-      </item>
-      <item row="3" column="0">
-       <widget class="QCheckBox" name="closing_checkbox">
-        <property name="text">
-         <string>Closing</string>
-        </property>
-       </widget>
-      </item>
-      <item row="7" column="1" colspan="3">
-       <widget class="QLineEdit" name="size_tolerance_edit"/>
-      </item>
-      <item row="3" column="1" colspan="3">
-       <widget class="QLineEdit" name="closing_size_edit"/>
-      </item>
-      <item row="7" column="0">
-       <widget class="QLabel" name="size_tolerance_label">
-        <property name="text">
-         <string>Size Tolerance (%):</string>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="4" colspan="2">
-       <widget class="QSlider" name="closing_slider">
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1" colspan="3">
-       <widget class="QLineEdit" name="median_filter_size_edit"/>
-      </item>
-      <item row="0" column="0">
-       <widget class="QCheckBox" name="median_filter_checkbox">
-        <property name="text">
-         <string>Medianfilter</string>
         </property>
        </widget>
       </item>
@@ -191,57 +134,59 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="4" colspan="2">
+      <item row="3" column="3" colspan="2">
+       <widget class="QSlider" name="closing_slider">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1" colspan="2">
+       <widget class="QLineEdit" name="gaussian_filter_size_edit"/>
+      </item>
+      <item row="0" column="1" colspan="2">
+       <widget class="QLineEdit" name="median_filter_size_edit"/>
+      </item>
+      <item row="2" column="1" colspan="2">
+       <widget class="QLineEdit" name="opening_size_edit"/>
+      </item>
+      <item row="3" column="0">
+       <widget class="QCheckBox" name="closing_checkbox">
+        <property name="text">
+         <string>Closing</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1" colspan="2">
+       <widget class="QLineEdit" name="closing_size_edit"/>
+      </item>
+      <item row="2" column="3" colspan="2">
        <widget class="QSlider" name="opening_slider">
         <property name="orientation">
          <enum>Qt::Orientation::Horizontal</enum>
         </property>
        </widget>
       </item>
-      <item row="0" column="4" colspan="2">
-       <widget class="QSlider" name="median_filter_slider">
+      <item row="0" column="0">
+       <widget class="QCheckBox" name="median_filter_checkbox">
+        <property name="text">
+         <string>Medianfilter</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QCheckBox" name="gaussian_filter_checkbox">
+        <property name="text">
+         <string>Gaußfilter</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3" colspan="2">
+       <widget class="QSlider" name="gaussian_filter_slider">
         <property name="orientation">
          <enum>Qt::Orientation::Horizontal</enum>
         </property>
        </widget>
-      </item>
-      <item row="4" column="0">
-       <widget class="QCheckBox" name="size_checkbox">
-        <property name="text">
-         <string>Size</string>
-        </property>
-       </widget>
-      </item>
-      <item row="4" column="1" colspan="5">
-       <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,3,1,3,4">
-        <item>
-         <widget class="QLabel" name="size_height_label">
-          <property name="text">
-           <string>H:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLineEdit" name="size_height_edit"/>
-        </item>
-        <item>
-         <widget class="QLabel" name="size_width_label">
-          <property name="text">
-           <string>W:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLineEdit" name="size_width_edit"/>
-        </item>
-        <item>
-         <widget class="QPushButton" name="rectangle_button">
-          <property name="text">
-           <string>Rectangle</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
       </item>
      </layout>
     </widget>
