@@ -11,20 +11,18 @@ QRect RangeSliderStyle::subControlRect(ComplexControl control, const QStyleOptio
         return QRect();
     }
 
-    // Im QSlider-QSS: width: 14px + border: 2px links/rechts -> 18px Gesamtdurchmesser
-    const int baseHandleSize = (opt->handle_size > 0) ? opt->handle_size : std::max(14, pixelMetric(PM_SliderLength, option, widget));
     const int innerSize = (opt->handle_size > 0) ? opt->handle_size : pixelMetric(PM_SliderLength, option, widget);
     const int borderW = (opt->handle_border_width >= 0) ? opt->handle_border_width : pixelMetric(PM_DefaultFrameWidth, option, widget);
+    const int totalHandleSize = innerSize + borderW;
 
-    const int totalHandleSize = innerSize + borderW + 1; // TODO richtig die größe berechnen
     const int thickness = (opt->track_height > 0) ? opt->track_height : std::max(4, pixelMetric(PM_SliderThickness, option, widget) / 4);
     const int pad = totalHandleSize / 2;
 
     QRect groove;
     if (opt->orientation == Qt::Horizontal) {
-        groove = QRect(opt->rect.left() + pad, opt->rect.center().y() - thickness / 2, std::max(0, opt->rect.width() - totalHandleSize), thickness);
+        groove = QRect(opt->rect.left(), opt->rect.center().y() - thickness / 2, opt->rect.width(), thickness);
     } else {
-        groove = QRect(opt->rect.center().x() - thickness / 2, opt->rect.top() + pad, thickness, std::max(0, opt->rect.height() - totalHandleSize));
+        groove = QRect(opt->rect.center().x() - thickness / 2, opt->rect.top(), thickness, opt->rect.height());
     }
 
     if (subControl == QStyleOptionRangeSlider::SC_Groove) {
@@ -34,10 +32,12 @@ QRect RangeSliderStyle::subControlRect(ComplexControl control, const QStyleOptio
     auto handleRectAt = [&](double pos) {
         pos = std::clamp(pos, 0.0, 1.0);
         if (opt->orientation == Qt::Horizontal) {
-            const int cx = groove.left() + qRound(pos * groove.width());
+            const int travel = std::max(0, groove.width() - totalHandleSize);
+            const int cx = groove.left() + pad + qRound(pos * travel);
             return QRect(cx - pad, groove.center().y() - pad, totalHandleSize, totalHandleSize);
         } else {
-            const int cy = groove.bottom() - qRound(pos * groove.height());
+            const int travel = std::max(0, groove.height() - totalHandleSize);
+            const int cy = groove.bottom() - pad - qRound(pos * travel);
             return QRect(groove.center().x() - pad, cy - pad, totalHandleSize, totalHandleSize);
         }
     };
@@ -80,11 +80,8 @@ void RangeSliderStyle::drawComplexControl(ComplexControl control, const QStyleOp
     }
 
     const bool enabled = (opt->state & State_Enabled);
-
     const QColor trackCol = opt->remainder_color.isValid() ? opt->remainder_color : (opt->track_color.isValid() ? opt->track_color : opt->palette.color(QPalette::Mid));
-
     const QColor spanCol = enabled ? (opt->background_color_enabled.isValid() ? opt->background_color_enabled : opt->palette.color(QPalette::Highlight)) : (opt->background_color_disabled.isValid() ? opt->background_color_disabled : opt->palette.color(QPalette::Disabled, QPalette::Highlight));
-
     const QRect groove = subControlRect(CC_RangeSlider, opt, QStyleOptionRangeSlider::SC_Groove, widget);
     const double trackRadius = (opt->track_radius >= 0) ? static_cast<double>(opt->track_radius) : std::min(groove.width(), groove.height()) / 2.0;
 
@@ -127,9 +124,12 @@ void RangeSliderStyle::drawComplexControl(ComplexControl control, const QStyleOp
                 border = opt->handle_hover_border_color;
         }
 
-        // 1px nach innen rücken, damit der 2px-Stroke exakt innerhalb von r liegt
-        const QRectF body = QRectF(r).adjusted(1.0, 1.0, -1.0, -1.0);
-        painter->setPen(QPen(border, 2.0));
+        const double borderW = (opt->handle_border_width >= 0) ? static_cast<double>(opt->handle_border_width) : static_cast<double>(pixelMetric(PM_DefaultFrameWidth, option, widget));
+        const double handleRadius = (opt->handle_radius >= 0) ? static_cast<double>(opt->handle_radius) : (r.width() / 2.0);
+        const double inset = borderW / 2.0;
+
+        const QRectF body = QRectF(r).adjusted(inset, inset, -inset, -inset);
+        painter->setPen(borderW > 0.0 ? QPen(border, borderW) : QPen(Qt::NoPen));
         painter->setBrush(fill);
         painter->drawRoundedRect(body, handleRadius, handleRadius);
     };

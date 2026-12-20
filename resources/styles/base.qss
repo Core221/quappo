@@ -295,8 +295,8 @@ QSlider::handle:horizontal {
     background-color: {{ACCENT}};
     border: 2px solid {{INPUT_BG}};
     width: 14px;
-    margin: -5px 0;
-    border-radius: 8px;
+    margin: -6px 0;
+    border-radius: 9px;
 }
 
 QSlider::handle:horizontal:hover {
@@ -327,8 +327,8 @@ RangeSlider {
 
     qproperty-trackHeight: 6;
     qproperty-trackRadius: 3;
-    qproperty-handleSize: 14;
-    qproperty-handleRadius: 8;
+    qproperty-handleSize: 16;
+    qproperty-handleRadius: 9;
 }
 
 /* Progressbar */

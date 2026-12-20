@@ -4,8 +4,10 @@ RangeSlider::RangeSlider(QWidget *parent) : RangeSlider(Qt::Horizontal, parent) 
 
 RangeSlider::RangeSlider(Qt::Orientation orientation, QWidget *parent)
     : QWidget(parent), orientation_(orientation), crossing_enabled_(false), handles_crossed_(false), mirrored_(false), from_(0.0), to_(1.0), live_(true), snap_mode_(SnapMode::NoSnap), step_size_(0.0), touch_drag_threshold_(QApplication::styleHints()->startDragDistance()), track_color_(), remainder_color_(), background_color_enabled_(), background_color_disabled_(), handle_color_(),
-      handle_border_color_(), handle_hover_color_(), handle_hover_border_color_(), handle_pressed_color_(), handle_pressed_border_color_(), track_height_(-1), track_radius_(-1), handle_size_(-1), handle_radius_(-1) {
+      handle_border_color_(), handle_hover_color_(), handle_hover_border_color_(), handle_pressed_color_(), handle_pressed_border_color_(), track_height_(-1), track_radius_(-1), handle_size_(-1), handle_radius_(-1), first_handle_active_(true) {
     set_values(0.0, 1.0);
+    setFocusPolicy(Qt::StrongFocus);
+    setMouseTracking(true);
 }
 
 void RangeSlider::initRangeStyleOption(QStyleOptionRangeSlider *opt) const {
@@ -369,18 +371,29 @@ void RangeSlider::mousePressEvent(QMouseEvent *event) {
 
     if (hit == QStyleOptionRangeSlider::SC_FirstHandle) {
         first_.pressed = true;
+        first_handle_active_ = true;
         update();
     } else if (hit == QStyleOptionRangeSlider::SC_SecondHandle) {
         second_.pressed = true;
+        first_handle_active_ = false;
         update();
     } else if (hit == QStyleOptionRangeSlider::SC_Groove) {
         const QRect groove = style()->subControlRect(RangeSliderStyle::CC_RangeSlider, &opt, QStyleOptionRangeSlider::SC_Groove, this);
+        const QRect handle = style()->subControlRect(RangeSliderStyle::CC_RangeSlider, &opt, QStyleOptionRangeSlider::SC_FirstHandle, this);
 
         double visualPos = 0.0;
-        if (orientation_ == Qt::Horizontal && groove.width() > 0) {
-            visualPos = static_cast<double>(pos.x() - groove.left()) / groove.width();
-        } else if (orientation_ == Qt::Vertical && groove.height() > 0) {
-            visualPos = static_cast<double>(groove.bottom() - pos.y()) / groove.height();
+        if (orientation_ == Qt::Horizontal) {
+            const int pad = handle.width() / 2;
+            const int travel = groove.width() - handle.width();
+            if (travel > 0) {
+                visualPos = static_cast<double>(pos.x() - (groove.left() + pad)) / travel;
+            }
+        } else {
+            const int pad = handle.height() / 2;
+            const int travel = groove.height() - handle.height();
+            if (travel > 0) {
+                visualPos = static_cast<double>((groove.bottom() - pad) - pos.y()) / travel;
+            }
         }
         visualPos = std::clamp(visualPos, 0.0, 1.0);
 
@@ -390,10 +403,12 @@ void RangeSlider::mousePressEvent(QMouseEvent *event) {
         // Näheres Handle bestimmen, dorthin springen und direkt als gedrückt markieren
         if (std::abs(clickedVal - first_.value) <= std::abs(clickedVal - second_.value)) {
             first_.pressed = true;
+            first_handle_active_ = true;
             set_values(clickedVal, second_.value);
             emit first_moved();
         } else {
             second_.pressed = true;
+            first_handle_active_ = false;
             set_values(first_.value, clickedVal);
             emit second_moved();
         }
@@ -419,12 +434,21 @@ void RangeSlider::mouseMoveEvent(QMouseEvent *event) {
     }
 
     const QRect groove = style()->subControlRect(RangeSliderStyle::CC_RangeSlider, &opt, QStyleOptionRangeSlider::SC_Groove, this);
+    const QRect handle = style()->subControlRect(RangeSliderStyle::CC_RangeSlider, &opt, QStyleOptionRangeSlider::SC_FirstHandle, this);
 
     double visualPos = 0.0;
-    if (orientation_ == Qt::Horizontal && groove.width() > 0) {
-        visualPos = static_cast<double>(pos.x() - groove.left()) / groove.width();
-    } else if (orientation_ == Qt::Vertical && groove.height() > 0) {
-        visualPos = static_cast<double>(groove.bottom() - pos.y()) / groove.height();
+    if (orientation_ == Qt::Horizontal) {
+        const int pad = handle.width() / 2;
+        const int travel = groove.width() - handle.width();
+        if (travel > 0) {
+            visualPos = static_cast<double>(pos.x() - (groove.left() + pad)) / travel;
+        }
+    } else {
+        const int pad = handle.height() / 2;
+        const int travel = groove.height() - handle.height();
+        if (travel > 0) {
+            visualPos = static_cast<double>((groove.bottom() - pad) - pos.y()) / travel;
+        }
     }
     visualPos = std::clamp(visualPos, 0.0, 1.0);
 
@@ -460,6 +484,68 @@ void RangeSlider::leaveEvent(QEvent *event) {
         update();
     }
     QWidget::leaveEvent(event);
+}
+
+void RangeSlider::keyPressEvent(QKeyEvent *event) {
+    auto increase = [&]() {
+        if (first_handle_active_) {
+            first_increase();
+            emit first_moved();
+        } else {
+            second_increase();
+            emit second_moved();
+        }
+    };
+
+    auto decrease = [&]() {
+        if (first_handle_active_) {
+            first_decrease();
+            emit first_moved();
+        } else {
+            second_decrease();
+            emit second_moved();
+        }
+    };
+
+    switch (event->key()) {
+    case Qt::Key_Right:
+    case Qt::Key_Up:
+        mirrored_ ? decrease() : increase();
+        event->accept();
+        break;
+
+    case Qt::Key_Left:
+    case Qt::Key_Down:
+        mirrored_ ? increase() : decrease();
+        event->accept();
+        break;
+
+    case Qt::Key_Home:
+        if (first_handle_active_) {
+            set_values(from_, second_.value);
+            emit first_moved();
+        } else {
+            set_values(first_.value, from_);
+            emit second_moved();
+        }
+        event->accept();
+        break;
+
+    case Qt::Key_End:
+        if (first_handle_active_) {
+            set_values(to_, second_.value);
+            emit first_moved();
+        } else {
+            set_values(first_.value, to_);
+            emit second_moved();
+        }
+        event->accept();
+        break;
+
+    default:
+        QWidget::keyPressEvent(event);
+        break;
+    }
 }
 
 // COLOR==============================================================================================================

@@ -9,7 +9,6 @@
 #include <QStyleOptionSlider>
 #include <algorithm>
 
-
 #include "quappo/gui/range_slider_style.hpp"
 
 /*
@@ -84,6 +83,7 @@ class RangeSlider : public QWidget {
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
     void leaveEvent(QEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
 
   public:
     enum class SnapMode { NoSnap, SnapAlways, SnapOnRelease };
@@ -216,6 +216,8 @@ class RangeSlider : public QWidget {
     int track_radius_;
     int handle_size_;
     int handle_radius_;
+
+    bool first_handle_active_; // remebers the last handle which was focused
 
     void set_handles_crossed(bool crossed);
 
