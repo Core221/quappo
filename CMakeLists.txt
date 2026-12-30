@@ -15,7 +15,7 @@ set(CMAKE_AUTOUIC_SEARCH_PATHS
   ${CMAKE_CURRENT_SOURCE_DIR}/ui
 )
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Multimedia MultimediaWidgets)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Multimedia MultimediaWidgets Svg)
 find_package(OpenCV 5 REQUIRED)
 
 include(FetchContent)
@@ -129,9 +129,11 @@ target_link_libraries(quappo PRIVATE
     Qt6::Widgets
     Qt6::Multimedia
     Qt6::MultimediaWidgets
+    Qt6::Svg
     ${OpenCV_LIBS}
     QRangeSlider
 )
+
 
 # MSVC: benötigte Laufzeit-DLLs von importierten Targets kopieren.
 # Das erfasst u.a. DLLs, die CMake über die Targets kennt.
@@ -144,6 +146,14 @@ if(WIN32 AND CMAKE_VERSION VERSION_GREATER_EQUAL 3.21)
         COMMAND_EXPAND_LISTS
         VERBATIM
     )
+    add_custom_command(TARGET quappo POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:quappo>/imageformats"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${QUAPPO_QT_BIN}/../share/qt6/plugins/imageformats/qsvg.dll"
+            "$<TARGET_FILE_DIR:quappo>/imageformats/qsvg.dll"
+        VERBATIM
+    )
+
     target_sources(quappo PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/icon.rc"
     )

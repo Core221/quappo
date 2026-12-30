@@ -1,12 +1,15 @@
 <RCC>
     <qresource prefix="/styles">
         <file alias="base.qss">styles/base.qss</file>
+        <file alias="arrow_up.svg">styles/arrow_up.svg</file>
+        <file alias="arrow_down.svg">styles/arrow_down.svg</file>
+        <file alias="check.svg">styles/check.svg</file>
+        <file alias="radio_dot.svg">styles/radio_dot.svg</file>
+
 
         <file alias="midnight_purple.qss">styles/midnight_purple.qss</file>
         <file alias="graphite_orange.qss">styles/graphite_orange.qss</file>
         <file alias="crimson_obsidian.qss">styles/crimson_obsidian.qss</file>
-
-
         <file alias="obsidian_violet.qss">styles/obsidian_violet.qss</file>
         <file alias="midnight_ocean.qss">styles/midnight_ocean.qss</file>
         <file alias="emerald_noir.qss">styles/emerald_noir.qss</file>
