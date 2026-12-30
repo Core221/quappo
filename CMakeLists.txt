@@ -18,6 +18,17 @@ set(CMAKE_AUTOUIC_SEARCH_PATHS
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Multimedia MultimediaWidgets)
 find_package(OpenCV 5 REQUIRED)
 
+include(FetchContent)
+set(QRANGESLIDER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(QRANGESLIDER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    QRangeSlider
+    GIT_REPOSITORY https://github.com/Core221/QRangeSlider
+    GIT_TAG        main
+)
+FetchContent_MakeAvailable(QRangeSlider)
+
 
 # Quelldateien: bei Bedarf ergänzen
 set(PROJECT_SOURCES
@@ -38,8 +49,6 @@ set(PROJECT_SOURCES
     src/gui/gui_main.cpp
     src/gui/gui_mask.cpp
     src/gui/gui_tracker.cpp
-    src/gui/range_slider.cpp
-    src/gui/range_slider_style.cpp
     src/gui/zoom_label.cpp
     src/gui/editable_header.cpp
     src/gui/splash_screen.cpp
@@ -69,8 +78,6 @@ set(PROJECT_HEADER
     include/quappo/gui/gui_main.hpp
     include/quappo/gui/gui_mask.hpp
     include/quappo/gui/gui_tracker.hpp
-    include/quappo/gui/range_slider.hpp
-    include/quappo/gui/range_slider_style.hpp
     include/quappo/gui/zoom_label.hpp
     include/quappo/gui/editable_header.hpp
     include/quappo/gui/splash_screen.hpp
@@ -79,6 +86,7 @@ set(PROJECT_HEADER
     include/quappo/gui/current_frame_delegate.hpp
 
     include/quappo/tracker/tracker.hpp
+    include/quappo/tracker/tracker_config.hpp
     include/quappo/tracker/tracker_worker.hpp
     include/quappo/tracker/simple_tracker.hpp
     include/quappo/tracker/base_tracker.hpp
@@ -122,6 +130,7 @@ target_link_libraries(quappo PRIVATE
     Qt6::Multimedia
     Qt6::MultimediaWidgets
     ${OpenCV_LIBS}
+    QRangeSlider
 )
 
 # MSVC: benötigte Laufzeit-DLLs von importierten Targets kopieren.

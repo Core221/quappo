@@ -313,10 +313,10 @@ QSlider::handle:horizontal:pressed {
 
 
 RangeSlider {
-    qproperty-trackColor: {{SLIDER_TRACK}};
-    qproperty-remainderColor: {{SLIDER_REMAINDER}};
-    qproperty-backgroundColorEnabled: {{ACCENT}};
-    qproperty-backgroundColorDisabled: {{TEXT_DISABLED}};
+    qproperty-grooveColor: {{SLIDER_TRACK}};
+    qproperty-addPageColor: {{SLIDER_REMAINDER}};
+    qproperty-subPageColor: {{ACCENT}};
+    qproperty-subPageDisabledColor: {{TEXT_DISABLED}};
 
     qproperty-handleColor: {{ACCENT}};
     qproperty-handleBorderColor: {{INPUT_BG}};
@@ -324,12 +324,15 @@ RangeSlider {
     qproperty-handleHoverBorderColor: {{INPUT_FOCUS_BG}};
     qproperty-handlePressedColor: {{ACCENT_PRESSED}};
     qproperty-handlePressedBorderColor: {{INPUT_FOCUS_BG}};
+    qproperty-handleDisabledColor: {{TEXT_DISABLED}};
 
-    qproperty-trackHeight: 6;
-    qproperty-trackRadius: 3;
+    qproperty-grooveThickness: 6;
+    qproperty-grooveRadius: 3;
     qproperty-handleSize: 16;
-    qproperty-handleRadius: 9;
+    qproperty-handleRadius: 8;
+    qproperty-handleBorderWidth: 2;
 }
+
 
 /* Progressbar */
 
@@ -501,3 +504,18 @@ QRadioButton::indicator:disabled {
     border-color: {{BORDER_DISABLED}};
 }
 
+QSplitter::handle {
+    background-color: {{BORDER}};
+}
+
+QSplitter::handle:horizontal {
+    width: 4px;
+}
+
+QSplitter::handle:vertical {
+    height: 4px;
+}
+
+QSplitter::handle:hover {
+    background-color: {{ACCENT}};
+}
