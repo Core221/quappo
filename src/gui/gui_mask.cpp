@@ -19,13 +19,6 @@ GuiMask::~GuiMask() {
 void GuiMask::show_mask_settings() {
     if (!isVisible()) {
         initial_config_ = current_settings();
-        if (qApp && !qApp->styleSheet().isEmpty()) {
-            for (auto *slider : findChildren<RangeSlider *>()) {
-                if (slider->styleSheet().isEmpty()) {
-                    slider->setStyleSheet(QStringLiteral("/* inherit app qss */"));
-                }
-            }
-        }
     }
     show();
     raise();
