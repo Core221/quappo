@@ -1,15 +1,13 @@
-
 #include "quappo/gui/gui_tracker.hpp"
 
 #include <QMessageBox>
 #include <QSettings>
-#include <QtGlobal>
+#include <QSignalBlocker>
+#include <algorithm>
 
 GuiTracker::GuiTracker(QWidget *parent) : QDialog(parent), ui(new Ui::GuiTracker) {
-
     ui->setupUi(this);
-
-    init_slider_range();
+    init_connections();
     load_settings();
 }
 
@@ -17,227 +15,193 @@ GuiTracker::~GuiTracker() {
     delete ui;
 }
 
-// ============================================================
-// Initialization
-// ============================================================
-
-void GuiTracker::init_slider_range() {
-    ui->lost_object_timeout_slider->setRange(1, 300);
-}
-
 void GuiTracker::show_tracker_settings() {
-    if (isVisible()) {
-        raise();
-        activateWindow();
-        return;
+    if (!isVisible()) {
+        initial_config_ = current_settings();
     }
-
     show();
     raise();
     activateWindow();
 }
 
-// ============================================================
-// Settings
-// ============================================================
-
-void GuiTracker::save_settings() {
-    QSettings settings("Quappo", "quappo");
-
-    // Assignment
-    settings.setValue("tracker/assignment_method", ui->assignment_method_combo->currentIndex());
-    settings.setValue("tracker/assignment_distance", ui->assignment_distance_edit->text());
-    settings.setValue("tracker/assignment_distance_unit", ui->assignment_distance_unit_combo->currentIndex());
-
-    // Calibration
-    settings.setValue("tracker/calibration_reference_distance", ui->calibration_reference_distance_edit->text());
-    settings.setValue("tracker/calibration_reference_unit", ui->calibration_reference_unit_combo->currentIndex());
-    settings.setValue("tracker/calibration_pixel_distance", calibration_pixel_distance);
-    settings.setValue("tracker/calibration_scale", calibration_scale);
-    settings.setValue("tracker/calibration_valid", calibration_valid);
-
-    // Recovery Management
-    settings.setValue("tracker/lost_object_recovery_enabled", ui->lost_object_recovery_checkbox->isChecked());
-    settings.setValue("tracker/lost_object_timeout", ui->lost_object_timeout_slider->value());
-    settings.sync();
-
-    close();
+void GuiTracker::reject() {
+    apply_config(initial_config_);
+    emit_current_settings();
+    QDialog::reject();
 }
 
-void GuiTracker::load_settings() {
-    QSettings settings("Quappo", "quappo");
+double GuiTracker::unit_to_mm_factor(const QString &unit) {
+    if (unit == "mm") {
+        return 1.0;
+    }
+    if (unit == "cm") {
+        return 10.0;
+    }
+    if (unit == "m") {
+        return 1000.0;
+    }
+    if (unit == "km") {
+        return 1000000.0;
+    }
+    return -1.0;
+}
 
-    // Assignment
-    ui->assignment_method_combo->setCurrentIndex(settings.value("tracker/assignment_method", 0).toInt());
-    ui->assignment_distance_edit->setText(settings.value("tracker/assignment_distance", "50").toString());
-    ui->assignment_distance_unit_combo->setCurrentIndex(settings.value("tracker/assignment_distance_unit", 0).toInt());
+void GuiTracker::init_connections() {
+    // --- Assignment Method ---
+    connect(ui->assignment_method_combo, &QComboBox::currentIndexChanged, this, [this](int) { emit_current_settings(); });
 
-    // Calibration
-    ui->calibration_reference_distance_edit->setText(settings.value("tracker/calibration_reference_distance", "10").toString());
-    ui->calibration_reference_unit_combo->setCurrentIndex(settings.value("tracker/calibration_reference_unit", 1).toInt());
-    calibration_pixel_distance = settings.value("tracker/calibration_pixel_distance", 0.0).toDouble();
-    calibration_scale = settings.value("tracker/calibration_scale", 0.0).toDouble();
-    calibration_valid = settings.value("tracker/calibration_valid", false).toBool();
+    // --- Calibration ---
+    connect(ui->calibration_reference_distance_spinbox, &QDoubleSpinBox::valueChanged, this, [this](double) {
+        // Falls bereits kalibriert war, Skala mit neuer Referenzdistanz neu berechnen
+        if (calibration_valid_ && calibration_pixel_distance_ > 0.0) {
+            set_calibration_distance(calibration_pixel_distance_);
+        } else {
+            emit_current_settings();
+        }
+    });
 
+    connect(ui->calibration_reference_unit_combo, &QComboBox::currentIndexChanged, this, [this](int) {
+        if (calibration_valid_ && calibration_pixel_distance_ > 0.0) {
+            set_calibration_distance(calibration_pixel_distance_);
+        } else {
+            emit_current_settings();
+        }
+    });
+
+    connect(ui->calibration_draw_line_button, &QPushButton::clicked, this, &GuiTracker::calibration_line_requested);
+
+    // --- Maximum Assignment Distance ---
+    connect(ui->assignment_distance_spinbox, &QDoubleSpinBox::valueChanged, this, [this](double) { emit_current_settings(); });
+
+    connect(ui->assignment_distance_unit_combo, &QComboBox::currentIndexChanged, this, [this](int index) {
+        // Falls Einheit != px gewählt wird, aber noch nicht kalibriert ist -> Warnung & zurück auf px
+        if (index != 0 && !calibration_valid_) {
+            QMessageBox::information(this, "Calibration Required", "Please calibrate the distance first before using real-world units (mm/cm/m).");
+            QSignalBlocker b(ui->assignment_distance_unit_combo);
+            ui->assignment_distance_unit_combo->setCurrentIndex(0);
+        }
+        emit_current_settings();
+    });
+
+    connect(ui->line_tool_button, &QPushButton::clicked, this, &GuiTracker::line_tool_requested);
+
+    // --- Recovery Management ---
+    connect(ui->lost_object_recovery_checkbox, &QCheckBox::toggled, this, [this](bool) {
+        update_recovery_controls();
+        emit_current_settings();
+    });
+
+    connect(ui->lost_object_timeout_slider, &QSlider::valueChanged, this, [this](int value) {
+        {
+            QSignalBlocker b(ui->lost_object_timeout_spinbox);
+            ui->lost_object_timeout_spinbox->setValue(value);
+        }
+        emit_current_settings();
+    });
+
+    connect(ui->lost_object_timeout_spinbox, &QSpinBox::valueChanged, this, [this](int value) {
+        {
+            QSignalBlocker b(ui->lost_object_timeout_slider);
+            ui->lost_object_timeout_slider->setValue(value);
+        }
+        emit_current_settings();
+    });
+
+    // --- Action Buttons ---
+    connect(ui->reset_settings_button, &QPushButton::clicked, this, &GuiTracker::reset_settings);
+
+    connect(ui->save_button, &QPushButton::clicked, this, [this]() {
+        save_settings();
+        initial_config_ = current_settings();
+        accept();
+    });
+
+    connect(ui->cancel_button, &QPushButton::clicked, this, &GuiTracker::reject);
+}
+
+void GuiTracker::apply_config(const TrackerConfig &c) {
+    is_updating_ui_ = true;
+
+    ui->assignment_method_combo->setCurrentIndex(c.assignment_method_);
+
+    ui->calibration_reference_distance_spinbox->setValue(c.calibration_reference_distance_);
+    ui->calibration_reference_unit_combo->setCurrentIndex(c.calibration_reference_unit_index_);
+    calibration_pixel_distance_ = c.calibration_pixel_distance_;
+    calibration_scale_ = c.calibration_scale_;
+    calibration_valid_ = c.calibration_valid_;
     update_calibration_display();
 
-    // Recovery Management
-    ui->lost_object_recovery_checkbox->setChecked(settings.value("tracker/lost_object_recovery_enabled", true).toBool());
-    ui->lost_object_timeout_slider->setValue(settings.value("tracker/lost_object_timeout", 30).toInt());
+    ui->assignment_distance_spinbox->setValue(c.assignment_distance_);
+    ui->assignment_distance_unit_combo->setCurrentIndex(calibration_valid_ ? c.assignment_distance_unit_index_ : 0);
 
-    // Update dependent widgets
-    ui->lost_object_timeout_edit->setText(QString::number(ui->lost_object_timeout_slider->value()));
-    ui->lost_object_timeout_slider->setEnabled(ui->lost_object_recovery_checkbox->isChecked());
-    ui->lost_object_timeout_edit->setEnabled(ui->lost_object_recovery_checkbox->isChecked());
+    ui->lost_object_recovery_checkbox->setChecked(c.lost_object_recovery_enabled_);
+    ui->lost_object_timeout_slider->setValue(c.lost_object_timeout_frames_);
+    ui->lost_object_timeout_spinbox->setValue(c.lost_object_timeout_frames_);
+    update_recovery_controls();
+
+    is_updating_ui_ = false;
 }
-
-void GuiTracker::reset_settings() {
-    // Assignment
-    ui->assignment_method_combo->setCurrentIndex(0);
-    ui->assignment_distance_edit->setText("50");
-    ui->assignment_distance_unit_combo->setCurrentIndex(0);
-
-    // Calibration
-    ui->calibration_reference_distance_edit->setText("10");
-    ui->calibration_reference_unit_combo->setCurrentIndex(1);
-
-    calibration_pixel_distance = 0.0;
-    calibration_scale = 0.0;
-    calibration_valid = false;
-
-    update_calibration_display();
-
-    // Recovery Management
-    ui->lost_object_recovery_checkbox->setChecked(true);
-    ui->lost_object_timeout_slider->setValue(30);
-
-    ui->lost_object_timeout_edit->setText(QString::number(ui->lost_object_timeout_slider->value()));
-
-    ui->lost_object_timeout_slider->setEnabled(true);
-    ui->lost_object_timeout_edit->setEnabled(true);
-}
-
-// ============================================================
-// Assignment Settings
-// ============================================================
-
-void GuiTracker::on_assignment_method_combo_currentIndexChanged(int index) {
-    switch (index) {
-    case 0:
-        // Nearest Neighbor
-        break;
-
-    case 1:
-        // Hungarian Algorithm
-        break;
-
-    default:
-        break;
-    }
-}
-
-void GuiTracker::on_assignment_distance_edit_textChanged(const QString &text) {
-    bool ok = false;
-    double value = text.toDouble(&ok);
-
-    if (!ok || value < 0)
-        return;
-
-    update_assignment_distance();
-}
-
-void GuiTracker::on_assignment_distance_unit_combo_currentIndexChanged(int index) {
-    Q_UNUSED(index);
-    update_assignment_distance();
-}
-
-void GuiTracker::update_assignment_distance() {
-    bool ok = false;
-
-    double distance = ui->assignment_distance_edit->text().toDouble(&ok);
-
-    if (!ok || distance < 0)
-        return;
-
-    if (calibration_valid) {
-        double distance_px = convert_to_pixels(distance, ui->assignment_distance_unit_combo->currentText());
-
-        Q_UNUSED(distance_px);
-    }
-}
-
-// ============================================================
-// Distance Calibration
-// ============================================================
-
-void GuiTracker::on_calibration_reference_distance_edit_textChanged(const QString &text) {
-
-    Q_UNUSED(text);
-}
-
-void GuiTracker::on_calibration_reference_unit_combo_currentIndexChanged(int index) {
-
-    Q_UNUSED(index);
-}
-
-void GuiTracker::on_calibration_draw_line_button_clicked() {
-    // Start line drawing in the video/image view.
-    // The resulting pixel distance must be passed to
-    // set_calibration_distance().
+void GuiTracker::update_recovery_controls() {
+    const bool enabled = ui->lost_object_recovery_checkbox->isChecked();
+    ui->lost_object_timeout_slider->setEnabled(enabled);
+    ui->lost_object_timeout_spinbox->setEnabled(enabled);
 }
 
 void GuiTracker::set_calibration_distance(double pixel_distance) {
-    if (pixel_distance <= 0) {
+    if (pixel_distance <= 0.0) {
         return;
     }
 
-    bool ok = false;
-    double reference_distance = ui->calibration_reference_distance_edit->text().toDouble(&ok);
+    const double reference_distance = ui->calibration_reference_distance_spinbox->value();
+    const QString unit = ui->calibration_reference_unit_combo->currentText();
+    const double factor = unit_to_mm_factor(unit);
 
-    if (!ok || reference_distance <= 0) {
-        QMessageBox::warning(this, "Calibration", "Please enter a valid reference distance.");
+    if (reference_distance <= 0.0 || factor <= 0.0) {
+        QMessageBox::warning(this, "Calibration", "Please enter a valid reference distance and unit.");
         return;
     }
 
-    QString unit = ui->calibration_reference_unit_combo->currentText();
-    double reference_distance_mm = reference_distance;
-
-    if (unit == "cm") {
-        reference_distance_mm *= 10.0;
-    } else if (unit == "m") {
-        reference_distance_mm *= 1000.0;
-    } else if (unit == "km") {
-        reference_distance_mm *= 1000000.0;
-    } else {
-        throw std::invalid_argument("Unsupported distance unit: " + unit.toStdString());
-    }
-    calibration_pixel_distance = pixel_distance;
-
-    // Millimeters per pixel
-    calibration_scale = reference_distance_mm / pixel_distance;
-    calibration_valid = true;
+    const double reference_distance_mm = reference_distance * factor;
+    calibration_pixel_distance_ = pixel_distance;
+    calibration_scale_ = reference_distance_mm / pixel_distance;
+    calibration_valid_ = true;
 
     update_calibration_display();
+    emit_current_settings();
+}
+
+void GuiTracker::set_measured_assignment_distance(double pixel_distance) {
+    if (pixel_distance <= 0.0) {
+        return;
+    }
+
+    is_updating_ui_ = true;
+    ui->assignment_distance_unit_combo->setCurrentIndex(0); // px
+    ui->assignment_distance_spinbox->setValue(pixel_distance);
+    is_updating_ui_ = false;
+
+    emit_current_settings();
 }
 
 double GuiTracker::convert_to_pixels(double distance, const QString &unit) const {
-    if (!calibration_valid || calibration_scale <= 0)
-        return -1.0;
+    if (unit == "px") {
+        return distance;
+    }
+    if (!calibration_valid_ || calibration_scale_ <= 0.0) {
+        return distance; // Fallback auf Pixelwert
+    }
 
-    double distance_mm = distance;
+    const double factor = unit_to_mm_factor(unit);
+    if (factor <= 0.0) {
+        return distance;
+    }
 
-    if (unit == "cm")
-        distance_mm *= 10.0;
-    else if (unit == "m")
-        distance_mm *= 1000.0;
-    else if (unit == "km")
-        distance_mm *= 1000000.0;
-
-    return distance_mm / calibration_scale;
+    const double distance_mm = distance * factor;
+    return distance_mm / calibration_scale_;
 }
 
 void GuiTracker::update_calibration_display() {
-    if (!calibration_valid) {
+    if (!calibration_valid_) {
         ui->calibration_status_label->setText("Status: Not calibrated");
         ui->calibration_measured_distance_value_label->setText("Not available");
         ui->calibration_scale_value_label->setText("Not available");
@@ -245,54 +209,83 @@ void GuiTracker::update_calibration_display() {
     }
 
     ui->calibration_status_label->setText("Status: Calibrated");
-
-    ui->calibration_measured_distance_value_label->setText(QString::number(calibration_pixel_distance, 'f', 2) + " px");
-
-    ui->calibration_scale_value_label->setText(QString::number(calibration_scale, 'f', 6) + " mm/px");
+    ui->calibration_measured_distance_value_label->setText(QString::number(calibration_pixel_distance_, 'f', 2) + " px");
+    ui->calibration_scale_value_label->setText(QString::number(calibration_scale_, 'f', 6) + " mm/px");
 }
 
-// ============================================================
-// Line Tool
-// ============================================================
+TrackerConfig GuiTracker::current_settings() const {
+    TrackerConfig c;
+    c.assignment_method_ = ui->assignment_method_combo->currentIndex();
 
-void GuiTracker::on_line_tool_button_clicked() {
-    // Activate line tool for measuring distances in the image.
+    c.calibration_reference_distance_ = ui->calibration_reference_distance_spinbox->value();
+    c.calibration_reference_unit_index_ = ui->calibration_reference_unit_combo->currentIndex();
+    c.calibration_pixel_distance_ = calibration_pixel_distance_;
+    c.calibration_scale_ = calibration_scale_;
+    c.calibration_valid_ = calibration_valid_;
+
+    c.assignment_distance_ = ui->assignment_distance_spinbox->value();
+    c.assignment_distance_unit_index_ = ui->assignment_distance_unit_combo->currentIndex();
+    c.assignment_distance_px_ = convert_to_pixels(c.assignment_distance_, ui->assignment_distance_unit_combo->currentText());
+
+    c.lost_object_recovery_enabled_ = ui->lost_object_recovery_checkbox->isChecked();
+    c.lost_object_timeout_frames_ = ui->lost_object_timeout_spinbox->value();
+
+    return c;
 }
 
-// ============================================================
-// Recovery Management
-// ============================================================
-
-void GuiTracker::on_lost_object_recovery_checkbox_toggled(bool checked) {
-    ui->lost_object_timeout_slider->setEnabled(checked);
-    ui->lost_object_timeout_edit->setEnabled(checked);
-}
-
-void GuiTracker::on_lost_object_timeout_slider_valueChanged(int value) {
-    ui->lost_object_timeout_edit->setText(QString::number(value));
-}
-
-void GuiTracker::on_lost_object_timeout_edit_textChanged(const QString &text) {
-    bool ok = false;
-
-    int value = text.toInt(&ok);
-
-    if (ok) {
-        value = qBound(ui->lost_object_timeout_slider->minimum(), value, ui->lost_object_timeout_slider->maximum());
-
-        ui->lost_object_timeout_slider->setValue(value);
+void GuiTracker::emit_current_settings() {
+    if (is_updating_ui_) {
+        return;
     }
+    emit settings_changed(current_settings());
 }
 
-// ============================================================
-// Dialog Buttons
-// ============================================================
+void GuiTracker::save_settings() {
+    QSettings settings("Quappo", "quappo");
+    const TrackerConfig c = current_settings();
 
-void GuiTracker::on_ok_button_clicked() {
-    save_settings();
-    accept();
+    settings.setValue("tracker/assignment_method", c.assignment_method_);
+    settings.setValue("tracker/assignment_distance", c.assignment_distance_);
+    settings.setValue("tracker/assignment_distance_unit", c.assignment_distance_unit_index_);
+
+    settings.setValue("tracker/calibration_reference_distance", c.calibration_reference_distance_);
+    settings.setValue("tracker/calibration_reference_unit", c.calibration_reference_unit_index_);
+    settings.setValue("tracker/calibration_pixel_distance", c.calibration_pixel_distance_);
+    settings.setValue("tracker/calibration_scale", c.calibration_scale_);
+    settings.setValue("tracker/calibration_valid", c.calibration_valid_);
+
+    settings.setValue("tracker/lost_object_recovery_enabled", c.lost_object_recovery_enabled_);
+    settings.setValue("tracker/lost_object_timeout", c.lost_object_timeout_frames_);
+    settings.sync();
 }
 
-void GuiTracker::on_reset_settings_button_clicked() {
-    reset_settings();
+void GuiTracker::load_settings() {
+    QSettings settings("Quappo", "quappo");
+    TrackerConfig c;
+
+    c.assignment_method_ = settings.value("tracker/assignment_method", 0).toInt();
+    c.assignment_distance_ = settings.value("tracker/assignment_distance", 50.0).toDouble();
+    c.assignment_distance_unit_index_ = settings.value("tracker/assignment_distance_unit", 0).toInt();
+
+    c.calibration_reference_distance_ = settings.value("tracker/calibration_reference_distance", 10.0).toDouble();
+    c.calibration_reference_unit_index_ = settings.value("tracker/calibration_reference_unit", 1).toInt();
+    c.calibration_pixel_distance_ = settings.value("tracker/calibration_pixel_distance", 0.0).toDouble();
+    c.calibration_scale_ = settings.value("tracker/calibration_scale", 0.0).toDouble();
+    c.calibration_valid_ = settings.value("tracker/calibration_valid", false).toBool();
+
+    c.lost_object_recovery_enabled_ = settings.value("tracker/lost_object_recovery_enabled", true).toBool();
+    c.lost_object_timeout_frames_ = settings.value("tracker/lost_object_timeout", 30).toInt();
+
+    apply_config(c);
+    initial_config_ = current_settings();
+    emit_current_settings();
+}
+
+void GuiTracker::reset_settings() {
+    apply_config(TrackerConfig{});
+    emit_current_settings();
+}
+
+void GuiTracker::on_tracker_settings_requested() {
+    emit_current_settings();
 }

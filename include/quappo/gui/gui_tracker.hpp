@@ -1,21 +1,15 @@
-
 #pragma once
 
-#include <QDebug>
 #include <QDialog>
-#include <QFileDialog>
-#include <QMessageBox>
-#include <QSettings>
 #include <QString>
 
+#include "quappo/tracker/tracker_config.hpp"
 #include "ui_gui_tracker.h"
 
 QT_BEGIN_NAMESPACE
-
 namespace Ui {
 class GuiTracker;
 }
-
 QT_END_NAMESPACE
 
 class GuiTracker : public QDialog {
@@ -23,56 +17,45 @@ class GuiTracker : public QDialog {
 
   public:
     explicit GuiTracker(QWidget *parent = nullptr);
-    ~GuiTracker();
+    ~GuiTracker() override;
 
     void show_tracker_settings();
+    TrackerConfig current_settings() const;
 
-    // Calibration
+    // Calibration & Line Tool Rückgabewerte vom VideoPlayer
     void set_calibration_distance(double pixel_distance);
+    void set_measured_assignment_distance(double pixel_distance);
+
+  public slots:
+    void reject() override;
+    void on_tracker_settings_requested();
+
+  signals:
+    void settings_changed(const TrackerConfig &config);
+    void calibration_line_requested();
+    void line_tool_requested();
 
   private:
     Ui::GuiTracker *ui;
 
-    // Calibration data
-    double calibration_pixel_distance = 0.0;
-    double calibration_scale = 0.0;
-    bool calibration_valid = false;
+    double calibration_pixel_distance_ = 0.0;
+    double calibration_scale_ = 0.0;
+    bool calibration_valid_ = false;
 
-    // Initialization
-    void init_slider_range();
+    TrackerConfig initial_config_;
+    bool is_updating_ui_ = false;
 
-    // Settings
+    void init_connections();
+    void apply_config(const TrackerConfig &c);
+    void emit_current_settings();
+
     void save_settings();
     void load_settings();
     void reset_settings();
 
-    // Calibration helpers
     void update_calibration_display();
-    void update_assignment_distance();
+    void update_recovery_controls();
 
     double convert_to_pixels(double distance, const QString &unit) const;
-
-  private slots:
-
-    // Assignment Settings
-    void on_assignment_method_combo_currentIndexChanged(int index);
-    void on_assignment_distance_edit_textChanged(const QString &text);
-    void on_assignment_distance_unit_combo_currentIndexChanged(int index);
-    void on_line_tool_button_clicked();
-
-    // Distance Calibration
-    void on_calibration_reference_distance_edit_textChanged(const QString &text);
-    void on_calibration_reference_unit_combo_currentIndexChanged(int index);
-    void on_calibration_draw_line_button_clicked();
-
-    // Recovery Management
-    void on_lost_object_recovery_checkbox_toggled(bool checked);
-    void on_lost_object_timeout_slider_valueChanged(int value);
-    void on_lost_object_timeout_edit_textChanged(const QString &text);
-
-    // Dialog Buttons
-    void on_ok_button_clicked();
-    void on_reset_settings_button_clicked();
-
-  public slots:
+    static double unit_to_mm_factor(const QString &unit);
 };

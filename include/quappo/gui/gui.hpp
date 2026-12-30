@@ -3,22 +3,22 @@
 #include <map>
 #include <opencv2/opencv.hpp>
 #include <string>
+#include <vector>
 
-#include <QApplication>
-#include <QDebug>
-#include <QFile>
 #include <QObject>
-#include <QRegularExpression>
 
 #include "quappo/gui/gui_main.hpp"
 #include "quappo/gui/gui_mask.hpp"
 #include "quappo/gui/gui_tracker.hpp"
+#include "quappo/mask/mask_config.hpp"
 
 class Gui : public QObject {
     Q_OBJECT
 
   public:
     explicit Gui(QObject *parent = nullptr);
+    ~Gui() override;
+
     void init(QAbstractItemModel *model);
     void show();
 
@@ -32,7 +32,6 @@ class Gui : public QObject {
     void connect_to_gui_tracker();
 
   signals:
-
     // GUI MAIN
     void video_folder_changed(const std::string &text);
     void video_path_changed(const std::string &text);
@@ -47,7 +46,7 @@ class Gui : public QObject {
     void tracker_changed(int index);
     void tail_changed(int value);
     void show_all_button_clicked();
-    void video_display_label_right_clicked(const std::string &sample_id, const int current_frame, const cv::Point2f &point);
+    void video_display_label_right_clicked(const std::string &sample_id, int current_frame, const cv::Point2f &point);
     void sample_id_changed(int index, const std::string &id);
     void clear_csv_button_changed();
     void load_csv_button_changed(const std::string &text);
@@ -58,29 +57,8 @@ class Gui : public QObject {
     void make_coordinates_manually(const std::map<std::string, std::vector<int>> &frames);
 
     // GUI MASK
-    void hue_min_changed(int value);
-    void hue_max_changed(int value);
-    void saturation_min_changed(int value);
-    void saturation_max_changed(int value);
-    void value_min_changed(int value);
-    void value_max_changed(int value);
-    void median_filter_selected_changed(bool value);
-    void median_filter_value_changed(int value);
-    void gaussian_filter_selected_changed(bool value);
-    void gaussian_filter_value_changed(int value);
-    void opening_selected_changed(bool value);
-    void opening_value_changed(int value);
-    void closing_selected_changed(bool value);
-    void closing_value_changed(int value);
-    void size_selected_changed(bool value);
-    void size_height_value_changed(int value);
-    void size_width_value_changed(int value);
-    void size_tolerance_value_changed(int value);
-    void background_mode_changed(int mode);
-    void background_image_value_changed(const std::string &value);
-    void background_frame_value_changed(int value);
+    void mask_settings_changed(const MaskConfig &config);
     void pipette_button_clicked();
-    void rectangle_button_clicked();
 
     // COMPONENTS
     void current_frame_changed(int value);
@@ -95,7 +73,6 @@ class Gui : public QObject {
     void mask_settings_requested();
     void tracker_state_changed(const std::string &id, bool value);
     void video_player_state_changed(bool state);
-
     void sample_added_changed(int index, bool place_right);
     void sample_removed_changed(int index);
     void missing_data_count_changed(std::size_t count);

@@ -1,16 +1,25 @@
 #include "quappo/gui/gui.hpp"
 
-#include <iostream>
+#include <QApplication>
+#include <QDebug>
+#include <QFile>
+#include <QRegularExpression>
 
 Gui::Gui(QObject *parent) : QObject(parent) {
-    // Init elements
+    if (!qobject_cast<RangeSliderStyle *>(qApp->style())) {
+        qApp->setStyle(new RangeSliderStyle(qApp->style()));
+    }
     gui_main_ = new GuiMain();
-    gui_mask_ = new GuiMask();
-    gui_tracker_ = new GuiTracker();
+    gui_mask_ = new GuiMask(gui_main_);
+    gui_tracker_ = new GuiTracker(gui_main_);
 
     connect_to_gui_mask();
     connect_to_gui_main();
     connect_to_gui_tracker();
+}
+
+Gui::~Gui() {
+    delete gui_main_;
 }
 
 void Gui::show() {
@@ -18,44 +27,41 @@ void Gui::show() {
 }
 
 void Gui::on_window_appearance_style_changed(const std::string &style) {
-    // Basis-Stylesheet laden
-    QFile baseFile(":/styles/base.qss");
-
-    if (!baseFile.open(QFile::ReadOnly | QFile::Text)) {
-        qWarning() << "Could not file base stylesheet";
+    QFile base_file(":/styles/base.qss");
+    if (!base_file.open(QFile::ReadOnly | QFile::Text)) {
+        qWarning() << "Could not open base stylesheet";
         return;
     }
 
-    QString stylesheet = QString::fromUtf8(baseFile.readAll());
-    QFile themeFile(QString::fromStdString(style));
-    if (!themeFile.open(QFile::ReadOnly | QFile::Text)) {
+    QString stylesheet = QString::fromUtf8(base_file.readAll());
+    QFile theme_file(QString::fromStdString(style));
+    if (!theme_file.open(QFile::ReadOnly | QFile::Text)) {
         qWarning() << "Theme couldn't be loaded:" << QString::fromStdString(style);
         return;
     }
 
-    const QString theme = QString::fromUtf8(themeFile.readAll());
+    const QString theme = QString::fromUtf8(theme_file.readAll());
     const QStringList lines = theme.split('\n');
     QMap<QString, QString> colors;
     for (QString line : lines) {
         line = line.trimmed();
-
         if (line.isEmpty() || line.startsWith("//")) {
             continue;
         }
 
         const qsizetype separator = line.indexOf('=');
-
         if (separator < 0) {
             continue;
         }
+
         const QString key = line.left(separator).trimmed();
         const QString value = line.mid(separator + 1).trimmed();
         if (!key.isEmpty() && !value.isEmpty()) {
             colors.insert(key, value);
         }
     }
-    const QRegularExpression regex(R"(\{\{([A-Z0-9_]+)\}\})");
 
+    static const QRegularExpression regex(R"(\{\{([A-Z0-9_]+)\}\})");
     auto matches = regex.globalMatch(stylesheet);
 
     while (matches.hasNext()) {
@@ -64,7 +70,7 @@ void Gui::on_window_appearance_style_changed(const std::string &style) {
         const QString key = match.captured(1);
 
         if (!colors.contains(key)) {
-            qWarning() << "Farbdefinition fehlt:" << key;
+            qWarning() << "Color definitions missing:" << key;
             return;
         }
 
@@ -75,11 +81,15 @@ void Gui::on_window_appearance_style_changed(const std::string &style) {
         qWarning() << "Unresolved Placeholder for color";
         return;
     }
+
     qApp->setStyleSheet(stylesheet);
     if (!qobject_cast<RangeSliderStyle *>(qApp->style())) {
         qApp->setStyle(new RangeSliderStyle(qApp->style()));
     }
-    gui_main_->set_current_frame_color(QColor(colors.value("SELECTION_BG")));
+
+    if (colors.contains("SELECTION_BG")) {
+        gui_main_->set_current_frame_color(QColor(colors.value("SELECTION_BG")));
+    }
 }
 
 void Gui::init(QAbstractItemModel *model) {
@@ -137,39 +147,18 @@ void Gui::connect_to_gui_main() {
     connect(this, &Gui::save_csv_status_changed, gui_main_, &GuiMain::on_save_csv_status_changed);
     connect(this, &Gui::video_player_state_changed, gui_main_, &GuiMain::on_video_player_state_changed);
     connect(this, &Gui::skip_to_missing_frame, gui_main_, &GuiMain::on_skip_to_missing_frame);
-    connect(this, &Gui::mask_settings_requested, gui_mask_, &GuiMask::on_mask_settings_requested);
     connect(this, &Gui::tail_changed, gui_main_, &GuiMain::on_tail_changed);
     connect(this, &Gui::missing_data_count_changed, gui_main_, &GuiMain::on_missing_data_count_changed);
 }
 
 void Gui::connect_to_gui_mask() {
-    connect(gui_mask_, &GuiMask::hue_min_changed, this, &Gui::hue_min_changed);
-    connect(gui_mask_, &GuiMask::hue_max_changed, this, &Gui::hue_max_changed);
-    connect(gui_mask_, &GuiMask::saturation_min_changed, this, &Gui::saturation_min_changed);
-    connect(gui_mask_, &GuiMask::saturation_max_changed, this, &Gui::saturation_max_changed);
-    connect(gui_mask_, &GuiMask::value_min_changed, this, &Gui::value_min_changed);
-    connect(gui_mask_, &GuiMask::value_max_changed, this, &Gui::value_max_changed);
-    connect(gui_mask_, &GuiMask::median_filter_selected_changed, this, &Gui::median_filter_selected_changed);
-    connect(gui_mask_, &GuiMask::median_filter_value_changed, this, &Gui::median_filter_value_changed);
-    connect(gui_mask_, &GuiMask::gaussian_filter_selected_changed, this, &Gui::gaussian_filter_selected_changed);
-    connect(gui_mask_, &GuiMask::gaussian_filter_value_changed, this, &Gui::gaussian_filter_value_changed);
-    connect(gui_mask_, &GuiMask::opening_selected_changed, this, &Gui::opening_selected_changed);
-    connect(gui_mask_, &GuiMask::opening_value_changed, this, &Gui::opening_value_changed);
-    connect(gui_mask_, &GuiMask::closing_selected_changed, this, &Gui::closing_selected_changed);
-    connect(gui_mask_, &GuiMask::closing_value_changed, this, &Gui::closing_value_changed);
-    connect(gui_mask_, &GuiMask::size_selected_changed, this, &Gui::size_selected_changed);
-    connect(gui_mask_, &GuiMask::size_height_value_changed, this, &Gui::size_height_value_changed);
-    connect(gui_mask_, &GuiMask::size_width_value_changed, this, &Gui::size_width_value_changed);
-    connect(gui_mask_, &GuiMask::size_tolerance_value_changed, this, &Gui::size_tolerance_value_changed);
-    connect(gui_mask_, &GuiMask::background_mode_changed, this, &Gui::background_mode_changed);
-    connect(gui_mask_, &GuiMask::background_image_value_changed, this, &Gui::background_image_value_changed);
-    connect(gui_mask_, &GuiMask::background_frame_value_changed, this, &Gui::background_frame_value_changed);
+    connect(gui_mask_, &GuiMask::settings_changed, this, &Gui::mask_settings_changed);
     connect(gui_mask_, &GuiMask::pipette_button_clicked, this, &Gui::pipette_button_clicked);
-    connect(gui_mask_, &GuiMask::rectangle_button_clicked, this, &Gui::rectangle_button_clicked);
     connect(gui_mask_, &GuiMask::seek_frame, this, &Gui::seek_frame);
 
     connect(this, &Gui::current_frame_changed, gui_mask_, &GuiMask::on_current_frame_changed);
     connect(this, &Gui::total_frames_changed, gui_mask_, &GuiMask::on_total_frames_changed);
+    connect(this, &Gui::mask_settings_requested, gui_mask_, &GuiMask::on_mask_settings_requested);
 }
 
 void Gui::connect_to_gui_tracker() {}
