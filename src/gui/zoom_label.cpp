@@ -2,9 +2,7 @@
 #include <iostream>
 
 ZoomLabel::ZoomLabel(QWidget *parent)
-    : QLabel(parent), keyboard_modifier_(Qt::ControlModifier), alignment_(Qt::AlignCenter),
-      transformation_mode_(Qt::FastTransformation), image_(QImage()), image_rect_(QRectF()),
-      panning_(false), zoom_(1.0), zoom_step_(1.2), selected_sample_index_(-1)
+    : QLabel(parent), keyboard_modifier_(Qt::ControlModifier), alignment_(Qt::AlignCenter), transformation_mode_(Qt::FastTransformation), image_(QImage()), image_rect_(QRectF()), panning_(false), zoom_(1.0), zoom_step_(1.2), selected_sample_index_(-1)
 
 {
     QLabel::setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
@@ -22,14 +20,12 @@ void ZoomLabel::clamp_viewport() {
     if (viewport_size.width() >= image_rect_.width())
         viewport_center_.setX(image_rect_.center().x());
     else
-        viewport_center_.setX(std::clamp(viewport_center_.x(), image_rect_.left() + half_width,
-                                         image_rect_.right() - half_width));
+        viewport_center_.setX(std::clamp(viewport_center_.x(), image_rect_.left() + half_width, image_rect_.right() - half_width));
 
     if (viewport_size.height() >= image_rect_.height())
         viewport_center_.setY(image_rect_.center().y());
     else
-        viewport_center_.setY(std::clamp(viewport_center_.y(), image_rect_.top() + half_height,
-                                         image_rect_.bottom() - half_height));
+        viewport_center_.setY(std::clamp(viewport_center_.y(), image_rect_.top() + half_height, image_rect_.bottom() - half_height));
 }
 
 void ZoomLabel::drawViewport(QPainter &painter) {
@@ -39,9 +35,7 @@ void ZoomLabel::drawViewport(QPainter &painter) {
     const double scale_x = image_.width() / image_rect_.width();
     const double scale_y = image_.height() / image_rect_.height();
 
-    const QRectF source_rect((viewport_rect_.left() - image_rect_.left()) * scale_x,
-                             (viewport_rect_.top() - image_rect_.top()) * scale_y,
-                             viewport_rect_.width() * scale_x, viewport_rect_.height() * scale_y);
+    const QRectF source_rect((viewport_rect_.left() - image_rect_.left()) * scale_x, (viewport_rect_.top() - image_rect_.top()) * scale_y, viewport_rect_.width() * scale_x, viewport_rect_.height() * scale_y);
 
     painter.drawImage(image_rect_, image_, source_rect);
 }
@@ -65,16 +59,14 @@ QPointF ZoomLabel::mouse_to_image(const QPointF &mouse_position) const {
     const double scale_x = static_cast<double>(image_.width()) / image_rect_.width();
     const double scale_y = static_cast<double>(image_.height()) / image_rect_.height();
 
-    return QPointF((viewport_position.x() - image_rect_.left()) * scale_x,
-                   (viewport_position.y() - image_rect_.top()) * scale_y);
+    return QPointF((viewport_position.x() - image_rect_.left()) * scale_x, (viewport_position.y() - image_rect_.top()) * scale_y);
 }
 
 QPointF ZoomLabel::mouse_to_viewport(const QPointF &mouse_position) const {
     const double nx = (mouse_position.x() - image_rect_.left()) / image_rect_.width();
     const double ny = (mouse_position.y() - image_rect_.top()) / image_rect_.height();
 
-    return QPointF(viewport_rect_.left() + nx * viewport_rect_.width(),
-                   viewport_rect_.top() + ny * viewport_rect_.height());
+    return QPointF(viewport_rect_.left() + nx * viewport_rect_.width(), viewport_rect_.top() + ny * viewport_rect_.height());
 }
 
 void ZoomLabel::update_image_rect() {
@@ -101,9 +93,7 @@ void ZoomLabel::update_image_rect() {
 
 void ZoomLabel::update_viewport_() {
     const QSizeF size = image_rect_.size() / zoom_;
-    viewport_rect_ =
-        QRectF(viewport_center_.x() - size.width() / 2.0,
-               viewport_center_.y() - size.height() / 2.0, size.width(), size.height());
+    viewport_rect_ = QRectF(viewport_center_.x() - size.width() / 2.0, viewport_center_.y() - size.height() / 2.0, size.width(), size.height());
 }
 
 // EVENTS
@@ -126,8 +116,7 @@ void ZoomLabel::wheelEvent(QWheelEvent *event) {
         const double nx = (mouse_position.x() - image_rect_.left()) / image_rect_.width();
         const double ny = (mouse_position.y() - image_rect_.top()) / image_rect_.height();
 
-        viewport_center_ = QPointF(anchor.x() + (0.5 - nx) * size.width(),
-                                   anchor.y() + (0.5 - ny) * size.height());
+        viewport_center_ = QPointF(anchor.x() + (0.5 - nx) * size.width(), anchor.y() + (0.5 - ny) * size.height());
 
         display();
     }
@@ -147,9 +136,8 @@ void ZoomLabel::mousePressEvent(QMouseEvent *event) {
         last_mouse_position_ = event->position();
     } else if (event->button() == Qt::RightButton) {
         if (image_rect_.contains(event->position()))
-            emit zoom_label_right_clicked(
-                selected_sample_index_,
-                mouse_to_image(event->position())); // TODO change 0 to selected index via btns
+            emit zoom_label_right_clicked(selected_sample_index_,
+                                          mouse_to_image(event->position())); // TODO change 0 to selected index via btns
     }
     event->accept();
 }

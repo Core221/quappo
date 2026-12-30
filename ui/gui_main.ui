@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1034</width>
-    <height>600</height>
+    <width>1280</width>
+    <height>760</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -19,116 +19,41 @@
   </property>
   <widget class="QWidget" name="central_widget">
    <layout class="QGridLayout" name="main_layout" columnstretch="8,4">
-    <item row="1" column="0" colspan="2">
-     <layout class="QGridLayout" name="tracker_layout" columnstretch="0,2,0,0,0,0,1,0,0,0">
-      <item row="1" column="0">
-       <widget class="QLabel" name="tracker_label">
-        <property name="text">
-         <string>Tracker:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QComboBox" name="tracker_combo_box">
-        <item>
-         <property name="text">
-          <string>Simple Tracker</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>ML Tracker</string>
-         </property>
-        </item>
-       </widget>
-      </item>
-      <item row="1" column="2">
-       <widget class="QPushButton" name="tracker_settings_button">
-        <property name="maximumSize">
-         <size>
-          <width>30</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>⚙</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="3">
-       <widget class="QLabel" name="start_tracking_at_frame_label">
-        <property name="text">
-         <string>Start tracking at frame:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="4">
-       <widget class="QLineEdit" name="start_tracking_at_frame_edit">
-        <property name="maximumSize">
-         <size>
-          <width>60</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignmentFlag::AlignCenter</set>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="5">
-       <widget class="QPushButton" name="start_stop_tracker_button">
-        <property name="text">
-         <string>Start Tracking</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="6">
-       <widget class="QProgressBar" name="tracker_progress_bar">
-        <property name="value">
-         <number>0</number>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="7">
-       <widget class="QLabel" name="tail_label">
-        <property name="text">
-         <string>Tail:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="8">
-       <widget class="QLineEdit" name="tail_edit">
-        <property name="maximumSize">
-         <size>
-          <width>50</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignmentFlag::AlignCenter</set>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="9">
-       <widget class="QPushButton" name="show_all_button">
-        <property name="text">
-         <string>Show all</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </item>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <property name="horizontalSpacing">
+     <number>10</number>
+    </property>
+    <property name="verticalSpacing">
+     <number>10</number>
+    </property>
     <item row="0" column="0">
-     <layout class="QVBoxLayout" name="video_panel_layout" stretch="0,1,0">
+     <layout class="QVBoxLayout" name="video_panel_layout" stretch="0,1,0,0,0">
       <property name="spacing">
-       <number>6</number>
+       <number>8</number>
       </property>
       <item>
        <layout class="QGridLayout" name="video_selection_layout" columnstretch="0,1,0">
+        <property name="horizontalSpacing">
+         <number>8</number>
+        </property>
+        <property name="verticalSpacing">
+         <number>6</number>
+        </property>
         <item row="0" column="0">
          <widget class="QLabel" name="video_folder_label">
           <property name="text">
-           <string>Video-Ordner:</string>
+           <string>Video Folder:</string>
           </property>
          </widget>
         </item>
@@ -138,7 +63,7 @@
         <item row="0" column="2">
          <widget class="QPushButton" name="browse_button">
           <property name="text">
-           <string>Browse</string>
+           <string>Browse...</string>
           </property>
          </widget>
         </item>
@@ -149,15 +74,8 @@
           </property>
          </widget>
         </item>
-        <item row="1" column="1">
+        <item row="1" column="1" colspan="2">
          <widget class="QComboBox" name="video_combo_box"/>
-        </item>
-        <item row="1" column="2">
-         <widget class="QCheckBox" name="all_videos_checkbox">
-          <property name="text">
-           <string>Track all videos</string>
-          </property>
-         </widget>
         </item>
        </layout>
       </item>
@@ -170,85 +88,142 @@
       </item>
       <item>
        <layout class="QGridLayout" name="video_controls_layout">
-        <item row="0" column="1" colspan="2">
+        <property name="horizontalSpacing">
+         <number>6</number>
+        </property>
+        <property name="verticalSpacing">
+         <number>6</number>
+        </property>
+        <item row="0" column="0" colspan="3">
          <widget class="QLabel" name="frame_label">
           <property name="text">
            <string>Frame:  -- / --</string>
           </property>
          </widget>
         </item>
-        <item row="0" column="4">
+        <item row="0" column="3" colspan="2">
          <widget class="QLabel" name="fps_label">
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
           <property name="text">
            <string>FPS: --</string>
           </property>
          </widget>
         </item>
-        <item row="0" column="6" colspan="2">
+        <item row="0" column="5" colspan="3">
          <widget class="QLabel" name="time_label">
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
           <property name="text">
            <string>Time: 00:00 / 00:00</string>
           </property>
          </widget>
         </item>
-        <item row="1" column="1" colspan="8">
+        <item row="1" column="0" colspan="8">
          <widget class="ClickableSlider" name="position_slider">
           <property name="orientation">
            <enum>Qt::Orientation::Horizontal</enum>
           </property>
          </widget>
         </item>
-        <item row="2" column="1">
+        <item row="2" column="0">
          <widget class="QPushButton" name="reset_button">
+          <property name="minimumSize">
+           <size>
+            <width>54</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="text">
            <string>Stop</string>
           </property>
          </widget>
         </item>
-        <item row="2" column="2">
+        <item row="2" column="1">
          <widget class="QPushButton" name="skip_backward_button">
+          <property name="minimumSize">
+           <size>
+            <width>42</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="text">
            <string>&lt;&lt;</string>
           </property>
          </widget>
         </item>
-        <item row="2" column="3">
+        <item row="2" column="2">
          <widget class="QPushButton" name="previous_frame_button">
+          <property name="minimumSize">
+           <size>
+            <width>36</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="text">
            <string>&lt;</string>
           </property>
          </widget>
         </item>
-        <item row="2" column="4">
+        <item row="2" column="3">
          <widget class="QPushButton" name="play_pause_button">
+          <property name="minimumSize">
+           <size>
+            <width>70</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="text">
            <string>Play</string>
           </property>
          </widget>
         </item>
-        <item row="2" column="5">
+        <item row="2" column="4">
          <widget class="QPushButton" name="next_frame_button">
+          <property name="minimumSize">
+           <size>
+            <width>36</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="text">
            <string>&gt;</string>
           </property>
          </widget>
         </item>
-        <item row="2" column="6">
+        <item row="2" column="5">
          <widget class="QPushButton" name="skip_forward_button">
+          <property name="minimumSize">
+           <size>
+            <width>42</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="text">
            <string>&gt;&gt;</string>
           </property>
          </widget>
         </item>
-        <item row="2" column="7">
+        <item row="2" column="6">
          <widget class="QLabel" name="playback_speed_label">
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
           <property name="text">
            <string>Speed:</string>
           </property>
          </widget>
         </item>
-        <item row="2" column="8">
+        <item row="2" column="7">
          <widget class="QComboBox" name="playback_speed_combo_box">
+          <property name="minimumSize">
+           <size>
+            <width>68</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="currentText">
            <string>1x</string>
           </property>
@@ -309,12 +284,190 @@
         </item>
        </layout>
       </item>
+      <item>
+       <widget class="Line" name="video_tracker_divider">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QGridLayout" name="tracker_layout" columnstretch="0,0,0,0,0,0,1,0,0,0">
+        <property name="horizontalSpacing">
+         <number>8</number>
+        </property>
+        <property name="verticalSpacing">
+         <number>6</number>
+        </property>
+        <item row="0" column="0">
+         <widget class="QLabel" name="tracker_label">
+          <property name="text">
+           <string>Tracker:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QComboBox" name="tracker_combo_box">
+          <property name="minimumSize">
+           <size>
+            <width>130</width>
+            <height>0</height>
+           </size>
+          </property>
+          <item>
+           <property name="text">
+            <string>Simple Tracker</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>ML Tracker</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item row="0" column="2">
+         <widget class="QPushButton" name="tracker_settings_button">
+          <property name="minimumSize">
+           <size>
+            <width>34</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>38</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="toolTip">
+           <string>Tracker Settings</string>
+          </property>
+          <property name="text">
+           <string>⚙</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0" colspan="3">
+         <widget class="QCheckBox" name="all_videos_checkbox">
+          <property name="toolTip">
+           <string>Runs tracking operations in the background for all videos in the folder using their respective masks</string>
+          </property>
+          <property name="text">
+           <string>Batch mode (all videos)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="3" rowspan="2">
+         <widget class="Line" name="tracker_sep_1">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="4">
+         <widget class="QLabel" name="start_tracking_at_frame_label">
+          <property name="text">
+           <string>Start frame:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="5">
+         <widget class="QLineEdit" name="start_tracking_at_frame_edit">
+          <property name="minimumSize">
+           <size>
+            <width>55</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>65</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="6">
+         <widget class="QPushButton" name="start_stop_tracker_button">
+          <property name="minimumSize">
+           <size>
+            <width>115</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Start Tracking</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="4" colspan="3">
+         <widget class="QProgressBar" name="tracker_progress_bar">
+          <property name="value">
+           <number>0</number>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="7" rowspan="2">
+         <widget class="Line" name="tracker_sep_2">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="8">
+         <widget class="QLabel" name="tail_label">
+          <property name="text">
+           <string>Tail:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="9">
+         <widget class="QLineEdit" name="tail_edit">
+          <property name="minimumSize">
+           <size>
+            <width>50</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>60</width>
+            <height>16777215</height>
+           </size>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="8" colspan="2">
+         <widget class="QPushButton" name="show_all_button">
+          <property name="text">
+           <string>Show all</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
      </layout>
     </item>
     <item row="0" column="1">
-     <layout class="QVBoxLayout" name="analysis_panel_layout" stretch="0,8,11,0">
+     <layout class="QVBoxLayout" name="analysis_panel_layout" stretch="0,8,13,0">
+      <property name="spacing">
+       <number>8</number>
+      </property>
       <item>
        <layout class="QHBoxLayout" name="mask_header_layout">
+        <property name="leftMargin">
+         <number>4</number>
+        </property>
+        <property name="rightMargin">
+         <number>2</number>
+        </property>
         <item>
          <widget class="QLabel" name="mask_label">
           <property name="text">
@@ -337,11 +490,20 @@
         </item>
         <item>
          <widget class="QPushButton" name="mask_settings_button">
+          <property name="minimumSize">
+           <size>
+            <width>34</width>
+            <height>0</height>
+           </size>
+          </property>
           <property name="maximumSize">
            <size>
-            <width>30</width>
+            <width>38</width>
             <height>16777215</height>
            </size>
+          </property>
+          <property name="toolTip">
+           <string>Mask Settings</string>
           </property>
           <property name="text">
            <string>⚙</string>
@@ -362,6 +524,12 @@
       </item>
       <item>
        <layout class="QGridLayout" name="table_controls_layout">
+        <property name="horizontalSpacing">
+         <number>6</number>
+        </property>
+        <property name="verticalSpacing">
+         <number>6</number>
+        </property>
         <item row="0" column="0" colspan="3">
          <widget class="QPushButton" name="skip_to_missing_frame_button">
           <property name="text">
@@ -401,7 +569,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1034</width>
+     <width>1280</width>
      <height>22</height>
     </rect>
    </property>

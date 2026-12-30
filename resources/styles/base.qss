@@ -82,7 +82,7 @@ QPushButton:focus {
     border: 1px solid {{ACCENT_DARK}};
 }
 
-/* Textfelder */
+/* Textfelder & SpinBoxen */
 
 QLineEdit,
 QTextEdit,
@@ -96,6 +96,11 @@ QDoubleSpinBox {
     padding: 5px 7px;
     selection-background-color: {{SELECTION_BG}};
     selection-color: {{SELECTION_TEXT}};
+}
+
+QSpinBox,
+QDoubleSpinBox {
+    padding-right: 22px;
 }
 
 QLineEdit:hover,
@@ -115,11 +120,62 @@ QDoubleSpinBox:focus {
     background-color: {{INPUT_FOCUS_BG}};
 }
 
-QLineEdit:disabled {
+QLineEdit:disabled,
+QSpinBox:disabled,
+QDoubleSpinBox:disabled {
     background-color: {{INPUT_DISABLED_BG}};
     color: {{TEXT_DISABLED}};
 }
 
+QSpinBox::up-button,
+QDoubleSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 20px;
+    border-left: 1px solid {{BORDER}};
+    border-bottom: 1px solid {{BORDER}};
+    border-top-right-radius: 4px;
+    background-color: {{BUTTON_BG}};
+}
+
+QSpinBox::down-button,
+QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+    width: 20px;
+    border-left: 1px solid {{BORDER}};
+    border-bottom-right-radius: 4px;
+    background-color: {{BUTTON_BG}};
+}
+
+QSpinBox::up-button:hover,
+QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover,
+QDoubleSpinBox::down-button:hover {
+    background-color: {{BUTTON_HOVER}};
+    border-color: {{BORDER_HOVER}};
+}
+
+QSpinBox::up-button:pressed,
+QDoubleSpinBox::up-button:pressed,
+QSpinBox::down-button:pressed,
+QDoubleSpinBox::down-button:pressed {
+    background-color: {{ACCENT}};
+}
+
+QSpinBox::up-arrow,
+QDoubleSpinBox::up-arrow {
+    width: 10px;
+    height: 10px;
+    image: url(:/styles/arrow_up.svg);
+}
+
+QSpinBox::down-arrow,
+QDoubleSpinBox::down-arrow {
+    width: 10px;
+    height: 10px;
+    image: url(:/styles/arrow_down.svg);
+}
 /* Dropdowns */
 
 QComboBox {
@@ -147,10 +203,16 @@ QComboBox:disabled {
 QComboBox::drop-down {
     subcontrol-origin: padding;
     subcontrol-position: top right;
-    width: 25px;
+    width: 24px;
     border-left: 1px solid {{BORDER}};
     border-top-right-radius: 4px;
     border-bottom-right-radius: 4px;
+}
+
+QComboBox::down-arrow {
+    width: 11px;
+    height: 11px;
+    image: url(:/styles/arrow_down.svg);
 }
 
 QComboBox QAbstractItemView {
@@ -262,7 +324,9 @@ QCheckBox::indicator:hover {
 QCheckBox::indicator:checked {
     background-color: {{ACCENT}};
     border-color: {{ACCENT}};
+    image: url(:/styles/check.svg);
 }
+
 
 QCheckBox::indicator:checked:hover {
     background-color: {{ACCENT_DARK}};
@@ -311,7 +375,6 @@ QSlider::handle:horizontal:pressed {
 
 /* RangeSlider */
 
-
 RangeSlider {
     qproperty-grooveColor: {{SLIDER_TRACK}};
     qproperty-addPageColor: {{SLIDER_REMAINDER}};
@@ -332,8 +395,6 @@ RangeSlider {
     qproperty-handleRadius: 8;
     qproperty-handleBorderWidth: 2;
 }
-
-
 /* Progressbar */
 
 QProgressBar {
@@ -460,8 +521,30 @@ QToolTip {
     padding: 5px;
 }
 
+QFrame[frameShape="4"], /* HLine */
+QFrame[frameShape="5"]  /* VLine */ {
+    background-color: {{BORDER}};
+    border: none;
+}
+
+QFrame[frameShape="4"] {
+    max-height: 1px;
+}
+
+QFrame[frameShape="5"] {
+    max-width: 1px;
+}
+
 QSplitter::handle {
     background-color: {{SPLITTER}};
+}
+
+QSplitter::handle:horizontal {
+    width: 4px;
+}
+
+QSplitter::handle:vertical {
+    height: 4px;
 }
 
 QSplitter::handle:hover {
@@ -492,7 +575,9 @@ QRadioButton::indicator:hover {
 QRadioButton::indicator:checked {
     background-color: {{ACCENT}};
     border-color: {{ACCENT}};
+    image: url(:/styles/radio_dot.svg);
 }
+
 
 QRadioButton::indicator:checked:hover {
     background-color: {{ACCENT_DARK}};
@@ -502,20 +587,4 @@ QRadioButton::indicator:checked:hover {
 QRadioButton::indicator:disabled {
     background-color: {{BUTTON_DISABLED_BG}};
     border-color: {{BORDER_DISABLED}};
-}
-
-QSplitter::handle {
-    background-color: {{BORDER}};
-}
-
-QSplitter::handle:horizontal {
-    width: 4px;
-}
-
-QSplitter::handle:vertical {
-    height: 4px;
-}
-
-QSplitter::handle:hover {
-    background-color: {{ACCENT}};
 }
