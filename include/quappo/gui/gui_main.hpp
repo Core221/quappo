@@ -1,18 +1,21 @@
 #pragma once
 
+#include <cstddef>
 #include <map>
 #include <opencv2/core.hpp>
 #include <string>
 #include <vector>
 
+#include <QAbstractItemModel>
 #include <QCloseEvent>
 #include <QElapsedTimer>
+#include <QImage>
 #include <QKeyEvent>
 #include <QMainWindow>
+#include <QPointF>
 #include <QSplitter>
 
 #include "quappo/gui/current_frame_delegate.hpp"
-#include "ui_gui_main.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -60,12 +63,12 @@ class GuiMain : public QMainWindow {
     void video_display_label_right_clicked(const std::string &sample_id, int current_frame, const cv::Point2f &point);
 
     void sample_id_changed(int index, const std::string &id);
-    void clear_csv_button_changed();
-    void load_csv_button_changed(const std::string &text);
-    void save_csv_button_changed(const std::string &text);
+    void clear_csv_button_clicked();
+    void load_csv_button_clicked(const std::string &text);
+    void save_csv_button_clicked(const std::string &text);
 
-    void clear_table_cells_changed(const std::map<std::string, std::vector<int>> &frames);
-    void start_tracking_at_frame_changed(const std::string &video_id, int starting_frame);
+    void clear_table_cells_requested(const std::map<std::string, std::vector<int>> &frames);
+    void start_tracking_at_frame_requested(const std::string &video_id, int starting_frame);
     void start_tracking_from_clicked(const std::string &id, int index);
     void make_coordinates_manually(const std::map<std::string, std::vector<int>> &frames);
 

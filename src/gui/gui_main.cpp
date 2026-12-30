@@ -1,4 +1,5 @@
 #include "quappo/gui/gui_main.hpp"
+#include "ui_gui_main.h"
 
 #include <QAction>
 #include <QDir>
@@ -311,7 +312,7 @@ void GuiMain::on_tracker_settings_button_clicked() {
 void GuiMain::on_clear_csv_button_clicked() {
     const auto reply = QMessageBox::question(this, "Delete CSV", "Really want to delete current Table?", QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (reply == QMessageBox::Yes) {
-        emit clear_csv_button_changed();
+        emit clear_csv_button_clicked();
     }
     ui->clear_csv_button->clearFocus();
 }
@@ -326,7 +327,7 @@ void GuiMain::on_load_csv_button_clicked() {
     const QString file_name = QFileDialog::getOpenFileName(this, "Load CSV", default_path, "CSV-Dateien (*.csv)");
     if (!file_name.isEmpty()) {
         settings.setValue("csv/last_save_path", QFileInfo(file_name).absolutePath());
-        emit load_csv_button_changed(file_name.toStdString());
+        emit load_csv_button_clicked(file_name.toStdString());
     }
     ui->load_csv_button->clearFocus();
 }
@@ -356,7 +357,7 @@ void GuiMain::on_save_csv_button_clicked() {
         if (file.open(QIODevice::WriteOnly | QIODevice::Text)) {
             file.close();
             settings.setValue("csv/last_save_path", QFileInfo(file_name).absolutePath());
-            emit save_csv_button_changed(file_name.toStdString());
+            emit save_csv_button_clicked(file_name.toStdString());
         }
     }
     ui->save_csv_button->clearFocus();
@@ -394,7 +395,7 @@ void GuiMain::on_show_all_button_clicked() {
 }
 
 void GuiMain::on_start_tracking_at_frame_edit_textChanged(const QString &text) {
-    emit start_tracking_at_frame_changed(ui->video_combo_box->currentData().toString().toStdString(), text.toInt());
+    emit start_tracking_from_clicked(ui->video_combo_box->currentData().toString().toStdString(), text.toInt());
 }
 
 void GuiMain::save_settings() {
@@ -646,7 +647,7 @@ std::map<std::string, std::vector<int>> GuiMain::selected_sample_frames() const 
 void GuiMain::clear_cells() {
     const auto selected_frames = selected_sample_frames();
     if (!selected_frames.empty()) {
-        emit clear_table_cells_changed(selected_frames);
+        emit clear_table_cells_requested(selected_frames);
     }
 }
 

@@ -9,15 +9,13 @@ Main::Main(QObject *parent) : QObject(parent) {
     tracker_ = new Tracker(this);
     table_ = new Table(this);
 
+    connect_gui_to_table();
     connect_gui_to_video_player();
     connect_gui_to_mask();
     connect_gui_to_tracker();
-    connect_gui_to_table();
     connect_components();
 
     gui_->init(table_);
-    // mask_->init();
-
     gui_->show();
 }
 
@@ -33,7 +31,11 @@ void Main::connect_gui_to_video_player() {
     connect(gui_, &Gui::pipette_button_clicked, video_player_, &VideoPlayer::on_pipette_button_clicked);
     connect(gui_, &Gui::tail_changed, video_player_, &VideoPlayer::on_tail_changed);
     connect(gui_, &Gui::show_all_button_clicked, video_player_, &VideoPlayer::on_show_all_button_clicked);
-    connect(gui_, &Gui::load_csv_button_changed, video_player_, &VideoPlayer::on_load_csv_button_changed);
+    connect(gui_, &Gui::load_csv_button_clicked, video_player_, &VideoPlayer::on_load_csv_button_changed);
+
+    // TODO: Einkommentieren, sobald Calibration & Line Tool im VideoPlayer implementiert sind:
+    // connect(gui_, &Gui::calibration_line_requested, video_player_, &VideoPlayer::on_calibration_line_requested);
+    // connect(gui_, &Gui::line_tool_requested, video_player_, &VideoPlayer::on_line_tool_requested);
 }
 
 void Main::connect_gui_to_mask() {
@@ -46,8 +48,11 @@ void Main::connect_gui_to_tracker() {
     connect(gui_, &Gui::all_videos_selected_changed, tracker_, &Tracker::on_all_videos_selected_changed);
     connect(gui_, &Gui::tracker_changed, tracker_, &Tracker::on_tracker_changed);
     connect(gui_, &Gui::start_stop_tracker_button_clicked, tracker_, &Tracker::on_start_stop_tracker_button_clicked);
-    connect(gui_, &Gui::start_tracking_at_frame_changed, tracker_, &Tracker::on_start_tracking_at_frame_changed);
+    connect(gui_, &Gui::start_tracking_at_frame_requested, tracker_, &Tracker::on_start_tracking_at_frame_changed);
     connect(gui_, &Gui::start_tracking_from_clicked, tracker_, &Tracker::on_start_tracking_from_clicked);
+
+    // TODO: Einkommentieren, sobald Tracker::on_tracker_settings_changed implementiert ist:
+    // connect(gui_, &Gui::tracker_settings_changed, tracker_, &Tracker::on_tracker_settings_changed);
 }
 
 void Main::connect_gui_to_table() {
@@ -58,10 +63,10 @@ void Main::connect_gui_to_table() {
     connect(gui_, &Gui::sample_id_changed, table_, &Table::on_sample_id_changed);
     connect(gui_, &Gui::sample_added_changed, table_, &Table::on_sample_added_changed);
     connect(gui_, &Gui::sample_removed_changed, table_, &Table::on_sample_removed_changed);
-    connect(gui_, &Gui::clear_csv_button_changed, table_, &Table::on_clear_csv_button_changed);
-    connect(gui_, &Gui::load_csv_button_changed, table_, &Table::on_load_csv_button_changed);
-    connect(gui_, &Gui::save_csv_button_changed, table_, &Table::on_save_csv_button_changed);
-    connect(gui_, &Gui::clear_table_cells_changed, table_, &Table::on_clear_table_cells_changed);
+    connect(gui_, &Gui::clear_csv_button_clicked, table_, &Table::on_clear_csv_button_changed);
+    connect(gui_, &Gui::load_csv_button_clicked, table_, &Table::on_load_csv_button_changed);
+    connect(gui_, &Gui::save_csv_button_clicked, table_, &Table::on_save_csv_button_changed);
+    connect(gui_, &Gui::clear_table_cells_requested, table_, &Table::on_clear_table_cells_changed);
     connect(gui_, &Gui::make_coordinates_manually, table_, &Table::on_make_coordinates_manually);
 }
 
@@ -71,13 +76,17 @@ void Main::connect_components() {
     connect(video_player_, &VideoPlayer::current_time_changed, gui_, &Gui::current_time_changed);
     connect(video_player_, &VideoPlayer::total_time_changed, gui_, &Gui::total_time_changed);
     connect(video_player_, &VideoPlayer::total_frames_changed, gui_, &Gui::total_frames_changed);
-    connect(video_player_, &VideoPlayer::video_frame_ready, gui_, &Gui::video_frame_ready, Qt::QueuedConnection);
+    connect(video_player_, &VideoPlayer::video_frame_ready, gui_, &Gui::video_frame_ready);
     connect(video_player_, &VideoPlayer::mask_frame_ready, gui_, &Gui::mask_frame_ready);
     connect(video_player_, &VideoPlayer::video_player_state_changed, gui_, &Gui::video_player_state_changed);
     connect(video_player_, &VideoPlayer::tail_changed, gui_, &Gui::tail_changed);
     connect(video_player_, &VideoPlayer::coordinates_requested, table_, &Table::on_coordinates_requested);
     connect(video_player_, &VideoPlayer::fps_changed, table_, &Table::on_fps_changed);
     connect(video_player_, &VideoPlayer::total_frames_changed, table_, &Table::on_total_frames_changed);
+
+    // TODO: Einkommentieren, sobald VideoPlayer die gemessenen Distanzen sendet:
+    // connect(video_player_, &VideoPlayer::calibration_distance_measured, gui_, &Gui::on_calibration_distance_measured);
+    // connect(video_player_, &VideoPlayer::assignment_distance_measured, gui_, &Gui::on_assignment_distance_measured);
 
     // --- Tracker -> GUI & Table ---
     connect(tracker_, &Tracker::tracker_progress_changed, gui_, &Gui::tracker_progress_changed);

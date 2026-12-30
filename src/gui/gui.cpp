@@ -5,10 +5,10 @@
 #include <QFile>
 #include <QRegularExpression>
 
+#include "range_slider_style.hpp"
+
 Gui::Gui(QObject *parent) : QObject(parent) {
-    if (!qobject_cast<RangeSliderStyle *>(qApp->style())) {
-        qApp->setStyle(new RangeSliderStyle(qApp->style()));
-    }
+
     gui_main_ = new GuiMain();
     gui_mask_ = new GuiMask(gui_main_);
     gui_tracker_ = new GuiTracker(gui_main_);
@@ -82,10 +82,8 @@ void Gui::on_window_appearance_style_changed(const std::string &style) {
         return;
     }
 
+    // In Gui::on_window_appearance_style_changed(const std::string &style):
     qApp->setStyleSheet(stylesheet);
-    if (!qobject_cast<RangeSliderStyle *>(qApp->style())) {
-        qApp->setStyle(new RangeSliderStyle(qApp->style()));
-    }
 
     if (colors.contains("SELECTION_BG")) {
         gui_main_->set_current_frame_color(QColor(colors.value("SELECTION_BG")));
@@ -97,6 +95,9 @@ void Gui::init(QAbstractItemModel *model) {
     gui_main_->init_video_path();
     gui_main_->init_tail_length();
     gui_main_->init_all_videos_checkbox();
+
+    emit mask_settings_changed(gui_mask_->current_settings());
+    emit tracker_settings_changed(gui_tracker_->current_settings());
 }
 
 void Gui::on_mask_settings_button_clicked() {
@@ -105,6 +106,14 @@ void Gui::on_mask_settings_button_clicked() {
 
 void Gui::on_tracker_settings_button_clicked() {
     gui_tracker_->show_tracker_settings();
+}
+
+void Gui::on_calibration_distance_measured(double pixel_distance) {
+    gui_tracker_->set_calibration_distance(pixel_distance);
+}
+
+void Gui::on_assignment_distance_measured(double pixel_distance) {
+    gui_tracker_->set_measured_assignment_distance(pixel_distance);
 }
 
 void Gui::connect_to_gui_main() {
@@ -125,11 +134,11 @@ void Gui::connect_to_gui_main() {
     connect(gui_main_, &GuiMain::show_all_button_clicked, this, &Gui::show_all_button_clicked);
     connect(gui_main_, &GuiMain::video_display_label_right_clicked, this, &Gui::video_display_label_right_clicked);
     connect(gui_main_, &GuiMain::sample_id_changed, this, &Gui::sample_id_changed);
-    connect(gui_main_, &GuiMain::clear_csv_button_changed, this, &Gui::clear_csv_button_changed);
-    connect(gui_main_, &GuiMain::load_csv_button_changed, this, &Gui::load_csv_button_changed);
-    connect(gui_main_, &GuiMain::save_csv_button_changed, this, &Gui::save_csv_button_changed);
-    connect(gui_main_, &GuiMain::clear_table_cells_changed, this, &Gui::clear_table_cells_changed);
-    connect(gui_main_, &GuiMain::start_tracking_at_frame_changed, this, &Gui::start_tracking_at_frame_changed);
+    connect(gui_main_, &GuiMain::clear_csv_button_clicked, this, &Gui::clear_csv_button_clicked);
+    connect(gui_main_, &GuiMain::load_csv_button_clicked, this, &Gui::load_csv_button_clicked);
+    connect(gui_main_, &GuiMain::save_csv_button_clicked, this, &Gui::save_csv_button_clicked);
+    connect(gui_main_, &GuiMain::clear_table_cells_requested, this, &Gui::clear_table_cells_requested);
+    connect(gui_main_, &GuiMain::start_tracking_at_frame_requested, this, &Gui::start_tracking_at_frame_requested);
     connect(gui_main_, &GuiMain::make_coordinates_manually, this, &Gui::make_coordinates_manually);
     connect(gui_main_, &GuiMain::window_appearance_style_changed, this, &Gui::on_window_appearance_style_changed);
     connect(gui_main_, &GuiMain::start_tracking_from_clicked, this, &Gui::start_tracking_from_clicked);
@@ -161,4 +170,10 @@ void Gui::connect_to_gui_mask() {
     connect(this, &Gui::mask_settings_requested, gui_mask_, &GuiMask::on_mask_settings_requested);
 }
 
-void Gui::connect_to_gui_tracker() {}
+void Gui::connect_to_gui_tracker() {
+    connect(gui_tracker_, &GuiTracker::settings_changed, this, &Gui::tracker_settings_changed);
+    connect(gui_tracker_, &GuiTracker::calibration_line_requested, this, &Gui::calibration_line_requested);
+    connect(gui_tracker_, &GuiTracker::line_tool_requested, this, &Gui::line_tool_requested);
+
+    connect(this, &Gui::tracker_settings_requested, gui_tracker_, &GuiTracker::on_tracker_settings_requested);
+}
